@@ -2,8 +2,9 @@
 
 Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC. Aquí están:
 
-- **Las bases** (`base/`), como **submódulos git**: el kit ([`is-webcomponents`](base/is-webcomponents/)) y la
-  app de diagramas ([`iswc-diagrams`](base/iswc-diagrams/)).
+- **Las bases** (`base/`): el kit ([`is-webcomponents`](base/is-webcomponents/)) como **submódulo git** y la
+  app de diagramas ([`iswc-diagrams`](base/iswc-diagrams/)) como **subtree** (desde el 4-dic-2026: su código
+  y su historial están en este repo; su repo de GitHub no se borra, tiene un pin CDN vivo).
 - **La capa de agentes** (`agents/`): las `specs/`, `skills/`, `runbooks/` y `scripts/` de los dos repos base,
   **consolidadas y unificadas**, más la filosofía de cada repo (`agents/filosofia/`).
 - Los **pines** ([`base/PINES.json`](base/PINES.json)) y la estructura ([`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md)).

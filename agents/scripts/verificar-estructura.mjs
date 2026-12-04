@@ -2,9 +2,10 @@
 // verificar-estructura.mjs — comprueba el QUÉ del meta repo ISWC.
 //
 // QUÉ comprueba (no el CÓMO):
-//   1. Los dos repos base están clonados (con su historial) como submódulos.
-//   2. Cada submódulo está en el SHA declarado en base/PINES.json.
-//   3. El CDN sigue sirviendo el kit en cada SHA pineado (200). Si esto falla, el kit
+//   1. Las dos bases están presentes: el **kit** como submódulo (con su historial, en el SHA
+//      declarado en base/PINES.json) y la **app de diagramas** como subtree (el commit que la
+//      absorbió, en el SHA declarado).
+//   2. El CDN sigue sirviendo el kit en cada SHA pineado (200). Si esto falla, el kit
 //      se ha borrado o el pin no existe: hay que actuar, no avisar.
 //
 // Uso: node agents/scripts/verificar-estructura.mjs [--json] [--sin-red]
@@ -40,13 +41,29 @@ const git = (dir, ...args) => {
 const resultados = [];
 const fallos = [];
 
-// 1 y 2. Submódulos clonados y en el SHA declarado.
+// 1 y 2. Las bases están presentes y en el SHA declarado.
 for (const [nombre, p] of Object.entries({ kit: pines.kit, diagramas: pines.diagramas })) {
   if (!p?.submodulo) continue;
   const dir = join(RAIZ, p.submodulo);
   if (!existsSync(dir)) {
-    resultados.push({ comprobacion: `submodulo:${nombre}`, ok: false, detalle: `no está clonado (${p.submodulo})` });
-    fallos.push(`el submódulo ${p.submodulo} no está clonado`);
+    resultados.push({ comprobacion: `base:${nombre}`, ok: false, detalle: `no está en el meta repo (${p.submodulo})` });
+    fallos.push(`la base ${p.submodulo} no está en el meta repo`);
+    continue;
+  }
+  if (p.modo === 'subtree') {
+    // Vive DENTRO del meta repo: el commit que la absorbió dice qué commit del upstream se tragó.
+    const log = git(RAIZ, 'log', '--format=%s', '--', p.submodulo);
+    const m = (log.salida || '').match(/from commit '([0-9a-f]{40})'/);
+    const sha = m ? m[1] : '';
+    if (!sha) {
+      resultados.push({ comprobacion: `historial:${nombre}`, ok: false, detalle: 'no se ve el commit que la absorbió' });
+      fallos.push(`${p.submodulo} no dice qué commit del upstream absorbió`);
+      continue;
+    }
+    resultados.push({ comprobacion: `historial:${nombre}`, ok: true, detalle: sha.slice(0, 12) });
+    const okSha = sha === p.sha;
+    resultados.push({ comprobacion: `pin:${nombre}`, ok: okSha, detalle: okSha ? sha.slice(0, 12) : `esperado ${p.sha.slice(0, 12)}, hay ${sha.slice(0, 12)}` });
+    if (!okSha) fallos.push(`${p.submodulo} absorbió ${sha.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
     continue;
   }
   const log = git(dir, 'log', '-1', '--format=%H');
@@ -79,11 +96,26 @@ if (!sinRed && pines.kit?.cdn) {
   resultados.push({ comprobacion: 'cdn', ok: true, detalle: 'omitido (--sin-red)' });
 }
 
+// 4. El CDN de la app de diagramas (también tiene un pin vivo: su repo NO se borra).
+if (!sinRed && pines.diagramas?.cdn) {
+  for (const sha of pines.diagramas.pinesCdn ?? []) {
+    const url = pines.diagramas.cdn.replace('{sha}', sha);
+    let code = 0;
+    try {
+      const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25', url], { encoding: 'utf8' });
+      code = Number((r.stdout ?? '').trim());
+    } catch { code = 0; }
+    const ok = code === 200;
+    resultados.push({ comprobacion: `cdn-diagramas:${sha.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
+    if (!ok) fallos.push(`el CDN no sirve la app de diagramas en ${sha.slice(0, 12)} (HTTP ${code || 'sin respuesta'})`);
+  }
+}
+
 const ok = fallos.length === 0;
 const salida = { ok, total: resultados.length, fallos, resultados };
 if (json) console.log(JSON.stringify(salida, null, 2));
 else {
   for (const r of resultados) console.log(`${r.ok ? 'OK  ' : 'FALLA'} ${r.comprobacion}: ${r.detalle}`);
-  console.log(ok ? 'ESTRUCTURA OK: submódulos en su pin y el CDN sirviendo el kit' : `ESTRUCTURA ROTO (${fallos.length}):\n  - ${fallos.join('\n  - ')}`);
+  console.log(ok ? 'ESTRUCTURA OK: las bases en su pin (kit como submódulo, diagramas como subtree) y el CDN sirviendo los pines' : `ESTRUCTURA ROTO (${fallos.length}):\n  - ${fallos.join('\n  - ')}`);
 }
 process.exit(ok ? 0 : 1);

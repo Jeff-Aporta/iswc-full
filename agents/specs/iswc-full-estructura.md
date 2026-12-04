@@ -15,20 +15,25 @@ aliases: [estructura, iswc-full-estructura]
 | Pieza | Dónde vive | Qué es |
 | --- | --- | --- |
 | El **kit** (`iswc-*`) | [`base/is-webcomponents/`](../../base/is-webcomponents/) · GitHub: `Jeff-Aporta/is-webcomponents` | Los web components, el loader, los estilos y el build. **Es la fuente de publicación del CDN.** |
-| La **app de diagramas** (`iswd-*`) | [`base/iswc-diagrams/`](../../base/iswc-diagrams/) · GitHub: `Jeff-Aporta/iswc-diagrams` | Los componentes de diagramas, que se apoya en el kit. |
+| La **app de diagramas** (`iswd-*`) | [`base/iswc-diagrams/`](../../base/iswc-diagrams/) · GitHub: `Jeff-Aporta/iswc-diagrams` | Los componentes de diagramas, que se apoya en el kit. Desde el 4-dic-2026 vive **dentro** de este repo (subtree). |
 | La **capa de agentes** | [`agents/`](../) | `specs/`, `skills/`, `runbooks/`, `scripts/`, `herramientas/` y la filosofía de cada repo, **consolidada de los dos**. |
 | La puerta de entrada | [`AGENTS.md`](../../AGENTS.md) · [`README.md`](../../README.md) | Índice maestro (cero huérfanos) y mapa del repo. |
 
-Los dos repos base están como **submódulos git** (`base/*`), igual que en el meta repo de Muéstralo
-(`muestralo-full`). El meta repo **fija el commit** de cada base: así, cada estado de `iswc-full` es
-reproducible.
+Las dos bases viven en `base/*` de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron):
+
+| Base | Cómo vive aquí | Repo en GitHub |
+|---|---|---|
+| `is-webcomponents` (el kit) | **submódulo git** | `Jeff-Aporta/is-webcomponents` (no se borra nunca) |
+| `iswc-diagrams` (la app) | **subtree**: el código **y** su historial están en este repo | `Jeff-Aporta/iswc-diagrams` (no se borra: tiene un pin CDN vivo) |
+
+El meta repo **fija el commit** de cada base: así, cada estado de `iswc-full` es reproducible.
 
 | Acción | PC | VPS |
 | --- | --- | --- |
-| Clonar con los submódulos | `git clone --recurse-submodules https://github.com/Jeff-Aporta/iswc-full.git` | igual |
-| Traerlos en un clon existente | `git submodule update --init --recursive` | igual |
-| Avanzar cada uno a lo último de `main` | `git submodule update --remote --merge` y commit del meta repo | igual |
-| Ver los SHA fijados | `git submodule status` | igual |
+| Clonar con el kit | `git clone --recurse-submodules https://github.com/Jeff-Aporta/iswc-full.git` | igual |
+| Traer el kit en un clon existente | `git submodule update --init --recursive` | igual |
+| Avanzar el kit a lo último de `main` | `git submodule update --remote --merge` y commit del meta repo | igual |
+| Ver los SHA fijados | `git submodule status` y `git log --oneline -- base/iswc-diagrams` | igual |
 
 ## 2. AVISO CRÍTICO: el repo `Jeff-Aporta/is-webcomponents` NO se borra
 
@@ -73,7 +78,16 @@ Está automatizado en [`agents/scripts/verificar-estructura.mjs`](../scripts/ver
 forma parte del gate de este repo.
 
 **El mismo criterio aplica a `iswc-diagrams`**: es un plugin que se carga desde su propio repo, así que
-tampoco se borra mientras lo consuman otras apps.
+tampoco se borra mientras lo consuman otras apps. **Evidencia (4-dic-2026)**: su CDN está pineado en
+`1d56c75e0b649046728e04ec0acde4d71659607b` y lo consumen
+
+| Consumidor | Dónde |
+| --- | --- |
+| La **app de datos** (`iswc-datos`) | `deno.json` (import map: `@jeff-aporta/iswc-diagrams/`) |
+| La **plantilla de vídeo del sistema** | `dsh-full/herramientas/bitacoras/video/plantilla.html` |
+
+Por eso el 4-dic-2026 se retiró **su clon** (su código y su historial pasaron a este repo como subtree) y
+**su repo sigue en pie**: borrarlo devolvería 404 en ese pin y rompería esas dos cosas.
 
 ## 3. La capa de agentes consolidada
 

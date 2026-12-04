@@ -1,20 +1,26 @@
 {
-  "nota": "Pines del meta repo. `sha` es el commit que el submódulo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo). `pinesCdn` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md).",
+  "nota": "Pines del meta repo. `sha` es el commit que el meta repo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo, o con el commit que absorbe el subtree). `pinesCdn` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md).",
   "kit": {
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
+    "modo": "submodule",
     "sha": "95ee962f8a8d2458b98b741fb5ff024eec22e5a8",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
       "3852636ef32d8a7198f3224b9df90b372eefafa5"
-    ]
+    ],
+    "nota": "El kit NO se borra nunca: es la fuente de publicación del CDN. Se actualiza subiendo el pin."
   },
   "diagramas": {
     "repo": "Jeff-Aporta/iswc-diagrams",
     "submodulo": "base/iswc-diagrams",
+    "modo": "subtree",
     "sha": "2729f81390dac0c736e00b8bc6b6a12c4c27f3fb",
-    "cdn": null,
-    "pinesCdn": []
+    "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-diagrams@{sha}/dist/cdn/",
+    "pinesCdn": [
+      "1d56c75e0b649046728e04ec0acde4d71659607b"
+    ],
+    "nota": "La app de diagramas vive DENTRO del meta repo (subtree, desde el 4-dic-2026): su código y su historial están aquí. Su repo de GitHub NO se borra (tiene un pin CDN vivo, ver agents/specs/iswc-full-estructura.md §2): se retira solo su clon."
   }
 }
