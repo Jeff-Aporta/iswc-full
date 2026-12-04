@@ -1,0 +1,7 @@
+{
+  "gate": [
+    "node /root/.dsh/repos/dsh-agentes/herramientas/migrar-agents.mjs . --verificar-indice",
+    "node agents/scripts/verificar-estructura.mjs"
+  ],
+  "nota": "Gate del meta repo ISWC: (1) el índice maestro AGENTS.md no deja ningún .md huérfano; (2) los submódulos base/ están en el SHA declarado en base/PINES.json y el CDN sigue sirviendo el kit en los pines (el repo Jeff-Aporta/is-webcomponents NO se borra: ver agents/specs/iswc-full-estructura.md). En el PC la ruta de la herramienta es C:/Users/jeffr/.dsh/repos/dsh-agentes/herramientas/migrar-agents.mjs."
+}

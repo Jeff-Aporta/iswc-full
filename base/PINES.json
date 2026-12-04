@@ -1,0 +1,20 @@
+{
+  "nota": "Pines del meta repo. `sha` es el commit que el submódulo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo). `pinesCdn` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md).",
+  "kit": {
+    "repo": "Jeff-Aporta/is-webcomponents",
+    "submodulo": "base/is-webcomponents",
+    "sha": "95ee962f8a8d2458b98b741fb5ff024eec22e5a8",
+    "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
+    "pinesCdn": [
+      "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
+      "3852636ef32d8a7198f3224b9df90b372eefafa5"
+    ]
+  },
+  "diagramas": {
+    "repo": "Jeff-Aporta/iswc-diagrams",
+    "submodulo": "base/iswc-diagrams",
+    "sha": "2729f81390dac0c736e00b8bc6b6a12c4c27f3fb",
+    "cdn": null,
+    "pinesCdn": []
+  }
+}

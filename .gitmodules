@@ -1,0 +1,6 @@
+[submodule "base/is-webcomponents"]
+	path = base/is-webcomponents
+	url = https://github.com/Jeff-Aporta/is-webcomponents.git
+[submodule "base/iswc-diagrams"]
+	path = base/iswc-diagrams
+	url = https://github.com/Jeff-Aporta/iswc-diagrams.git

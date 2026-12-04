@@ -1,0 +1,4 @@
+{
+  "excepciones": ["base"],
+  "nota": "`base/` son los repos base del ecosistema (el kit y la app de diagramas), añadidos como submódulos git: su ruta y sus pines son contrato con el CDN del kit y con el clon del meta repo. No se mueven ni se editan desde aquí; se actualiza el puntero (el SHA que fija el submódulo)."
+}

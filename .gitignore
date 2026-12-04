@@ -1,0 +1,8 @@
+# Entorno local
+.DS_Store
+.serena/
+.tmp/
+.cache/
+node_modules/
+
+# Nada de esto lleva en el meta repo: el código vive en los submódulos (base/).
