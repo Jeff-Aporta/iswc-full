@@ -26,6 +26,7 @@ Planes fechados de una sesión viven en `docs/superpowers/` (si existen). Al cer
 | Spec | [[agents/specs/galeria/spec|galeria/spec.md]] | ¿Cómo funciona la galería y los previews? ¿Cómo se arma la demo compartida de una app? |
 | Spec | [[agents/specs/cdn|cdn.md]] | ¿Cómo se publica por CDN? |
 | Spec | [[agents/specs/ecosistema/spec|ecosistema/spec.md]] | ¿Cómo se reparte el ecosistema ISWC (LIBs y APPs), cómo se distribuye por loader plugin, cómo son las demos y qué md cubre cada skill? |
+| Spec | [[agents/specs/ESTADO-ECOSISTEMA|ESTADO-ECOSISTEMA.md]] | ¿Qué repos hay, con qué SHA están publicados, cuántos tags traen y qué queda pendiente? |
 | Spec | [[componentes|componentes.md]] | ¿Qué forma tiene un `is-*`? |
 | Spec | [[iconos|iconos.md]] | ¿Cómo se resuelven los iconos? |
 | Spec | [[documentacion|documentacion.md]] | ¿Cómo se documenta para agentes? |

@@ -56,6 +56,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Especificaciones
 
+- [ESTADO-ECOSISTEMA](agents/specs/ESTADO-ECOSISTEMA.md) — El estado real de cada repo del ecosistema ISWC: si esta publicado, con que SHA, cuantos tags trae y que queda pendiente (publicar el pin, alinear consumidores, meter una LIB en el mapa).
 - [FOUNDATION](agents/specs/FOUNDATION.md) — FOUNDATION — reconstruir ISWC Diagrams desde las specs
 - [README](agents/specs/README.md) — Specs ISWC (SDD) — capa consolidada
 - [W2H](agents/specs/W2H.md) — W2H — mantener las specs fundación al día (What → How)
@@ -210,6 +211,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Herramientas y scripts
 
+- [ARQUITECTURA](agents/ARQUITECTURA.md) — La arquitectura final del ecosistema ISWC: el kit (nucleo), las LIBs de dominio y las APPs, con su estado real (publicados y con su SHA), el arbol final y el flujo de carga por loader plugin.
 - [AGENTS](agents/filosofia/iswc-base/AGENTS.md) — AGENTS.md — Cerebro de agentes para ISWC
 - [README](agents/filosofia/iswc-base/README.md) — ISWC
 - [AGENTS](agents/filosofia/iswc-diagrams/AGENTS.md) — AGENTS.md — ISWC Diagrams
@@ -219,7 +221,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Subproyectos
 
-- [README](base/README.md) — Los repos base del ecosistema ISWC viven aquí como **submódulos git** (el mismo patrón que `muestralo-full`).
+- [README](base/README.md) — Las bases del ecosistema ISWC viven aquí de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron):
 - [AUDIT-UI-UX-DATA-CHARTS-DIAGRAMS](base/is-webcomponents/.audit/AUDIT-UI-UX-DATA-CHARTS-DIAGRAMS.md) — Componentes auditados: 10 data + 13 charts + 16 diagrams = **39** elementos.
 - [INDEX-archive](base/is-webcomponents/.audit/INDEX-archive.md) — Mapa de toda la documentación del repositorio. Punto de entrada único para agentes y humanos que quieren entender cómo funciona el kit.
 - [README](base/is-webcomponents/.audit/README.md) — Las herramientas que revisan el repo y escriben el informe: que cada componente tenga su ficha,
@@ -778,6 +780,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [iswd-timeline](base/iswc-diagrams/view/vistas/components/iswd-timeline.md) — Línea de tiempo de hitos en SVG, sin Mermaid.
 - [iswd-use-case-diagram](base/iswc-diagrams/view/vistas/components/iswd-use-case-diagram.md) — Diagrama de **casos de uso UML** en SVG, sin Mermaid: actores fuera del límite del sistema, casos en elipses dentro, y relaciones con su estereotipo (`«include»`, `«extend»`) o su punta hueca de generalización.
 - [iswd-venn-diagram](base/iswc-diagrams/view/vistas/components/iswd-venn-diagram.md) — Diagrama de **Venn** de dos o tres conjuntos en SVG, sin Mermaid, con las posiciones canónicas y las regiones etiquetadas.
+- [README](registro/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
 
 ## Documentación
 

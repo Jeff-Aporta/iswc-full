@@ -155,6 +155,30 @@ cd <kit> && deno task build && deno task bundle && deno task test:all
 
 Borra lo temporal (`.tmp/`, ficheros de prueba). Nunca abras ventanas, el explorador ni carpetas.
 
+### Aprendizajes (esto es lo que cuesta)
+
+1. **La entrada de una LIB en `libs[]` lleva el SHA _publicado_, no el del ultimo commit local.** El SHA es
+   el que sirve el CDN: el del registro (`scripts/plugins.json`), no el de la rama de trabajo. Si el repo
+   todavia no esta publicado, se pone el SHA que declara el registro y se avisa en el informe.
+
+2. **Los `mdExternos` se agrupan por dominio: una entrada por dominio, con el mismo `proyecto`.** El
+   generador (`bulletsMdDeSkill`) hace **una linea por entrada de `mdExternos`**, asi que una entrada
+   por dominio deja el bloque de la skill legible (una linea por dominio) en vez de una linea con 130
+   enlaces. Verifica que la linea del bloque sale con los enlaces del dominio.
+
+3. **El verificador solo comprueba un repo hermano si lo conoce.** `scripts/verificar-ecosistema.mjs`
+   tiene la tabla `HERMANOS` (id -> ruta **relativa a la raiz del estudio**). Una LIB nueva que no este
+   ahi sale como aviso («checkout no encontrado (no se comprueba)») y **sus rutas no se comprueban**.
+   Al meter una LIB en el mapa, anadela tambien a `HERMANOS` (asi el verificador mira de verdad sus
+   componentes, sus md y sus demos).
+
+4. **Si el kit vive en un worktree, la raiz del estudio deducida no es la real.** El verificador la
+   deduce como `dirname(dirname(RAIZ))` (el abuelo del kit), y en un worktree (`<estudio>/transversales/WT/<kit>`)
+   eso no es la raiz. Se le dice con `RAIZ_ESTUDIO=<raiz-estudio>`.
+
+5. **El mapa no lleva rutas de maquina**: los enlaces del kit son relativos y los de otro repo, URL
+   absoluta. El `raw: true` de una entrada dice si ese repo es publico (raw) o privado (blob).
+
 ## 4. Informe (formato fijo)
 
 - Componentes indexados: nº, y los que quedan sin demo (`—`).

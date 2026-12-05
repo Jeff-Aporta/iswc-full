@@ -1,0 +1,90 @@
+---
+title: Estado del ecosistema ISWC (repos, SHA, tags y pendientes)
+description: "El estado real de cada repo del ecosistema ISWC: si esta publicado, con que SHA, cuantos tags trae y que queda pendiente (publicar el pin, alinear consumidores, meter una LIB en el mapa)."
+tags: [iswc-full, ecosystema, pins, plugins, estado]
+Estado: vigente
+Autor: Jeff Aporta
+aliases: [estado-ecosistema, ESTADO-ECOSISTEMA, estado]
+---
+
+# Estado del ecosistema ISWC
+
+El **estado del dia**: que repos hay, si estan publicados, con que SHA los sirve el CDN, cuantos tags
+trae cada uno y que queda pendiente. La arquitectura (que es cada pieza y como se carga) esta en
+[[agents/ARQUITECTURA|ARQUITECTURA.md]]; el mapa con las skills esta en el kit
+(`scripts/ecosistema.json`).
+
+Ultima revision: **5-dic-2026**.
+
+## 1. Repos, SHA y tags
+
+| Repo | Papel | Prefijo | Tags | SHA publicado | Publicado | Vive en el maestro |
+|---|---|---|---|---|---|---|
+| `Jeff-Aporta/is-webcomponents` | kit (nucleo) | `iswc-` | 23 propios + 183 de plugin | `95ee962f8a8d2458b98b741fb5ff024eec22e5a8` (`main` en GitHub) | si, **pero sin la migracion** | si (`base/is-webcomponents/`, submódulo) |
+| `Jeff-Aporta/iswc-ui` | LIB de interfaz | `iswu-` | 130 | `e78ba8580df128d65a649d086be01bb410666fab` | si | no (repo propio) |
+| `Jeff-Aporta/iswc-medios` | LIB de medios | `iswm-` | 23 | `8c1223cd194bbe6375ba0ba73200888e4470852f` | si | no |
+| `Jeff-Aporta/iswc-datos` | LIB de datos | `iswdt-` | 14 | `d4b658163bbc08b55cec901f9caa22138ac1ff0f` | si | no |
+| `Jeff-Aporta/iswc-diagrams` | APP de diagramas | `iswd-` | 35 | `1d56c75e0b649046728e04ec0acde4d71659607b` (pin CDN) | si | si (`base/iswc-diagrams/`, subtree `2729f81390dac0c736e00b8bc6b6a12c4c27f3fb`) |
+| `Jeff-Aporta/muestralo-crm` | APP CRM | `crm-` | 26 | `1f91ea4d08800253ef0e45d57bf1ede87406750b` | si | no |
+| `Jeff-Aporta/muestralo-cli` | APP Muestralo CLI | `m2-` | 25 | `d00efe6118e343a3d133c983d6500f721bb8a9ff` | si | no |
+
+Los SHA son los que el CDN sirve; el pin de un consumidor **nunca** es `main`. La copia del registro con
+estos pines esta en [[registro/plugins.json|registro/plugins.json]].
+
+### Pins CDN del kit (no caducan, pero tampoco se borran)
+
+| Consumidor | SHA pineado |
+|---|---|
+| El monitor (la tarjeta de encargos) | `7ebfd622f11afbd0a8708517493d13c0aa8bb117` |
+| Las apps ISWC (`iswc-diagrams`, `iswc-medios`, `iswc-datos`, `muestralo-cli`) | `3852636ef32d8a7198f3224b9df90b372eefafa5` |
+
+Estan en [[agents/specs/iswc-full-estructura|iswc-full-estructura.md]] §2 y en `base/PINES.json`.
+
+## 2. Lo que hay en el mapa del kit
+
+El mapa (`scripts/ecosistema.json` del kit) tiene **2 LIBs** y **2 APPs**:
+
+| Tipo | Proyecto | Repo | Componentes | Skill que lo cubre |
+|---|---|---|---|---|
+| LIB | ISWC Diagrams | `Jeff-Aporta/iswc-diagrams` | 18 | `iswc-diagramas-enriquecidos` |
+| LIB | ISWC UI | `Jeff-Aporta/iswc-ui` | 132 | `iswc-base` (la principal) |
+| APP | CRM | `Jeff-Aporta/crm` | 5 | `iswc-crm-foundation` |
+| APP | Muestralo | `Jeff-Aporta/muestralo-v2` | 18 | `iswc-foundation` |
+
+Las fichas de los **130 componentes movidos** a la LIB `iswc-ui` estan enlazadas desde la skill principal
+(`agents/skills/iswc-base/SKILL.md`, una linea por dominio) y desde el catalogo
+(`agents/skills/iswc-base/catalog.md`, que marca cada ficha como `plugin Jeff-Aporta/iswc-ui`).
+
+## 3. Pendientes
+
+| # | Que | Donde | Por que importa |
+|---|---|---|---|
+| 1 | **Publicar la rama `main` del kit** (5 commits por delante de GitHub: `b61a072` migracion, `3226cd0` fix del build, `c118737` registro, `b5a9b67` `dist/`, `fd2abed2` merge) | `Jeff-Aporta/is-webcomponents` | GitHub sigue en `95ee962f…`: el CDN no sirve todavia el nucleo migrado y la LIB `iswc-ui` no tiene de donde pedir el nucleo. Lo publica el orquestador. |
+| 2 | **Subir el puntero del kit** en este repo maestro (`base/PINES.json` y el submódulo `base/is-webcomponents/`) | este repo | El maestro fija `95ee962f…` (el `main` de antes de la migracion). Cuando el kit publique, hay que actualizar el pin. |
+| 3 | **Alinear `iswc-datos`** (9 ficheros importan del kit componentes que ya viven en la LIB: `forms/*`, `actions/context-menu`, `actions/button`, `feedback/empty-state`, `isp/grid-layout`) | `Jeff-Aporta/iswc-datos` | Hoy pinea `3852636e…` (aun con esos componentes). Al subir su pin, esos imports dan 404. |
+| 4 | **Alinear las apps que importan del kit componentes movidos**: `projs/cocontable` (`iswc-preview-controls`, `iswc-callout`) y `transversales/dsh-full` (`iswc-preview-controls`, `iswc-callout`) | esos repos | Mismo motivo que el anterior: hoy funcionan porque el pin viejo aun los tiene. |
+| 5 | **Publicar en el kit las rutas que la LIB referencia y el kit no publica**: `styles/palette-build.js`, `styles/palette-registry.js`, `previews/_kit/anatomia.js`, `previews/_kit/render.js`, `cdn/collect-iswc-tags.js` | `Jeff-Aporta/is-webcomponents` | Rompen la **galeria** de la LIB (no los componentes). |
+| 6 | **Meter `iswc-medios` e `iswc-datos` en el mapa** (`scripts/ecosistema.json` del kit) | kit | estan en el registro de plugins, pero no en el mapa: sus md y sus demos no salen en `INDICE.md` ni en ninguna skill. |
+| 7 | **Refrescar la copia del registro** ([[registro/plugins.json|registro/plugins.json]]) cuando cambie el registro del kit | este repo | Es una copia: se queda vieja si no se copia. |
+
+## 4. Como se comprueba este estado
+
+```bash
+# el mapa del kit es cierto (y el indice esta al dia)
+cd <kit> && deno task verificar:ecosistema        # -> verificar-ecosistema: OK
+
+# el maestro: los pines del CDN y el indice maestro
+node agents/scripts/verificar-estructura.mjs
+node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-del-maestro> --verificar-indice
+```
+
+Si el verificador dice «checkout no encontrado (no se comprueba)» para un repo hermano, es un **aviso**,
+no un rojo: ese repo no esta en esta maquina. Se le dice donde esta la raiz del estudio con
+`RAIZ_ESTUDIO=<raiz-estudio>`.
+
+## 5. Documentos relacionados
+
+- [[agents/ARQUITECTURA|ARQUITECTURA.md]] — la arquitectura final y el flujo de carga.
+- [[agents/specs/ecosistema/spec|ecosistema/spec.md]] — las reglas del ecosistema.
+- [[agents/specs/iswc-full-estructura|iswc-full-estructura.md]] — la estructura del maestro y el aviso del CDN.
+- [[registro/README|registro/README.md]] — la copia del registro de plugins.

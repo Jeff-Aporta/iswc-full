@@ -10,6 +10,9 @@ el código vive en los repos base, aquí como **submódulos git**.
 | La **app de diagramas** (`iswd-*`): plugin sobre el kit | [`base/iswc-diagrams/`](base/iswc-diagrams/) | [Jeff-Aporta/iswc-diagrams](https://github.com/Jeff-Aporta/iswc-diagrams) |
 | La **capa de agentes** (consolidada de los dos) | [`agents/`](agents/) | este repo |
 | Los **pines** (submódulos y CDN) | [`base/PINES.json`](base/PINES.json) | este repo |
+| La **arquitectura** (las piezas, el árbol y el flujo de carga) | [`agents/ARQUITECTURA.md`](agents/ARQUITECTURA.md) | este repo |
+| El **estado** del ecosistema (repos, SHA, tags y pendientes) | [`agents/specs/ESTADO-ECOSISTEMA.md`](agents/specs/ESTADO-ECOSISTEMA.md) | este repo |
+| La **copia del registro** de plugins (la fuente es el kit) | [`registro/plugins.json`](registro/plugins.json) | este repo |
 | El **índice maestro** (todos los `.md`, cero huérfanos) | [`AGENTS.md`](AGENTS.md) | este repo |
 | La **estructura** y el aviso del CDN | [`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md) | este repo |
 
