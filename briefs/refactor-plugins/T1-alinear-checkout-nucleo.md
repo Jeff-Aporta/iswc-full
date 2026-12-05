@@ -7,7 +7,7 @@ GOAL: El checkout del nucleo tiene el mismo commit que `origin/main` del kit, co
 
 PLAN: planes/REFACTOR-PLUGINS.md#2
 
-ESTÁNDARES: C:/Users/jeffr/.dsh/repos/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
+ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
 ---
 

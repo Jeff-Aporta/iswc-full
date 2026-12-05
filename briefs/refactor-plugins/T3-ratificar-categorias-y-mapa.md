@@ -7,7 +7,7 @@ GOAL: Existe `iswc-full/agents/specs/PLUGIN-CATEGORIAS.md` con las 3 categorias,
 
 PLAN: planes/REFACTOR-PLUGINS.md#4
 
-ESTÁNDARES: C:/Users/jeffr/.dsh/repos/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
+ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
 ---
 

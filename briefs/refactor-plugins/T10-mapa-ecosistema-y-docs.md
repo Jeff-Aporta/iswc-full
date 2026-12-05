@@ -7,7 +7,7 @@ GOAL: El mapa del ecosistema (`scripts/ecosistema.json` del kit) incluye `iswc-u
 
 PLAN: planes/REFACTOR-PLUGINS.md#5
 
-ESTÁNDARES: C:/Users/jeffr/.dsh/repos/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
+ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
 ---
 

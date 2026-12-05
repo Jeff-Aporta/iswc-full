@@ -7,7 +7,7 @@ GOAL: El repo `iswc-full` existe en GitHub, con su arbol (agents/, base/, regist
 
 PLAN: planes/REFACTOR-PLUGINS.md#5
 
-ESTÁNDARES: C:/Users/jeffr/.dsh/repos/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
+ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
 ---
 
