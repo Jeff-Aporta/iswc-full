@@ -4,8 +4,8 @@
 // QUÉ hace (y por qué): la capa de agentes de `iswc-full` se compone de la de `iswc-base` (el kit) y la de
 // `iswc-diagrams`. Al copiarla, sus enlaces siguen apuntando a rutas del repo de origen:
 //
-//   transversales/iswc-base/agents/specs/cdn.md   -> agents/specs/cdn.md          (vive en la capa consolidada)
-//   transversales/iswc-base/src/iswc.ts            -> base/is-webcomponents/src/iswc.ts   (vive en el submódulo)
+//   transversales/iswc-full/base/is-webcomponents/agents/specs/cdn.md   -> agents/specs/cdn.md          (vive en la capa consolidada)
+//   transversales/iswc-full/base/is-webcomponents/src/iswc.ts            -> base/is-webcomponents/src/iswc.ts   (vive en el submódulo)
 //   ../../scripts/build/build-scss.mjs              -> base/iswc-diagrams/scripts/build/build-scss.mjs
 //   agents/specs/cdn.md                                   -> agents/specs/cdn.md
 //

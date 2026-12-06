@@ -8,11 +8,11 @@ aliases: [FOUNDATION, foundation]
 
 > Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
 > `agents/specs/foundation/`, cumpliendo cada `[W-*]`, usando los `[HW-*]` como guía y los `[HS-*]` como
-> contrato exacto. Para mantener estas specs al día: [[transversales/iswc-diagrams/agents/specs/W2H|W2H.md]].
+> contrato exacto. Para mantener estas specs al día: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/W2H|W2H.md]].
 
 ## 0. Reglas para todos los agentes
 
-1. **Fuente única**: `agents/specs/foundation/*.md`. El estándar de cómo se escriben: [[transversales/iswc-diagrams/agents/specs/especificar-what|especificar-what.md]].
+1. **Fuente única**: `agents/specs/foundation/*.md`. El estándar de cómo se escriben: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/especificar-what|especificar-what.md]].
 2. **Prioridad**: `[W-*]` primero; `[HW-*]` como guía con libertad; `[HS-*]` contrato exacto.
 3. **HOW STRONG obligatorios** (estándar iswc-foundation, no se relajan):
    - Deno; vanilla + Web Components (sin React/MUI/JSX/Babel ni bundler en runtime).
@@ -30,10 +30,10 @@ aliases: [FOUNDATION, foundation]
 
 | Archivo | Qué define |
 | --- | --- |
-| [[transversales/iswc-diagrams/agents/specs/foundation/10-plataforma|foundation/10-plataforma.md]] | Producto, tareas Deno, build, pines, shell |
-| [[transversales/iswc-diagrams/agents/specs/foundation/20-componentes-y-vistas|foundation/20-componentes-y-vistas.md]] | Anatomía, registro, catálogo de componentes y vistas |
+| [[transversales/iswc-full/base/iswc-diagrams/agents/specs/foundation/10-plataforma|foundation/10-plataforma.md]] | Producto, tareas Deno, build, pines, shell |
+| [[transversales/iswc-full/base/iswc-diagrams/agents/specs/foundation/20-componentes-y-vistas|foundation/20-componentes-y-vistas.md]] | Anatomía, registro, catálogo de componentes y vistas |
 | [[30-galeria-y-estilos|foundation/30-galeria-y-estilos.md]] | La galería (demo) y el estilo de los diagramas (`paradigm`) |
-| [[transversales/iswc-diagrams/agents/specs/foundation/70-pruebas-gate-y-sync|foundation/70-pruebas-gate-y-sync.md]] | Pruebas, gate y sync |
+| [[transversales/iswc-full/base/iswc-diagrams/agents/specs/foundation/70-pruebas-gate-y-sync|foundation/70-pruebas-gate-y-sync.md]] | Pruebas, gate y sync |
 
 Añade una spec por dominio de la app (`30-…`, `40-…`) con el formato de `foundation/_BRIEF.md`.
 

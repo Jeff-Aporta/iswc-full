@@ -41,5 +41,5 @@ interno de antes— resuelve en silencio. El registro y los alias viven en
 
 ## Documentos relacionados
 
-- [[transversales/iswc-diagrams/src/js/diagrams/README|../../diagrams/README.md]] — los diagramas (los `iswd-*`).
-- [[transversales/iswc-diagrams/agents/specs/README|../../../agents/specs/README.md]] — las specs de la app.
+- [[transversales/iswc-full/base/iswc-diagrams/src/js/diagrams/README|../../diagrams/README.md]] — los diagramas (los `iswd-*`).
+- [[transversales/iswc-full/base/iswc-diagrams/agents/specs/README|../../../agents/specs/README.md]] — las specs de la app.

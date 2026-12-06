@@ -10,7 +10,7 @@ Objetivo: specs AUTOSUFICIENTES. Si `src/` y `view/` se borran, agentes HOW «ci
 reconstruir la app SOLO con estas specs (con patrones nuevos si quieren), cumpliendo todo lo exigido.
 La fuente de verdad al destilar es el CÓDIGO actual.
 
-- Prioridad y formato: [[transversales/iswc-diagrams/agents/specs/especificar-what|../especificar-what.md]] (WHAT > HOW WEAK > HOW STRONG,
+- Prioridad y formato: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/especificar-what|../especificar-what.md]] (WHAT > HOW WEAK > HOW STRONG,
   7 secciones, IDs `[W-|HW-|HS-<AREA>-NN]`, uno por viñeta y verificable).
 - Archivos `NN-tema.md`: `10` plataforma, `20` componentes y vistas, `30`–`60` dominios de la app,
   `70` pruebas, gate y sync.

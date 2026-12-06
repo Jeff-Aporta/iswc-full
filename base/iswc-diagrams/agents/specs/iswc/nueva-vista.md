@@ -32,4 +32,4 @@ view/<v>/
    `src/js/core` o `src/js/dominio`).
 7. Pruebas: `tests/vistas/` (utils) y `tests/e2e/` (UI); `deno task test:all` en verde.
 
-Siguiente: [[transversales/iswc-diagrams/agents/specs/iswc/nuevo-componente|nuevo-componente.md]].
+Siguiente: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/iswc/nuevo-componente|nuevo-componente.md]].

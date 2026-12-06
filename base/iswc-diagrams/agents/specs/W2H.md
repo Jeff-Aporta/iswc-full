@@ -7,7 +7,7 @@ aliases: [W2H, w2h]
 # W2H — mantener las specs fundación al día (What → How)
 
 > Pasos que sigue el agente que cambia ISWC Diagrams para dejar `agents/specs/foundation/` al día, con foco en
-> el WHAT. Las specs son la fundación desde la que se reconstruye la app ([[transversales/iswc-diagrams/agents/specs/FOUNDATION|FOUNDATION.md]]).
+> el WHAT. Las specs son la fundación desde la que se reconstruye la app ([[transversales/iswc-full/base/iswc-diagrams/agents/specs/FOUNDATION|FOUNDATION.md]]).
 
 ## 1. Cuándo actualizar
 

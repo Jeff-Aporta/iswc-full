@@ -18,7 +18,7 @@ aliases: [AGENTS, agents]
 > de errores. Si haces algo que esta en "Errores a NO repetir" y lo rompes de
 > nuevo, te vas a ganar un commit revertido.
 >
-> **Despues:** [[transversales/iswc-base/INDICE|INDICE.md]] es el mapa de todos los documentos del kit
+> **Despues:** [[transversales/iswc-full/base/is-webcomponents/INDICE|INDICE.md]] es el mapa de todos los documentos del kit
 > (generado). Cada fuente lleva en su cabecera las dos rutas que hay que leer
 > antes de editarla: `// @contexto INDICE.md · <md del dominio>`.
 

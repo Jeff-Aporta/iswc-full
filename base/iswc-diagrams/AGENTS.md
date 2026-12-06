@@ -115,10 +115,10 @@ todas las apps iswc.
 
 ## Antes de tocar código
 
-1. [[transversales/iswc-diagrams/agents/specs/README|agents/specs/README.md]] → [[transversales/iswc-diagrams/agents/specs/especificar-what|agents/specs/especificar-what.md]].
-   Componentes del kit disponibles: [[transversales/iswc-diagrams/agents/specs/iswc/kit/catalog|agents/specs/iswc/kit/catalog.md]] (no reinventes ninguno).
+1. [[transversales/iswc-full/base/iswc-diagrams/agents/specs/README|agents/specs/README.md]] → [[transversales/iswc-full/base/iswc-diagrams/agents/specs/especificar-what|agents/specs/especificar-what.md]].
+   Componentes del kit disponibles: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/iswc/kit/catalog|agents/specs/iswc/kit/catalog.md]] (no reinventes ninguno).
 2. La spec fundación del área (`agents/specs/foundation/NN-*.md`).
-3. La skill de la tarea en [[transversales/iswc-diagrams/agents/specs/iswc/README|agents/specs/iswc/]] (componente, demo, vista, pin).
+3. La skill de la tarea en [[transversales/iswc-full/base/iswc-diagrams/agents/specs/iswc/README|agents/specs/iswc/]] (componente, demo, vista, pin).
 
 ## Dónde está cada cosa
 
@@ -213,7 +213,7 @@ iswc-diagrams/
 
 | Documento | Para qué sirve |
 |---|---|
-| [CLAUDE.md](CLAUDE.md) | Contrato completo en [[transversales/iswc-diagrams/AGENTS|AGENTS.md]]. Estándar común de las apps ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/92208c8e9e9bca9e0fa6fa… |
+| [CLAUDE.md](CLAUDE.md) | Contrato completo en [[transversales/iswc-full/base/iswc-diagrams/AGENTS|AGENTS.md]]. Estándar común de las apps ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/92208c8e9e9bca9e0fa6fa… |
 | [README.md](README.md) | Diagramas de web components (vanilla, sin framework) para el ecosistema ISWC: flujo, secuencia, clases, estados, ER, componentes, bloques, Gantt, línea de tiempo, mapa mental, org chart, Sankey, cu… |
 
 ### `docs/` (documentación)
@@ -231,8 +231,8 @@ iswc-diagrams/
 | [agents/runbooks/README.md](agents/runbooks/README.md) | Runbooks = encargos repetibles ya resueltos, escritos para que **cualquier modelo** los ejecute igual (estándar de agentes, `dsh-perfiles/specs/estandar-agentes.md` §5). Cada uno: pasos numerados,… |
 | [agents/runbooks/gate-verde-iswc.md](agents/runbooks/gate-verde-iswc.md) | Encargo: dejar `deno task test:all` en verde en una app ISWC (kit `iswc-base` por CDN; tipo de proyecto LIB o APP). |
 | [agents/scripts/README.md](agents/scripts/README.md) | Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayuda`, salida JSON y códigos 0/1/2. |
-| [agents/specs/FOUNDATION.md](agents/specs/FOUNDATION.md) | 1. **Fuente única**: `agents/specs/foundation/*.md`. El estándar de cómo se escriben: [[transversales/iswc-diagrams/agents/specs/especificar-what|especificar-what.md]]. 2. **Prioridad**: `[W-*]` pr… |
-| [agents/specs/README.md](agents/specs/README.md) | **Normativo**: [[transversales/iswc-diagrams/agents/specs/FOUNDATION|FOUNDATION.md]], [[transversales/iswc-diagrams/agents/specs/W2H|W2H.md]] y [[transversales/iswc-diagrams/agents/specs/foundation… |
+| [agents/specs/FOUNDATION.md](agents/specs/FOUNDATION.md) | 1. **Fuente única**: `agents/specs/foundation/*.md`. El estándar de cómo se escriben: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/especificar-what|especificar-what.md]]. 2. **Prioridad**: `[W-*]` pr… |
+| [agents/specs/README.md](agents/specs/README.md) | **Normativo**: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/FOUNDATION|FOUNDATION.md]], [[transversales/iswc-full/base/iswc-diagrams/agents/specs/W2H|W2H.md]] y [[transversales/iswc-full/base/iswc-diagrams/agents/specs/foundation… |
 | [agents/specs/W2H.md](agents/specs/W2H.md) | Antes de cerrar cualquier cambio observable: lo que el usuario ve o puede hacer, un estado, un mensaje, un componente o vista nuevos (o su API pública: tag, atributos, props, eventos), una llamada… |
 | [agents/specs/especificar-what.md](agents/specs/especificar-what.md) | Copia sembrada por `create-iswc-app` desde el kit (`iswc-base/skills/iswc-foundation`). Todas las apps ISWC especifican y prueban igual, para que cualquier agente, en cualquier sesión, siga lo mismo. |
 | [agents/specs/estandar-homogenizacion.md](agents/specs/estandar-homogenizacion.md) | 1. **`docs/`**: la documentacion del repo, en un sitio. `docs/README.md` es el indice (una tabla `Documento | Para que sirve` con todos los `.md` de `docs/`), `docs/index.html` es el visor (estatic… |
@@ -240,7 +240,7 @@ iswc-diagrams/
 | [agents/specs/foundation/20-componentes-y-vistas.md](agents/specs/foundation/20-componentes-y-vistas.md) | La app es una única página hecha de piezas con nombre propio (`<iswd-…>`) sobre el kit iswc-base. Cada pieza muestra una parte concreta, recibe datos (atributos o `props`) y avisa hacia arriba con… |
 | [agents/specs/foundation/30-galeria-y-estilos.md](agents/specs/foundation/30-galeria-y-estilos.md) | La galería es la demo de la app: una ficha por componente (`iswc-preview/v1`), el catálogo en la barra lateral y el estado en la URL (`?s=`). La app no reimplementa la galería: usa la del kit (`<is… |
 | [agents/specs/foundation/70-pruebas-gate-y-sync.md](agents/specs/foundation/70-pruebas-gate-y-sync.md) | Ningún cambio llega al entregable sin la batería COMPLETA en verde. Las pruebas son la especificación ejecutable: si `src/` y `view/` se reconstruyen, el catálogo de la sección 6 dice qué debe segu… |
-| [agents/specs/foundation/README.md](agents/specs/foundation/README.md) | Desde estas specs se reconstruye la app ([[transversales/iswc-diagrams/agents/specs/FOUNDATION|../FOUNDATION.md]]); se mantienen con [[transversales/iswc-diagrams/agents/specs/W2H|../W2H.md]]. Prio… |
+| [agents/specs/foundation/README.md](agents/specs/foundation/README.md) | Desde estas specs se reconstruye la app ([[transversales/iswc-full/base/iswc-diagrams/agents/specs/FOUNDATION|../FOUNDATION.md]]); se mantienen con [[transversales/iswc-full/base/iswc-diagrams/agents/specs/W2H|../W2H.md]]. Prio… |
 | [agents/specs/foundation/_BRIEF.md](agents/specs/foundation/_BRIEF.md) | Objetivo: specs AUTOSUFICIENTES. Si `src/` y `view/` se borran, agentes HOW «ciegos» deben poder reconstruir la app SOLO con estas specs (con patrones nuevos si quieren), cumpliendo todo lo exigido… |
 | [agents/specs/iswc/README.md](agents/specs/iswc/README.md) | Copias sembradas por `create-iswc-app` desde el kit (`iswc-base/skills/iswc-foundation`). Son el estándar común de TODAS las apps ISWC: si una regla cambia, cambia en el kit y se vuelve a sembrar. |
 | [agents/specs/iswc/actualizar-pin.md](agents/specs/iswc/actualizar-pin.md) | Los pines son **fijos**: un único SHA de 40 hex ya publicado, igual en todo HTML/TS. Nunca `@main`, `@latest`, SHA corto, GitHub Pages ni ramas en raw. El kit no escribe en la app: la app se actual… |
@@ -249,9 +249,9 @@ iswc-diagrams/
 | [agents/specs/iswc/nuevo-componente.md](agents/specs/iswc/nuevo-componente.md) | Referencia viva: `<iswd-hola>` (`view/hola/components/`). Copia su forma. |
 | [agents/specs/iswc/kit/PROMPT.md](agents/specs/iswc/kit/PROMPT.md) | Utiliza **ISWC** exclusivamente mediante **CDN** (o copia local vía `/iswc-base:local`). |
 | [agents/specs/iswc/kit/SKILL.md](agents/specs/iswc/kit/SKILL.md) | name: iswc-base description: >- Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base… |
-| [agents/specs/iswc/kit/catalog.md](agents/specs/iswc/kit/catalog.md) | Fuente viva: regenerar con `node scripts/sync-skill-catalog.mjs`. Skill general: [[transversales/iswc-diagrams/agents/specs/iswc/kit/SKILL|SKILL.md]] · Runtime sin tag: [[transversales/iswc-diagram… |
+| [agents/specs/iswc/kit/catalog.md](agents/specs/iswc/kit/catalog.md) | Fuente viva: regenerar con `node scripts/sync-skill-catalog.mjs`. Skill general: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/iswc/kit/SKILL|SKILL.md]] · Runtime sin tag: [[transversales/iswc-diagram… |
 | [agents/specs/iswc/kit/reference.md](agents/specs/iswc/kit/reference.md) | Usar este mapa al elegir tag. API exacta: MD del módulo en el repo. |
-| [agents/specs/iswc/kit/tools/build.md](agents/specs/iswc/kit/tools/build.md) | Fundar una app nueva o extender una existente reusando el kit `is-*` por CDN (o por copia local si la app ya corrió [[transversales/iswc-diagrams/agents/specs/iswc/kit/tools/local|/iswc-base:local]]). |
+| [agents/specs/iswc/kit/tools/build.md](agents/specs/iswc/kit/tools/build.md) | Fundar una app nueva o extender una existente reusando el kit `is-*` por CDN (o por copia local si la app ya corrió [[transversales/iswc-full/base/iswc-diagrams/agents/specs/iswc/kit/tools/local|/iswc-base:local]]). |
 | [agents/specs/iswc/kit/tools/local.md](agents/specs/iswc/kit/tools/local.md) | Preferir copias **locales** del kit (JS + CSS) sobre CDN para una app consumidora, con CDN solo como fallback. |
 | [agents/specs/iswc/kit/tools/migrate.md](agents/specs/iswc/kit/tools/migrate.md) | Convertir un frontend con framework (React, MUI, Svelte, Vue, Angular, etc.) a vanilla JS + `iswc-base`, eliminando la dependencia del framework. |
 | [agents/specs/iswc/kit/tools/runtime.md](agents/specs/iswc/kit/tools/runtime.md) | Herramientas del kit que **no** son tags `iswc-*`. Los agentes deben conocerlas igual que el catálogo de componentes: no reinventar loader, hydrate MD, caché ni `IswcUi`. |

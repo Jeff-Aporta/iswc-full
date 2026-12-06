@@ -19,7 +19,7 @@ Nombre del kit: **`iswc-base`**. El repo de GitHub conserva por ahora su nombre 
 ## Para agentes
 
 - [[base/is-webcomponents/AGENTS|AGENTS.md]] — las reglas vigentes, en corto. Léelo antes de tocar nada.
-- [[transversales/iswc-base/INDICE|INDICE.md]] — el índice de todos los documentos del kit, generado.
+- [[transversales/iswc-full/base/is-webcomponents/INDICE|INDICE.md]] — el índice de todos los documentos del kit, generado.
 - [[constitution|agents/specs/constitution.md]] — lo que no se negocia.
 
 ## Demo (GitHub Pages)
