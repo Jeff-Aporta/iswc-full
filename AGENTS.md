@@ -2,9 +2,11 @@
 
 Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC. Aquí están:
 
-- **Las bases** (`base/`): el kit ([`is-webcomponents`](base/is-webcomponents/)) como **submódulo git** y la
-  app de diagramas ([`iswc-diagrams`](base/iswc-diagrams/)) como **subtree** (desde el 4-dic-2026: su código
-  y su historial están en este repo; su repo de GitHub no se borra, tiene un pin CDN vivo).
+- **Las bases** (`base/`): el kit ([`is-webcomponents`](base/is-webcomponents/), el **núcleo + enrutador de
+  plugins**) como **submódulo git**; los **repos-plugin** como submódulos (`iswc-ui`, `iswc-datos`,
+  `iswc-medios`, y `iswc-docs`, que aún no es plugin registrado); y la app de diagramas
+  ([`iswc-diagrams`](base/iswc-diagrams/)) como **subtree** (desde el 4-dic-2026: su código y su historial
+  están en este repo; su repo de GitHub no se borra, tiene un pin CDN vivo).
 - **La capa de agentes** (`agents/`): las `specs/`, `skills/`, `runbooks/` y `scripts/` de los dos repos base,
   **consolidadas y unificadas**, más la filosofía de cada repo (`agents/filosofia/`).
 - Los **pines** ([`base/PINES.json`](base/PINES.json)) y la estructura ([`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md)).
@@ -103,6 +105,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [spec](agents/specs/herramientas/spec.md) — Spec — herramientas online y pines
 - [iconos](agents/specs/iconos.md) — Spec — Iconos
 - [iswc-full-estructura](agents/specs/iswc-full-estructura.md) — iswc-full — estructura del repo maestro y por qué el kit no se borra
+- [PLAN-GATE-NUCLEO-ROJOS](agents/specs/PLAN-GATE-NUCLEO-ROJOS.md) — PLAN — dejar en verde el gate del nucleo (kit) tras la migracion a plugins: los rojos medidos (typecheck y 23 pruebas) por causa, con pasos exactos.
 - [iswc-refactor-f6](agents/specs/iswc-refactor-f6.md) — Reporte F6 — Refactor ISWC iswc-base (2026-09-08)
 - [iswc-refactor-plan](agents/specs/iswc-refactor-plan.md) — Plan de refactor ISWC — iswc-base (2026-09-08)
 - [README](agents/specs/iswc/README.md) — agents/specs/iswc — skills del kit iswc-base para esta app
@@ -180,12 +183,10 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [19-triggers-testall](agents/skills/iswc-foundation/references/19-triggers-testall.md) — 19 — Triggers del gate: `test:all --trigger` y el triaje de refactor
 - [README](agents/skills/iswc-foundation/references/README.md) — Referencias de iswc-foundation
 - [AGENTS](agents/skills/iswc-foundation/templates-lib/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
-- [CLAUDE](agents/skills/iswc-foundation/templates-lib/CLAUDE.md) — Contrato completo en `AGENTS.md`. Estándar común de las LIBs ISWC:
 - [README](agents/skills/iswc-foundation/templates-lib/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [README](agents/skills/iswc-foundation/templates-lib/labs/README.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
 - [30-galeria-y-estilos](agents/skills/iswc-foundation/templates-lib/specs/foundation/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
 - [AGENTS](agents/skills/iswc-foundation/templates/AGENTS.md) — Punto de entrada para cualquier agente. App de web components sobre el kit **iswc-base**, creada con
-- [CLAUDE](agents/skills/iswc-foundation/templates/CLAUDE.md) — Contrato completo en `AGENTS.md`. Estándar común de las apps ISWC:
 - [README](agents/skills/iswc-foundation/templates/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [FOUNDATION](agents/skills/iswc-foundation/templates/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
 - [README](agents/skills/iswc-foundation/templates/specs/README.md) — Normativo**: `FOUNDATION.md`, `W2H.md` y `foundation/`.
@@ -215,7 +216,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [AGENTS](agents/filosofia/iswc-base/AGENTS.md) — AGENTS.md — Cerebro de agentes para ISWC
 - [README](agents/filosofia/iswc-base/README.md) — ISWC
 - [AGENTS](agents/filosofia/iswc-diagrams/AGENTS.md) — AGENTS.md — ISWC Diagrams
-- [CLAUDE](agents/filosofia/iswc-diagrams/CLAUDE.md) — CLAUDE.md — ISWC Diagrams
 - [README](agents/filosofia/iswc-diagrams/README.md) — ISWC Diagrams (iswd-)
 - [README](agents/scripts/README.md) — Las herramientas de los agentes del meta repo ISWC: re-anclaje de enlaces y verificación de la estructura (submódulos y CDN), con --ayuda, salida JSON y códigos 0/1/2.
 
@@ -397,12 +397,10 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [19-triggers-testall](base/is-webcomponents/agents/skills/iswc-foundation/references/19-triggers-testall.md) — 19 — Triggers del gate: `test:all --trigger` y el triaje de refactor
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/references/README.md) — Referencias de iswc-foundation
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
-- [CLAUDE](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/CLAUDE.md) — Contrato completo en `AGENTS.md`. Estándar común de las LIBs ISWC:
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/labs/README.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
 - [30-galeria-y-estilos](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/specs/foundation/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates/AGENTS.md) — Punto de entrada para cualquier agente. App de web components sobre el kit **iswc-base**, creada con
-- [CLAUDE](base/is-webcomponents/agents/skills/iswc-foundation/templates/CLAUDE.md) — Contrato completo en `AGENTS.md`. Estándar común de las apps ISWC:
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [FOUNDATION](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/README.md) — Normativo**: `FOUNDATION.md`, `W2H.md` y `foundation/`.
@@ -549,7 +547,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/tests/navegador/README.md) — tests/navegador — lo que pasa en el navegador
 - [README](base/is-webcomponents/tests/server/README.md) — tests/server — el servidor y el componente de API
 - [AGENTS](base/iswc-diagrams/AGENTS.md) — AGENTS.md — ISWC Diagrams
-- [CLAUDE](base/iswc-diagrams/CLAUDE.md) — CLAUDE.md — ISWC Diagrams
 - [README](base/iswc-diagrams/README.md) — ISWC Diagrams (iswd-)
 - [README](base/iswc-diagrams/agents/runbooks/README.md) — runbooks — tareas aprendidas de este repo
 - [gate-verde-iswc](base/iswc-diagrams/agents/runbooks/gate-verde-iswc.md) — Dejar el gate de una app ISWC en verde cuando el typecheck ve el kit sin tipos (import map) y cuando las cajas negras de navegador fallan por no haber Edge.
@@ -649,6 +646,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Excepciones
 
-- `base/` no se mueve: `base/` son los repos base del ecosistema (el kit y la app de diagramas), añadidos como submódulos git: su ruta y sus pines son contrato con el CDN del kit y con el clon del meta repo. No se mueven ni se editan desde aquí; se actualiza el puntero (el SHA que fija el submódulo).
+- `base/` no se mueve: `base/` son los repos base del ecosistema (el kit y la app de diagramas), añadidos como submódulos git (y diagramas como subtree): su ruta y sus pines son contrato con el CDN del kit y con el clon del meta repo. No se mueven ni se editan desde aquí; se actualiza el puntero (el SHA que fija el submódulo).
 
 <!-- FIN ÍNDICE GENERADO POR migrar-agents.mjs -->

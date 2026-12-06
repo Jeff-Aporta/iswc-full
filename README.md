@@ -7,6 +7,8 @@ el código vive en los repos base, aquí como **submódulos git**.
 | Qué | Dónde | Repo |
 | --- | --- | --- |
 | El **kit** (`iswc-*`): web components, loader, estilos, build | [`base/is-webcomponents/`](base/is-webcomponents/) | [Jeff-Aporta/is-webcomponents](https://github.com/Jeff-Aporta/is-webcomponents) |
+| Los **plugins** (componentes `iswc-*` servidos por el registro del kit): interfaz, datos, medios | [`base/iswc-ui/`](base/iswc-ui/) · [`base/iswc-datos/`](base/iswc-datos/) · [`base/iswc-medios/`](base/iswc-medios/) | [iswc-ui](https://github.com/Jeff-Aporta/iswc-ui) · [iswc-datos](https://github.com/Jeff-Aporta/iswc-datos) · [iswc-medios](https://github.com/Jeff-Aporta/iswc-medios) |
+| **IS-Swagger** (visor OpenAPI; aún no es plugin registrado) | [`base/iswc-docs/`](base/iswc-docs/) | [Jeff-Aporta/iswc-docs](https://github.com/Jeff-Aporta/iswc-docs) |
 | La **app de diagramas** (`iswd-*`): plugin sobre el kit | [`base/iswc-diagrams/`](base/iswc-diagrams/) | [Jeff-Aporta/iswc-diagrams](https://github.com/Jeff-Aporta/iswc-diagrams) |
 | La **capa de agentes** (consolidada de los dos) | [`agents/`](agents/) | este repo |
 | Los **pines** (submódulos y CDN) | [`base/PINES.json`](base/PINES.json) | este repo |
@@ -45,8 +47,10 @@ iswc-full/
 ├── base/
 │   ├── PINES.json       los SHA fijados (submódulos y CDN)
 │   ├── README.md        qué es cada submódulo y cómo se actualiza
-│   ├── is-webcomponents/  submódulo: el kit (fuente de publicación del CDN)
-│   └── iswc-diagrams/     submódulo: la app de diagramas
+│   ├── is-webcomponents/  submódulo: el kit = núcleo + enrutador (fuente de publicación del CDN)
+│   ├── iswc-ui/ iswc-datos/ iswc-medios/   submódulos: los plugins (interfaz, datos, medios)
+│   ├── iswc-docs/         submódulo: IS-Swagger (aún no es plugin registrado)
+│   └── iswc-diagrams/     subtree: la app de diagramas
 └── agents/              la capa de agentes consolidada
     ├── specs/           el QUÉ (kit + apps + la estructura de este repo)
     ├── skills/          las skills que cargan los agentes

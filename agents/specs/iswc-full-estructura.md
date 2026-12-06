@@ -24,6 +24,7 @@ Las dos bases viven en `base/*` de **dos maneras** (cambió el 4-dic-2026, cuand
 | Base | Cómo vive aquí | Repo en GitHub |
 |---|---|---|
 | `is-webcomponents` (el kit) | **submódulo git** | `Jeff-Aporta/is-webcomponents` (no se borra nunca) |
+| `iswc-ui`, `iswc-datos`, `iswc-medios`, `iswc-docs` (plugins) | **submódulo git** (desde el 6-dic-2026; pines en `base/PINES.json`, sección `plugins`) | `Jeff-Aporta/<repo>` (no se borran: el CDN sirve el SHA del registro) |
 | `iswc-diagrams` (la app) | **subtree**: el código **y** su historial están en este repo | `Jeff-Aporta/iswc-diagrams` (no se borra: tiene un pin CDN vivo) |
 
 El meta repo **fija el commit** de cada base: así, cada estado de `iswc-full` es reproducible.

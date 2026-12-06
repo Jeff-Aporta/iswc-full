@@ -5,7 +5,9 @@
 //   1. Las dos bases están presentes: el **kit** como submódulo (con su historial, en el SHA
 //      declarado en base/PINES.json) y la **app de diagramas** como subtree (el commit que la
 //      absorbió, en el SHA declarado).
-//   2. El CDN sigue sirviendo el kit en cada SHA pineado (200). Si esto falla, el kit
+//   2. Los repos-plugin (iswc-ui, iswc-datos, iswc-medios, iswc-docs) son submódulos en su SHA declarado
+//      y el CDN sirve el registrador de cada plugin registrado en el pin del registro del kit.
+//   3. El CDN sigue sirviendo el kit en cada SHA pineado (200). Si esto falla, el kit
 //      se ha borrado o el pin no existe: hay que actuar, no avisar.
 //
 // Uso: node agents/scripts/verificar-estructura.mjs [--json] [--sin-red]
@@ -14,13 +16,14 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const json = flag('--json');
 const sinRed = flag('--sin-red');
 
-const RAIZ = join(dirname(new URL(import.meta.url).pathname), '..', '..');
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PINS = join(RAIZ, 'base', 'PINES.json');
 
 if (!existsSync(PINS)) {
@@ -111,11 +114,37 @@ if (!sinRed && pines.diagramas?.cdn) {
   }
 }
 
+// 5. Los repos-plugin (submódulos): en el SHA declarado, y el CDN sirve el registrador en el pin del registro.
+for (const [nombre, p] of Object.entries(pines.plugins ?? {})) {
+  const dir = join(RAIZ, p.submodulo);
+  if (!existsSync(dir)) {
+    resultados.push({ comprobacion: `plugin:${nombre}`, ok: false, detalle: `no está en el meta repo (${p.submodulo})` });
+    fallos.push(`el plugin ${p.submodulo} no está en el meta repo`);
+    continue;
+  }
+  const log = git(dir, 'log', '-1', '--format=%H');
+  const sha = log.salida.trim();
+  const okSha = log.ok && sha === p.sha;
+  resultados.push({ comprobacion: `pin-plugin:${nombre}`, ok: okSha, detalle: okSha ? sha.slice(0, 12) : `esperado ${p.sha.slice(0, 12)}, hay ${sha.slice(0, 12) || 'nada'}` });
+  if (!okSha) fallos.push(`${p.submodulo} está en ${sha.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
+  if (!sinRed && p.registrado && p.cdn && p.pinRegistro) {
+    const url = p.cdn.replace('{sha}', p.pinRegistro);
+    let code = 0;
+    try {
+      const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25', url], { encoding: 'utf8' });
+      code = Number((r.stdout ?? '').trim());
+    } catch { code = 0; }
+    const ok = code === 200;
+    resultados.push({ comprobacion: `cdn-plugin:${nombre}:${p.pinRegistro.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
+    if (!ok) fallos.push(`el CDN no sirve el plugin ${nombre} en ${p.pinRegistro.slice(0, 12)} (HTTP ${code || 'sin respuesta'}): su repo NO se borra`);
+  }
+}
+
 const ok = fallos.length === 0;
 const salida = { ok, total: resultados.length, fallos, resultados };
 if (json) console.log(JSON.stringify(salida, null, 2));
 else {
   for (const r of resultados) console.log(`${r.ok ? 'OK  ' : 'FALLA'} ${r.comprobacion}: ${r.detalle}`);
-  console.log(ok ? 'ESTRUCTURA OK: las bases en su pin (kit como submódulo, diagramas como subtree) y el CDN sirviendo los pines' : `ESTRUCTURA ROTO (${fallos.length}):\n  - ${fallos.join('\n  - ')}`);
+  console.log(ok ? 'ESTRUCTURA OK: las bases en su pin (kit y plugins como submódulos, diagramas como subtree) y el CDN sirviendo los pines' : `ESTRUCTURA ROTO (${fallos.length}):\n  - ${fallos.join('\n  - ')}`);
 }
 process.exit(ok ? 0 : 1);
