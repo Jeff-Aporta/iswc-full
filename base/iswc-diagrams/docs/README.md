@@ -32,5 +32,5 @@ Diagramas de web components (vanilla, sin framework) para el ecosistema ISWC: fl
 
 | Documento | Para qué sirve |
 |---|---|
-| [CLAUDE.md](../CLAUDE.md) | Contrato completo en [[transversales/iswc-diagrams/AGENTS|AGENTS.md]]. Estándar común de las apps ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/92208c8e9e9bca9e0fa6fa… |
+| [CLAUDE.md](../CLAUDE.md) | Contrato completo en [[transversales/iswc-full/base/iswc-diagrams/AGENTS|AGENTS.md]]. Estándar común de las apps ISWC: [iswc-foundation](https://github.com/Jeff-Aporta/is-webcomponents/blob/92208c8e9e9bca9e0fa6fa… |
 | [README.md](../README.md) | Diagramas de web components (vanilla, sin framework) para el ecosistema ISWC: flujo, secuencia, clases, estados, ER, componentes, bloques, Gantt, línea de tiempo, mapa mental, org chart, Sankey, cu… |

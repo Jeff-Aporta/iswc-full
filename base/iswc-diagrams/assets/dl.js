@@ -10,5 +10,19 @@ import { descargarIconos } from 'https://raw.githubusercontent.com/Jeff-Aporta/i
 await descargarIconos({
   raiz: new URL('..', import.meta.url),
   roots: ['index.html', 'src', 'view'],
-  // extra: ['mdi:broom'],  // ids que el barrido no ve: armados en ejecución o pintados por los componentes del kit
+  // ids que el barrido no ve: armados en ejecución, escapados dentro de JSON o pintados por los componentes del kit
+  extra: [
+    'mdi:close',               // iswc-lightbox / iswc-dialog / iswc-select (kit)
+    'mdi:weather-sunny',       // iswc-theme-toggle (kit)
+    'mdi:chevron-down',        // iswc-select (kit)
+    'mdi:chevron-left',        // iswc-tab-group (kit)
+    'mdi:chevron-right',       // iswc-tab-group (kit)
+    'mdi:check',               // iswc-select con checkmarks (kit)
+    'mdi:share-variant-outline', // iswc-share-button (kit)
+    'mdi:thumb-up',            // sequence-spec: atajo {{thumb-up}}
+    'mdi:thumb-down',          // sequence-spec: atajo {{thumb-down}}
+    'mdi:store',               // iswd-sequence-diagram.json (escapado)
+    'mdi:file-document-outline',
+    'mdi:bank-outline',
+  ],
 });

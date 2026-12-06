@@ -37,7 +37,7 @@ El contrato (`iswc-plugin/v1`) es `dist/cdn/plugin.json`, que escribe el build (
 | `view/editores/` | los que además **dejan editar**: `iswd-er-editor` (`index.html` + `README.md` en la raíz de la vista) |
 | `view/estudio/` | fichas de las páginas «visor» y «editor» de diagramas por enlace (`diagram-studio`); `index.html` es el índice de la vista y `README.md` su contrato |
 | `view/demo/` | el catálogo de la galería (fichas `iswc-preview/v1` por componente, `manifest.json`) |
-| `docs/` | la documentación del repo: `README.md` (índice), `index.html` (visor), `010-General/`, `020-Vistas/`, `999-Adjuntos/` |
+| `docs/` | la documentación del repo: `README.md` (índice), `index.html` (visor), `010-General/`, `020-Vistas/`, `999-Adjuntos/`, la auditoría UI/UX (`auditoria-ui.md`) y las capturas antes/después (`capturas/`) |
 | `agents/` | el material de los agentes: `specs/` (el QUÉ), `runbooks/` (el CÓMO), `scripts/` (las herramientas) |
 | `src/js/demo/` | lo que la app añade al shell de la galería del kit: el `?s=` de la app y el interruptor de estilo de los diagramas |
 | `src/js/diagrams/utils/` | specs, layout, routing, temas y utilidades que comparten los componentes |
@@ -57,9 +57,9 @@ deno task serve        # http://127.0.0.1:4310/  (galería: /view/demo/)
 deno task test:all     # build → check → pin → test:health → test:e2e (cooldown)
 ```
 
-- Agentes: [[transversales/iswc-diagrams/AGENTS|AGENTS.md]]. Specs: [[transversales/iswc-diagrams/agents/specs/README|agents/specs/README.md]].
+- Agentes: [[transversales/iswc-full/base/iswc-diagrams/AGENTS|AGENTS.md]]. Specs: [[transversales/iswc-full/base/iswc-diagrams/agents/specs/README|agents/specs/README.md]].
 - Subir el kit: `deno task pin --nuevo=<sha40|ultimo>` → `deno task vendor:ISWC` → `deno task vendor:scss` → build.
-- Tareas aprendidas (runbooks): [[transversales/iswc-diagrams/agents/runbooks/README|agents/runbooks/README.md]] — p. ej. cómo dejar el gate en verde
+- Tareas aprendidas (runbooks): [[transversales/iswc-full/base/iswc-diagrams/agents/runbooks/README|agents/runbooks/README.md]] — p. ej. cómo dejar el gate en verde
   cuando el typecheck ve el kit sin tipos o cuando las cajas negras no tienen Edge.
 
 ## El import map de `deno.json` (typecheck con los tipos del kit)
