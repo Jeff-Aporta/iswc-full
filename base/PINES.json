@@ -68,6 +68,20 @@
       "sha": "f2402aecf3c0207ca873056cf6a6a0a35bfdc4c0",
       "registrado": false,
       "nota": "Existe en GitHub (oct-2026) y se trae como submodulo, pero NO esta en el registro de plugins del kit ni publica el contrato iswc-plugin/v1: no se enruta hasta que se migre a una LIB (create-iswc-lib)."
+    },
+    "views": {
+      "repo": "Jeff-Aporta/iswc-views",
+      "submodulo": "base/iswc-views",
+      "modo": "submodule",
+      "categoria": "vistas (templates HTML con {{variables}}, solo iswc-*; sin tags propios)",
+      "prefijo": "iswv-",
+      "sha": "a3d444bebc5333247191dacbff603db021b2c03e",
+      "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@{sha}/views/{vista}.template.html",
+      "registrado": false,
+      "vistas": {
+        "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@a3d444bebc5333247191dacbff603db021b2c03e/views/admin-agentes.template.html"
+      },
+      "nota": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md."
     }
   }
 }

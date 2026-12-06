@@ -13,3 +13,6 @@
 [submodule "base/iswc-docs"]
 	path = base/iswc-docs
 	url = https://github.com/Jeff-Aporta/iswc-docs.git
+[submodule "base/iswc-views"]
+	path = base/iswc-views
+	url = https://github.com/Jeff-Aporta/iswc-views.git
