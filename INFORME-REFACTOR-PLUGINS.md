@@ -358,7 +358,7 @@ y `.gitmodules` para las bases.
   `planes/`.
 - **No hay** `plans/` ni `briefs/` en `muestralo-full`: el plan del autor esta en
   `muestralo-full/agents/specs/PLAN-REORGANIZACION.md` y el indice en `agents/ARQUITECTURA.md`.
-- **No existe** la carpeta `C:/Users/jeffr/.dsh/repos/dsh-agentes/briefs` en este PC. El repo
+- **No existe** la carpeta `D:/VPS/transversales/dsh-agentes/briefs` en este PC. El repo
   `dsh-agentes` esta **sincronizado a medias**: se leen `AGENTS.md` y `agents/specs/`, pero los
   directorios `briefs/`, `planes/`, `nodos/` y `herramientas/` **no existen** (hay artefactos de
   una sincronizacion rota: carpetas `%SystemDrive%` y `Microsoft`).
