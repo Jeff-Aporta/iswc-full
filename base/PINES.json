@@ -76,11 +76,11 @@
       "modo": "submodule",
       "categoria": "vistas (templates HTML con {{variables}}, solo iswc-*; sin tags propios)",
       "prefijo": "iswv-",
-      "sha": "a3d444bebc5333247191dacbff603db021b2c03e",
+      "sha": "11582b89cd0e72a2559f03dadc015fe1fd5cb419",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@{sha}/views/{vista}.template.html",
       "registrado": false,
       "vistas": {
-        "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@a3d444bebc5333247191dacbff603db021b2c03e/views/admin-agentes.template.html"
+        "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@11582b89cd0e72a2559f03dadc015fe1fd5cb419/views/admin-agentes.template.html"
       },
       "nota": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md."
     }
