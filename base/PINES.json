@@ -4,13 +4,14 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "4567b90c9ad918505808725098be57f13bce9dcf",
+    "sha": "7479434178b6162e4403c1e003412272f055fe7f",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
       "3852636ef32d8a7198f3224b9df90b372eefafa5",
       "c44ca4805f6ca94203635c87f99c8bb9b1efb8e7",
-      "4567b90c9ad918505808725098be57f13bce9dcf"
+      "4567b90c9ad918505808725098be57f13bce9dcf",
+      "7479434178b6162e4403c1e003412272f055fe7f"
     ],
     "nota": "El kit NO se borra nunca: es la fuente de publicación del CDN. Se actualiza subiendo el pin."
   },
@@ -32,10 +33,10 @@
       "modo": "submodule",
       "categoria": "interfaz (actions, code, feedback, forms, isp, layout, navigation, overlays)",
       "prefijo": "iswu-",
-      "sha": "bff07917eee27042036daaed08e04259a2dd909f",
+      "sha": "92595427bc2c9556f66d1a52d966de00b62650db",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "4238473e792c21ba90e03d755ab0812fd78268b3"
+      "pinRegistro": "92595427bc2c9556f66d1a52d966de00b62650db"
     },
     "datos": {
       "repo": "Jeff-Aporta/iswc-datos",
@@ -43,10 +44,10 @@
       "modo": "submodule",
       "categoria": "datos",
       "prefijo": "iswdt-",
-      "sha": "184a234d245a60d9ac0a2b2d72a81ede4e4ed3df",
+      "sha": "03c4d343b2cbba77d9fefa3296c59b5c8134711a",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-datos@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "d4b658163bbc08b55cec901f9caa22138ac1ff0f"
+      "pinRegistro": "03c4d343b2cbba77d9fefa3296c59b5c8134711a"
     },
     "medios": {
       "repo": "Jeff-Aporta/iswc-medios",

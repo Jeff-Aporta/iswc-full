@@ -1,5 +1,5 @@
 {
-  "_cabecera": "COPIA GENERADA — la fuente unica del registro es el kit: base/is-webcomponents/scripts/plugins.json (se publica en base/is-webcomponents/dist/cdn/plugins.json). Aqui no se edita: se copia. Copiado el 2026-12-05 del kit en la rama feat/iswc-ui (commit b5a9b67fd1); para refrescarlo se copia el fichero del kit otra vez (ver registro/README.md).",
+  "_cabecera": "COPIA GENERADA — la fuente unica del registro es el kit: base/is-webcomponents/scripts/plugins.json (se publica en base/is-webcomponents/dist/cdn/plugins.json). Aqui no se edita: se copia. Copiado el 2026-12-06 del kit en main (commit 74794341).",
   "kit": {
     "repo": "Jeff-Aporta/is-webcomponents",
     "rama": "main"
@@ -148,21 +148,21 @@
       "repo": "Jeff-Aporta/iswc-datos",
       "rama": "main",
       "prefijo": "iswdt-",
-      "sha": "d4b658163bbc08b55cec901f9caa22138ac1ff0f",
+      "sha": "03c4d343b2cbba77d9fefa3296c59b5c8134711a",
       "tags": [
         "iswc-ag-grid",
         "iswc-data-grid",
         "iswc-gauge",
         "iswc-kanban",
+        "iswc-kanban-card",
+        "iswc-kanban-column",
         "iswc-meta-list",
         "iswc-pivot-table",
         "iswc-spreadsheet",
-        "iswc-stat-group",
         "iswc-stat",
+        "iswc-stat-group",
         "iswc-trace-log",
         "iswc-transfer",
-        "iswc-kanban-card",
-        "iswc-kanban-column",
         "iswc-transfer-item"
       ],
       "manifiesto": "dist/cdn/plugin.json",
@@ -229,7 +229,7 @@
       "repo": "Jeff-Aporta/iswc-ui",
       "rama": "main",
       "prefijo": "iswu-",
-      "sha": "e78ba8580df128d65a649d086be01bb410666fab",
+      "sha": "92595427bc2c9556f66d1a52d966de00b62650db",
       "tags": [
         "iswc-button-group",
         "iswc-button",
