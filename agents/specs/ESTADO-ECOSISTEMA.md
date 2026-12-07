@@ -14,13 +14,13 @@ trae cada uno y que queda pendiente. La arquitectura (que es cada pieza y como s
 [[agents/ARQUITECTURA|ARQUITECTURA.md]]; el mapa con las skills esta en el kit
 (`scripts/ecosistema.json`).
 
-Ultima revision: **6-dic-2026** (el kit migrado ya esta publicado en `main`; los 4 plugins son submodulos de `base/`).
+Ultima revision: **7-dic-2026** (el kit migrado ya esta publicado en `main`; los 4 plugins son submodulos de `base/`).
 
 ## 1. Repos, SHA y tags
 
 | Repo | Papel | Prefijo | Tags | SHA publicado | Publicado | Vive en el maestro |
 |---|---|---|---|---|---|---|
-| `Jeff-Aporta/is-webcomponents` | kit (nucleo) | `iswc-` | 23 propios + 183 de plugin | `7479434178b6162e4403c1e003412272f055fe7f` (`main` en GitHub; el anterior `4567b90c` sigue como pin CDN vivo) | si, **con la migracion** (nucleo + enrutador) | si (`base/is-webcomponents/`, submódulo) |
+| `Jeff-Aporta/is-webcomponents` | kit (nucleo) | `iswc-` | 23 propios + 183 de plugin | `30d4409c5465ac31c20020b5482c5411b95ae367` (`main` local; el dist publicado es `339d2857e3`; los anteriores siguen como pin CDN vivo) | si, **con la migracion** (nucleo + enrutador) | si (`base/is-webcomponents/`, submódulo) |
 | `Jeff-Aporta/iswc-ui` | LIB de interfaz | `iswu-` | 130 | `92595427bc2c9556f66d1a52d966de00b62650db` | si | si (`base/iswc-ui/`, submódulo) |
 | `Jeff-Aporta/iswc-medios` | LIB de medios | `iswm-` | 23 | `8c1223cd194bbe6375ba0ba73200888e4470852f` (registro; `main` en `080935f3`) | si | si (`base/iswc-medios/`, submódulo) |
 | `Jeff-Aporta/iswc-datos` | LIB de datos | `iswdt-` | 14 | `03c4d343b2cbba77d9fefa3296c59b5c8134711a` (registro y `main`) | si | si (`base/iswc-datos/`, submódulo) |
@@ -31,6 +31,14 @@ Ultima revision: **6-dic-2026** (el kit migrado ya esta publicado en `main`; los
 
 Los SHA son los que el CDN sirve; el pin de un consumidor **nunca** es `main`. La copia del registro con
 estos pines esta en [[registro/plugins.json|registro/plugins.json]].
+
+### Lo nuevo del kit (7-dic-2026): los controllers los carga el API
+
+`Jeff-Aporta/is-webcomponents@339d2857e3` publica `core/cargar-controllers.min.mjs`
+(`cargarControllers(api, opciones)`): el kit lee `GET {api}/public-controllers`, importa los modulos
+por version, los cachea por version y avisa cuando la version cambia en caliente. Con el mismo commit,
+el detector `detectar-vendor-controllers` (standalone) queda en el kit y en el gate de las apps que
+crea `create-iswc-app`: ningun front nuevo puede vendorizar los controllers de DER.
 
 ### Pins CDN del kit (no caducan, pero tampoco se borran)
 
