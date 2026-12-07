@@ -58,7 +58,7 @@ de la prueba y de `core/app-init`.
 | Prueba | Detalle | Paso exacto |
 |---|---|---|
 | `W-HERM-01` | `entregables/apps/APLICAR.md` (lineas 20 y 26) y `entregables/apps/aplicar.mjs` (19-20) nombran `D:/VPS` | sustituir por `<raiz-estudio>` (marcador del estandar) |
-| `cabecera-contexto` K2 | cabeceras de `entregables/apps/**` apuntan a `skills/iswc-foundation/SKILL.md` (ahora `agents/skills/iswc-foundation/SKILL.md`) | `sed` sobre `entregables/apps` cambiando la ruta |
+| `cabecera-contexto` K2 | cabeceras de `entregables/apps/**` apuntan a `agents/skills/iswc-foundation/SKILL.md` (ahora `agents/skills/iswc-foundation/SKILL.md`) | `sed` sobre `entregables/apps` cambiando la ruta |
 | `cabecera-contexto` K6 | `entregables/apps/aplicar.mjs` sin cabecera `@contexto` | anadir la cabecera |
 | `indice-md` I1, I2 | md nuevos sin indexar y enlaces rotos en `INDICE.md` | `deno task indice` y commit |
 | `no-reexports` X7 | `dist/cdn/actions/opciones.min.mjs` y chunks importan `chunk-*` que ya no existen | `deno task build` + `deno task bundle` en un entorno con las dependencias opcionales de `runonweb` (aqui el bundle falla por `paddleocr`, `onnxruntime-web`, `phonemizer`); NO editar `dist/` a mano |

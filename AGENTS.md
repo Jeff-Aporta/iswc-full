@@ -60,6 +60,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 - [ESTADO-ECOSISTEMA](agents/specs/ESTADO-ECOSISTEMA.md) — El estado real de cada repo del ecosistema ISWC: si esta publicado, con que SHA, cuantos tags trae y que queda pendiente (publicar el pin, alinear consumidores, meter una LIB en el mapa).
 - [FOUNDATION](agents/specs/FOUNDATION.md) — FOUNDATION — reconstruir ISWC Diagrams desde las specs
+- [PLAN-GATE-NUCLEO-ROJOS](agents/specs/PLAN-GATE-NUCLEO-ROJOS.md) — Los rojos medidos del gate del kit el 6-dic-2026 (typecheck y 23 pruebas), agrupados por causa, con los pasos exactos para cerrarlos. Lo que NO se pudo cerrar con seguridad en el refactor.
 - [README](agents/specs/README.md) — Specs ISWC (SDD) — capa consolidada
 - [W2H](agents/specs/W2H.md) — W2H — mantener las specs fundación al día (What → How)
 - [adr](agents/specs/adr.md) — ADR — decisiones cerradas
@@ -105,7 +106,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [spec](agents/specs/herramientas/spec.md) — Spec — herramientas online y pines
 - [iconos](agents/specs/iconos.md) — Spec — Iconos
 - [iswc-full-estructura](agents/specs/iswc-full-estructura.md) — iswc-full — estructura del repo maestro y por qué el kit no se borra
-- [PLAN-GATE-NUCLEO-ROJOS](agents/specs/PLAN-GATE-NUCLEO-ROJOS.md) — PLAN — dejar en verde el gate del nucleo (kit) tras la migracion a plugins: los rojos medidos (typecheck y 23 pruebas) por causa, con pasos exactos.
 - [iswc-refactor-f6](agents/specs/iswc-refactor-f6.md) — Reporte F6 — Refactor ISWC iswc-base (2026-09-08)
 - [iswc-refactor-plan](agents/specs/iswc-refactor-plan.md) — Plan de refactor ISWC — iswc-base (2026-09-08)
 - [README](agents/specs/iswc/README.md) — agents/specs/iswc — skills del kit iswc-base para esta app
@@ -210,6 +210,21 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [SKILL](agents/skills/iswc-server-api-docs/SKILL.md) — Alias. Esta skill se absorbió en `iswc-server` (sección «La página de la API»): no se mantiene aquí. Usar `iswc-server` para el perfil `server` y su página `GET /api/docs`.
 - [SKILL](agents/skills/iswc-server/SKILL.md) — Estándar transversal para proyectos SERVER que consumen el kit (ISS): vendor y pines, pruebas con cooldown, jueces, sync al entregable, Zod y la guía de herramientas de test. Nada de componentes, estilos, íconos ni build de front. Usar al alinear o mantener una API/backend que trae piezas del kit por vendor (perfil `server`).
 
+## Briefs
+
+- [README](briefs/refactor-plugins/README.md) — Un brief por tarea del plan [`../../../planes/REFACTOR-PLUGINS.md`].
+- [T0-crear-master-iswc-full](briefs/refactor-plugins/T0-crear-master-iswc-full.md) — "T0 — Crear el master iswc-full"
+- [T1-alinear-checkout-nucleo](briefs/refactor-plugins/T1-alinear-checkout-nucleo.md) — "T1 — Alinear el checkout del nucleo con origin/main"
+- [T10-mapa-ecosistema-y-docs](briefs/refactor-plugins/T10-mapa-ecosistema-y-docs.md) — "T10 — Mapa del ecosistema y documentacion"
+- [T2-traer-repos-dominio](briefs/refactor-plugins/T2-traer-repos-dominio.md) — "T2 — Traer los repos de dominio al estudio"
+- [T3-ratificar-categorias-y-mapa](briefs/refactor-plugins/T3-ratificar-categorias-y-mapa.md) — "T3 — Ratificar las 3 categorias y el mapa de repos"
+- [T4-crear-lib-iswc-ui](briefs/refactor-plugins/T4-crear-lib-iswc-ui.md) — "T4 — Crear la LIB iswc-ui"
+- [T5-mover-dominios-a-iswc-ui](briefs/refactor-plugins/T5-mover-dominios-a-iswc-ui.md) — "T5 — Mover los 8 dominios de interfaz a la LIB iswc-ui"
+- [T6-frontera-nucleo-por-tag](briefs/refactor-plugins/T6-frontera-nucleo-por-tag.md) — "T6 — Convertir los 8 imports de la frontera del nucleo en peticiones por tag"
+- [T7-registrar-iswc-ui-en-el-kit](briefs/refactor-plugins/T7-registrar-iswc-ui-en-el-kit.md) — "T7 — Registrar iswc-ui en el kit"
+- [T8-publicar-y-pinear](briefs/refactor-plugins/T8-publicar-y-pinear.md) — "T8 — Publicar la LIB iswc-ui y pinearla en los consumidores"
+- [T9-gate-y-limpieza](briefs/refactor-plugins/T9-gate-y-limpieza.md) — "T9 — Gate en verde y limpieza"
+
 ## Herramientas y scripts
 
 - [ARQUITECTURA](agents/ARQUITECTURA.md) — La arquitectura final del ecosistema ISWC: el kit (nucleo), las LIBs de dominio y las APPs, con su estado real (publicados y con su SHA), el arbol final y el flujo de carga por loader plugin.
@@ -221,7 +236,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Subproyectos
 
-- [README](base/README.md) — Las bases del ecosistema ISWC viven aquí de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron):
+- [README](base/README.md) — Las bases del ecosistema ISWC viven aquí de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron) y,
 - [AUDIT-UI-UX-DATA-CHARTS-DIAGRAMS](base/is-webcomponents/.audit/AUDIT-UI-UX-DATA-CHARTS-DIAGRAMS.md) — Componentes auditados: 10 data + 13 charts + 16 diagrams = **39** elementos.
 - [INDEX-archive](base/is-webcomponents/.audit/INDEX-archive.md) — Mapa de toda la documentación del repositorio. Punto de entrada único para agentes y humanos que quieren entender cómo funciona el kit.
 - [README](base/is-webcomponents/.audit/README.md) — Las herramientas que revisan el repo y escriben el informe: que cada componente tenga su ficha,
@@ -464,6 +479,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [paridad-webawesome](base/is-webcomponents/agents/specs/paridad-webawesome.md) — Paridad con Web Awesome — F8 «nada que envidiarle» (2026-11-06)
 - [spec.template](base/is-webcomponents/agents/specs/plantillas/spec.template.md) — Copiar a `agents/specs/<dominio>/spec.md`. Plantilla canónica de este repo.
 - [tasks.template](base/is-webcomponents/agents/specs/plantillas/tasks.template.md) — Vive en `docs/superpowers/plans/AAAA-MM-DD-<tema>.md` mientras la feature está abierta.
+- [spec](base/is-webcomponents/agents/specs/public-controllers/spec.md) — Spec — Public-controllers (los controllers de cliente los sirve el API)
 - [spec](base/is-webcomponents/agents/specs/repo/spec.md) — Spec — El repo y cómo se trabaja en él
 - [testing](base/is-webcomponents/agents/specs/testing.md) — Spec — Testing y gate
 - [spec](base/is-webcomponents/agents/specs/typescript/spec.md) — Spec — TypeScript
@@ -473,6 +489,9 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/demos/README.md) — demos — las demos
 - [010-Que-es](base/is-webcomponents/docs/010-General/010-Que-es.md) — Qué es el kit iswc-base, las tareas de Deno que lo construyen y lo prueban, y qué reglas mandan.
 - [README](base/is-webcomponents/docs/README.md) — El índice de la documentación del kit: qué hay en cada sección de docs/ y para qué sirve cada documento.
+- [APLICAR](base/is-webcomponents/entregables/apps/APLICAR.md) — La sesión no pudo escribir fuera de `iswc-base` (el sandbox solo concede escritura en la carpeta de trabajo), así
+- [README](base/is-webcomponents/entregables/apps/cuestralo-v2/README.md) — App de web components (vanilla, sin framework) sobre el kit
+- [README](base/is-webcomponents/entregables/apps/front-crm/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [README](base/is-webcomponents/labs/README.md) — labs — las pruebas de campo
 - [NOTES](base/is-webcomponents/labs/icon-cdn-bench/NOTES.md) — Mide cuánto tarda en llegar un **lote** de íconos SVG desde cada raíz candidata, con varias peticiones
 - [2026-10-09-19-02-c24-semilla-repetida](base/is-webcomponents/labs/icon-cdn-bench/resultados/2026-10-09-19-02-c24-semilla-repetida.md) — Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13 · set `mdi` · 24 en vuelo · Deno 2.9.0
@@ -512,7 +531,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [ui](base/is-webcomponents/src/components/helpers/ui.md) — tag: iswc-ui
 - [md-editor-api](base/is-webcomponents/src/components/helpers/utils/md-editor-api.md) — tag: â€”
 - [md-hydrate](base/is-webcomponents/src/components/helpers/utils/md-hydrate.md) — tag: —
-- [md-iswc-fences](base/is-webcomponents/src/components/helpers/utils/md-iswc-fences.md) — tag: â€”
+- [md-iswc-fences](base/is-webcomponents/src/components/helpers/utils/md-iswc-fences.md) — tag: ""
 - [md-lite](base/is-webcomponents/src/components/helpers/utils/md-lite.md) — tag: â€”
 - [response-cache](base/is-webcomponents/src/components/helpers/utils/response-cache.md) — tag: iswc-response-cache
 - [wake-lock](base/is-webcomponents/src/components/helpers/wake-lock.md) — tag: iswc-wake-lock
@@ -578,6 +597,9 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [010-Que-es](base/iswc-diagrams/docs/010-General/010-Que-es.md) — Qué es iswc-diagrams
 - [010-Vistas-y-estudio](base/iswc-diagrams/docs/020-Vistas/010-Vistas-y-estudio.md) — Las tres vistas de ISWC Diagrams
 - [README](base/iswc-diagrams/docs/README.md) — iswc-diagrams · Documentación
+- [auditoria-ui](base/iswc-diagrams/docs/auditoria-ui.md) — Fecha:** 2025-11-29
+- [informe](base/iswc-diagrams/docs/capturas/auditoria-2026-11-29/antes/informe.md) — - **tactilesPequenos**: a Jeff-Aporta/iswc-diagrams 108x30 · iswc-check-icon-button#btn[Cambiar a tema claro] 19x19 · button 19x21 · a Abrir visor 78x20 · a A
+- [informe](base/iswc-diagrams/docs/capturas/auditoria-2026-11-29/despues/informe.md) — - **tactilesPequenos**: iswc-check-icon-button#btn[Cambiar a tema claro] 29x29 · button 29x29 · a Abrir visor 78x20 · a Abrir editor 85x20
 - [README](base/iswc-diagrams/labs/README.md) — labs — las pruebas de campo
 - [NOTES](base/iswc-diagrams/labs/icon-cdn-bench/NOTES.md) — Mide cuánto tarda en llegar un **lote** de íconos SVG desde cada raíz candidata, con varias peticiones
 - [2026-10-09-19-02-c24-semilla-repetida](base/iswc-diagrams/labs/icon-cdn-bench/resultados/2026-10-09-19-02-c24-semilla-repetida.md) — Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13 · set `mdi` · 24 en vuelo · Deno 2.9.0
@@ -638,14 +660,16 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [iswd-timeline](base/iswc-diagrams/view/vistas/components/iswd-timeline.md) — Línea de tiempo de hitos en SVG, sin Mermaid.
 - [iswd-use-case-diagram](base/iswc-diagrams/view/vistas/components/iswd-use-case-diagram.md) — Diagrama de **casos de uso UML** en SVG, sin Mermaid: actores fuera del límite del sistema, casos en elipses dentro, y relaciones con su estereotipo (`«include»`, `«extend»`) o su punta hueca de generalización.
 - [iswd-venn-diagram](base/iswc-diagrams/view/vistas/components/iswd-venn-diagram.md) — Diagrama de **Venn** de dos o tres conjuntos en SVG, sin Mermaid, con las posiciones canónicas y las regiones etiquetadas.
+- [REFACTOR-PLUGINS](planes/REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
 - [README](registro/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
 
 ## Documentación
 
+- [INFORME-REFACTOR-PLUGINS](INFORME-REFACTOR-PLUGINS.md) — Que se encontro, donde estaba, que dice y que falta. La base factual del plan REFACTOR-PLUGINS.md.
 - [README](README.md) — Meta repo del ecosistema ISWC: **une el kit y las apps en un solo sitio** y contiene la **capa de agentes
 
 ## Excepciones
 
-- `base/` no se mueve: `base/` son los repos base del ecosistema (el kit y la app de diagramas), añadidos como submódulos git (y diagramas como subtree): su ruta y sus pines son contrato con el CDN del kit y con el clon del meta repo. No se mueven ni se editan desde aquí; se actualiza el puntero (el SHA que fija el submódulo).
+- `base/` no se mueve: `base/` son los repos base del ecosistema (el kit y la app de diagramas), añadidos como submódulos git: su ruta y sus pines son contrato con el CDN del kit y con el clon del meta repo. No se mueven ni se editan desde aquí; se actualiza el puntero (el SHA que fija el submódulo).
 
 <!-- FIN ÍNDICE GENERADO POR migrar-agents.mjs -->
