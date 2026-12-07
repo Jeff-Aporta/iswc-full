@@ -20,7 +20,7 @@ Ultima revision: **7-dic-2026** (el kit migrado ya esta publicado en `main`; los
 
 | Repo | Papel | Prefijo | Tags | SHA publicado | Publicado | Vive en el maestro |
 |---|---|---|---|---|---|---|
-| `Jeff-Aporta/is-webcomponents` | kit (nucleo) | `iswc-` | 23 propios + 183 de plugin | `30d4409c5465ac31c20020b5482c5411b95ae367` (`main` local; el dist publicado es `339d2857e3`; los anteriores siguen como pin CDN vivo) | si, **con la migracion** (nucleo + enrutador) | si (`base/is-webcomponents/`, submódulo) |
+| `Jeff-Aporta/is-webcomponents` | kit (nucleo) | `iswc-` | 23 propios + 183 de plugin | `08e79acb5d3dba43c93b1013d344cbdbfd39114e` (`main` local; el dist publicado es `be6d21cea9`; los anteriores siguen como pin CDN vivo) | si, **con la migracion** (nucleo + enrutador) | si (`base/is-webcomponents/`, submódulo) |
 | `Jeff-Aporta/iswc-ui` | LIB de interfaz | `iswu-` | 130 | `92595427bc2c9556f66d1a52d966de00b62650db` | si | si (`base/iswc-ui/`, submódulo) |
 | `Jeff-Aporta/iswc-medios` | LIB de medios | `iswm-` | 23 | `8c1223cd194bbe6375ba0ba73200888e4470852f` (registro; `main` en `080935f3`) | si | si (`base/iswc-medios/`, submódulo) |
 | `Jeff-Aporta/iswc-datos` | LIB de datos | `iswdt-` | 14 | `03c4d343b2cbba77d9fefa3296c59b5c8134711a` (registro y `main`) | si | si (`base/iswc-datos/`, submódulo) |
