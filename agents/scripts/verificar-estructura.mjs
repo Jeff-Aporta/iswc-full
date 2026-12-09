@@ -68,6 +68,17 @@ const punteroDeclarado = (submodulo) => {
  */
 const materializado = (dir) => existsSync(join(dir, '.git'));
 
+/**
+ * ¿El checkout del submódulo CONTIENE el commit pineado? Un checkout más adelantado es legítimo
+ * (hay trabajo por publicar: el pin sigue dentro), pero un checkout que no lo contiene deja el
+ * código pineado fuera del meta repo.
+ * @param {string} dir ruta del submódulo
+ * @param {string} pin SHA pineado
+ * @param {string} checkout SHA del checkout local
+ * @returns {boolean} true si el pin es ancestro del checkout
+ */
+const contienePin = (dir, pin, checkout) => git(dir, 'merge-base', '--is-ancestor', pin, checkout).ok;
+
 // 1 y 2. Las bases están presentes y en el SHA declarado.
 for (const [nombre, p] of Object.entries({ kit: pines.kit, diagramas: pines.diagramas })) {
   if (!p?.submodulo) continue;
@@ -101,9 +112,18 @@ for (const [nombre, p] of Object.entries({ kit: pines.kit, diagramas: pines.diag
     continue;
   }
   resultados.push({ comprobacion: `historial:${nombre}`, ok: true, detalle: sha.slice(0, 12) });
-  const okSha = sha === p.sha;
-  resultados.push({ comprobacion: `pin:${nombre}`, ok: okSha, detalle: okSha ? sha.slice(0, 12) : `esperado ${p.sha.slice(0, 12)}, hay ${sha.slice(0, 12)}` });
-  if (!okSha) fallos.push(`${p.submodulo} está en ${sha.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
+  // El pin se mide contra el PUNTERO declarado (gitlink del índice): es lo que se publica. El
+  // checkout local puede estar MÁS ADELANTE (hay trabajo por publicar): lo que no vale es que
+  // no contenga el pin, porque entonces el código pineado no estaría presente.
+  const puntero = punteroDeclarado(p.submodulo);
+  const declarado = puntero || sha;
+  const okSha = declarado === p.sha;
+  resultados.push({ comprobacion: `pin:${nombre}`, ok: okSha, detalle: okSha ? `${declarado.slice(0, 12)}${puntero ? '' : ' (del checkout)'}` : `esperado ${p.sha.slice(0, 12)}, hay ${declarado.slice(0, 12)}` });
+  if (!okSha) fallos.push(`${p.submodulo} declara ${declarado.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
+  if (materializado(dir) && sha !== p.sha && !contienePin(dir, p.sha, sha)) {
+    resultados.push({ comprobacion: `checkout:${nombre}`, ok: false, detalle: `esperado ${p.sha.slice(0, 12)} o un commit que lo contenga, checkout en ${sha.slice(0, 12)}` });
+    fallos.push(`el checkout local de ${p.submodulo} está en ${sha.slice(0, 12)} y no contiene el pin ${p.sha.slice(0, 12)}`);
+  }
 }
 
 // 3. El CDN sirve el kit en los SHA pineados.
@@ -164,9 +184,11 @@ for (const [nombre, p] of Object.entries(pines.plugins ?? {})) {
     : `esperado ${p.sha.slice(0, 12)}, hay ${sha.slice(0, 12) || 'nada'}`;
   resultados.push({ comprobacion: `pin-plugin:${nombre}`, ok: okSha, detalle });
   if (!okSha) fallos.push(`${p.submodulo} está en ${sha.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
-  if (hayCheckout && checkout && checkout !== p.sha) {
-    resultados.push({ comprobacion: `checkout-plugin:${nombre}`, ok: false, detalle: `esperado ${p.sha.slice(0, 12)}, checkout en ${checkout.slice(0, 12)}` });
-    fallos.push(`el checkout local de ${p.submodulo} está en ${checkout.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
+  if (hayCheckout && checkout && checkout !== p.sha && !contienePin(dir, p.sha, checkout)) {
+    resultados.push({ comprobacion: `checkout-plugin:${nombre}`, ok: false, detalle: `esperado ${p.sha.slice(0, 12)} o un commit que lo contenga, checkout en ${checkout.slice(0, 12)}` });
+    fallos.push(`el checkout local de ${p.submodulo} está en ${checkout.slice(0, 12)} y no contiene el pin ${p.sha.slice(0, 12)}`);
+  } else if (hayCheckout && checkout && checkout !== p.sha) {
+    resultados.push({ comprobacion: `checkout-plugin:${nombre}`, ok: true, detalle: `${checkout.slice(0, 12)} contiene el pin ${p.sha.slice(0, 12)} (hay trabajo por publicar)` });
   }
   if (!sinRed && p.registrado && p.cdn && p.pinRegistro) {
     const url = p.cdn.replace('{sha}', p.pinRegistro);
