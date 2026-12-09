@@ -6,9 +6,9 @@ import { scaleLinear, scaleBand, niceTicks, svgEl } from '@jeff-aporta/iswc-base
 import { getCategoricalColors, getFillColors, getStatusColor, resolveColor, withAlpha } from './utils/chart-palette.js';
 import { findThemeContainer, readTheme } from '@jeff-aporta/iswc-base/core/dom.js';
 import { PathTurtle } from '@jeff-aporta/iswc-base/core/path-turtle.js';
-import type { TypedChartFactory, ChartDataPoint, ChartDataset, ChartConfig, LegendEntry, HitRecord, ResolvedOptions, ChartCtx, DrawMarks } from "./schemas/chart.schemas.js";
+import type { TypedChartFactory, ChartDataPoint, ChartDataset, ChartConfig, LegendEntry, HitRecord, ResolvedOptions, ChartCtx, DrawMarks } from "./schemas/chart/schemas.js";
 import css from 'iswc:css';
-import type { ChartEventos } from './schemas/chart.schemas.js';
+import type { ChartEventos, VisorLightbox } from './schemas/chart/schemas.js';
 
 /**
  * <iswc-chart> — motor de charts en SVG, sin dependencias.
@@ -32,16 +32,6 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  * como guarda de carga para registrar su tipo fijo y su `drawMarks`.
  */
 
-declare global {
-  interface Window {
-    /**
-     * Factory expuesto por <iswc-chart> para que los wrappers tipados
-     * (bar, pie, line, …) se autoregistren. Opcional: si <iswc-chart>
-     * aún no cargó, el wrapper sale sin hacer nada.
-     */
-    __isDefineTypedChart?: TypedChartFactory;
-  }
-}
 
 const OBSERVED = [
   'type', 'label', 'legend-position', 'index-axis', 'min', 'max', 'grid',
@@ -115,7 +105,7 @@ class IswcChart extends withStyleAttrs(IswcElement) {
   #tooltipEnabled: boolean = true;
   #turtle: PathTurtle | null = null;
   #turtleGroup: SVGGElement | null = null;
-  #ownLightbox: HTMLElement | null = null;
+  #ownLightbox: VisorLightbox | null = null;
 
   constructor() {
     super();
@@ -286,7 +276,7 @@ class IswcChart extends withStyleAttrs(IswcElement) {
       const fillOverride = cs.getPropertyValue(`--fill-color-${i + 1}`).trim() ? `var(--fill-color-${i + 1})` : '';
       // Semánticos solo si la serie los pide; una rebanada no es una serie.
       const status = (datasets[i] as { status?: 'success' | 'warning' | 'danger' } | undefined)?.status;
-      const semantic = status ? getStatusColor(this as unknown as Element, status) : '';
+      const semantic = status ? getStatusColor(this, status) : '';
       colors.push(borderOverride || semantic || base[i % base.length] || '');
       fills.push(fillOverride || borderOverride || (semantic ? withAlpha(semantic, alpha ?? '0.35') : baseFills[i % baseFills.length] || ''));
     }
@@ -333,7 +323,7 @@ class IswcChart extends withStyleAttrs(IswcElement) {
     const showLegend = opts.legendDisplay === null ? autoLegend : opts.legendDisplay;
 
     this.#wrap.dataset['legend'] = showLegend ? opts.legendPosition : 'none';
-    this.#wrap.dataset['theme'] = readTheme(findThemeContainer(this as unknown as Element));
+    this.#wrap.dataset['theme'] = readTheme(findThemeContainer(this));
     this.#wrap.classList.toggle('animate', opts.animate);
     this.#wrap.classList.toggle('iswc-viewer', this.isViewer);
     this.#tooltipEnabled = opts.tooltip;
@@ -358,7 +348,7 @@ class IswcChart extends withStyleAttrs(IswcElement) {
     // Exponente < 1 para amortiguar: crecer lineal dispara el texto en el visor.
     const basis = Math.min(width, height);
     // La escala por font-size del host se suma a la de geometría: 16px es el tamaño base del kit.
-    const escalaHost = (parseFloat(getComputedStyle(this as unknown as Element).fontSize) || 16) / 16;
+    const escalaHost = (parseFloat(getComputedStyle(this).fontSize) || 16) / 16;
     const fontPx = Math.max(11, Math.min(26, 13 * (basis / 220) ** 0.55)) * escalaHost;
     // Es un factor, no un tamaño: texto, leyenda y tooltip siguen en em y responden al font-size
     // del contexto en cuanto cambia; la sonda de 1em dispara además el re-maquetado.
@@ -522,7 +512,7 @@ class IswcChart extends withStyleAttrs(IswcElement) {
         path: d,
         step: i + 1,
         log: el.dataset['seriesLabel'] || '',
-        color: resolveColor(this as unknown as Element, el.getAttribute('stroke') ?? 'var(--iswc-chart-1)'),
+        color: resolveColor(this, el.getAttribute('stroke') ?? 'var(--iswc-chart-1)'),
       })),
       theme: { accent: text },
       viewW: width,
@@ -557,8 +547,9 @@ class IswcChart extends withStyleAttrs(IswcElement) {
       this.#ownLightbox = propio;
     }
     // El tipo debe viajar en el payload: el visor es un <iswc-chart> genérico.
-    (lb.firstElementChild as unknown as { payload: ChartConfig }).payload = { ...(this.#config || {}), type: this.type };
-    (lb as unknown as { open: boolean }).open = true;
+    const visor = lb.querySelector('iswc-chart');
+    if (visor) visor.payload = { ...(this.#config || {}), type: this.type };
+    lb.open = true;
   }
 
   /** Prepara el trazo progresivo de las líneas (dasharray = longitud del path). */
@@ -751,7 +742,8 @@ class IswcChart extends withStyleAttrs(IswcElement) {
 
   #onPointerMove(e: PointerEvent): void {
     if (!this.#hits.length) return this.#clearHover();
-    const svg = this.#svg as unknown as SVGSVGElement;
+    const svg = this.#svg;
+    if (!(svg instanceof SVGSVGElement)) return this.#clearHover();
     const rect = svg.getBoundingClientRect();
     const vb = svg.viewBox.baseVal;
     if (!vb || !rect.width || !rect.height) return;
@@ -872,7 +864,7 @@ function defineTypedChart(
     static override drawMarks: (ctx: ChartCtx) => void = drawMarks;
     static override cssHref: string | null = styleModuleUrl || null;
   }
-  return define(Typed, true) as unknown as typeof IswcChart;
+  return define(Typed, true);
 }
 
 define(IswcChart, 'IswcChart');

@@ -36,7 +36,11 @@
  *     renderDiagram() {
  *       const spec = resolveFlowchartSpec(this.payload ?? {});
  *       this.spec = spec;
- *       if (!spec) { this.svg.innerHTML = ''; this.wrap.dataset.empty = ''; return; }
+ * if (!spec) {
+ * this.svg.innerHTML = '';
+ * this.wrap.dataset.empty = '';
+ * return;
+ * }
  *       delete this.wrap.dataset.empty;
  *       const layout = computeFlowchartLayout(spec);
  *       this.layout = layout;
@@ -59,10 +63,11 @@
 
 import { findThemeContainer, readTheme } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { paletteTheme } from './diagram-palette.js';
-import type { DiagramTheme } from '../../consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../consts/schemas/diagram-base/schemas.js';
 import { hostStyleName, loadStylesDiagram } from './diagram-styles.js';
 import { svgIconsReady } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { IswcElement } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
+import type { VisorPropio } from "./schemas.ts";
 
 /** ¿Hay alguna referencia `{ path, query }` en el payload? (recorrido liviano, sin dependencias). */
 function tieneRefs(v: unknown, n = 0): boolean {
@@ -109,7 +114,7 @@ export class DiagramElementBase extends IswcElement {
   #renderQueued: Promise<void> | null = null;
   /** Un cambio llegó mientras se pintaba: hay que repintar al terminar. */
   #renderPendiente = false;
-  #ownViewer: HTMLElement | null = null;
+  #ownViewer: VisorPropio | null = null;
 
   /** Construye el scaffold estándar (wrap/svg/tooltip/slot-hidden) y guarda
    *  referencias. Llamar en el constructor de la subclase: crea el shadow con
@@ -399,9 +404,9 @@ export class DiagramElementBase extends IswcElement {
    *  montada dentro del visor conserve los efectos declarados en la fuente. */
   async openOwnViewer(kind: string): Promise<void> {
     await import('../../../../view/vistas/components/iswd-diagram-lightbox.js');
-    let lb = this.#ownViewer as HTMLElement & { payload: unknown; open: boolean } | null;
+    let lb: VisorPropio | null = this.#ownViewer;
     if (!lb || !lb.isConnected) {
-      lb = document.createElement('iswd-diagram-lightbox') as unknown as HTMLElement & { payload: unknown; open: boolean };
+      lb = document.createElement('iswd-diagram-lightbox');
       lb.setAttribute('kind', kind);
       lb.addEventListener('iswc-after-hide', () => lb!.remove());
       document.body.appendChild(lb);

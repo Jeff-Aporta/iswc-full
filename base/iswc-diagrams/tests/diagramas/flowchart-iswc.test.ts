@@ -28,6 +28,7 @@ import {
 import { pathPoints } from '../../src/js/diagrams/utils/diagram-edges.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
+import type { Caja } from "./schemas.ts";
 
 const { test, lista } = coleccionPruebas({ categoria: 'what' });
 
@@ -39,7 +40,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LAB = join(ROOT, 'tests', 'fixtures');
 const labPayload = (slug: string): unknown => JSON.parse(readFileSync(join(LAB, `${slug}.json`), 'utf8')).payload;
 
-type Caja = { x: number; y: number; w: number; h: number };
 const solapan = (a: Caja, b: Caja): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 /** Luminancia relativa WCAG de un #RRGGBB. */

@@ -6,8 +6,8 @@
 // category: "how"
 import { Buffer } from 'node:buffer';
 import { inflateSync } from 'node:zlib';
+import type { Imagen } from "./schemas.ts";
 
-type Imagen = { w: number; h: number; rgba: Uint8Array };
 
 /** Píxeles RGBA de un PNG de 8 bits por canal, tipo de color 2 (RGB) o 6 (RGBA), sin entrelazado. */
 function decodificarPng(png: Uint8Array): Imagen {

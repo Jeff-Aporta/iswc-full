@@ -11,13 +11,13 @@ import { svgIconBadge } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { inlineMdWeb, applySvgTextContent } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { wrapText, buildTspans } from '../../../src/js/diagrams/utils/diagram-labels.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { DiagramGroup, DiagramTheme } from "../../../src/js/consts/schemas/diagram-base.schemas.js";
-import type { ClassMemberLayout } from "../../../src/js/consts/schemas/diagram-class.schemas.js";
-import type { ClassLayout, ClassLayoutEdge, ClassLayoutNode, ClassLayoutSection } from "../../../src/js/consts/schemas/diagram-class.schemas.js";
+import type { DiagramGroup, DiagramTheme } from "../../../src/js/consts/schemas/diagram-base/schemas.js";
+import type { ClassMemberLayout } from "../../../src/js/consts/schemas/diagram-class/schemas.js";
+import type { ClassLayout, ClassLayoutEdge, ClassLayoutNode, ClassLayoutSection } from "../../../src/js/consts/schemas/diagram-class/schemas.js";
 import { hostStyleName, styleThemeFor } from '../../../src/js/diagrams/utils/diagram-styles.js';
-import type { ErThemeJson } from '../../../src/js/consts/schemas/theme.schemas.js';
+import type { ErThemeJson } from '../../../src/js/consts/schemas/theme/schemas.js';
 import css from 'iswc:css';
-import type { ClassDiagramEventos } from '../../../src/js/consts/schemas/class-diagram.schemas.js';
+import type { ClassDiagramEventos } from '../../../src/js/consts/schemas/class-diagram/schemas.js';
 
 /**
  * <iswd-class-diagram> — diagrama de clases UML en SVG, sin Mermaid.

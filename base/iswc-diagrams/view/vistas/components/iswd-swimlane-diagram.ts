@@ -2,17 +2,17 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveSwimlaneSpec, computeSwimlaneLayout } from '../../../src/js/diagrams/utils/swimlane-spec.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { edgeStrokeHex, edgeChipFill, edgeChipText, svgArrowHead } from '../../../src/js/diagrams/utils/diagram-edges.js';
 import { inlineMdWeb, applySvgTextContent } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { wrapText, buildTspans } from '../../../src/js/diagrams/utils/diagram-labels.js';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { SwimlaneLayout, SwimlaneStepKind } from "../../../src/js/consts/schemas/swimlane-spec.schemas.js";
-import type { StepEntry, LinkEntry } from "../../../src/js/consts/schemas/swimlane-diagram.schemas.js";
+import type { SwimlaneLayout, SwimlaneStepKind } from "../../../src/js/consts/schemas/swimlane-spec/schemas.js";
+import type { StepEntry, LinkEntry } from "../../../src/js/consts/schemas/swimlane-diagram/schemas.js";
 import css from 'iswc:css';
-import type { SwimlaneDiagramEventos } from '../../../src/js/consts/schemas/swimlane-diagram.schemas.js';
+import type { SwimlaneDiagramEventos } from '../../../src/js/consts/schemas/swimlane-diagram/schemas.js';
 
 /**
  * <iswd-swimlane-diagram> — diagrama de carriles en SVG, sin Mermaid.

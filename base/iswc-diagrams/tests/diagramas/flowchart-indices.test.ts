@@ -19,6 +19,7 @@ import { computeFlowchartLayout, resolveFlowchartSpec } from '../../src/js/diagr
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { layoutRuta, payloadsRutas, prepararLayouts, TIMEOUT_RUTAS_REALES } from '../_shared/rutas-reales.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
+import type { N } from "./schemas.ts";
 
 // Rutas reales: layout calculado en before() con presupuesto de CPU y compartido (ver tests/_shared/rutas-reales.ts).
 const { test, before, lista } = coleccionPruebas({ categoria: 'what', timeoutMs: TIMEOUT_RUTAS_REALES });
@@ -27,7 +28,6 @@ before(async () => prepararLayouts((await payloadsRutas()).map((r) => r.payload)
 const denoTest = denoTestCon(test);
 
 
-type N = { id: string; label?: string; shape?: string };
 const indices = (nodes: N[], edges: Array<{ from: string; to: string; kind?: string }>): Record<string, string | undefined> => {
   const L = computeFlowchartLayout(resolveFlowchartSpec({ steps: 'auto', nodes: nodes.map((n) => ({ label: n.id, ...n })), edges })!, null, { style: 'iswc' });
   return Object.fromEntries(L.nodes.filter((n) => n.shape !== 'comment').map((n) => [n.id, n.stepLabel]));

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { RefObj } from '@jeff-aporta/iswc-base/lib/ref-obj.min.mjs';
 import { resolveFlowchartSpec } from '../../src/js/diagrams/utils/flowchart-spec.ts';
 import { pathPoints } from '../../src/js/diagrams/utils/diagram-edges.ts';
-import type { FlowLayout, FlowResolvedSpec } from '../../src/js/consts/schemas/flowchart-spec.schemas.ts';
+import type { FlowLayout, FlowResolvedSpec } from '../../src/js/consts/schemas/flowchart-spec/schemas.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { layoutRuta, payloadsRutas, prepararLayouts, TIMEOUT_RUTAS_REALES } from '../_shared/rutas-reales.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
@@ -68,7 +68,10 @@ denoTest('puertos: P1 una entrada y una salida nunca comparten puerto; P2 las sa
         const llegan = entran.get(nodo)?.get(k);
         if (llegan) malos.push(`${nombre}: ${nodo} en ${k} sale ${ids.join(',')} y llega ${llegan.join(',')}`);
         // Varias salidas en el mismo punto solo si van a la misma punta (abanico).
-        const puntas = new Set(ids.map((id) => { const e = L.edges.find((x) => x.id === id)!; return clave({ x: e.arrowTipX, y: e.arrowTipY }); }));
+        const puntas = new Set(ids.map((id) => {
+           const e = L.edges.find((x) => x.id === id)!;
+           return clave({ x: e.arrowTipX, y: e.arrowTipY });
+        }));
         if (ids.length > 1 && puntas.size > 1) malos.push(`${nombre}: ${nodo} en ${k} arrancan ${ids.join(',')} hacia puntas distintas`);
       }
     }

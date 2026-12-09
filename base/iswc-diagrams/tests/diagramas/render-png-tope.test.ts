@@ -74,7 +74,9 @@ let chromium: RenderDiagramOptions['chromium'] | null = null;
 try {
   // Chromium de Playwright o, si no está descargado, Chrome/Edge del sistema (tests/_shared/navegador.ts).
   createRequire(import.meta.url)('playwright');
-  chromium = { launch: (o: Record<string, unknown>) => lanzarChromium(o) } as unknown as RenderDiagramOptions['chromium'];
+  const chromiumFalso: unknown = { launch: (o: Record<string, unknown>) => lanzarChromium(o) };
+  if (!esChromiumDeRender(chromiumFalso)) throw new Error('chromium falso: falta launch');
+  chromium = chromiumFalso;
 } catch { chromium = null; }
 // Sin Edge en la maquina la caja negra no se puede hacer: la prueba se SALTA con aviso (no es un fallo del codigo).
 const SIN_NAVEGADOR = !(await hayNavegadorDePruebas());
@@ -111,3 +113,8 @@ denoTest({
 });
 
 export default lista();
+
+/** ¿El valor cumple el contrato mínimo de `chromium` que pide el render? */
+function esChromiumDeRender(valor: unknown): valor is NonNullable<RenderDiagramOptions['chromium']> {
+  return !!valor && typeof valor === 'object' && 'launch' in valor && typeof valor.launch === 'function';
+}

@@ -1,3 +1,4 @@
+import type { Estado } from "./schemas.ts";
 // @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/src/js/boot.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
@@ -13,7 +14,7 @@
  * las migró en este navegador; no escribe nada (la migración es de `core/app-init.ts`).
  */
 (function () {
-  type Estado = { theme?: unknown; palette?: unknown };
+
   const raiz = document.documentElement;
   const leer = (k: string): string | null => {
     try {

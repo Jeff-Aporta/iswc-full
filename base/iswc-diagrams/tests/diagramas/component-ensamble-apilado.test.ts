@@ -10,12 +10,12 @@
 
 import { computeComponentLayout, resolveComponentSpec } from '../../src/js/diagrams/utils/component-spec.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
+import type { CajaConId, LayoutConViolaciones } from "./schemas.ts";
 
 const { test, lista } = coleccionPruebas({ categoria: 'what' });
 
-type Caja = { id: string; x: number; y: number; w: number; h: number };
 const MARGEN = 2;
-const solapan = (a: Caja, b: Caja): boolean =>
+const solapan = (a: CajaConId, b: CajaConId): boolean =>
   a.x < b.x + b.w - MARGEN && b.x < a.x + a.w - MARGEN && a.y < b.y + b.h - MARGEN && b.y < a.y + a.h - MARGEN;
 
 test('diagramas/component-ensamble-apilado: cajas sin solape y rieles fuera de las entidades', async () => {
@@ -23,10 +23,9 @@ test('diagramas/component-ensamble-apilado: cajas sin solape y rieles fuera de l
   const job = JSON.parse(await Deno.readTextFile(url)) as { payload: unknown };
   const spec = resolveComponentSpec(job.payload, {});
   if (!spec) throw new Error('spec null');
-  const layout = computeComponentLayout(spec) as unknown as {
-    components: Caja[];
-    _routeViolations?: Array<{ id: string; rules: string[] }>;
-  };
+  const crudo: unknown = computeComponentLayout(spec);
+  if (!esLayoutConViolaciones(crudo)) throw new Error('layout sin components');
+  const layout = crudo;
   const fallas: string[] = [];
   const cs = layout.components;
   for (let i = 0; i < cs.length; i++) for (let k = i + 1; k < cs.length; k++) {
@@ -40,3 +39,8 @@ test('diagramas/component-ensamble-apilado: cajas sin solape y rieles fuera de l
 });
 
 export default lista();
+
+/** ¿El valor es un layout de componentes con el campo interno `_routeViolations`? */
+function esLayoutConViolaciones(valor: unknown): valor is LayoutConViolaciones {
+  return !!valor && typeof valor === 'object' && 'components' in valor && Array.isArray(valor.components);
+}

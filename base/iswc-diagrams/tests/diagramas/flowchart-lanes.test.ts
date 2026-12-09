@@ -21,13 +21,14 @@ import { RefObj } from '@jeff-aporta/iswc-base/lib/ref-obj.min.mjs';
 import { costoGiros, computeFlowchartLayout, flowchartSpecToJson, resolveFlowchartSpec, flowPaint } from '../../src/js/diagrams/utils/flowchart-spec.ts';
 import { NESTED_DEFAULT_MAX, embedDiagramOf, embedIsNatural, readNodeEmbed } from '../../src/js/diagrams/utils/diagram-view.ts';
 import { pathPoints } from '../../src/js/diagrams/utils/diagram-edges.ts';
-import type { FlowLayout, FlowLayoutNode } from '../../src/js/consts/schemas/flowchart-spec.schemas.ts';
+import type { FlowLayout, FlowLayoutNode } from '../../src/js/consts/schemas/flowchart-spec/schemas.ts';
 
 /** Editable del lab con sus referencias { path, query, actions } resueltas (como al exportar). */
 async function editable(url: URL): Promise<{ payload: Record<string, unknown> }> {
   const ruta = fileURLToPath(url);
   const crudo = JSON.parse(await Deno.readTextFile(url));
-  return await RefObj.resolver(crudo, { base: ruta, cargar: async (u) => JSON.parse(await Deno.readTextFile(u)) }) as { payload: Record<string, unknown> };
+  const resuelto = await RefObj.resolver(crudo, { base: ruta, cargar: async (u) => JSON.parse(await Deno.readTextFile(u)) });
+  return resuelto as { payload: Record<string, unknown> };
 }
 
 const LANES = [{ id: 'P', label: 'Pasajero' }, { id: 'V', label: 'Vendedor' }, { id: 'A', label: 'Aerolínea' }];
@@ -146,7 +147,10 @@ Deno.test('decisión: R1 ramas por el mismo costado no comparten riel (cada una 
   };
   const L = computeFlowchartLayout(resolveFlowchartSpec(spec)!, null, { style: 'iswc' });
   const ramas = L.edges.filter((e) => e.from === 'd' && e.to !== 'ok');
-  const primeros = ramas.map((e) => { const [p, q] = pathPoints(e.path); return { y: p!.y, x0: Math.min(p!.x, q!.x), x1: Math.max(p!.x, q!.x) }; });
+  const primeros = ramas.map((e) => {
+     const [p, q] = pathPoints(e.path);
+     return { y: p!.y, x0: Math.min(p!.x, q!.x), x1: Math.max(p!.x, q!.x) };
+  });
   for (let i = 0; i < primeros.length; i++) for (let j = i + 1; j < primeros.length; j++) {
     const a = primeros[i]!;
     const b = primeros[j]!;
@@ -682,7 +686,10 @@ denoTest('combinado: X3 en las rutas reales ningún riel pasa por encima del tí
         for (let k = 1; k < pts.length; k++) {
           const [a, b] = [pts[k - 1]!, pts[k]!];
           const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
-          if (x1 > t.x && x0 < t.x + t.w && y1 > t.y && y0 < t.y + t.h) { malos.push(`${f.name}: ${e.from}→${e.to} sobre «${c.label}»`); break; }
+          if (x1 > t.x && x0 < t.x + t.w && y1 > t.y && y0 < t.y + t.h) {
+             malos.push(`${f.name}: ${e.from}→${e.to} sobre «${c.label}»`);
+             break;
+          }
         }
       }
     }

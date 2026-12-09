@@ -19,6 +19,7 @@ import { computeComponentLayout, resolveComponentSpec } from '../../src/js/diagr
 import { computeClassLayout, resolveClassSpec } from '../../src/js/diagrams/utils/class-spec.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
+import type { Caja } from "./schemas.ts";
 
 const { test, lista } = coleccionPruebas({ categoria: 'what' });
 
@@ -28,7 +29,6 @@ const denoTest = denoTestCon(test);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const NARANJA_DER = '#F4B67B';
 
-type Caja = { x: number; y: number; w: number; h: number };
 const dentro = (a: Caja, b: Caja, tol = 0.5): boolean =>
   a.x >= b.x - tol && a.y >= b.y - tol && a.x + a.w <= b.x + b.w + tol && a.y + a.h <= b.y + b.h + tol;
 const solapan = (a: Caja, b: Caja): boolean =>

@@ -17,7 +17,10 @@ test('diagramas/tree-layout', async () => {
     ];
     const root = buildTree(nodes);
     let count = 0;
-    (function walk(n) { count++; for (const c of n.children) walk(c); })(root);
+    (function walk(n) {
+       count++;
+       for (const c of n.children) walk(c);
+    })(root);
     assert.strictEqual(count, 3, 'el ciclo debe resolverse sin perder ni duplicar nodos');
   }
 

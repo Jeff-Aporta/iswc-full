@@ -2,16 +2,16 @@
 import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveJourneySpec, computeJourneyLayout } from '../../../src/js/diagrams/utils/journey-spec.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { inlineMdWeb, applySvgTextContent } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { wrapText, buildTspans } from '../../../src/js/diagrams/utils/diagram-labels.js';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { JourneyLayout } from "../../../src/js/consts/schemas/journey-spec.schemas.js";
-import type { StepEntry } from "../../../src/js/consts/schemas/journey-map.schemas.js";
+import type { JourneyLayout } from "../../../src/js/consts/schemas/journey-spec/schemas.js";
+import type { StepEntry } from "../../../src/js/consts/schemas/journey-map/schemas.js";
 import css from 'iswc:css';
-import type { JourneyMapEventos } from '../../../src/js/consts/schemas/journey-map.schemas.js';
+import type { JourneyMapEventos } from '../../../src/js/consts/schemas/journey-map/schemas.js';
 
 /**
  * <iswd-journey-map> — mapa de recorrido (user journey) en SVG, sin Mermaid.

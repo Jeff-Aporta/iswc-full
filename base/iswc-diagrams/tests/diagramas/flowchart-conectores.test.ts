@@ -18,7 +18,7 @@ import { computeFlowchartLayout, resolveFlowchartSpec, CRUD_SQL, PROXIMIDAD, uni
 import { pathPoints, quitarAutoCruces, tieneAutoCruce } from '../../src/js/diagrams/utils/diagram-edges.ts';
 import { applyRadialCost, makeCostGrid } from '@jeff-aporta/iswc-base/core/diagram-grid.min.mjs';
 import { U } from '../../src/js/diagrams/utils/diagram-labels.ts';
-import type { FlowLayout } from '../../src/js/consts/schemas/flowchart-spec.schemas.ts';
+import type { FlowLayout } from '../../src/js/consts/schemas/flowchart-spec/schemas.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { layoutRuta, payloadsRutas, prepararLayouts, TIMEOUT_RUTAS_REALES } from '../_shared/rutas-reales.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
@@ -146,16 +146,22 @@ function domFalso(): void {
     constructor(public tag: string) {}
     setAttribute(k: string, v: string) { this.attrs.set(k, String(v)); }
     getAttribute(k: string) { return this.attrs.get(k) ?? null; }
-    appendChild(c: El) { this.children.push(c); return c; }
-    insertBefore(c: El) { this.children.unshift(c); return c; }
+    appendChild(c: El) {
+       this.children.push(c);
+       return c;
+    }
+    insertBefore(c: El) {
+       this.children.unshift(c);
+       return c;
+    }
   }
-  (globalThis as unknown as { document: unknown }).document = { createElementNS: (_: string, tag: string) => new El(tag) };
+  Object.assign(globalThis, { document: { createElementNS: (_: string, tag: string) => new El(tag) } });
 }
 
 denoTest('conectores: C5 los puntos toman el color de la arista y se personalizan', async () => {
   domFalso();
   const { animarRiel, FLUJO } = await import('../../src/js/diagrams/utils/diagram-layout.ts');
-  const riel = document.createElementNS('http://www.w3.org/2000/svg', 'path') as unknown as SVGElement;
+  const riel = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   riel.setAttribute('d', 'M0,0 L100,0');
   riel.setAttribute('stroke', '#112233');
   riel.setAttribute('stroke-width', '1.5');

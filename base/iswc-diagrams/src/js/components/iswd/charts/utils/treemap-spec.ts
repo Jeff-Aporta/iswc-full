@@ -3,7 +3,7 @@ import { buildTree, squarify } from '@jeff-aporta/iswc-base/core/tree-layout.js'
 import { richTextPlain } from '@jeff-aporta/iswc-base/core/tk-text.js';
 import { resolveTkHue, SERIE_HUES } from '@jeff-aporta/iswc-base/core/color.js';
 import type { TreeNode } from '@jeff-aporta/iswc-base/core/schemas/tree-layout.schemas.js';
-import type { Rect, SpecNode, TreemapSpec, TreemapLayout, TreemapLayoutNode, TreemapLayoutOpts } from "../schemas/treemap-spec.schemas";
+import type { Rect, SpecNode, TreemapSpec, TreemapLayout, TreemapLayoutNode, TreemapLayoutOpts } from "../schemas/treemap-spec/schemas";
 
 /**
  * Especificación y layout de treemaps (Chart.js-ish, sin dependencias).

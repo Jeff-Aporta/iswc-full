@@ -1,3 +1,4 @@
+import type { AppTag, Vista } from "./schemas.ts";
 // @contexto INDICE.md · skills/iswc-foundation/SKILL.md
 /**
  * kit-tags.ts — REGISTRO ÚNICO de tags de la app (estándar iswc-foundation).
@@ -117,8 +118,6 @@ export const VIEW_TAGS = {
   ],
 } as const satisfies Record<string, readonly `iswd-${string}`[]>;
 
-export type AppTag = (typeof APP_TAGS)[number] | (typeof VIEW_TAGS)[keyof typeof VIEW_TAGS][number];
-export type Vista = keyof typeof VIEW_TAGS;
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es de la app. */
 export function rutaComponente(tag: string): string | null {

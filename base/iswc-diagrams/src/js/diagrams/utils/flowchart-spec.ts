@@ -15,17 +15,18 @@ import { routeOrthogonal, pixelToGrid, buildOrthogonalPath, ROUTING_COSTS_DEFAUL
 import { countIconTokens, extractLeadingIconToken, richTextPlain } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { resolveTkHue } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { estimateTextWidth, wrapText, resolverEtiquetas, U } from './diagram-labels.js';
-import type { CajaPuente, LadoPuente, PuertoPuente, AnchorSide, FlowDirection, FlowShape, FlowEdgeKind, FlowOverflow, LeadingIconToken, FlowExclusionZone, FlowNodeSpec, FlowEdgeSpec, FlowGroupSpec, FlowResolvedSpec, FlowLayoutNode, FlowLayoutEdge, FlowLayout, FlowLayoutOverrides, FlowLayoutOptions, FlowSizedNode, FlowPlacement, FlowPlacedNode, FlowPaint, FlowSegment, FlowPoint, FlowLaneSpec, FlowLaneDirection, FlowLayoutLane, FlowLayoutContext, FlowVar, TipoEntidad, FlowBridge } from "../../consts/schemas/flowchart-spec.schemas.js";
-import type { TPuntosRiel } from "../../consts/schemas/diagram-layout.schemas.js";
-import type { ErThemeJson } from "../../consts/schemas/theme.schemas.js";
+import type { CajaPuente, LadoPuente, PuertoPuente, AnchorSide, FlowDirection, FlowShape, FlowEdgeKind, FlowOverflow, LeadingIconToken, FlowExclusionZone, FlowNodeSpec, FlowEdgeSpec, FlowGroupSpec, FlowResolvedSpec, FlowLayoutNode, FlowLayoutEdge, FlowLayout, FlowLayoutOverrides, FlowLayoutOptions, FlowSizedNode, FlowPlacement, FlowPlacedNode, FlowPaint, FlowSegment, FlowPoint, FlowLaneSpec, FlowLaneDirection, FlowLayoutLane, FlowLayoutContext, FlowVar, TipoEntidad, FlowBridge } from "../../consts/schemas/flowchart-spec/schemas.js";
+import type { TPuntosRiel } from "../../consts/schemas/diagram-layout/schemas.js";
+import type { ErThemeJson } from "../../consts/schemas/theme/schemas.js";
 import { perimeterPorts, routeEdges, simplifyOrthoPath } from './component-router.js';
 import { anchoDeComponente } from './component-spec.js';
 import { vectorAFlujo } from './vector-flow-spec.js';
 import { oklchToHex } from './diagram-styles.js';
-import { FlowBridgeSchema, FlowVarSchema, TipoEntidadSchema } from '../../consts/schemas/flowchart-spec.schemas.js';
-import type { RouterEdge, RouterPort } from '../../consts/schemas/component-router.schemas.js';
-import type { Lado } from '../../consts/schemas/diagram-uml.schemas.js';
-import type { EmbedBox } from "../../consts/schemas/diagram-view.schemas.js";
+import { FlowBridgeSchema, FlowVarSchema, TipoEntidadSchema } from '../../consts/schemas/flowchart-spec/schemas.js';
+import type { RouterEdge, RouterPort } from '../../consts/schemas/component-router/schemas.js';
+import type { Lado } from '../../consts/schemas/diagram-uml/schemas.js';
+import type { EmbedBox } from "../../consts/schemas/diagram-view/schemas.js";
+import type { Uso } from "./schemas.ts";
 
 /**
  * Especificación y layout de diagramas de flujo (sin Mermaid).
@@ -926,8 +927,16 @@ function ortogonalizar(pts: FlowPoint[]): FlowPoint[] {
     const prev = pts[i - 2];
     if (prev && i - 2 > 0 && Math.min(dx, dy) <= 2 * U) {
       // Corre el vértice a (y su tramo con prev) para alinearse con b en el eje del desvío menor.
-      if (dy <= dx && prev.y === a.y) { prev.y = b.y; a.y = b.y; continue; }
-      if (dx < dy && prev.x === a.x) { prev.x = b.x; a.x = b.x; continue; }
+      if (dy <= dx && prev.y === a.y) {
+         prev.y = b.y;
+         a.y = b.y;
+         continue;
+      }
+      if (dx < dy && prev.x === a.x) {
+         prev.x = b.x;
+         a.x = b.x;
+         continue;
+      }
     }
     pts.splice(i, 0, dy <= dx ? { x: a.x, y: b.y } : { x: b.x, y: a.y });
   }
@@ -1060,7 +1069,10 @@ function rutearUsos(routed: Array<FlowLayoutEdge | null>, spec: FlowResolvedSpec
     const clave = edges[k]!.shareKey!;
     const T = pts[pts.length - 1]!;
     const T0 = puntaDe.get(clave);
-    if (!T0) { puntaDe.set(clave, T); return; }
+    if (!T0) {
+       puntaDe.set(clave, T);
+       return;
+    }
     if (Math.abs(T0.x - T.x) < 1 && Math.abs(T0.y - T.y) < 1) return;
     const P = pts[pts.length - 2]!;
     const horizontal = P.y === T.y;
@@ -1129,7 +1141,10 @@ function rutearUsos(routed: Array<FlowLayoutEdge | null>, spec: FlowResolvedSpec
     const horizontal = P.y === T.y;
     const clave = `${e.to}|${horizontal ? (P.x < T.x ? 'izq' : 'der') : (P.y < T.y ? 'arr' : 'aba')}`;
     const T0 = primera.get(clave);
-    if (!T0) { primera.set(clave, T); return; }
+    if (!T0) {
+       primera.set(clave, T);
+       return;
+    }
     if (Math.abs(T0.x - T.x) < 0.5 && Math.abs(T0.y - T.y) < 0.5) return;
     const codo = horizontal ? { x: T0.x - Math.sign(T0.x - P.x || 1) * 2 * U, y: T.y } : { x: T.x, y: T0.y - Math.sign(T0.y - P.y || 1) * 2 * U };
     const giro = horizontal ? { x: codo.x, y: T0.y } : { x: T0.x, y: codo.y };
@@ -1152,7 +1167,10 @@ function abanicoEnVias(entrada: ReadonlyArray<FlowPoint[] | null | undefined>): 
     if (!pts || pts.length < 2) return pts;
     const punta = `${Math.round(pts[pts.length - 1]!.x)},${Math.round(pts[pts.length - 1]!.y)}`;
     const h = anfitrion.get(punta);
-    if (h == null) { anfitrion.set(punta, k); return pts; }
+    if (h == null) {
+       anfitrion.set(punta, k);
+       return pts;
+    }
     const host = entrada[h]!;
     const sobre = (q: FlowPoint): boolean => host.slice(1).some((r, i) => tramoContiene(host[i]!, r, q));
     // Primer vértice desde el que todo el resto va sobre el anfitrión.
@@ -1514,7 +1532,10 @@ function vueltaCorta(from: FlowLayoutNode, to: FlowLayoutNode, nodes: readonly F
     for (let i = 1; i < pts.length && !choca; i++) {
       for (const n of nodes) {
         if (n.id === from.id || n.id === to.id) continue;
-        if (segHitsRect(pts[i - 1]!, pts[i]!, n, 4)) { choca = true; break; }
+        if (segHitsRect(pts[i - 1]!, pts[i]!, n, 4)) {
+           choca = true;
+           break;
+        }
       }
     }
     if (!choca) return pts;
@@ -1574,7 +1595,10 @@ function salidasEnAbanico(
     const izquierda = k.endsWith('|left');
     const cx = from.x + from.w / 2;
     const cy = from.y + from.h / 2;
-    const centro = (i: number): number => { const t = pos.get(edges[i]!.to)!; return t.x + t.w / 2; };
+    const centro = (i: number): number => {
+       const t = pos.get(edges[i]!.to)!;
+       return t.x + t.w / 2;
+    };
     idxs.sort((a, b) => Math.abs(centro(b) - cx) - Math.abs(centro(a) - cx));
     idxs.forEach((i, j) => {
       // Sobre el borde inferior del costado: y baja RIEL_GAP por rama; x sigue el borde del rombo.
@@ -1724,7 +1748,11 @@ function abrirEspacio(
   // a la derecha o filas empujadas hacia abajo), crece el atravesado y se corren los de detrás.
   for (const l of placed.lanes ?? []) {
     const cruza = haciaLaDerecha ? !lanesHorizontales : lanesHorizontales;
-    if (!cruza) { if (haciaLaDerecha) l.w += extra; else l.h += extra; continue; }
+    if (!cruza) {
+       if (haciaLaDerecha) l.w += extra;
+       else l.h += extra;
+       continue;
+    }
     const ini = haciaLaDerecha ? l.x + ox : l.y + oy;
     const fin = ini + (haciaLaDerecha ? l.w : l.h);
     if (ini >= corte) mover(l);
@@ -2100,7 +2128,10 @@ function esNumerable(n: FlowNodeSpec): boolean {
  */
 function numerarEnOrden(nodes: FlowLayoutNode[], specById: ReadonlyMap<string, FlowNodeSpec>, horizontal: boolean, edges: readonly FlowEdgeSpec[] = []): void {
   const lista = nodes
-    .filter((n) => { const s = specById.get(n.id); return !!s && esNumerable(s); })
+    .filter((n) => {
+       const s = specById.get(n.id);
+       return !!s && esNumerable(s);
+    })
     .sort((a, b) => a.layer - b.layer || (horizontal ? a.y - b.y : a.x - b.x));
   const indices = indicesJerarquicos(nodes, specById, edges, horizontal);
   const hayFlujo = indices.size > 0;
@@ -2140,7 +2171,10 @@ export function indicesJerarquicos(
     const s = specById.get(id);
     return !!s && esNumerable(s) && !(s.kind === 'class' || s.kind === 'component' || s.kind === 'tableder');
   };
-  const lectura = (id: string): number => { const n = pos.get(id)!; return horizontal ? n.y : n.x; };
+  const lectura = (id: string): number => {
+     const n = pos.get(id)!;
+     return horizontal ? n.y : n.x;
+  };
   // Grafo del flujo sin retornos (ciclos): hijos en orden de lectura; el fin no se atraviesa (su
   // respuesta vuelve al inicio).
   const G = grafoDirigido(nodes.map((n) => n.id), flujo, { orden: (a, b) => lectura(a) - lectura(b), termina: esFin });
@@ -3269,7 +3303,7 @@ function puertosEnPerimetro(
   specById: ReadonlyMap<string, FlowNodeSpec>,
 ): Map<string, FlowPoint> {
   const out = new Map<string, FlowPoint>();
-  type Uso = { clave: string; rol: 'entra' | 'sale'; otro: FlowLayoutNode };
+
   const porCostado = new Map<string, Uso[]>();
   const anotar = (nodo: string, lado: AnchorSide, u: Uso) => {
     const k = `${nodo}|${lado}`;
@@ -3374,10 +3408,16 @@ function routeIswcEdge(
         if (n.id === toId && i === pts.length - 1) continue; // el último tramo toca su destino
         const own = n.x <= a.x && a.x <= n.x + n.w && n.y <= a.y && a.y <= n.y + n.h;
         if (own && i === 1) continue; // el primero arranca en el borde del origen
-        if (segHitsRect(p, q, n, 4)) { blocked = true; break; }
+        if (segHitsRect(p, q, n, 4)) {
+           blocked = true;
+           break;
+        }
       }
       for (const t of textos) {
-        if (segHitsRect(p, q, t, U / 2)) { blocked = true; break; }
+        if (segHitsRect(p, q, t, U / 2)) {
+           blocked = true;
+           break;
+        }
       }
       const c = segConflicts(p, q, toId, segs);
       cross += c.cross;

@@ -9,8 +9,8 @@
  * REAL del path, no de la dirección global origen→destino.
  */
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { ArrowPoint, SvgArrowHeadOpts, SpreadPoint, SpreadItem, EdgeWithHue, Colored, Edged } from '../../consts/schemas/diagram-edges.schemas.js';
-import { type Run } from '../../consts/schemas/diagram-edges.schemas.js';
+import type { ArrowPoint, SvgArrowHeadOpts, SpreadPoint, SpreadItem, EdgeWithHue, Colored, Edged } from '../../consts/schemas/diagram-edges/schemas.js';
+import { type Run } from '../../consts/schemas/diagram-edges/schemas.js';
 import { tkHueToHex, bg2fontColor } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 
 /** Punto en píxeles. */
@@ -134,7 +134,10 @@ export function quitarAutoCruces(pts: readonly ArrowPoint[]): ArrowPoint[] {
       // El tramo más lejano que toca al i-ésimo: se descarta el bucle más grande.
       for (let j = p.length - 2; j >= i + 2; j--) {
         const x = cruceOrtogonal(p[i]!, p[i + 1]!, p[j]!, p[j + 1]!);
-        if (x) { corte = { i, j, x }; break; }
+        if (x) {
+           corte = { i, j, x };
+           break;
+        }
       }
     }
     if (!corte) break;
@@ -315,7 +318,10 @@ function collectRuns(items: SpreadItem[], vertical: boolean): Run[] {
       const aligned = vertical
         ? Math.abs(pts[i]!.x - pts[i + 1]!.x) < 0.6
         : Math.abs(pts[i]!.y - pts[i + 1]!.y) < 0.6;
-      if (!aligned) { i += 1; continue; }
+      if (!aligned) {
+         i += 1;
+         continue;
+      }
       let j = i + 1;
       while (j < pts.length - 1) {
         const next = vertical
@@ -379,9 +385,8 @@ function spreadAxis(items: SpreadItem[], vertical: boolean, gap: number): void {
 
 /** Mutates `edges[].path`. */
 export function spreadOrthogonalPaths<T extends { path?: string }>(edges: readonly T[], gap: number = 7): T[] {
-  const items: SpreadItem[] = (edges ?? [])
-    .filter((e): e is T & { path: string } => !!e && !!e.path)
-    .map((e) => ({ e: e as unknown as { path: string }, pts: pathPoints(e.path).map((p) => ({ x: p.x, y: p.y })) }));
+  const conPath: Array<T & { path: string }> = (edges ?? []).filter((e): e is T & { path: string } => !!e && !!e.path);
+  const items: SpreadItem[] = conPath.map((e) => ({ e, pts: pathPoints(e.path).map((p) => ({ x: p.x, y: p.y })) }));
   if (items.length < 2) return edges.slice();
   spreadAxis(items, true, gap);
   spreadAxis(items, false, gap);

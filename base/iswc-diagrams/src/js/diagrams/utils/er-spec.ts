@@ -3,17 +3,18 @@ import { layoutNodeLink } from './diagram-layout.js';
 import { snapDiagramGrid } from '@jeff-aporta/iswc-base/core/diagram-grid.min.mjs';
 import { routeEdges, planPorts, pointsToPath, simplifyOrthoPath } from './component-router.js';
 import { readRoutingOverride } from './diagram-routing.js';
-import type { RouterEdge, RouterWorld } from '../../consts/schemas/component-router.schemas.js';
-import type { BoxSide, DiagramGroup, EdgeStyleOverride, EdgeVariant, NodeStyleOverride } from '../../consts/schemas/diagram-base.schemas.js';
-import type { Caja, Lado, Punto } from '../../consts/schemas/diagram-uml.schemas.js';
-import type { ErCardinality, ErDashStyle, ErRouteKind, ErSpec, ErSpecAttribute, ErSpecEntity, ErSpecRelation, ErLayout } from '../../consts/schemas/diagram-er.schemas.js';
+import type { RouterEdge, RouterWorld } from '../../consts/schemas/component-router/schemas.js';
+import type { BoxSide, DiagramGroup, EdgeStyleOverride, EdgeVariant, NodeStyleOverride } from '../../consts/schemas/diagram-base/schemas.js';
+import type { Caja, Lado, Punto } from '../../consts/schemas/diagram-uml/schemas.js';
+import type { ErCardinality, ErDashStyle, ErRouteKind, ErSpec, ErSpecAttribute, ErSpecEntity, ErSpecRelation, ErLayout } from '../../consts/schemas/diagram-er/schemas.js';
 import { resolveTkHue } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { countIconTokens, stripIconTokensPlain } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { applyEdgeActorLayout } from './diagram-edge-actors.js';
 import { assignEdgeHues } from './diagram-edges.js';
 import { wrapLabel } from './component-spec.js';
 import { normalizeErPayload as _archifyNormalize } from './er-archify.js';
-import type { ClusterBox, ClusterRaw } from "../../consts/schemas/er-spec.schemas.js";
+import type { ClusterBox, ClusterRaw } from "../../consts/schemas/er-spec/schemas.js";
+import type { SubLayout } from "./schemas.ts";
 
 /**
  * Especificación y layout de diagramas entidad-relación (sin Mermaid).
@@ -364,7 +365,10 @@ function buildClusters(spec: ErSpec): ClusterRaw[] {
     const cached = depthById.get(id);
     if (cached !== undefined) return cached;
     const g = byId.get(id);
-    if (!g?.parent) { depthById.set(id, 0); return 0; }
+    if (!g?.parent) {
+       depthById.set(id, 0);
+       return 0;
+    }
     const parentDepth = byId.has(g.parent) ? depthOf(g.parent) : -1;
     const d = parentDepth >= 0 ? parentDepth + 1 : 0;
     depthById.set(id, d);
@@ -581,7 +585,7 @@ export function computeErLayout(specIn: ErSpec): ErLayout {
     const sueltas = c.ids.filter((id) => !conectadas.has(id));
     const enGrafo = c.ids.filter((id) => conectadas.has(id));
 
-    interface SubLayout { nodes: Array<{ id: string; x: number; y: number; w: number; h: number; layer: number; order: number }>; width: number; height: number; }
+
     const sub: SubLayout = enGrafo.length
       ? layoutNodeLink(enGrafo.map((id) => sizeById.get(id)!), interno, {
         direction: spec.direction,

@@ -19,8 +19,8 @@
 //   Stagehand: validación visual (cajas no se solapan, aristas legibles).
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { serializeErPayload, renderErSvg as renderErSvgString } from '../../../src/js/diagrams/utils/er-archify.js';
-import type { EdgeStyleOverride } from "../../../src/js/consts/schemas/diagram-base.schemas.js";
-import type { ErEditorState, ErSpec, ErSpecAttribute, ErSpecEntity, ErSpecRelation } from "../../../src/js/consts/schemas/diagram-er.schemas.js";
+import type { EdgeStyleOverride } from "../../../src/js/consts/schemas/diagram-base/schemas.js";
+import type { ErEditorState, ErSpec, ErSpecAttribute, ErSpecEntity, ErSpecRelation } from "../../../src/js/consts/schemas/diagram-er/schemas.js";
 import '@jeff-aporta/iswc-base/actions/context-menu.min.mjs';
 import '@jeff-aporta/iswc-base/layout/split-panel.min.mjs';
 import { createPanZoom } from '@jeff-aporta/iswc-base/core/pan-zoom.min.mjs';
@@ -28,7 +28,7 @@ import type { PanZoomController } from '@jeff-aporta/iswc-base/core/schemas/pan-
 import type { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { snapDiagramGrid } from '@jeff-aporta/iswc-base/core/diagram-grid.min.mjs';
 import css from 'iswc:css';
-import type { ErEditorEventos } from '../../../src/js/consts/schemas/er-editor.schemas.js';
+import type { ErEditorEventos } from '../../../src/js/consts/schemas/er-editor/schemas.js';
 
 const HISTORY_LIMIT = 200;
 
@@ -497,7 +497,10 @@ class IswdErEditor extends IswcElement {
     this.shadowRoot!.addEventListener('click', (e: Event) => {
       const path = e.composedPath();
       const btn = path.find((x) => (x as HTMLElement | undefined)?.dataset?.action);
-      if (btn) { this.#handleAction((btn as HTMLElement).dataset.action!, e); return; }
+      if (btn) {
+         this.#handleAction((btn as HTMLElement).dataset.action!, e);
+         return;
+      }
       const attrDel = path.find((x) => (x as HTMLElement | undefined)?.dataset?.attrAction === 'delete') as HTMLElement | undefined;
       if (attrDel) {
         const idx = Number(attrDel.dataset.attrIndex);
@@ -564,20 +567,34 @@ class IswdErEditor extends IswcElement {
 
   #handleAction(action: string, ev?: Event): void {
     switch (action) {
-      case 'add-entity': this.#addEntity(); break;
-      case 'add-relation': this.#addRelation(); break;
-      case 'add-attr': this.#addAttribute(); break;
-      case 'delete': this.#deleteSelection(); break;
-      case 'duplicate': this.#duplicateSelection(); break;
-      case 'undo': this.#undo(); break;
-      case 'redo': this.#redo(); break;
-      case 'copy-json': this.#copyToClipboard(this.exportJson(), 'application/json'); break;
-      case 'download-json': this.#downloadFile(this.exportJson(), 'application/json', 'er-diagram.json'); break;
-      case 'copy-svg': this.#copyToClipboard(this.exportSvg(), 'image/svg+xml'); break;
-      case 'download-svg': this.#downloadFile(this.exportSvg(), 'image/svg+xml', 'er-diagram.svg'); break;
-      case 'zoom-in': this.#pz?.zoomBy(1.2); break;
-      case 'zoom-out': this.#pz?.zoomBy(1 / 1.2); break;
-      case 'zoom-reset': this.#pz?.reset(); break;
+      case 'add-entity': this.#addEntity();
+       break;
+      case 'add-relation': this.#addRelation();
+       break;
+      case 'add-attr': this.#addAttribute();
+       break;
+      case 'delete': this.#deleteSelection();
+       break;
+      case 'duplicate': this.#duplicateSelection();
+       break;
+      case 'undo': this.#undo();
+       break;
+      case 'redo': this.#redo();
+       break;
+      case 'copy-json': this.#copyToClipboard(this.exportJson(), 'application/json');
+       break;
+      case 'download-json': this.#downloadFile(this.exportJson(), 'application/json', 'er-diagram.json');
+       break;
+      case 'copy-svg': this.#copyToClipboard(this.exportSvg(), 'image/svg+xml');
+       break;
+      case 'download-svg': this.#downloadFile(this.exportSvg(), 'image/svg+xml', 'er-diagram.svg');
+       break;
+      case 'zoom-in': this.#pz?.zoomBy(1.2);
+       break;
+      case 'zoom-out': this.#pz?.zoomBy(1 / 1.2);
+       break;
+      case 'zoom-reset': this.#pz?.reset();
+       break;
     }
     // Los atributos se manejan via dataset.attrAction (delete), no via action.
     void ev;

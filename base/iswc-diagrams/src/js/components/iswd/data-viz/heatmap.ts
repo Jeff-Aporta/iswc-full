@@ -4,9 +4,9 @@ import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-elem
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
 
 import { niceTicks, svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.js';
-import type { HeatmapCfg } from "./schemas/heatmap.schemas.js";
+import type { HeatmapCfg } from "./schemas/heatmap/schemas.js";
 import css from 'iswc:css';
-import type { HeatmapEventos } from './schemas/heatmap.schemas.js';
+import type { HeatmapEventos } from './schemas/heatmap/schemas.js';
 
 /** Config leída del slot JSON. */
 
@@ -265,7 +265,11 @@ import type { HeatmapEventos } from './schemas/heatmap.schemas.js';
     }
 
     #renderLegend(domain: [number, number], palette: string[], x: number, y: number, w: number, h: number): void {
-      if (w <= 12) { this.#legendEl.hidden = true; this.#legendEl.innerHTML = ''; return; }
+      if (w <= 12) {
+         this.#legendEl.hidden = true;
+         this.#legendEl.innerHTML = '';
+         return;
+      }
       this.#legendEl.hidden = false;
       this.#legendEl.innerHTML = '';
       const wrap = document.createElement('div');

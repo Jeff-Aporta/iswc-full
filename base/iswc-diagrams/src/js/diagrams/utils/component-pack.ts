@@ -12,8 +12,9 @@
  */
 
 import { boundsOf } from '@jeff-aporta/iswc-base/core/diagram-grid.min.mjs';
-import type { Arista, Caja, Componente, Lado, OpcionesEmpaque, Paquete, Punto } from '../../consts/schemas/diagram-uml.schemas.js';
-import type { ClusterColumn, GroupConv } from "../../consts/schemas/component-pack.schemas.js";
+import type { Arista, Caja, Componente, Lado, OpcionesEmpaque, Paquete, Punto } from '../../consts/schemas/diagram-uml/schemas.js';
+import type { ClusterColumn, GroupConv } from "../../consts/schemas/component-pack/schemas.js";
+import type { Bloque } from "./schemas.ts";
 
 export const COL_GUTTER = 52;
 const PKG_CORRIDOR = 72;
@@ -168,8 +169,6 @@ function packLayers(
     return out;
   };
 
-  /** Bloque medido: tamaño natural y colocación con tamaño impuesto (≥ natural). */
-  interface Bloque { w: number; h: number; place: (x: number, y: number, w: number, h: number) => void }
 
   const measure = (p: Paquete): Bloque | null => {
     const comps = components.filter((c) => c.package === p.id);
@@ -781,7 +780,10 @@ function connectIslands(occ: boolean[][], blocked: readonly boolean[][]): void {
         const k = key(ni, nj);
         if (prev.has(k) || !passable(ni, nj)) continue;
         prev.set(k, [ci, cj]);
-        if (main.has(k)) { hit = [ni, nj]; break; }
+        if (main.has(k)) {
+           hit = [ni, nj];
+           break;
+        }
         q.push([ni, nj]);
       }
     }
@@ -837,7 +839,10 @@ export function layoutPackageOutlines(packages: readonly Paquete[], components: 
       const cy = ((ys[j] ?? 0) + (ys[j + 1] ?? 0)) / 2;
       const claim = groups.filter((g) => cellInConvex(g.conv.xs, g.conv.ys, g.conv.occ, cx, cy));
       if (!claim.length) continue;
-      if (claim.length === 1) { owner[i]![j] = claim[0]!.p.id; continue; }
+      if (claim.length === 1) {
+         owner[i]![j] = claim[0]!.p.id;
+         continue;
+      }
       let best = claim[0]!;
       let bestD = Infinity;
       for (const g of claim) {
@@ -887,7 +892,11 @@ function walkOutline(xs: readonly number[], ys: readonly number[], h: readonly n
   let j0 = -1;
   for (let j = 0; j < (h[0]?.length ?? 0); j++) {
     for (let i = 0; i < h.length; i++) {
-      if (h[i]?.[j]) { i0 = i; j0 = j; break; }
+      if (h[i]?.[j]) {
+         i0 = i;
+         j0 = j;
+         break;
+      }
     }
     if (i0 >= 0) break;
   }

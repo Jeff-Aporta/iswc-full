@@ -2,7 +2,7 @@
 import { withStyleAttrs } from '@jeff-aporta/iswc-base/core/attrs.js';
 
 import { pathLine, pathArea, roundedBarRect } from '@jeff-aporta/iswc-base/core/svg-chart-engine.js';
-import type { SparkPoint } from "./schemas/sparkline.schemas.js";
+import type { SparkPoint } from "./schemas/sparkline/schemas.js";
 import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
 import css from 'iswc:css';
 

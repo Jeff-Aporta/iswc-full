@@ -32,9 +32,10 @@
  * decidir re-empaque y el audit del lab).
  */
 
-import type { Caja, Lado, Punto } from '../../consts/schemas/diagram-uml.schemas.js';
-import type { RouterBox, RouterWorld, RouterEdge, RouterOpts, RouteResult, PortLink, PortPlan, RouterPort } from '../../consts/schemas/component-router.schemas.js';
+import type { Caja, Lado, Punto } from '../../consts/schemas/diagram-uml/schemas.js';
+import type { RouterBox, RouterWorld, RouterEdge, RouterOpts, RouteResult, PortLink, PortPlan, RouterPort } from '../../consts/schemas/component-router/schemas.js';
 import { resolveRoutingCosts, readConsolidate, ROUTING_COSTS_DEFAULTS } from './diagram-routing.js';
+import type { End } from "./schemas.ts";
 
 const DIRS: ReadonlyArray<readonly [number, number]> = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const SIDE_DIR: Record<Lado, number> = { right: 0, bottom: 1, left: 2, top: 3 };
@@ -367,7 +368,14 @@ export function routeEdges(world: RouterWorld, edges: readonly RouterEdge[], opt
   const pkgMask = new Uint32Array(N);
   const ENTER_COST = C.package.enter;
   const EXIT_COST = C.package.exit;
-  const popcount = (v: number): number => { let c = 0; v >>>= 0; while (v) { v &= v - 1; c++; } return c; };
+  const popcount = (v: number): number => {
+     let c = 0;
+     v >>>= 0;
+     while (v) {
+       v &= v - 1;
+       c++;
+    } return c;
+  };
   // Cercanía a borde de agrupador por orientación del paso: correr PARALELO
   // a un borde cuesta; cruzarlo perpendicular no. [0] = paso H (bordes
   // horizontales cerca), [1] = paso V (bordes verticales cerca).
@@ -407,7 +415,10 @@ export function routeEdges(world: RouterWorld, edges: readonly RouterEdge[], opt
         }
       }
       for (let p = 0; p < prohibited.length; p++) {
-        if (inside(x, y, prohibited[p]!, clearance)) { prohOwner[k] = p; break; }
+        if (inside(x, y, prohibited[p]!, clearance)) {
+           prohOwner[k] = p;
+           break;
+        }
       }
       // Anidación: ×(crossFactor · nivel).
       let depth = 0;
@@ -423,7 +434,10 @@ export function routeEdges(world: RouterWorld, edges: readonly RouterEdge[], opt
       let dRight = Infinity;
       for (let pi = 0; pi < world.packages.length; pi++) {
         const p = world.packages[pi]!;
-        if (inside(x, y, p, 0)) { depth++; if (pi < 32) mask |= 1 << pi; }
+        if (inside(x, y, p, 0)) {
+           depth++;
+           if (pi < 32) mask |= 1 << pi;
+        }
         if (x >= p.x && x <= p.x + p.w) {
           for (const by of [p.y, p.y + p.h]) {
             if (by <= y) dUp = Math.min(dUp, y - by); else dDown = Math.min(dDown, by - y);
@@ -802,7 +816,10 @@ export function routeEdges(world: RouterWorld, edges: readonly RouterEdge[], opt
       const d = s & 3;
       // Una unión ya encontrada que nada en la cola puede mejorar: gana.
       if (bestJoin && bestJoin.cost <= gCost[s]! + h(k)) break;
-      if (goals.has(k)) { goal = s; break; }
+      if (goals.has(k)) {
+         goal = s;
+         break;
+      }
       const gk = gCost[s]!;
       const i = k % nx;
       const j = (k - i) / nx;
@@ -913,7 +930,12 @@ export function routeEdges(world: RouterWorld, edges: readonly RouterEdge[], opt
 
   /** Estados → nodos + orientación ocupada (bit0 = H, bit1 = V). */
   const commit = (ei: number, states: number[] | null): void => {
-    if (!states) { nodes[ei] = null; orients[ei] = null; dirsIn[ei] = null; return; }
+    if (!states) {
+       nodes[ei] = null;
+       orients[ei] = null;
+       dirsIn[ei] = null;
+       return;
+    }
     const ns: number[] = [];
     const os: number[] = [];
     for (let t = 0; t < states.length; t++) {
@@ -1280,7 +1302,7 @@ export function planPorts(
     load.set(`${b.id}|${best!.ts}`, (load.get(`${b.id}|${best!.ts}`) ?? 0) + 1);
   }
   // Puertos: por cara, orden angular hacia el otro extremo y paso `pitch`.
-  type End = { i: number; end: 'from' | 'to'; box: RouterBox; side: Lado; other: RouterBox };
+
   const faces = new Map<string, End[]>();
   links.forEach((l, i) => {
     const sd = sideOf[i];

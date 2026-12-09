@@ -100,7 +100,9 @@ test('diagramas/diagram-edge-actors', async () => {
   if (failures.length) {
     console.error('diagram-edge-actors.test.ts: FAIL');
     for (const f of failures) console.error('  -', f);
-    { const salida = 1; if (salida) throw new Error(`salida ${salida}`); return; }
+    { const salida = 1;
+       if (salida) throw new Error(`salida ${salida}`);
+       return; }
   }
   console.log('diagram-edge-actors.test.ts: PASS');
 });

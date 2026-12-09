@@ -12,6 +12,7 @@ import { computeSequenceLayout, resolveSequenceSpec } from '../../src/js/diagram
 import { pathPoints as parsePathPoints } from '../../src/js/diagrams/utils/diagram-edges.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
+import type { Caja } from "./schemas.ts";
 
 const { test, lista } = coleccionPruebas({ categoria: 'what' });
 
@@ -26,7 +27,6 @@ const TAB_W_MIN = 60;
 const MODE_W = 45;
 const MARGEN = 2;
 
-type Caja = { x: number; y: number; w: number; h: number };
 const cruza = (a: { x: number; y: number }, b: { x: number; y: number }, c: Caja): boolean => {
   const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
   return x1 > c.x - MARGEN && x0 < c.x + c.w + MARGEN && y1 > c.y - MARGEN && y0 < c.y + c.h + MARGEN;

@@ -660,6 +660,16 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [iswd-timeline](base/iswc-diagrams/view/vistas/components/iswd-timeline.md) — Línea de tiempo de hitos en SVG, sin Mermaid.
 - [iswd-use-case-diagram](base/iswc-diagrams/view/vistas/components/iswd-use-case-diagram.md) — Diagrama de **casos de uso UML** en SVG, sin Mermaid: actores fuera del límite del sistema, casos en elipses dentro, y relaciones con su estereotipo (`«include»`, `«extend»`) o su punta hueca de generalización.
 - [iswd-venn-diagram](base/iswc-diagrams/view/vistas/components/iswd-venn-diagram.md) — Diagrama de **Venn** de dos o tres conjuntos en SVG, sin Mermaid, con las posiciones canónicas y las regiones etiquetadas.
+- [LLM](base/iswc-docs/LLM.md) — Contrato del proyecto. **Léelo antes de tocar código.** Lo que rompe esto se revierte.
+- [README](base/iswc-docs/README.md) — Visor de APIs de InSoft en web components. Remake de
+- [LLM](base/iswc-docs/docs/LLM.md) — Es **documentación**, no una galería de la app. Vive fuera de `src/` porque no
+- [README](base/iswc-docs/docs/video/README.md) — El hero ya no hospeda MP4 aquí. La presentación vive como vídeo **unlisted** en
+- [plan](base/iswc-docs/specs/refactor/plan.md) — Fecha: 2026-10-08. Estado: **plan, sin código tocado**. Referencias: `ISW-TestPatyIA` (estructura objetivo),
+- [LLM](base/iswc-docs/src/LLM.md) — Índice de las fuentes del visor. **Punto de entrada para cualquier agente que
+- [LLM](base/iswc-docs/src/cdn/LLM.md) — Visor de APIs InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
+- [LLM](base/iswc-docs/src/js/LLM.md) — Dominio del visor. **Sin DOM.** Es lo que se prueba sin navegador y lo que
+- [LLM](base/iswc-docs/src/js/components/LLM.md) — La capa de pintado. Traduce los datos que produce
+- [LLM](base/iswc-docs/src/js/components/docs/LLM.md) — Los componentes del visor. Cada uno traduce **un concepto del documento** a
 - [REFACTOR-PLUGINS](planes/REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
 - [README](registro/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
 

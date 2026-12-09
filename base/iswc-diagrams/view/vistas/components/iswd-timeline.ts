@@ -2,15 +2,15 @@
 import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveTimelineSpec, computeTimelineLayout } from '../../../src/js/diagrams/utils/timeline-spec.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { inlineMdWeb } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { TimelineLayout } from "../../../src/js/consts/schemas/timeline-spec.schemas.js";
-import type { EventEntry } from "../../../src/js/consts/schemas/timeline.schemas.js";
+import type { TimelineLayout } from "../../../src/js/consts/schemas/timeline-spec/schemas.js";
+import type { EventEntry } from "../../../src/js/consts/schemas/timeline/schemas.js";
 import css from 'iswc:css';
-import type { TimelineEventos } from '../../../src/js/consts/schemas/timeline.schemas.js';
+import type { TimelineEventos } from '../../../src/js/consts/schemas/timeline/schemas.js';
 
 /**
  * <iswd-timeline> — línea de tiempo de hitos en SVG, sin Mermaid.

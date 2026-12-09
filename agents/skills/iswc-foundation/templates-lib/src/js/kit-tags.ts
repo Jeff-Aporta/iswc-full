@@ -1,3 +1,4 @@
+import type { AppTag, Vista } from "./schemas.ts";
 // @contexto INDICE.md · agents/skills/README.md
 /**
  * kit-tags.ts — REGISTRO ÚNICO de tags de la LIB (plugin del kit iswc-base).
@@ -43,8 +44,6 @@ export const APP_TAGS: readonly string[] = [];
 /** Componentes por vista del plugin. */
 export const VIEW_TAGS: Record<string, readonly string[]> = {};
 
-export type AppTag = string;
-export type Vista = string;
 
 /**
  * Rutas publicadas de los tags propios (relativas a `dist/cdn/`, sin extensión): `js/components/<prefijo>/…`

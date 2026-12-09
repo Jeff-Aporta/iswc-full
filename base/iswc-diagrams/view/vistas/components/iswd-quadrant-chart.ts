@@ -2,15 +2,15 @@
 import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveQuadrantSpec, computeQuadrantLayout } from '../../../src/js/diagrams/utils/quadrant-spec.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { inlineMdWeb, applySvgTextContent } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { QuadrantLayout, QuadrantLayoutAxisLabel } from "../../../src/js/consts/schemas/quadrant-spec.schemas.js";
-import type { PointEntry } from "../../../src/js/consts/schemas/quadrant-chart.schemas.js";
+import type { QuadrantLayout, QuadrantLayoutAxisLabel } from "../../../src/js/consts/schemas/quadrant-spec/schemas.js";
+import type { PointEntry } from "../../../src/js/consts/schemas/quadrant-chart/schemas.js";
 import css from 'iswc:css';
-import type { QuadrantChartEventos } from '../../../src/js/consts/schemas/quadrant-chart.schemas.js';
+import type { QuadrantChartEventos } from '../../../src/js/consts/schemas/quadrant-chart/schemas.js';
 
 /**
  * <iswd-quadrant-chart> — matriz 2×2 en SVG, sin Mermaid.

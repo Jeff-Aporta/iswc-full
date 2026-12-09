@@ -1,3 +1,4 @@
+import type { EstadoGaleria } from "./schemas.ts";
 // @contexto INDICE.md · skills/iswc-foundation/SKILL.md
 /**
  * estado-galeria.ts — el estado de la galería que viaja en `?s=`.
@@ -18,15 +19,6 @@
  * publicado, este archivo se borra y se importa de allí (`leerEstado`/`codificarEstado`).
  */
 
-/** Estado de la galería: lo que viaja en `?s=`. */
-export type EstadoGaleria = {
-  /** Tag del componente abierto (lo pone el kit). */
-  component?: string;
-  /** Paneles laterales compactados (lo pone el kit). */
-  panelsCompact?: boolean;
-  /** Estilo de los diagramas: `paradigm` (el de Visual Paradigm). Sin valor = el por defecto. */
-  estilo?: string;
-};
 
 /** Base64url sin relleno (el formato del `?s=` del kit). */
 export function codificarEstado(estado: unknown): string {

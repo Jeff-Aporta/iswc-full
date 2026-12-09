@@ -39,7 +39,10 @@ denoTest('colores: C1 uno por tipo y sin repetir entre tipos', () => {
   assertEquals(N.get('api'), N.get('ext'), 'componentes propios y externos, mismo color');
   const porTipo = [N.get('cli'), N.get('api'), N.get('c1'), N.get('p1'), N.get('t1')];
   assertEquals(new Set(porTipo).size, 5, `colores: ${porTipo.join(' ')}`);
-  const tonos = Object.values(coloresDeEntidad()).map((h) => { const t = hexToOklch(h)![2]; return t >= 355 ? t - 360 : t; });
+  const tonos = Object.values(coloresDeEntidad()).map((h) => {
+     const t = hexToOklch(h)![2];
+     return t >= 355 ? t - 360 : t;
+  });
   assert(tonos.every((h) => h >= -1 && h <= 331), `tonos en 0°–330°: ${tonos.map((h) => h.toFixed(0)).join(' ')}`);
   assertEquals(TIPOS_ENTIDAD.length, 5);
 });

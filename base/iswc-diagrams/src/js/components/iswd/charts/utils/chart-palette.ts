@@ -7,7 +7,7 @@
  * diagramas usan `resolveColor()`: su SVG se exporta y necesita valores literales.
  */
 
-import type { PaletteKey, PaletteMode, Status } from "../schemas/chart-palette.schemas";
+import type { PaletteKey, PaletteMode, Status } from "../schemas/chart-palette/schemas";
 import { PALETAS } from "@jeff-aporta/iswc-base/core/app-init.js";
 import { fijarSerieColores, SERIE_HUES } from "@jeff-aporta/iswc-base/core/color.js";
 
@@ -63,7 +63,11 @@ function aLiteral(color: string): string {
   lienzo.clearRect(0, 0, 1, 1);
   lienzo.fillStyle = color;
   lienzo.fillRect(0, 0, 1, 1);
-  const [r, g, b, a] = lienzo.getImageData(0, 0, 1, 1).data as unknown as [number, number, number, number];
+  const datos = lienzo.getImageData(0, 0, 1, 1).data;
+  const r = datos[0] ?? 0;
+  const g = datos[1] ?? 0;
+  const b = datos[2] ?? 0;
+  const a = datos[3] ?? 0;
   if (a === 0) return 'transparent';
   if (a < 255) return `rgb(${r} ${g} ${b} / ${(a / 255).toFixed(3)})`;
   return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;

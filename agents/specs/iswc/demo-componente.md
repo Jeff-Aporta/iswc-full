@@ -9,7 +9,7 @@ aliases: [demo-componente]
 # Demo de componente (`<tag>.json` + galería)
 
 La galería (`base/iswc-diagrams/view/demo/index.html`) lee `base/iswc-diagrams/view/demo/manifest.json`, valida cada `.json` con Zod
-(`base/iswc-diagrams/src/js/consts/schemas/demo.schemas.ts`; la forma canónica completa es `@iswc/component-schemas`)
+(`../../../base/iswc-diagrams/src/js/consts/schemas/demo/schemas.ts`; la forma canónica completa es `@iswc/component-schemas`)
 y lo monta con `<iswc-preview-component>` del kit. Lo que no valida se avisa y no se muestra.
 
 ## Forma

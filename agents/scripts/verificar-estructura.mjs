@@ -44,6 +44,30 @@ const git = (dir, ...args) => {
 const resultados = [];
 const fallos = [];
 
+/**
+ * El puntero de un submódulo vive en el ÍNDICE del meta repo (`git ls-files -s`), no en su
+ * directorio de trabajo: si el submódulo no está materializado (carpeta vacía, clon pendiente),
+ * `git log` dentro de él sube al repo padre y devuelve la HEAD del meta repo (un SHA que no es
+ * de nadie). Por eso el pin se mide contra el puntero declarado, y el checkout local solo se
+ * comprueba cuando existe de verdad.
+ * @param {string} submodulo ruta del submódulo dentro del meta repo
+ * @returns {string} SHA del puntero declarado (vacío si no hay puntero)
+ */
+const punteroDeclarado = (submodulo) => {
+  const ls = git(RAIZ, 'ls-files', '-s', '--', submodulo);
+  const m = (ls.salida || '').match(/^160000 ([0-9a-f]{40}) \d+\t/);
+  return m ? m[1] : '';
+};
+
+/**
+ * ¿Está materializado el submódulo (tiene su propio checkout)?
+ * Un submódulo materializado tiene un `.git` (fichero con `gitdir:`) en su raíz; si no está
+ * materializado la carpeta está vacía y `git log` dentro de ella sube al repo padre.
+ * @param {string} dir ruta del submódulo
+ * @returns {boolean} true si el directorio es un repo propio
+ */
+const materializado = (dir) => existsSync(join(dir, '.git'));
+
 // 1 y 2. Las bases están presentes y en el SHA declarado.
 for (const [nombre, p] of Object.entries({ kit: pines.kit, diagramas: pines.diagramas })) {
   if (!p?.submodulo) continue;
@@ -122,11 +146,28 @@ for (const [nombre, p] of Object.entries(pines.plugins ?? {})) {
     fallos.push(`el plugin ${p.submodulo} no está en el meta repo`);
     continue;
   }
-  const log = git(dir, 'log', '-1', '--format=%H');
-  const sha = log.salida.trim();
-  const okSha = log.ok && sha === p.sha;
-  resultados.push({ comprobacion: `pin-plugin:${nombre}`, ok: okSha, detalle: okSha ? sha.slice(0, 12) : `esperado ${p.sha.slice(0, 12)}, hay ${sha.slice(0, 12) || 'nada'}` });
+  // El pin se mide contra el PUNTERO declarado (índice del meta repo): es lo que se publica.
+  // El checkout local solo se compara cuando el submódulo está materializado; si no lo está,
+  // `git log` dentro de la carpeta sube al repo padre y devuelve un SHA que no es del plugin.
+  const puntero = punteroDeclarado(p.submodulo);
+  const hayCheckout = materializado(dir);
+  const checkout = hayCheckout ? git(dir, 'log', '-1', '--format=%H').salida.trim() : '';
+  const sha = puntero || checkout;
+  if (!sha) {
+    resultados.push({ comprobacion: `pin-plugin:${nombre}`, ok: false, detalle: `no hay puntero declarado para ${p.submodulo}` });
+    fallos.push(`${p.submodulo} no tiene puntero declarado en el meta repo`);
+    continue;
+  }
+  const okSha = sha === p.sha;
+  const detalle = okSha
+    ? `${sha.slice(0, 12)}${hayCheckout ? '' : ' (sin checkout local)'}`
+    : `esperado ${p.sha.slice(0, 12)}, hay ${sha.slice(0, 12) || 'nada'}`;
+  resultados.push({ comprobacion: `pin-plugin:${nombre}`, ok: okSha, detalle });
   if (!okSha) fallos.push(`${p.submodulo} está en ${sha.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
+  if (hayCheckout && checkout && checkout !== p.sha) {
+    resultados.push({ comprobacion: `checkout-plugin:${nombre}`, ok: false, detalle: `esperado ${p.sha.slice(0, 12)}, checkout en ${checkout.slice(0, 12)}` });
+    fallos.push(`el checkout local de ${p.submodulo} está en ${checkout.slice(0, 12)} y el pin declarado es ${p.sha.slice(0, 12)}`);
+  }
   if (!sinRed && p.registrado && p.cdn && p.pinRegistro) {
     const url = p.cdn.replace('{sha}', p.pinRegistro);
     let code = 0;

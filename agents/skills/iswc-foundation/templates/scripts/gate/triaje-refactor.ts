@@ -1,3 +1,4 @@
+import type { MedidaTriaje } from "./schemas.ts";
 // @vendor 2026-12-02T22:55:00.000Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/scripts/gate/triaje-refactor.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
@@ -19,17 +20,6 @@ export const UMBRAL_PROPORCION_ROJOS = 0.4;
 /** Archivos de `src/` tocados a partir de los cuales se sospecha un refactor masivo (más de 30). */
 export const UMBRAL_ARCHIVOS_SRC = 30;
 
-/** Lo que hay que medir para decidir. */
-export interface MedidaTriaje {
-  /** Pruebas que corrieron en total (la corrida completa, no solo las rojas). */
-  totalPruebas: number;
-  /** Cuántas salieron rojas. */
-  pruebasRojas: number;
-  /** Si hubo renombres o movidos de módulos públicos. */
-  renombresOMovidosModulosPublicos: boolean;
-  /** Cuántos archivos de `src/` se tocaron desde el último verde. */
-  archivosSrcTocados: number;
-}
 
 /** Proporción de rojos (0 si no corrieron pruebas). */
 export function proporcionRojos(m: MedidaTriaje): number {

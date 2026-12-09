@@ -61,7 +61,10 @@ function recursos(): void {
     const copiar = (dir: string): void => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
         const p = join(dir, e.name);
-        if (e.isDirectory()) { copiar(p); continue; }
+        if (e.isDirectory()) {
+           copiar(p);
+           continue;
+        }
         if (!e.name.endsWith('.json')) continue;
         const destino = join(raiz, 'dist/cdn', relative(join(raiz, 'src'), p));
         mkdirSync(dirname(destino), { recursive: true });

@@ -77,7 +77,7 @@ define(__CLASE__X);
 
 ## 4. Props con Zod
 
-1. Schema en `src/js/consts/schemas/componentes.schemas.ts`: `export const __CLASE__XPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
+1. Schema en `../../src/js/consts/schemas/componentes/schemas.ts`: `export const __CLASE__XPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
 2. Registro en `src/js/base/props-registro.ts`: `registrarClaves('__PREFIJO__-x', __CLASE__XPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 

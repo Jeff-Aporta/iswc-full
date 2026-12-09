@@ -13,13 +13,13 @@ import { computeFlowchartLayout, resolveFlowchartSpec } from '../../src/js/diagr
 import { pathPoints } from '../../src/js/diagrams/utils/diagram-edges.ts';
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
+import type { P } from "./schemas.ts";
+import type { Caja } from "./schemas.ts";
 
 const { test, lista } = coleccionPruebas({ categoria: 'what' });
 
 const denoTest = denoTestCon(test);
 
-type P = { x: number; y: number };
-type Caja = { x: number; y: number; w: number; h: number };
 const dentro = (p: P, c: Caja, m = 1): boolean => p.x > c.x + m && p.x < c.x + c.w - m && p.y > c.y + m && p.y < c.y + c.h - m;
 /** Puntos muestreados cada 4 px a lo largo de la polyline. */
 function muestras(pts: readonly P[]): P[] {
@@ -105,7 +105,10 @@ const FLUJO_CODOS = {
 /** Vecindad de un codo: 2U a cada lado (`CODO.radio` en flowchart-spec). */
 const RADIO_CODO = 30;
 const codosDe = (pts: readonly P[]): P[] =>
-  pts.slice(1, -1).filter((q, k) => { const p = pts[k]!, r = pts[k + 2]!; return (q.x - p.x) * (r.y - q.y) - (q.y - p.y) * (r.x - q.x) !== 0; });
+  pts.slice(1, -1).filter((q, k) => {
+     const p = pts[k]!, r = pts[k + 2]!;
+     return (q.x - p.x) * (r.y - q.y) - (q.y - p.y) * (r.x - q.x) !== 0;
+  });
 /**
  * Fallas de vecindad de codos de un layout:
  *   - un codo de una arista dentro de la vecindad de un codo de OTRA arista (se exceptúa el primer

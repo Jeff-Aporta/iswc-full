@@ -2,24 +2,24 @@
 import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveFlowchartSpec, computeFlowchartLayout, shapePath, flowPaint, FLOW_LINE_H, FLOW_PILL_ICON, pillStepW, SOCKET, VARS, PUENTE, CRUD_SQL, centroPuente, ejesPuente } from '../../../src/js/diagrams/utils/flowchart-spec.js';
-import type { FlowLayoutOptions, FlowPaint, FlowLayout, FlowLayoutNode, FlowLayoutOverrides, FlowResolvedSpec, FlowNodeSpec } from '../../../src/js/consts/schemas/flowchart-spec.schemas.js';
+import type { FlowLayoutOptions, FlowPaint, FlowLayout, FlowLayoutNode, FlowLayoutOverrides, FlowResolvedSpec, FlowNodeSpec } from '../../../src/js/consts/schemas/flowchart-spec/schemas.js';
 import { hostStyleName, styleThemeFor, ANGULO_AUREO, hexToOklch, oklchToHex, rotarTono } from '../../../src/js/diagrams/utils/diagram-styles.js';
 import { pickThemeMode, themeToDiagramTheme, injectThemeCss } from '../../../src/js/diagrams/utils/theme.js';
-import type { ErThemeJson } from '../../../src/js/consts/schemas/theme.schemas.js';
+import type { ErThemeJson } from '../../../src/js/consts/schemas/theme/schemas.js';
 import { cargarFuente, wrapText, buildTspans, ETIQUETA_ICONO, ETIQUETA_LINE_H } from '../../../src/js/diagrams/utils/diagram-labels.js';
 import { pathEndDirection, pathPoints, arrowHeadPoints, openArrowHeadPoints, svgArrowHead, edgeStrokeHex, edgeChipFill, edgeChipText, styledEdgePath } from '../../../src/js/diagrams/utils/diagram-edges.js';
 import { tokenizeCode } from '@jeff-aporta/iswc-base/core/code-highlight.min.mjs';
 import { captureEmbeddedDiagram, embedSvgElement, resolveEmbedDiagram } from '../../../src/js/diagrams/utils/diagram-view.js';
-import type { EmbedCapture, EmbedSize } from '../../../src/js/consts/schemas/diagram-view.schemas.js';
+import type { EmbedCapture, EmbedSize } from '../../../src/js/consts/schemas/diagram-view/schemas.js';
 import { PathTurtle as SequenceTurtle } from '@jeff-aporta/iswc-base/core/path-turtle.min.mjs';
 import type { PathTurtle } from '@jeff-aporta/iswc-base/core/path-turtle.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { svgIconGroup } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { inlineMdWeb } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { animarRielEn, flujoActivo, pulsoRadar } from '../../../src/js/diagrams/utils/diagram-layout.js';
 import { edgeStyleFor, registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
-import type { TSpanSpec } from '../../../src/js/consts/schemas/diagram-labels.schemas.js';
+import type { TSpanSpec } from '../../../src/js/consts/schemas/diagram-labels/schemas.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
 import { pintarSocket } from '../../../src/js/diagrams/utils/diagram-socket.js';
 
@@ -31,10 +31,10 @@ import {
   openInlineEditor,
 } from '../../../src/js/diagrams/utils/diagram-edit.js';
 import { snapDiagramGrid as snapToGrid } from '@jeff-aporta/iswc-base/core/diagram-grid.min.mjs';
-import type { DiagramOverrides } from '../../../src/js/consts/schemas/diagram-edit.schemas.js';
-import type { TurtleState, NodeNodeEntry, EdgeNodeEntry, FlowInk } from "../../../src/js/consts/schemas/flowchart.schemas.js";
+import type { DiagramOverrides } from '../../../src/js/consts/schemas/diagram-edit/schemas.js';
+import type { TurtleState, NodeNodeEntry, EdgeNodeEntry, FlowInk } from "../../../src/js/consts/schemas/flowchart/schemas.js";
 import css from 'iswc:css';
-import type { FlowchartEventos } from '../../../src/js/consts/schemas/flowchart.schemas.js';
+import type { FlowchartEventos } from '../../../src/js/consts/schemas/flowchart/schemas.js';
 /**
  * <iswd-flowchart> — diagrama de flujo en SVG, sin Mermaid.
  *

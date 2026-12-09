@@ -4,7 +4,8 @@ import { escapeHtml } from '@jeff-aporta/iswc-base/core/dom.min.mjs';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
 import css from 'iswc:css';
-import type { OrgChartEventos } from '../../../src/js/consts/schemas/org-chart.schemas.js';
+import type { OrgChartEventos } from '../../../src/js/consts/schemas/org-chart/schemas.js';
+import type { OrgNode, OrgPayload, LayoutPoint, PlacedPoint, NodeEntry } from "./schemas.ts";
 
 /**
  * <iswd-org-chart> — Organigrama. Layout jerárquico top-down, a partir de un árbol.
@@ -44,38 +45,6 @@ import type { OrgChartEventos } from '../../../src/js/consts/schemas/org-chart.s
   const OBSERVED = ['direction', 'node-width', 'node-height', 'gap', 'color', 'open-on-click'];
   const MOVE_MS = 300;
 
-  /** Nodo declarado por el autor del organigrama. */
-  interface OrgNode {
-    id: string;
-    title?: string;
-    name?: string;
-    parent?: string | null;
-    photo?: string;
-    detail?: string;
-    tooltip?: string;
-    /** Campos libres del usuario (no tipamos más para no romper payloads
-     *  legacy: el consumidor los lee con `getAttribute`/`dataset`). */
-    [extra: string]: unknown;
-  }
-
-  /** Payload completo: array de nodos u objeto `{ nodes: [...] }`. */
-  type OrgPayload = OrgNode[] | { nodes?: OrgNode[] } | null | undefined;
-
-  /** Punto del layout interno (carriles / profundidad). */
-  interface LayoutPoint { x: number; y: number; }
-
-  /** Punto del layout externo (coordenadas del SVG ya en píxeles). */
-  interface PlacedPoint extends LayoutPoint {
-    lane: number;
-    depth: number;
-  }
-
-  /** Entrada DOM cacheada para reconciliar un nodo. */
-  interface NodeEntry {
-    g: SVGGElement;
-    card: SVGForeignObjectElement;
-    wrap: HTMLDivElement;
-  }
 
   /** Iniciales del avatar por defecto (se perdió en la migración a TS y las
    *  tarjetas sin `photo` tiraban ReferenceError en cada render). */

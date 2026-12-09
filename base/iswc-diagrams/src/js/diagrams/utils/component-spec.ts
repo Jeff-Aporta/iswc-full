@@ -55,11 +55,12 @@ import { applyEdgeActorLayout } from './diagram-edge-actors.js';
 import { boundsOf } from '@jeff-aporta/iswc-base/core/diagram-grid.min.mjs';
 import { packDiagram, packRowGapKey, abrazarPaquetes, layoutPackageOutlines, outlineToPath, resolvePackingGaps, inflateTitleObstacle, EDGE_CLEARANCE, GRID_STEP, TITLE_CLEARANCE, PKG_BORDER_CLEARANCE, LANE_PITCH } from './component-pack.js';
 import { routeEdges, pointsToPath, simplifyOrthoPath } from './component-router.js';
-import type { RouterEdge, RouterWorld } from '../../consts/schemas/component-router.schemas.js';
+import type { RouterEdge, RouterWorld } from '../../consts/schemas/component-router/schemas.js';
 import { pathPoints as parsePathPoints, assignEdgeHues, assignEmitterReceiverPalette } from './diagram-edges.js';
 import { layoutNodeLink } from './diagram-layout.js';
-import type { Caja, Componente, InterfazUml, Lado, OpcionesEmpaque, Paquete, Punto } from '../../consts/schemas/diagram-uml.schemas.js';
-import type { HttpEndpoint, EdgeKind, SpecEdge, LayoutMode, ComponentSpecResult, WireResult, LayoutComponent, LayoutInterface, LayoutEdge, ComponentLayout } from "../../consts/schemas/component-spec.schemas.js";
+import type { Caja, Componente, InterfazUml, Lado, OpcionesEmpaque, Paquete, Punto } from '../../consts/schemas/diagram-uml/schemas.js';
+import type { HttpEndpoint, EdgeKind, SpecEdge, LayoutMode, ComponentSpecResult, WireResult, LayoutComponent, LayoutInterface, LayoutEdge, ComponentLayout } from "../../consts/schemas/component-spec/schemas.js";
+import type { Pending } from "./schemas.ts";
 
 const TAB_W = 56;
 const TAB_H = 14;
@@ -1040,7 +1041,7 @@ function wireComponentDiagram(
   }
 
   const loads = new Map<string, number>();
-  type Pending = { e: SpecEdge; fromC: Componente; toC: Componente };
+
   const pending: Pending[] = [];
   for (const e of outEdges) {
     const fromC = byId.get(e.from);
@@ -1930,7 +1931,10 @@ export function wrapLabel(
   let actual = '';
   for (const palabra of String(texto ?? '').split(/\s+/).filter(Boolean)) {
     const cand = actual ? `${actual} ${palabra}` : palabra;
-    if (cand.length <= max) { actual = cand; continue; }
+    if (cand.length <= max) {
+       actual = cand;
+       continue;
+    }
     if (actual) { lineas.push(actual); actual = ''; }
     if (palabra.length > max) {
       let resto = palabra;

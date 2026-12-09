@@ -1,3 +1,4 @@
+import type { AppTag, Vista } from "./schemas.ts";
 // @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/src/js/kit-tags.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
@@ -40,8 +41,6 @@ export const VIEW_TAGS = {
   hola: ['__PREFIJO__-hola-mundo', '__PREFIJO__-hola'],
 } as const satisfies Record<string, readonly `__PREFIJO__-${string}`[]>;
 
-export type AppTag = (typeof APP_TAGS)[number] | (typeof VIEW_TAGS)[keyof typeof VIEW_TAGS][number];
-export type Vista = keyof typeof VIEW_TAGS;
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es de la app. */
 export function rutaComponente(tag: string): string | null {

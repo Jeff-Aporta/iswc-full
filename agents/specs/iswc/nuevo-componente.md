@@ -79,7 +79,7 @@ define(IswdX);
 
 ## 4. Props con Zod
 
-1. Schema en `base/iswc-diagrams/src/js/consts/schemas/componentes.schemas.ts`: `export const IswdXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
+1. Schema en `../../../base/iswc-diagrams/src/js/consts/schemas/componentes/schemas.ts`: `export const IswdXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
 2. Registro en `base/iswc-diagrams/src/js/base/props-registro.ts`: `registrarClaves('iswd-x', IswdXPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 

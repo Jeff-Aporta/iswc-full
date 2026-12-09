@@ -2,9 +2,10 @@
 import { IswcLightbox } from '@jeff-aporta/iswc-base/helpers/lightbox.min.mjs';
 import { getDiagramTag } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { expandSequencePayloadForJson } from '../../../src/js/diagrams/utils/sequence-spec.js';
-import type { TurtleStateDetail, ToggleGroupDetail, TurtleApi, DiagramHost } from "../../../src/js/consts/schemas/diagram-lightbox.schemas.js";
+import type { TurtleStateDetail, ToggleGroupDetail, TurtleApi, DiagramHost } from "../../../src/js/consts/schemas/diagram-lightbox/schemas.js";
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
+import type { LightboxKitInstancia, LightboxKitEstaticos } from "./schemas.ts";
 
 /**
  * <iswd-diagram-lightbox> — colore del lightbox para diagramas.
@@ -83,48 +84,31 @@ function buildViewerUrl(kind: string, payload: unknown): string {
   return url.toString();
 }
 
-/**
- * Instancia del `iswc-lightbox` del kit: solo el contrato que usa este visor.
- *
- * El kit se importa desde su build minificado (`helpers/lightbox.min.mjs`), donde
- * la clase se construye por código: su tipo no declara los estáticos (`css`,
- * `deps`, `observed`, `tag`) ni los miembros de la instancia (`open`, `show`,
- * `setShareUrl`). Aquí se declara el mínimo imprescindible; en runtime sigue
- * siendo el mismo `iswc-lightbox` del kit.
- */
-interface LightboxKitInstancia extends HTMLElement {
-  /** El visor está abierto. */
-  open: boolean;
-  /** Abre el visor. */
-  show(): void;
-  /** Fija la URL que comparte el share kit del lightbox. */
-  setShareUrl(url: string, title?: string, text?: string): void;
-  /** Ciclo de vida: lo llama la clase base del kit (aquí se reescribe). */
-  connectedCallback(): void;
-  /** Cambio de atributo: lo llama la clase base del kit (aquí se reescribe). */
-  attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void;
-}
-
-/**
- * Estáticos del `iswc-lightbox` del kit que necesita este visor: su hoja de
- * estilos (esta se suma encima) y los atributos que ya observa la clase base.
- */
-interface LightboxKitEstaticos {
-  /** Hoja de estilos del lightbox base. */
-  css: string;
-  /** Atributos observados por el lightbox base. */
-  observed: readonly string[];
-}
 
 /**
  * El `iswc-lightbox` del kit con el contrato mínimo declarado arriba.
  *
  * El cast es solo de tipos y es puntual: el valor sigue siendo la clase del kit.
  */
-const LightboxBase = IswcLightbox as unknown as new () => LightboxKitInstancia;
+/** El kit publica `iswc-lightbox` minificado y SIN tipos: la forma se valida en la frontera. */
+const claseDelKit: unknown = IswcLightbox;
+
+/** ¿El valor es la clase del lightbox del kit (se construye con `new`)? */
+function esConstructorDeLightbox(valor: unknown): valor is new () => LightboxKitInstancia {
+  return typeof valor === 'function' && 'prototype' in valor;
+}
+
+/** ¿La clase del kit declara los estáticos que este visor necesita? */
+function tieneEstaticosDeLightbox(valor: unknown): valor is LightboxKitEstaticos {
+  return typeof valor === 'function' && 'css' in valor && 'observed' in valor;
+}
+
+if (!esConstructorDeLightbox(claseDelKit)) throw new Error('iswc-lightbox: el kit no exporta la clase del lightbox');
+const LightboxBase = claseDelKit;
 
 /** Los estáticos del `iswc-lightbox` del kit (su tipo publicado no los declara). */
-const LightboxEstaticos = IswcLightbox as unknown as LightboxKitEstaticos;
+if (!tieneEstaticosDeLightbox(claseDelKit)) throw new Error('iswc-lightbox: el kit no declara los estáticos css/observed');
+const LightboxEstaticos = claseDelKit;
 
 class IswdDiagramLightbox extends LightboxBase {
   static tag = 'iswd-diagram-lightbox';
@@ -287,22 +271,32 @@ ${css}`;
     if (!btn) return;
     const act = btn.dataset.act;
     switch (act) {
-      case 'prev': this.#turtle()?.prev(); e.stopImmediatePropagation(); break;
-      case 'next': this.#turtle()?.next(); e.stopImmediatePropagation(); break;
-      case 'stop': this.#turtle()?.stop(); e.stopImmediatePropagation(); break;
+      case 'prev': this.#turtle()?.prev();
+       e.stopImmediatePropagation();
+       break;
+      case 'next': this.#turtle()?.next();
+       e.stopImmediatePropagation();
+       break;
+      case 'stop': this.#turtle()?.stop();
+       e.stopImmediatePropagation();
+       break;
       case 'play':
         if (this.#turtleState.playing) this.#turtle()?.pause();
         else this.#turtle()?.play();
         e.stopImmediatePropagation();
         break;
-      case 'code': this.#openCode(); e.stopImmediatePropagation(); break;
+      case 'code': this.#openCode();
+       e.stopImmediatePropagation();
+       break;
       case 'code-cancel': {
         const code = this.shadowRoot!.querySelector<HTMLElement>('.lb-code');
         if (code) code.hidden = true;
         e.stopImmediatePropagation();
         break;
       }
-      case 'code-save': this.#saveCode(); e.stopImmediatePropagation(); break;
+      case 'code-save': this.#saveCode();
+       e.stopImmediatePropagation();
+       break;
       case 'share':
         // iswc-share-button del lightbox base; solo refrescar URL del viewer.
         this.#refreshShareUrl();

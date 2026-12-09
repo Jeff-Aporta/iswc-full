@@ -85,7 +85,9 @@ test('diagramas/sequence-self-loop', async () => {
   if (failures.length) {
     console.error('sequence-self-loop.test.ts: FAIL');
     for (const f of failures) console.error('  -', f);
-    { const salida = 1; if (salida) throw new Error(`salida ${salida}`); return; }
+    { const salida = 1;
+       if (salida) throw new Error(`salida ${salida}`);
+       return; }
   }
   
   console.log(`sequence-self-loop.test.ts: PASS — herradura OK (4 segmentos, punta en ${route.arrowTipX},${route.arrowTipY})`);

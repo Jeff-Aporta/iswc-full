@@ -3,21 +3,21 @@ import { emit, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { animarRielEn, flujoActivo, pulsoRadar } from '../../../src/js/diagrams/utils/diagram-layout.js';
 import { resolveComponentSpec, computeComponentLayout, packageShapePath, LOLLI_R, HTTP_METHOD_BADGE, CARD_TEXT_X, CARD_STEREO_DY } from '../../../src/js/diagrams/utils/component-spec.js';
-import type { ComponentLayout } from '../../../src/js/consts/schemas/component-spec.schemas.js';
+import type { ComponentLayout } from '../../../src/js/consts/schemas/component-spec/schemas.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { edgeStrokeHex, edgeChipFill, edgeChipText, hexMixWhite, RECEIVER_COLOR, svgArrowHead, pathEndDirection, styledEdgePath } from '../../../src/js/diagrams/utils/diagram-edges.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
-import type { Caja, Lado, Paquete } from '../../../src/js/consts/schemas/diagram-uml.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
+import type { Caja, Lado, Paquete } from '../../../src/js/consts/schemas/diagram-uml/schemas.js';
 import { registerDiagramKind, edgeStyleFor } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
 import { svgIconGroup, svgIconBadge } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { resolveErTheme, pickThemeMode, themeToDiagramTheme, clusterPalette, componentBoxPaint, edgePaint, injectThemeCss } from '../../../src/js/diagrams/utils/theme.js';
-import { type ErThemeJson } from '../../../src/js/consts/schemas/theme.schemas.js';
+import { type ErThemeJson } from '../../../src/js/consts/schemas/theme/schemas.js';
 import { hostStyleName, styleThemeFor } from '../../../src/js/diagrams/utils/diagram-styles.js';
 
-import type { InterfaceStemPoint, LayoutPackage, AnchorPoint } from "../../../src/js/consts/schemas/component-diagram.schemas.js";
+import type { InterfaceStemPoint, LayoutPackage, AnchorPoint } from "../../../src/js/consts/schemas/component-diagram/schemas.js";
 import css from 'iswc:css';
-import type { ComponentDiagramEventos } from '../../../src/js/consts/schemas/component-diagram.schemas.js';
+import type { ComponentDiagramEventos } from '../../../src/js/consts/schemas/component-diagram/schemas.js';
 
 /**
  * <iswd-component-diagram> — diagrama de componentes UML en SVG, sin Mermaid.
@@ -429,11 +429,19 @@ class IswdComponentDiagram extends DiagramElementBase {
         let bx: number;
         let by: number;
         switch (iface.side) {
-          case 'top':    bx = comp.x + iface.offset; by = comp.y; break;
-          case 'bottom': bx = comp.x + iface.offset; by = comp.y + comp.h; break;
-          case 'left':   bx = comp.x; by = comp.y + iface.offset; break;
+          case 'top':    bx = comp.x + iface.offset;
+           by = comp.y;
+           break;
+          case 'bottom': bx = comp.x + iface.offset;
+           by = comp.y + comp.h;
+           break;
+          case 'left':   bx = comp.x;
+           by = comp.y + iface.offset;
+           break;
           case 'right':
-          default:       bx = comp.x + comp.w; by = comp.y + iface.offset; break;
+          default:       bx = comp.x + comp.w;
+           by = comp.y + iface.offset;
+           break;
         }
         const inner: AnchorPoint = stemInner({ cx: iface.cx, cy: iface.cy, side: iface.side }, r);
         g.appendChild(svgEl('line', {

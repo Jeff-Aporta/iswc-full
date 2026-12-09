@@ -23,7 +23,9 @@
  * crea; credenciales fuera del repo (falta = salto con motivo).
  */
 import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
-import { type CredencialesMiniMax, crearGeneradorMiniMax } from './minimax.ts';
+import { crearGeneradorMiniMax } from './minimax.ts';
+import type { CredencialesMiniMax } from './schemas.ts';
+import type { Pagina } from "./schemas.ts";
 
 /** Edge del sistema: Stagehand buscaría el Chrome del usuario si no se le da ruta (regla: siempre Edge). */
 const RUTAS_EDGE = [
@@ -34,11 +36,6 @@ const RUTAS_EDGE = [
 ];
 const rutaEdge = (): string | undefined => RUTAS_EDGE.find((r) => { try { return Deno.statSync(r).isFile; } catch { return false; } });
 
-type Pagina = {
-  goto(url: string, o?: { waitUntil?: string }): Promise<unknown>;
-  evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>;
-  on(evento: string, fn: (m: { type(): string; text(): string }) => void): void;
-};
 
 /**
  * Abre la ruta (relativa a la raíz de la app) y espera a que el arranque marque `data-app-ready`.
@@ -53,7 +50,9 @@ export async function abrir(ruta = 'index.html', opciones: { llm?: CredencialesM
     browser,
     ...(opciones.llm ? { model: { generate: crearGeneradorMiniMax(opciones.llm) }, domSettleTimeoutMs: 600 } : {}),
   } as Parameters<typeof Stagehand.create>[0]);
-  const [page] = (await browser.context.pages()) as unknown as Pagina[];
+  const paginasCrudas: unknown = await browser.context.pages();
+  if (!Array.isArray(paginasCrudas)) throw new Error('harness: el navegador no devolvió una lista de páginas');
+  const [page] = paginasCrudas.filter(esPagina);
   if (!page) throw new Error('harness: el navegador no abrió página');
   const errores: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
@@ -100,4 +99,9 @@ export function enSombra(page: Pagina, ruta: string[], que: 'text' | 'existe' | 
     }
     return que === 'text' ? (nodo?.textContent ?? '').trim() : true;
   }, { ruta, que });
+}
+
+/** ¿El valor es una página del navegador con el contrato mínimo que usa el harness? */
+function esPagina(valor: unknown): valor is Pagina {
+  return !!valor && typeof valor === 'object' && 'goto' in valor && 'evaluate' in valor && 'on' in valor;
 }

@@ -2,13 +2,14 @@
 import { emit, IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.js';
 import { resolveTreemapSpec, computeTreemapLayout } from './utils/treemap-spec.js';
-import type { TreemapSpec, TreemapLayout } from "./schemas/treemap-spec.schemas.js";
+import type { TreemapSpec, TreemapLayout } from "./schemas/treemap-spec/schemas.js";
 import { tkHueToCss } from '@jeff-aporta/iswc-base/core/color.js';
 import { fontOn, temaTreemap } from './utils/chart-palette.js';
 import { findThemeContainer, readTheme } from '@jeff-aporta/iswc-base/core/dom.js';
 import { inlineMdWeb } from '@jeff-aporta/iswc-base/core/tk-inline-md.js';
 import css from 'iswc:css';
-import type { TreemapEventos } from './schemas/treemap.schemas.js';
+import type { TreemapEventos } from './schemas/treemap/schemas.js';
+import type { VisorLightbox } from './schemas/chart/schemas.js';
 
 /**
  * <iswc-treemap> — treemap anidado en SVG (algoritmo squarified), sin librerías.
@@ -47,9 +48,9 @@ class IswcTreemap extends IswcElement {
   #mounted = false;
   #mo: MutationObserver | null = null; #themeObs: MutationObserver | null = null;
   #renderQueued: Promise<void> | false = false;
-  #nodeNodes = new Map<string, { n: import('./schemas/treemap-spec.schemas.js').TreemapLayoutNode; g: SVGElement }>();
+  #nodeNodes = new Map<string, { n: import('./schemas/treemap-spec/schemas.js').TreemapLayoutNode; g: SVGElement }>();
   #hoverId: string | null = null;
-  #ownLightbox: HTMLElement | null = null;
+  #ownLightbox: VisorLightbox | null = null;
   #ro: ResizeObserver | null = null;
   #lastWidth = 0;
 
@@ -266,8 +267,9 @@ class IswcTreemap extends IswcElement {
       lb = newLb;
       this.#ownLightbox = newLb;
     }
-    (lb.firstElementChild as unknown as { payload: unknown }).payload = this.#payload;
-    (lb as unknown as { open: boolean }).open = true;
+    const visor = lb.querySelector('iswc-treemap');
+    if (visor) visor.payload = this.#payload;
+    lb.open = true;
   }
 
   #onMouseMove = (e: PointerEvent): void => {

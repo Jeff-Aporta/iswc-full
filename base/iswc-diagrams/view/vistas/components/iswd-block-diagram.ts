@@ -2,23 +2,23 @@
 import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveBlockSpec, computeBlockLayout, blockShapePath } from '../../../src/js/diagrams/utils/block-spec.js';
-import type { BlockLayout, BlockSpec } from '../../../src/js/consts/schemas/block-spec.schemas.js';
+import type { BlockLayout, BlockSpec } from '../../../src/js/consts/schemas/block-spec/schemas.js';
 // Tipos internos del spec (no exportados) que el renderer necesita; los
 // redefinimos localmente para no tocar la firma del spec.
 import { PathTurtle as SequenceTurtle } from '@jeff-aporta/iswc-base/core/path-turtle.min.mjs';
 import type { PathTurtle } from '@jeff-aporta/iswc-base/core/path-turtle.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { edgeStrokeHex, edgeChipFill, edgeChipText, svgArrowHead } from '../../../src/js/diagrams/utils/diagram-edges.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { svgIconGroup } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { inlineMdWeb } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { wrapText, buildTspans } from '../../../src/js/diagrams/utils/diagram-labels.js';
-import type { TSpanSpec } from '../../../src/js/consts/schemas/diagram-labels.schemas.js';
+import type { TSpanSpec } from '../../../src/js/consts/schemas/diagram-labels/schemas.js';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { BlockSpecBlock, BlockLayoutBlock, BlockLayoutEdge, TurtleState, BlockNodeEntry, EdgeNodeEntry } from "../../../src/js/consts/schemas/block-diagram.schemas.js";
+import type { BlockSpecBlock, BlockLayoutBlock, BlockLayoutEdge, TurtleState, BlockNodeEntry, EdgeNodeEntry } from "../../../src/js/consts/schemas/block-diagram/schemas.js";
 import css from 'iswc:css';
-import type { BlockDiagramEventos } from '../../../src/js/consts/schemas/block-diagram.schemas.js';
+import type { BlockDiagramEventos } from '../../../src/js/consts/schemas/block-diagram/schemas.js';
 
 /**
  * <iswd-block-diagram> — diagrama de bloques en SVG, sin Mermaid.

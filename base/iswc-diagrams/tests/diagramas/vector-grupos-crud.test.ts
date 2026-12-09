@@ -15,6 +15,7 @@ import { GRUPOS_CRUD, vectorAFlujo } from '../../src/js/diagrams/utils/vector-fl
 import { coleccionPruebas } from '@jeff-aporta/iswc-base/vendor-distributions/shared/testing/pruebas.ts';
 import { layoutRuta, prepararLayouts } from '../_shared/rutas-reales.ts';
 import { denoTestCon } from '../_shared/deno-test.ts';
+import type { Caja } from "./schemas.ts";
 
 // Rutas reales: layout calculado en before() con presupuesto de CPU y memoizado (ver tests/_shared/rutas-reales.ts).
 const { test, before, lista } = coleccionPruebas({ categoria: 'what' });
@@ -25,7 +26,6 @@ const denoTest = denoTestCon(test);
 
 // Datos versionados del kit (proyecto hermético): payloads del lab y fixture del ISS.
 const DIR = new URL('../../labs/iss-ayudascpia-flujos/payloads/', import.meta.url);
-type Caja = { x: number; y: number; w: number; h: number };
 const dentro = (n: Caja, c: Caja): boolean => n.x >= c.x && n.y >= c.y && n.x + n.w <= c.x + c.w && n.y + n.h <= c.y + c.h;
 const toca = (n: Caja, c: Caja): boolean => n.x < c.x + c.w && c.x < n.x + n.w && n.y < c.y + c.h && c.y < n.y + n.h;
 

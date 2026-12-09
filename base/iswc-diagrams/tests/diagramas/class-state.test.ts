@@ -1,5 +1,4 @@
 // @contexto INDICE.md · tests/diagramas/README.md
-// @ts-nocheck
 import assert from 'node:assert';
 import { resolveClassSpec, computeClassLayout } from '../../src/js/diagrams/utils/class-spec.ts';
 import { resolveStateSpec, computeStateLayout } from '../../src/js/diagrams/utils/state-spec.ts';
@@ -54,6 +53,8 @@ test('diagramas/class-state', async () => {
 
   const facturaBox = classLayout.nodes.find((n) => n.id === 'Factura');
   const vaciaBox = classLayout.nodes.find((n) => n.id === 'Vacia');
+  assert.ok(facturaBox, 'debe existir la caja Factura');
+  assert.ok(vaciaBox, 'debe existir la caja Vacia');
   assert.ok(facturaBox.h > vaciaBox.h, 'una caja con 4 atributos + 1 método debe ser más alta que una vacía');
 
   /* ───────────────────────── state diagram ───────────────────────── */
@@ -103,24 +104,25 @@ test('diagramas/class-state', async () => {
   // Mismo motor de ruteo que flowchart-spec — ver flowchart-spec.selfcheck.mjs
   // para el historial completo del bug (applyRectCost, buildOrthogonalPath,
   // stepOut insuficiente frente a la cuantización de 8px).
-  function parsePathPoints(d) {
+  function parsePathPoints(d: string): Array<{ x: number; y: number }> {
     const tokens = d.match(/[ML]\s*-?\d+(?:\.\d+)?[\s,]+-?\d+(?:\.\d+)?/g) || [];
-    return tokens.map((t) => {
-      const n = t.match(/-?\d+(?:\.\d+)?/g).map(Number);
-      return { x: n[0], y: n[1] };
+    return tokens.map((t: string) => {
+      const n = (t.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+      return { x: n[0] ?? 0, y: n[1] ?? 0 };
     });
   }
-  function assertNoDiagonals(path, label) {
+  function assertNoDiagonals(path: string, label: string): void {
     const pts = parsePathPoints(path);
-    const distinct = pts.filter((p, i: number) => i === 0 || p.x !== pts[i - 1].x || p.y !== pts[i - 1].y);
+    const distinct = pts.filter((p, i: number) => i === 0 || p.x !== pts[i - 1]!.x || p.y !== pts[i - 1]!.y);
     for (let i = 1; i < distinct.length; i++) {
       const a = distinct[i - 1];
       const b = distinct[i];
+      if (!a || !b) continue;
       assert.ok(a.x === b.x || a.y === b.y, `${label}: segmento diagonal (${a.x},${a.y}) → (${b.x},${b.y})`);
     }
   }
-  for (const e of classLayout.edges) assertNoDiagonals(e.path, `class ${e.from}->${e.to}`);
-  for (const e of stateLayout.edges) assertNoDiagonals(e.path, `state ${e.from}->${e.to}`);
+  for (const e of classLayout.edges) assertNoDiagonals(e.path ?? '', `class ${e.from}->${e.to}`);
+  for (const e of stateLayout.edges) assertNoDiagonals(e.path ?? '', `state ${e.from}->${e.to}`);
 
   console.log('class/state self-check: PASS');
 });

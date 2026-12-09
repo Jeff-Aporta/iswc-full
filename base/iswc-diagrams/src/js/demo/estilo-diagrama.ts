@@ -55,7 +55,7 @@ function aplicarEstilo(activo: boolean): void {
  * engancha al `?s=`. Idempotente: si ya está montado, no se monta otro.
  */
 export async function montarEstiloDiagramas(): Promise<void> {
-  const L = (globalThis as unknown as { iswcLoader?: { load(...tags: string[]): Promise<unknown> } }).iswcLoader;
+  const L = globalThis.iswcLoader;
   // El widget es del kit: se pide al loader, no se reimplementa.
   await L?.load('iswc-switch');
 

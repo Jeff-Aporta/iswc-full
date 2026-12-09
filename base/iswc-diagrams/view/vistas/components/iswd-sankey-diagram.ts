@@ -2,16 +2,16 @@
 import { emit, emitCancelable, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import { DiagramElementBase } from '../../../src/js/diagrams/utils/diagram-element-base.js';
 import { resolveSankeySpec, computeSankeyLayout } from '../../../src/js/diagrams/utils/sankey-spec.js';
-import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base.schemas.js';
+import type { DiagramTheme } from '../../../src/js/consts/schemas/diagram-base/schemas.js';
 import { tkHueToHex } from '@jeff-aporta/iswc-base/core/color.min.mjs';
 import { inlineMdWeb, applySvgTextContent } from '@jeff-aporta/iswc-base/core/tk-inline-md.min.mjs';
 import { wrapText, buildTspans } from '../../../src/js/diagrams/utils/diagram-labels.js';
 import { registerDiagramKind } from '../../../src/js/diagrams/utils/diagram-model.js';
 import { svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.min.mjs';
-import type { SankeyLayout } from "../../../src/js/consts/schemas/sankey-spec.schemas.js";
-import type { NodeEntry, LinkEntry } from "../../../src/js/consts/schemas/sankey-diagram.schemas.js";
+import type { SankeyLayout } from "../../../src/js/consts/schemas/sankey-spec/schemas.js";
+import type { NodeEntry, LinkEntry } from "../../../src/js/consts/schemas/sankey-diagram/schemas.js";
 import css from 'iswc:css';
-import type { SankeyDiagramEventos } from '../../../src/js/consts/schemas/sankey-diagram.schemas.js';
+import type { SankeyDiagramEventos } from '../../../src/js/consts/schemas/sankey-diagram/schemas.js';
 
 /**
  * <iswd-sankey-diagram> — diagrama de Sankey en SVG, sin Mermaid.

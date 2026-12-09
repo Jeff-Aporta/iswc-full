@@ -1,8 +1,9 @@
 // @contexto INDICE.md · src/js/components/iswd/charts/README.md
 import { roundedBarRect, svgEl } from '@jeff-aporta/iswc-base/core/svg-chart-engine.js';
 import { getStatusColor } from './chart-palette.js';
-import type { ChartCtx, ChartDataset } from '../schemas/chart.schemas';
-import type { WaterfallBar, WaterfallDataset } from "../schemas/marks-waterfall.schemas";
+import type { ChartCtx, ChartDataset } from '../schemas/chart/schemas';
+import type { WaterfallBar, WaterfallDataset } from "../schemas/marks-waterfall/schemas";
+import type { Rect } from "./schemas.ts";
 
 /**
  * Marca de cascada (waterfall): cada punto es un delta sobre el acumulado,
@@ -41,7 +42,7 @@ export function waterfallBars(values: readonly (number | null | undefined)[], to
  * Adaptador: el `data` de un dataset Chart.js es `ChartDataPoint[]`
  * (números o `{x,y}`); la cascada sólo entiende escalares.
  */
-function toWaterfallInput(points: readonly import('../schemas/chart.schemas').ChartDataPoint[]): number[] {
+function toWaterfallInput(points: readonly import('../schemas/chart/schemas').ChartDataPoint[]): number[] {
   return points.map((p) => {
     if (typeof p === 'number') return p;
     if (p && typeof p === 'object' && 'y' in p) return Number(p.y);
@@ -66,15 +67,6 @@ export function drawWaterfallMarks(ctx: ChartCtx): void {
   const gap = style.barGap;
   const radius = style.barRadius;
 
-  type Rect = WaterfallBar & {
-    rect: { x: number; y: number; w: number; h: number };
-    edge: 'right' | 'left' | 'top' | 'bottom';
-    color: string;
-    catStart: number;
-    slotSize: number;
-    vLo: number;
-    vSpan: number;
-  };
 
   const rects: Rect[] = bars.map((bar, i): Rect => {
     const slotStart = band.start(i);
@@ -142,13 +134,13 @@ export function drawWaterfallMarks(ctx: ChartCtx): void {
  * Rango real que ocupa la cascada en el eje de valor: el recorrido acumulado,
  * no los deltas sueltos. Sin esto el eje se escala corto y las barras se salen.
  */
-(drawWaterfallMarks as unknown as {
-  domainValues: (datasets: readonly ChartDataset[]) => number[];
-}).domainValues = (datasets: readonly ChartDataset[]) => {
-  const ds = datasets[0] as WaterfallDataset | undefined;
-  if (!ds) return [0];
-  const bars = waterfallBars(toWaterfallInput(ds.data), ds.totals || []);
-  const out: number[] = [0];
-  for (const b of bars) out.push(b.start, b.end);
-  return out;
-};
+Object.assign(drawWaterfallMarks, {
+  domainValues: (datasets: readonly ChartDataset[]): number[] => {
+    const ds = datasets[0] as WaterfallDataset | undefined;
+    if (!ds) return [0];
+    const bars = waterfallBars(toWaterfallInput(ds.data), ds.totals || []);
+    const out: number[] = [0];
+    for (const b of bars) out.push(b.start, b.end);
+    return out;
+  },
+});

@@ -7,7 +7,7 @@ import { makeCostGrid, blockRect, applyRectCost, snapDiagramGrid, snapPointAwayF
 import { routeOrthogonal, pixelToGrid, buildOrthogonalPath } from './diagram-routing.js';
 import { richTextPlain } from '@jeff-aporta/iswc-base/core/tk-text.min.mjs';
 import { resolveTkHue } from '@jeff-aporta/iswc-base/core/color.min.mjs';
-import type { StateKind, StateDirection, AnchorSide, StateSpec, StateTransitionSpec, StateGroupSpec, StateResolvedSpec, StateLayoutNode, StateLayoutTransition, StateLayout } from "../../consts/schemas/state-spec.schemas.js";
+import type { StateKind, StateDirection, AnchorSide, StateSpec, StateTransitionSpec, StateGroupSpec, StateResolvedSpec, StateLayoutNode, StateLayoutTransition, StateLayout } from "../../consts/schemas/state-spec/schemas.js";
 
 /**
  * Especificación y layout de diagramas de estado (sin Mermaid).
@@ -38,7 +38,10 @@ function asRecord(v: unknown): Record<string, unknown> {
 
 function stateSize(kind: StateKind, label: string): { w: number; h: number } {
   if (kind === 'start') return { w: START_R * 2, h: START_R * 2 };
-  if (kind === 'end') { const d = (END_R + END_PAD) * 2; return { w: d, h: d }; }
+  if (kind === 'end') {
+     const d = (END_R + END_PAD) * 2;
+     return { w: d, h: d };
+  }
   const plain = richTextPlain(label);
   const est = Math.ceil(plain.length * 7.1) + 32;
   const base = snapDiagramGrid(Math.min(MAX_W, Math.max(MIN_W, est)));
