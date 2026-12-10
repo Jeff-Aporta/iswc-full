@@ -1,1 +1,0 @@
-import{z as n}from"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3852636ef32d8a7198f3224b9df90b372eefafa5/dist/cdn/lib/zod.min.mjs";var r=n.object({index:n.number(),ratio:n.number(),dropPct:n.number()});

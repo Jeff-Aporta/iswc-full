@@ -1,18 +1,12 @@
 [submodule "base/is-webcomponents"]
 	path = base/is-webcomponents
 	url = https://github.com/Jeff-Aporta/is-webcomponents.git
-[submodule "base/iswc-ui"]
-	path = base/iswc-ui
-	url = https://github.com/Jeff-Aporta/iswc-ui.git
-[submodule "base/iswc-datos"]
-	path = base/iswc-datos
-	url = https://github.com/Jeff-Aporta/iswc-datos.git
-[submodule "base/iswc-medios"]
-	path = base/iswc-medios
-	url = https://github.com/Jeff-Aporta/iswc-medios.git
-[submodule "base/iswc-docs"]
-	path = base/iswc-docs
-	url = https://github.com/Jeff-Aporta/iswc-docs.git
-[submodule "base/iswc-views"]
-	path = base/iswc-views
-	url = https://github.com/Jeff-Aporta/iswc-views.git
+[submodule "base/iswc-ui-kit"]
+	path = base/iswc-ui-kit
+	url = https://github.com/Jeff-Aporta/iswc-ui-kit.git
+[submodule "base/iswc-data-kit"]
+	path = base/iswc-data-kit
+	url = https://github.com/Jeff-Aporta/iswc-data-kit.git
+[submodule "base/iswc-docs-kit"]
+	path = base/iswc-docs-kit
+	url = https://github.com/Jeff-Aporta/iswc-docs-kit.git
