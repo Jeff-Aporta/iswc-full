@@ -26,7 +26,7 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "9041e0128de572dcf10b0cddb337e9633ef66d2c",
+      "sha": "ef4c35fa41dc515dadf506c77398d76522ceb160",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "357fe0ef0875a7abe897ae426c24b16cabde23ed",
