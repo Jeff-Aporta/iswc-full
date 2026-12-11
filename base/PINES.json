@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "2625d14fe0c42bd8bccd9dbf408d6127d119ef2a",
+    "sha": "2e67ce2f69bfd2f0a73daf9184399746b10f081e",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -16,7 +16,7 @@
       "be6d21cea97bc2fe9db8634c3da4a46456575836",
       "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
     ],
-    "nota": "El kit NO se borra nunca: es la fuente de publicación del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: wt/vistas-y-demo-kit (el main local esta divergido: 7 commits por delante y 7 por detras de origin/main; lo fusiona quien lo supervise).",
+    "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Pin al 2e67ce2f69 (10-dic-2026): ninguna carpeta con un solo archivo (los schemas en plano, los tests al padre, los tipos a src/) y scripts/ y tests/ bajo agents/.",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
   },
   "plugins": {
@@ -26,7 +26,7 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "97f9dddaa81a82ce9722d4dd1f26cbd9fbd39b70",
+      "sha": "9041e0128de572dcf10b0cddb337e9633ef66d2c",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "357fe0ef0875a7abe897ae426c24b16cabde23ed",
@@ -46,7 +46,7 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "8dba53bbad52bb16403abc410bf79658f2702f81",
+      "sha": "bfbb048a3550e27c954957bf018573642ac98dde",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "62b2da5dbea1669ac33e7e69bb921f85a83c713f",
@@ -62,7 +62,7 @@
       "modo": "repo-hermano",
       "categoria": "documentacion (IS-Swagger, prefijo docs-)",
       "prefijo": "docs-",
-      "sha": "e7494c1135a8ea329cae491456342448c47ac43b",
+      "sha": "0da7861d72c107742cd585aed95cd5fdeff5201c",
       "registrado": false,
       "absorbe": [
         "iswc-docs"
