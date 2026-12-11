@@ -14,12 +14,12 @@ En la capa consolidada de `iswc-full` la **versión canónica y única** de esa 
 
 | Documento | Ruta canónica |
 | --- | --- |
-| Skill general del kit | [`agents/skills/iswc-base/SKILL.md`](../../skills/iswc-base/SKILL.md) |
-| Instrucciones para LLM | [`agents/skills/iswc-base/PROMPT.md`](../../skills/iswc-base/PROMPT.md) |
-| Catálogo de componentes `iswc-*` | [`agents/skills/iswc-base/catalog.md`](../../skills/iswc-base/catalog.md) |
-| Intención → componente | [`agents/skills/iswc-base/reference.md`](../../skills/iswc-base/reference.md) |
-| Inventario | [`agents/skills/iswc-base/inventario.md`](../../skills/iswc-base/inventario.md) |
-| Herramientas (`/iswc-base:build`, `:local`, `:migrate`, `:runtime`) | [`agents/skills/iswc-base/tools/`](../../skills/iswc-base/tools/) |
+| Skill general del kit | [`agents/skills/iswc-base/SKILL.md`](../../agents/skills/iswc-base/SKILL.md) |
+| Instrucciones para LLM | [`agents/skills/iswc-base/PROMPT.md`](../../agents/skills/iswc-base/PROMPT.md) |
+| Catálogo de componentes `iswc-*` | [`agents/skills/iswc-base/catalog.md`](../../agents/skills/iswc-base/catalog.md) |
+| Intención → componente | [`agents/skills/iswc-base/reference.md`](../../agents/skills/iswc-base/reference.md) |
+| Inventario | [`agents/skills/iswc-base/inventario.md`](../../agents/skills/iswc-base/inventario.md) |
+| Herramientas (`/iswc-base:build`, `:local`, `:migrate`, `:runtime`) | [`agents/skills/iswc-base/tools/`](../../agents/skills/iswc-base/tools/) |
 
 **Por qué se unifica**: la copia de `iswc-diagrams` y la del kit eran el mismo documento en dos revisiones
 (la copia se refrescaba al subir el pin). Mantener las dos duplicaba el contenido y hacía divergir la

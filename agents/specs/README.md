@@ -60,7 +60,7 @@ Planes fechados de una sesión viven en `docs/superpowers/` (si existen). Al cer
 | [[agents/specs/foundation/README|foundation/]] | Specs fundación numeradas (`NN-tema.md`), con requisitos `[W-]`, `[HW-]`, `[HS-]` |
 | [[agents/specs/iswc/README|iswc/]] | Skills operativas del kit (componente, demo, vista, pin); la skill general del kit vive en [[agents/skills/iswc-base/README\|agents/skills/iswc-base/]] |
 | [[agents/specs/estandar-homogenizacion|estandar-homogenizacion.md]] | El estándar de homogeneización de la app (estructura, índice y visor) |
-| [[agents/runbooks/README|../runbooks/README.md]] | Tareas aprendidas (encargos repetibles ya resueltos, con sus scripts) |
+| [[agents/runbooks/README|../agents/runbooks/README.md]] | Tareas aprendidas (encargos repetibles ya resueltos, con sus scripts) |
 
 Orden de lectura para un agente: este README → `especificar-what.md` → `agents/skills/iswc-base/catalog.md`
 (qué componentes del kit existen) → la spec fundación del área → la skill de `iswc/` de la tarea.

@@ -75,7 +75,7 @@ curl -sI https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7ebfd622f11afb
 # esperado: HTTP/2 200
 ```
 
-Está automatizado en [`agents/scripts/verificar-estructura.mjs`](../scripts/verificar-estructura.mjs), que
+Está automatizado en [`agents/scripts/verificar-estructura.mjs`](../agents/scripts/verificar-estructura.mjs), que
 forma parte del gate de este repo.
 
 **El mismo criterio aplica a `iswc-diagrams`**: es un plugin que se carga desde su propio repo, así que
@@ -98,7 +98,7 @@ La capa de agentes de los dos repos base se copió aquí y se **unificó por cri
 | --- | --- |
 | **Un solo documento** | Si el mismo `.md` existía en los dos repos, aquí hay **uno** con las dos versiones (o la del kit, que es la canónica) y **enlaces** al otro, no dos copias. |
 | **El canónico es el del kit** | El kit es la fuente; las apps se apoyan en él. La copia fijada de una app vive en su repo (`base/iswc-diagrams/agents/specs/iswc/kit/`). |
-| **Los enlaces apuntan a las rutas nuevas** | `agents/...` para la capa de agentes, `base/<repo>/...` para el código de cada submódulo. Lo hace [`agents/scripts/reencaminar-enlaces.mjs`](../scripts/reencaminar-enlaces.mjs). |
+| **Los enlaces apuntan a las rutas nuevas** | `agents/...` para la capa de agentes, `base/<repo>/...` para el código de cada submódulo. Lo hace [`agents/scripts/reencaminar-enlaces.mjs`](../agents/scripts/reencaminar-enlaces.mjs). |
 | **El índice es el gate** | [`AGENTS.md`](../../AGENTS.md) enlaza **todos** los `.md` del repo (cero huérfanos). Lo comprueba `migrar-agents.mjs --verificar-indice`. |
 
 ### Cómo se mantiene al día

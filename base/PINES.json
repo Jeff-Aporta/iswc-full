@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "08e79acb5d3dba43c93b1013d344cbdbfd39114e",
+    "sha": "2625d14fe0c42bd8bccd9dbf408d6127d119ef2a",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -16,7 +16,7 @@
       "be6d21cea97bc2fe9db8634c3da4a46456575836",
       "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
     ],
-    "nota": "El kit NO se borra nunca: es la fuente de publicación del CDN. Se actualiza subiendo el pin.",
+    "nota": "El kit NO se borra nunca: es la fuente de publicación del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: wt/vistas-y-demo-kit (el main local esta divergido: 7 commits por delante y 7 por detras de origin/main; lo fusiona quien lo supervise).",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
   },
   "plugins": {
@@ -26,7 +26,7 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "357fe0ef0875a7abe897ae426c24b16cabde23ed",
+      "sha": "97f9dddaa81a82ce9722d4dd1f26cbd9fbd39b70",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "357fe0ef0875a7abe897ae426c24b16cabde23ed",
@@ -38,7 +38,7 @@
         "iswc-medios",
         "iswc-views"
       ],
-      "nota": "Consolidacion dic-2026 (iswc-ui + iswc-medios + iswc-views). Alias de loader: iswmLoader.min.mjs, iswvLoader.min.mjs (importan iswuLoader)."
+      "nota": "Consolidacion dic-2026 (iswc-ui + iswc-medios + iswc-views). Alias de loader: iswmLoader.min.mjs, iswvLoader.min.mjs (importan iswuLoader). Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground de todos los componentes, incluidas las vistas."
     },
     "data-kit": {
       "repo": "Jeff-Aporta/iswc-data-kit",
@@ -46,7 +46,7 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "62b2da5dbea1669ac33e7e69bb921f85a83c713f",
+      "sha": "8dba53bbad52bb16403abc410bf79658f2702f81",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "62b2da5dbea1669ac33e7e69bb921f85a83c713f",
@@ -54,7 +54,7 @@
         "iswc-datos",
         "iswc-diagrams"
       ],
-      "nota": "Consolidacion dic-2026 (iswc-datos + iswc-diagrams). Alias de loader: iswdLoader.min.mjs (importa iswdtLoader)."
+      "nota": "Consolidacion dic-2026 (iswc-datos + iswc-diagrams). Alias de loader: iswdLoader.min.mjs (importa iswdtLoader). Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground de todos los componentes, incluidas las vistas."
     },
     "docs-kit": {
       "repo": "Jeff-Aporta/iswc-docs-kit",
@@ -62,12 +62,12 @@
       "modo": "repo-hermano",
       "categoria": "documentacion (IS-Swagger, prefijo docs-)",
       "prefijo": "docs-",
-      "sha": "9671a2a96863ead9646c62d9a2b6d4df3095aa5a",
+      "sha": "e7494c1135a8ea329cae491456342448c47ac43b",
       "registrado": false,
       "absorbe": [
         "iswc-docs"
       ],
-      "nota": "Renombre de iswc-docs (dic-2026). Sigue sin estar en el registro de plugins del kit ni publica iswc-plugin/v1."
+      "nota": "Renombre de iswc-docs (dic-2026). Sigue sin estar en el registro de plugins del kit ni publica iswc-plugin/v1. Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground; la raiz del repo sigue siendo la portada del visor."
     }
   },
   "consolidacion": {
