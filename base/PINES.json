@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "9bb9b402afebd410c680efd6aede5ac0b92ca4b8",
+    "sha": "091bf1210e7dc9ce7d3eae1ad9d846dec36bc773",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -29,7 +29,7 @@
       "sha": "ffdcd9a04c0b02bdf13bda053034ae3c0b4dac4e",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "9bb9b402afebd410c680efd6aede5ac0b92ca4b8",
+      "pinRegistro": "091bf1210e7dc9ce7d3eae1ad9d846dec36bc773",
       "vistas": {
         "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@357fe0ef0875a7abe897ae426c24b16cabde23ed/views/admin-agentes.template.html"
       },
