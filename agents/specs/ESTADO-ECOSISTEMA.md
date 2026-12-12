@@ -14,18 +14,16 @@ trae cada uno y que queda pendiente. La arquitectura (que es cada pieza y como s
 [[agents/ARQUITECTURA|ARQUITECTURA.md]]; el mapa con las skills esta en el kit
 (`scripts/ecosistema.json`).
 
-Ultima revision: **7-dic-2026** (el kit migrado ya esta publicado en `main`; los 4 plugins son submodulos de `base/`).
+Ultima revision: **11-dic-2026** (los clones viejos se APARTARON: renombrados a `zz-vacio-*`, privados y archivados; ver [[agents/specs/APARTADOS|APARTADOS.md]]).
 
 ## 1. Repos, SHA y tags
 
 | Repo | Papel | Prefijo | Tags | SHA publicado | Publicado | Vive en el maestro |
 |---|---|---|---|---|---|---|
 | `Jeff-Aporta/is-webcomponents` | kit (nucleo) | `iswc-` | 23 propios + 183 de plugin | `08e79acb5d3dba43c93b1013d344cbdbfd39114e` (`main` local; el dist publicado es `be6d21cea9`; los anteriores siguen como pin CDN vivo) | si, **con la migracion** (nucleo + enrutador) | si (`base/is-webcomponents/`, submódulo) |
-| `Jeff-Aporta/iswc-ui` | LIB de interfaz | `iswu-` | 130 | `92595427bc2c9556f66d1a52d966de00b62650db` | si | si (`base/iswc-ui/`, submódulo) |
-| `Jeff-Aporta/iswc-medios` | LIB de medios | `iswm-` | 23 | `8c1223cd194bbe6375ba0ba73200888e4470852f` (registro; `main` en `080935f3`) | si | si (`base/iswc-medios/`, submódulo) |
-| `Jeff-Aporta/iswc-datos` | LIB de datos | `iswdt-` | 14 | `03c4d343b2cbba77d9fefa3296c59b5c8134711a` (registro y `main`) | si | si (`base/iswc-datos/`, submódulo) |
-| `Jeff-Aporta/iswc-docs` | IS-Swagger (no es plugin registrado) | `sw-` | — | — | n/a | si (`base/iswc-docs/`, submódulo `f2402aec`) |
-| `Jeff-Aporta/iswc-diagrams` | APP de diagramas | `iswd-` | 35 | `1d56c75e0b649046728e04ec0acde4d71659607b` (pin CDN) | si | si (`base/iswc-diagrams/`, subtree `2729f81390dac0c736e00b8bc6b6a12c4c27f3fb`) |
+| `Jeff-Aporta/iswc-ui-kit` | plugin de interfaz y medios | `iswu-` / `iswm-` | 155 | `639c61b246dce13bf2d6973ce2e7b9845da13ec0` (registro) | si | si (`base/iswc-ui-kit/`, submódulo) |
+| `Jeff-Aporta/iswc-data-kit` | plugin de datos y diagramas | `iswdt-` / `iswd-` | 50 | `ce4150cc2253af097877411d6cd7db9bdf8e0037` (registro) | si | si (`base/iswc-data-kit/`, submódulo) |
+| `Jeff-Aporta/iswc-docs-kit` | plugin del visor de documentacion | `docs-` | 25 | `b6e0a8ff59b1db24b69213cded843be2b11e8f89` (registro) | si | si (`base/iswc-docs-kit/`, submódulo) |
 | `Jeff-Aporta/muestralo-crm` | APP CRM | `crm-` | 26 | `1f91ea4d08800253ef0e45d57bf1ede87406750b` | si | no |
 | `Jeff-Aporta/muestralo-cli` | APP Muestralo CLI | `m2-` | 25 | `d00efe6118e343a3d133c983d6500f721bb8a9ff` | si | no |
 
@@ -55,14 +53,14 @@ El mapa (`scripts/ecosistema.json` del kit) tiene **2 LIBs** y **2 APPs**:
 
 | Tipo | Proyecto | Repo | Componentes | Skill que lo cubre |
 |---|---|---|---|---|
-| LIB | ISWC Diagrams | `Jeff-Aporta/iswc-diagrams` | 18 | `iswc-diagramas-enriquecidos` |
-| LIB | ISWC UI | `Jeff-Aporta/iswc-ui` | 132 | `iswc-base` (la principal) |
+| LIB | ISWC Data Kit | `Jeff-Aporta/iswc-data-kit` | 18 | `iswc-diagramas-enriquecidos` |
+| LIB | ISWC UI Kit | `Jeff-Aporta/iswc-ui-kit` | 132 | `iswc-base` (la principal) |
 | APP | CRM | `Jeff-Aporta/crm` | 5 | `iswc-crm-foundation` |
 | APP | Muestralo | `Jeff-Aporta/muestralo-v2` | 18 | `iswc-foundation` |
 
 Las fichas de los **130 componentes movidos** a la LIB `iswc-ui` estan enlazadas desde la skill principal
 (`agents/skills/iswc-base/SKILL.md`, una linea por dominio) y desde el catalogo
-(`agents/skills/iswc-base/catalog.md`, que marca cada ficha como `plugin Jeff-Aporta/iswc-ui`).
+(`agents/skills/iswc-base/catalog.md`, que marca cada ficha como `plugin Jeff-Aporta/iswc-ui-kit`).
 
 ## 3. Pendientes
 
@@ -75,6 +73,20 @@ Las fichas de los **130 componentes movidos** a la LIB `iswc-ui` estan enlazadas
 | 5 | **Publicar en el kit las rutas que la LIB referencia y el kit no publica**: `styles/palette-build.js`, `styles/palette-registry.js`, `previews/_kit/anatomia.js`, `previews/_kit/render.js`, `cdn/collect-iswc-tags.js` | `Jeff-Aporta/is-webcomponents` | Rompen la **galeria** de la LIB (no los componentes). |
 | 6 | **Meter `iswc-medios` e `iswc-datos` en el mapa** (`scripts/ecosistema.json` del kit) | kit | estan en el registro de plugins, pero no en el mapa: sus md y sus demos no salen en `INDICE.md` ni en ninguna skill. |
 | 7 | **Refrescar la copia del registro** ([[registro/plugins.json|registro/plugins.json]]) cuando cambie el registro del kit | este repo | Es una copia: se queda vieja si no se copia. |
+
+## 3-bis. Repos apartados (11-dic-2026)
+
+Los clones viejos **no se borran**: se apartan (`zz-vacio-<nombre>`, privados y archivados).
+Su contenido vive en los plugins nuevos y el consumo vivo ya no los pide.
+Detalle: [[agents/specs/APARTADOS|APARTADOS.md]].
+
+| Repo viejo | GitHub ahora | Su contenido vive en |
+|---|---|---|
+| `iswc-ui` | `zz-vacio-iswc-ui` | `iswc-ui-kit` |
+| `iswc-medios` | `zz-vacio-iswc-medios` | `iswc-ui-kit` |
+| `iswc-views` | `zz-vacio-iswc-views` | `iswc-ui-kit` |
+| `iswc-datos` | `zz-vacio-iswc-datos` | `iswc-data-kit` |
+| `iswc-diagrams` | `zz-vacio-iswc-diagrams` | `iswc-data-kit` |
 
 ## 4. Como se comprueba este estado
 

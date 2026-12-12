@@ -15,7 +15,7 @@ aliases: [estructura, iswc-full-estructura]
 | Pieza | Dónde vive | Qué es |
 | --- | --- | --- |
 | El **kit** (`iswc-*`) | [`base/is-webcomponents/`](../../base/is-webcomponents/) · GitHub: `Jeff-Aporta/is-webcomponents` | Los web components, el loader, los estilos y el build. **Es la fuente de publicación del CDN.** |
-| La **app de diagramas** (`iswd-*`) | [`base/iswc-diagrams/`](../../base/iswc-diagrams/) · GitHub: `Jeff-Aporta/iswc-diagrams` | Los componentes de diagramas, que se apoya en el kit. Desde el 4-dic-2026 vive **dentro** de este repo (subtree). |
+| Los **plugins** (`iswu-`, `iswm-`, `iswdt-`, `iswd-`, `docs-`) | [`base/iswc-ui-kit/`](../../base/iswc-ui-kit/) · [`base/iswc-data-kit/`](../../base/iswc-data-kit/) · [`base/iswc-docs-kit/`](../../base/iswc-docs-kit/) | Los componentes de interfaz, medios, datos, diagramas y documentacion: los enruta el gateway del kit. |
 | La **capa de agentes** | [`agents/`](../) | `specs/`, `skills/`, `runbooks/`, `scripts/`, `herramientas/` y la filosofía de cada repo, **consolidada de los dos**. |
 | La puerta de entrada | [`AGENTS.md`](../../AGENTS.md) · [`README.md`](../../README.md) | Índice maestro (cero huérfanos) y mapa del repo. |
 
@@ -24,8 +24,7 @@ Las dos bases viven en `base/*` de **dos maneras** (cambió el 4-dic-2026, cuand
 | Base | Cómo vive aquí | Repo en GitHub |
 |---|---|---|
 | `is-webcomponents` (el kit) | **submódulo git** | `Jeff-Aporta/is-webcomponents` (no se borra nunca) |
-| `iswc-ui`, `iswc-datos`, `iswc-medios`, `iswc-docs` (plugins) | **submódulo git** (desde el 6-dic-2026; pines en `base/PINES.json`, sección `plugins`) | `Jeff-Aporta/<repo>` (no se borran: el CDN sirve el SHA del registro) |
-| `iswc-diagrams` (la app) | **subtree**: el código **y** su historial están en este repo | `Jeff-Aporta/iswc-diagrams` (no se borra: tiene un pin CDN vivo) |
+| `iswc-ui-kit`, `iswc-data-kit`, `iswc-docs-kit` (los plugins) | **submódulo git** (desde el 10-dic-2026; pines en `base/PINES.json`, sección `plugins`) | `Jeff-Aporta/<repo>` (no se borran: el CDN sirve el SHA del registro) |
 
 El meta repo **fija el commit** de cada base: así, cada estado de `iswc-full` es reproducible.
 

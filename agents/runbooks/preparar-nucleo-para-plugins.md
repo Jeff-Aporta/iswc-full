@@ -92,7 +92,7 @@ núcleo», hay un import a otro repo: quítalo (el núcleo no conoce plugins).
 En `scripts/plugins.json`, la entrada del plugin lleva `sha` (40 hex) y `tags` (los que trae):
 
 ```jsonc
-{ "app": "datos", "repo": "Jeff-Aporta/iswc-datos", "rama": "main", "prefijo": "iswdt-",
+{ "app": "datos", "repo": "Jeff-Aporta/iswc-data-kit", "rama": "main", "prefijo": "iswdt-",
   "sha": "<40 hex>", "tags": ["iswc-meta-list", "iswc-ag-grid"] }
 ```
 

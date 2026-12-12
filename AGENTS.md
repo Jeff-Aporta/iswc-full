@@ -59,6 +59,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Especificaciones
 
+- [APARTADOS](agents/specs/APARTADOS.md) — Repos apartados del ecosistema ISWC (11-dic-2026): los clones viejos se renombraron a zz-vacio-*, quedaron privados y archivados, y su contenido vive en los plugins nuevos. No se borra nada.
 - [ESTADO-ECOSISTEMA](agents/specs/ESTADO-ECOSISTEMA.md) — El estado real de cada repo del ecosistema ISWC: si esta publicado, con que SHA, cuantos tags trae y que queda pendiente (publicar el pin, alinear consumidores, meter una LIB en el mapa).
 - [FOUNDATION](agents/specs/FOUNDATION.md) — FOUNDATION — reconstruir ISWC Diagrams desde las specs
 - [PLAN-GATE-NUCLEO-ROJOS](agents/specs/PLAN-GATE-NUCLEO-ROJOS.md) — Los rojos medidos del gate del kit el 6-dic-2026 (typecheck y 23 pruebas), agrupados por causa, con los pasos exactos para cerrarlos. Lo que NO se pudo cerrar con seguridad en el refactor.

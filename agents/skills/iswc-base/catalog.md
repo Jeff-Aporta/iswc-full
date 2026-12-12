@@ -87,20 +87,20 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 | --- | --- |
 | `media/icon.md` | `<iswc-icon>` |
 | `media/icon-explorer.md` | `<iswc-icon-explorer>` |
-| [media/avatar.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/avatar.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-avatar>` |
-| [media/theme-img.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/theme-img.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-theme-img>` |
-| [media/figure.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/figure.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-figure>` |
-| [media/video.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/video.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-video>` |
-| [media/speech.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/speech.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-speech>` |
-| [media/media-recorder.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/media-recorder.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-media-recorder>` |
-| [media/video-playlist.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/video-playlist.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-video-playlist>` |
-| [media/parallax-collage.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/parallax-collage.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-parallax-collage>` |
-| [media/ai-tool.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/ai-tool.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-ai-tool>` |
-| [media/person.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/person.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-person>` |
-| [media/barcode.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/barcode.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-barcode>` |
-| [media/barcode-scanner.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/barcode-scanner.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-barcode-scanner>` |
-| [media/image-editor.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/image-editor.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-image-editor>` |
-| [media/qrcode.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/media/qrcode.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-qrcode>` |
+| [media/avatar.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/avatar.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-avatar>` |
+| [media/theme-img.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/theme-img.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-theme-img>` |
+| [media/figure.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/figure.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-figure>` |
+| [media/video.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/video.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-video>` |
+| [media/speech.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/speech.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-speech>` |
+| [media/media-recorder.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/media-recorder.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-media-recorder>` |
+| [media/video-playlist.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/video-playlist.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-video-playlist>` |
+| [media/parallax-collage.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/parallax-collage.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-parallax-collage>` |
+| [media/ai-tool.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/ai-tool.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-ai-tool>` |
+| [media/person.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/person.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-person>` |
+| [media/barcode.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/barcode.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-barcode>` |
+| [media/barcode-scanner.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/barcode-scanner.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-barcode-scanner>` |
+| [media/image-editor.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/image-editor.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-image-editor>` |
+| [media/qrcode.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/media/qrcode.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-qrcode>` |
 
 ### feedback
 
@@ -246,41 +246,41 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 
 | Doc | Tags |
 | --- | --- |
-| [data/data-grid.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/data-grid.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-data-grid>` |
-| [data/stat.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/stat.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-stat>` |
-| [data/trace-log.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/trace-log.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-trace-log>` |
-| [data/stat-group.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/stat-group.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-stat-group>` |
-| [data/meta-list.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/meta-list.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-meta-list>` |
-| [data/transfer.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/transfer.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-transfer>` |
-| [data/transfer-item.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/transfer-item.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-transfer-item>` |
-| [data/kanban.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/kanban.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-kanban>` |
-| [data/kanban-column.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/kanban-column.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-kanban-column>` |
-| [data/kanban-card.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/kanban-card.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-kanban-card>` |
-| [data/pivot-table.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/pivot-table.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-pivot-table>` |
-| [data/spreadsheet.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/spreadsheet.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-spreadsheet>` |
-| [data/ag-grid.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/ag-grid.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-ag-grid>` |
+| [data/data-grid.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/data-grid.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-data-grid>` |
+| [data/stat.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/stat.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-stat>` |
+| [data/trace-log.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/trace-log.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-trace-log>` |
+| [data/stat-group.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/stat-group.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-stat-group>` |
+| [data/meta-list.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/meta-list.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-meta-list>` |
+| [data/transfer.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/transfer.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-transfer>` |
+| [data/transfer-item.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/transfer-item.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-transfer-item>` |
+| [data/kanban.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/kanban.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-kanban>` |
+| [data/kanban-column.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/kanban-column.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-kanban-column>` |
+| [data/kanban-card.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/kanban-card.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-kanban-card>` |
+| [data/pivot-table.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/pivot-table.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-pivot-table>` |
+| [data/spreadsheet.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/spreadsheet.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-spreadsheet>` |
+| [data/ag-grid.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/ag-grid.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-ag-grid>` |
 
 ### data-viz
 
 | Doc | Tags |
 | --- | --- |
-| [charts/chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-chart>` |
-| [charts/bar-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/bar-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-bar-chart>` |
-| [charts/line-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/line-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-line-chart>` |
-| [charts/pie-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/pie-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-pie-chart>` |
-| [charts/doughnut-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/doughnut-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-doughnut-chart>` |
-| [charts/radar-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/radar-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-radar-chart>` |
-| [charts/polar-area-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/polar-area-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-polar-area-chart>` |
-| [charts/scatter-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/scatter-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-scatter-chart>` |
-| [charts/bubble-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/bubble-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-bubble-chart>` |
-| [charts/sparkline.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/sparkline.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-sparkline>` |
-| [charts/waterfall-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/waterfall-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-waterfall-chart>` |
-| [charts/funnel-chart.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/funnel-chart.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-funnel-chart>` |
-| [charts/treemap.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/charts/treemap.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-treemap>` |
-| [data/gauge.md](https://github.com/Jeff-Aporta/iswc-datos/blob/main/src/js/components/iswdt/data/gauge.md) · plugin `Jeff-Aporta/iswc-datos` | `<iswc-gauge>` |
-| [data-viz/heatmap.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/data-viz/heatmap.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-heatmap>` |
-| [data-viz/maps.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/data-viz/maps.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-maps>` |
-| [data-viz/map-marker.md](https://github.com/Jeff-Aporta/iswc-diagrams/blob/main/src/js/components/iswd/data-viz/map-marker.md) · plugin `Jeff-Aporta/iswc-diagrams` | `<iswc-map-marker>` |
+| [charts/chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-chart>` |
+| [charts/bar-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/bar-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-bar-chart>` |
+| [charts/line-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/line-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-line-chart>` |
+| [charts/pie-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/pie-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-pie-chart>` |
+| [charts/doughnut-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/doughnut-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-doughnut-chart>` |
+| [charts/radar-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/radar-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-radar-chart>` |
+| [charts/polar-area-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/polar-area-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-polar-area-chart>` |
+| [charts/scatter-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/scatter-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-scatter-chart>` |
+| [charts/bubble-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/bubble-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-bubble-chart>` |
+| [charts/sparkline.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/sparkline.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-sparkline>` |
+| [charts/waterfall-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/waterfall-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-waterfall-chart>` |
+| [charts/funnel-chart.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/funnel-chart.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-funnel-chart>` |
+| [charts/treemap.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/charts/treemap.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-treemap>` |
+| [data/gauge.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswdt/data/gauge.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-gauge>` |
+| [data-viz/heatmap.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/data-viz/heatmap.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-heatmap>` |
+| [data-viz/maps.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/data-viz/maps.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-maps>` |
+| [data-viz/map-marker.md](https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/src/js/components/iswd/data-viz/map-marker.md) · plugin `Jeff-Aporta/iswc-data-kit` | `<iswc-map-marker>` |
 
 ### overlays
 
@@ -290,20 +290,20 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 | `overlays/semantic-search.md` | `<iswc-semantic-search>` |
 | `overlays/command-palette.md` | `<iswc-command-palette>` |
 | `overlays/window.md` | `<iswc-window>` |
-| [overlays/pdf-viewer.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/overlays/pdf-viewer.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-pdf-viewer>` |
+| [overlays/pdf-viewer.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/overlays/pdf-viewer.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-pdf-viewer>` |
 
 ### files
 
 | Doc | Tags |
 | --- | --- |
-| [files/txt-view.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/txt-view.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-txt-view>` |
-| [files/txt-edit.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/txt-edit.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-txt-edit>` |
-| [files/csv-view.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/csv-view.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-csv-view>` |
-| [files/csv-edit.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/csv-edit.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-csv-edit>` |
-| [files/docx-view.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/docx-view.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-docx-view>` |
-| [files/pptx-view.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/pptx-view.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-pptx-view>` |
-| [files/file-view.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/file-view.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-file-view>` |
-| [files/file-edit.md](https://github.com/Jeff-Aporta/iswc-medios/blob/main/src/js/components/iswm/files/file-edit.md) · plugin `Jeff-Aporta/iswc-medios` | `<iswc-file-edit>` |
+| [files/txt-view.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/txt-view.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-txt-view>` |
+| [files/txt-edit.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/txt-edit.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-txt-edit>` |
+| [files/csv-view.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/csv-view.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-csv-view>` |
+| [files/csv-edit.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/csv-edit.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-csv-edit>` |
+| [files/docx-view.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/docx-view.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-docx-view>` |
+| [files/pptx-view.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/pptx-view.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-pptx-view>` |
+| [files/file-view.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/file-view.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-file-view>` |
+| [files/file-edit.md](https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/src/js/components/iswm/files/file-edit.md) · plugin `Jeff-Aporta/iswc-ui-kit` | `<iswc-file-edit>` |
 
 ### preview
 
@@ -322,8 +322,10 @@ Skill general: [SKILL.md](SKILL.md) · Runtime sin tag: [tools/runtime.md](tools
 Componentes que ya NO viven en el kit: los publica otra LIB y el kit los carga por el loader.
 
 | Plugin | Repo | Tags |
-| --- | --- | --- |
-| `iswc-medios` | [Jeff-Aporta/iswc-medios](https://github.com/Jeff-Aporta/iswc-medios) | `iswc-ai-tool`, `iswc-avatar`, `iswc-barcode-scanner`, `iswc-barcode`, `iswc-figure`, `iswc-image-editor`, `iswc-media-recorder`, `iswc-parallax-collage`, `iswc-person`, `iswc-qrcode`, `iswc-speech`, `iswc-theme-img`, `iswc-video-playlist`, `iswc-video`, `iswc-csv-edit`, `iswc-csv-view`, `iswc-docx-view`, `iswc-file-edit`, `iswc-file-view`, `iswc-pptx-view`, `iswc-txt-edit`, `iswc-txt-view`, `iswc-pdf-viewer` |
-| `iswc-datos` | [Jeff-Aporta/iswc-datos](https://github.com/Jeff-Aporta/iswc-datos) | `iswc-ag-grid`, `iswc-data-grid`, `iswc-gauge`, `iswc-kanban`, `iswc-meta-list`, `iswc-pivot-table`, `iswc-spreadsheet`, `iswc-stat-group`, `iswc-stat`, `iswc-trace-log`, `iswc-transfer`, `iswc-kanban-card`, `iswc-kanban-column`, `iswc-transfer-item` |
-| `diagrams` | [Jeff-Aporta/iswc-diagrams](https://github.com/Jeff-Aporta/iswc-diagrams) ([docs](https://github.com/Jeff-Aporta/iswc-diagrams/tree/main/src/js/components/iswd)) | `iswc-bar-chart`, `iswc-bubble-chart`, `iswc-chart`, `iswc-doughnut-chart`, `iswc-funnel-chart`, `iswc-heatmap`, `iswc-line-chart`, `iswc-map-marker`, `iswc-maps`, `iswc-pie-chart`, `iswc-polar-area-chart`, `iswc-radar-chart`, `iswc-scatter-chart`, `iswc-sparkline`, `iswc-treemap`, `iswc-waterfall-chart`, `iswd-block-diagram`, `iswd-class-diagram`, `iswd-component-diagram`, `iswd-diagram-lightbox`, `iswd-er-diagram`, `iswd-er-editor`, `iswd-flowchart`, `iswd-gantt`, `iswd-journey-map`, `iswd-mindmap`, `iswd-org-chart`, `iswd-quadrant-chart`, `iswd-sankey-diagram`, `iswd-sequence-diagram`, `iswd-state-diagram`, `iswd-swimlane-diagram`, `iswd-timeline`, `iswd-use-case-diagram`, `iswd-venn-diagram` |
+| `crm` | [Jeff-Aporta/muestralo-crm](https://github.com/Jeff-Aporta/muestralo-crm) ([docs](https://github.com/Jeff-Aporta/muestralo-crm/tree/main/https://github.com/Jeff-Aporta/muestralo-crm/blob/main/CONTEXTO-AGENTES.md,https://github.com/Jeff-Aporta/muestralo-crm/blob/main/front-crm/AGENTS.md)) | `crm-acceso-telefono`, `crm-app`, `crm-chat`, `crm-chat-adjuntos`, `crm-chat-bandeja`, `crm-chat-borrador`, `crm-chat-compositor`, `crm-chat-contacto`, `crm-chat-conversacion`, `crm-chat-mensaje`, `crm-chat-modo`, `crm-chat-observaciones`, `crm-chat-presentador`, `crm-contactos`, `crm-dashboard`, `crm-demo`, `crm-empresa`, `crm-errores`, `crm-legal`, `crm-notificaciones`, `crm-pagos-transacciones`, `crm-pagos-wompi`, `crm-reportar-error`, `crm-salud`, `crm-tiquetes` |
+| `muestralo-cli` | [Jeff-Aporta/muestralo-cli](https://github.com/Jeff-Aporta/muestralo-cli) ([docs](https://github.com/Jeff-Aporta/muestralo-cli/tree/main/https://github.com/Jeff-Aporta/muestralo-cli/blob/main/AGENTS.md,https://github.com/Jeff-Aporta/muestralo-cli/blob/main/specs/FOUNDATION.md)) | `m2-app`, `m2-asistencia`, `m2-boton-whatsapp`, `m2-calificar`, `m2-carrito`, `m2-catalogo`, `m2-chat`, `m2-checkout`, `m2-estado-pedido`, `m2-fuera-servicio`, `m2-hero`, `m2-item-card`, `m2-item-detalle`, `m2-pago`, `m2-perfil`, `m2-recomendados`, `m2-reserva`, `m2-seccion`, `m2-vista-catalogo`, `m2-vista-carrito`, `m2-vista-checkout`, `m2-vista-cobro`, `m2-vista-pago`, `m2-vista-pedido`, `m2-vista-reserva` |
+| `iswc-ui-kit` | [Jeff-Aporta/iswc-ui-kit](https://github.com/Jeff-Aporta/iswc-ui-kit) ([docs](https://github.com/Jeff-Aporta/iswc-ui-kit/tree/main/https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/AGENTS.md,https://github.com/Jeff-Aporta/iswc-ui-kit/blob/main/README.md)) | `iswc-ai-tool`, `iswc-app-nav`, `iswc-app-shell`, `iswc-avatar`, `iswc-badge`, `iswc-barcode`, `iswc-barcode-scanner`, `iswc-breadcrumb`, `iswc-breadcrumb-item`, `iswc-button`, `iswc-button-group`, `iswc-callout`, `iswc-card`, `iswc-carousel`, `iswc-carousel-item`, `iswc-cdn-snippet`, `iswc-check-icon-button`, `iswc-checkbox`, `iswc-code`, `iswc-color-picker`, `iswc-combobox`, `iswc-command-palette`, `iswc-confirm-modal`, `iswc-context-menu`, `iswc-copy-button`, `iswc-csv-edit`, `iswc-csv-view`, `iswc-date-field`, `iswc-date-input`, `iswc-date-picker`, `iswc-date-range-input`, `iswc-date-range-picker`, `iswc-date-time-field`, `iswc-date-time-input`, `iswc-demo`, `iswc-details`, `iswc-dialog`, `iswc-digital-clock`, `iswc-divider`, `iswc-doc-demo`, `iswc-doc-editor`, `iswc-doc-index`, `iswc-doc-layout`, `iswc-dock`, `iswc-dock-item`, `iswc-docx-view`, `iswc-drawer`, `iswc-dropdown`, `iswc-dropdown-item`, `iswc-dropzone`, `iswc-duration-picker`, `iswc-empty-state`, `iswc-fab`, `iswc-figure`, `iswc-file-edit`, `iswc-file-input`, `iswc-file-view`, `iswc-full-calendar`, `iswc-heading`, `iswc-image-editor`, `iswc-inline-edit`, `iswc-input`, `iswc-json-dialog`, `iswc-loading`, `iswc-login`, `iswc-login-dropdown`, `iswc-login-gate`, `iswc-main`, `iswc-masked-input`, `iswc-md-docs-vault`, `iswc-media-recorder`, `iswc-mega-menu`, `iswc-mention`, `iswc-month-calendar`, `iswc-opcion`, `iswc-opciones`, `iswc-option`, `iswc-page-header`, `iswc-pager`, `iswc-pagination`, `iswc-palette-selector`, `iswc-parallax-collage`, `iswc-pdf-viewer`, `iswc-person`, `iswc-pin-input`, `iswc-popconfirm`, `iswc-pptx-view`, `iswc-prefs-clear`, `iswc-preview-component`, `iswc-preview-controls`, `iswc-progress-bar`, `iswc-progress-ring`, `iswc-qrcode`, `iswc-radio`, `iswc-radio-group`, `iswc-rating`, `iswc-rte`, `iswc-scroller`, `iswc-scrollspy`, `iswc-select`, `iswc-semantic-search`, `iswc-session-menu`, `iswc-share-button`, `iswc-signature`, `iswc-skeleton`, `iswc-slider`, `iswc-speech`, `iswc-speed-dial`, `iswc-speed-dial-action`, `iswc-spinner`, `iswc-split-panel`, `iswc-status-pill`, `iswc-stepper`, `iswc-stepper-step`, `iswc-stream-bubble`, `iswc-switch`, `iswc-tab`, `iswc-tab-group`, `iswc-tab-panel`, `iswc-tag`, `iswc-tenant-selector`, `iswc-textarea`, `iswc-theme-img`, `iswc-theme-toggle`, `iswc-time-clock`, `iswc-time-field`, `iswc-time-input`, `iswc-time-range-dial`, `iswc-toast`, `iswc-toast-item`, `iswc-tooltip`, `iswc-tree`, `iswc-tree-item`, `iswc-txt-edit`, `iswc-txt-view`, `iswc-video`, `iswc-video-playlist`, `iswc-window`, `iswc-year-calendar`, `iswm-estudio-medios` |
+| `iswc-data-kit` | [Jeff-Aporta/iswc-data-kit](https://github.com/Jeff-Aporta/iswc-data-kit) ([docs](https://github.com/Jeff-Aporta/iswc-data-kit/tree/main/https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/AGENTS.md,https://github.com/Jeff-Aporta/iswc-data-kit/blob/main/README.md)) | `iswc-ag-grid`, `iswc-bar-chart`, `iswc-bubble-chart`, `iswc-chart`, `iswc-data-grid`, `iswc-doughnut-chart`, `iswc-funnel-chart`, `iswc-gauge`, `iswc-heatmap`, `iswc-kanban`, `iswc-kanban-card`, `iswc-kanban-column`, `iswc-line-chart`, `iswc-map-marker`, `iswc-maps`, `iswc-meta-list`, `iswc-pie-chart`, `iswc-pivot-table`, `iswc-polar-area-chart`, `iswc-radar-chart`, `iswc-scatter-chart`, `iswc-sparkline`, `iswc-spreadsheet`, `iswc-stat`, `iswc-stat-group`, `iswc-trace-log`, `iswc-transfer`, `iswc-transfer-item`, `iswc-treemap`, `iswc-waterfall-chart`, `iswd-block-diagram`, `iswd-class-diagram`, `iswd-component-diagram`, `iswd-diagram-lightbox`, `iswd-er-diagram`, `iswd-er-editor`, `iswd-flowchart`, `iswd-gantt`, `iswd-journey-map`, `iswd-mindmap`, `iswd-org-chart`, `iswd-quadrant-chart`, `iswd-sankey-diagram`, `iswd-sequence-diagram`, `iswd-state-diagram`, `iswd-swimlane-diagram`, `iswd-timeline`, `iswd-use-case-diagram`, `iswd-venn-diagram`, `iswdt-panel` |
+| `iswc-docs-kit` | [Jeff-Aporta/iswc-docs-kit](https://github.com/Jeff-Aporta/iswc-docs-kit) ([docs](https://github.com/Jeff-Aporta/iswc-docs-kit/tree/main/https://github.com/Jeff-Aporta/iswc-docs-kit/blob/main/LLM-CDN.md)) | `docs-method`, `docs-path`, `docs-json`, `docs-doc`, `docs-home`, `docs-params`, `docs-body`, `docs-try`, `docs-auth`, `docs-export`, `docs-doc-reload`, `docs-doc-actions`, `docs-layout`, `docs-driver-switch`, `docs-viewer`, `docs-responses`, `docs-operation`, `docs-tag-group`, `docs-info`, `docs-server`, `docs-nav`, `docs-app`, `docs-minidoc-code`, `docs-minidoc-view`, `docs-minidoc` |
+| `cola-agentes` | [Jeff-Aporta/cola-agentes](https://github.com/Jeff-Aporta/cola-agentes) ([docs](https://github.com/Jeff-Aporta/cola-agentes/tree/main/https://github.com/Jeff-Aporta/cola-agentes/blob/main/README.md)) | `cola-panel` |
 
