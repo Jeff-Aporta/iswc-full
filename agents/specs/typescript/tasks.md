@@ -12,12 +12,12 @@ tanda, para que quien retome no tenga que volver a medirlo.
 ## Hecho
 
 - [x] `base/is-webcomponents/src/` completo en TypeScript: 393 ficheros, **0 `.js` y 0 `.mjs`**.
-- [x] `base/is-webcomponents/tests/` (80) y `scripts/` (24) pasados a `.ts`. `deno task test` corre sin
+- [x] `base/is-webcomponents/tests/` (80) y `agents/scripts/` (24) pasados a `.ts`. `deno task test` corre sin
       compilar (`deno test -A --no-check`, sloppy-imports).
 - [x] Especificadores de import unificados en `.js` (S-TS2). Eran 816 en `.js`
       contra 76 que se habían pasado a `.ts` durante la migración.
 - [x] Convenciones escritas en [[agents/specs/typescript/spec|spec.md]] e indexadas en el RAG.
-- [x] Siete herramientas de migración en `scripts/` (S-TS8), con
+- [x] Siete herramientas de migración en `agents/scripts/` (S-TS8), con
       `ts-descartes.json` para que inferencia y reversión converjan.
 - [x] Contratos tipados de verdad: `_shared/grid-types.ts` y
       `data/datagrid-core/types.ts` (este último tenía el modelo completo en
@@ -101,7 +101,7 @@ para este proyecto.
 
 ## Otros pendientes
 
-- [ ] `scripts/build.mjs` y `scripts/serve.mjs` siguen en `.mjs`: los edita otro
+- [ ] `agents/scripts/build.mjs` y `agents/scripts/serve.mjs` siguen en `.mjs`: los edita otro
       agente. Convertirlos es un `mv` más tres referencias.
 - [ ] `build.mjs` lleva un cambio de una línea (`src/cdn/loader.js` →
       `loader.ts`) hecho desde fuera; si una edición suya lo pisa, es esa línea.

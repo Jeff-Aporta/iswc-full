@@ -44,7 +44,7 @@ El contrato (`iswc-plugin/v1`) es `base/iswc-diagrams/dist/cdn/plugin.json`, que
 | `base/iswc-diagrams/view/estudio/` | fichas de las páginas «visor» y «editor» de diagramas por enlace (`diagram-studio`); `index.html` es el índice de la vista y `README.md` su contrato |
 | `base/iswc-diagrams/view/demo/` | el catálogo de la galería (fichas `iswc-preview/v1` por componente, `manifest.json`) |
 | `base/iswc-diagrams/docs/` | la documentación del repo: `README.md` (índice), `index.html` (visor), `010-General/`, `020-Vistas/`, `999-Adjuntos/` |
-| `agents/` | el material de los agentes: `agents/specs/` (el QUÉ), `agents/runbooks/` (el CÓMO), `scripts/` (las herramientas) |
+| `agents/` | el material de los agentes: `agents/specs/` (el QUÉ), `agents/runbooks/` (el CÓMO), `agents/scripts/` (las herramientas) |
 | `base/iswc-diagrams/src/js/demo/` | lo que la app añade al shell de la galería del kit: el `?s=` de la app y el interruptor de estilo de los diagramas |
 | `base/iswc-diagrams/src/js/diagrams/utils/` | specs, layout, routing, temas y utilidades que comparten los componentes |
 | `base/iswc-diagrams/src/js/consts/schemas/` | los contratos Zod de cada diagrama |
@@ -75,12 +75,12 @@ Deno no resuelve un import remoto `.js` hacia un archivo `.ts`, y el kit se impo
 tiene tipos), no a su `.min.mjs` (JavaScript sin tipos): con los `.min.mjs`, `deno task check` veía `Element`
 donde debía ver `SVGGElement` y el código de los diagramas no compilaba.
 
-Lo genera [`scripts/gen-import-map.mjs`](scripts/gen-import-map.mjs) (recorre el grafo de imports del repo y
+Lo genera [`agents/scripts/gen-import-map.mjs`](agents/scripts/gen-import-map.mjs) (recorre el grafo de imports del repo y
 del kit en el SHA del pin):
 
 ```bash
-deno run -A scripts/gen-import-map.mjs              # imprime el bloque para revisar
-deno run -A scripts/gen-import-map.mjs --escribir   # lo escribe en deno.json
+deno run -A agents/scripts/gen-import-map.mjs              # imprime el bloque para revisar
+deno run -A agents/scripts/gen-import-map.mjs --escribir   # lo escribe en deno.json
 ```
 
 Se regenera cuando se sube el pin del kit o cuando el repo empieza a usar un módulo nuevo del kit.

@@ -41,7 +41,7 @@ Este repo es una **LIB** (`iswc-base`). Alrededor hay mas LIBs y hay APPs, con f
 | APP | `crm`, `muestralo` | **loader plugin** (las apps base tambien) |
 
 - El mapa de TODO (componentes con su `.md` y la skill que los cubre, libs, apps y sus demos) esta en
-  `INDICE.md`; su fuente unica es `scripts/ecosistema.json`.
+  `INDICE.md`; su fuente unica es `agents/scripts/ecosistema.json`.
 - Se reusa al maximo: un componente que ya se distribuye en otra lib o app **no** se reimplementa.
 - Las demos son las estandarizadas (`iswc-doc-demo` + `montarGaleria` con el manifiesto de la app).
 - Las reglas: `agents/specs/ecosistema/spec.md`.
@@ -98,7 +98,7 @@ Este repo es una **LIB** (`iswc-base`). Alrededor hay mas LIBs y hay APPs, con f
 - Un cambio de comportamiento entra con su spec y su guardian (`agents/specs/testing.md` S-T3).
 - Un cambio de SCSS se mide: `deno task css:equivalente` (0 archivos distintos).
 - `deno task indice` regenera `INDICE.md`; las cabeceras `@contexto` van al dia.
-- `deno task skills:ecosistema` escribe en cada `SKILL.md` los md que cubre; `deno task verificar:ecosistema` comprueba que el mapa (`scripts/ecosistema.json`) sigue siendo cierto.
+- `deno task skills:ecosistema` escribe en cada `SKILL.md` los md que cubre; `deno task verificar:ecosistema` comprueba que el mapa (`agents/scripts/ecosistema.json`) sigue siendo cierto.
 
 ### 3.5 Git y shell
 
@@ -144,7 +144,7 @@ su enlace y una línea de para qué sirve. Cero huérfanos (lo vigila `migrar-ag
 - [gate-verde-fixtures-aislados](agents/runbooks/gate-verde-fixtures-aislados.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando las pruebas de fixture se pisan entre sí (ENOTEMPTY, ENOENT, Unexpected end of JSON input), cuando el localStorage falso no sustituye el real en Deno (fallos intermitentes de lectura) o cuando npm pack falla con EACCES en la caché.
 - [gate-verde-iswc-base](agents/runbooks/gate-verde-iswc-base.md) — Dejar el gate de iswc-base en verde cuando W54 marca type/interface top-level en src/, cuando la plantilla del kit no arma la demo compartida (W-DEMO-01/02), cuando W-HERM-01 encuentra una ruta local en lo versionado y cuando el cooldown esconde un rojo.
 - [gate-verde-tras-avance-del-autor](agents/runbooks/gate-verde-tras-avance-del-autor.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando el repo AVANZÓ mientras la sesión estaba abierta (el autor commiteó), cuando el reporte de rojos que te pasaron está obsoleto, cuando un md nuevo rompe la hermeticidad por nombrar carpetas locales o cuando no está indexado, o cuando un repo hermano (plugin) hay que entregar por parche.
-- [indices-ecosistema-iswc](agents/runbooks/indices-ecosistema-iswc.md) — Runbook para poner al dia los indices de un repo ISWC (INDICE.md, el bloque «Los md que cubre» de cada SKILL.md y el indice de agents/skills/README.md): componentes con su md y su skill, libs y apps con sus md y demos, todo desde una sola fuente (scripts/ecosistema.json). A prueba de Nemotron: pasos numerados, un comando por accion, verificacion y que hacer si falla.
+- [indices-ecosistema-iswc](agents/runbooks/indices-ecosistema-iswc.md) — Runbook para poner al dia los indices de un repo ISWC (INDICE.md, el bloque «Los md que cubre» de cada SKILL.md y el indice de agents/skills/README.md): componentes con su md y su skill, libs y apps con sus md y demos, todo desde una sola fuente (agents/scripts/ecosistema.json). A prueba de Nemotron: pasos numerados, un comando por accion, verificacion y que hacer si falla.
 - [modulo-compartido-deno-utils](agents/runbooks/modulo-compartido-deno-utils.md) — Usar el MODULO COMPARTIDO del repo publico Jeff-Aporta/deno-utils en vez de una copia propia (el reintento con espera creciente y Retry-After, la escritura atomica): vendorizar el modulo con su PIN por SHA, cambiar el codigo para que lo use, borrar la copia y dejar el pin registrado. Usar cuando el repo tenga una copia de algo que ya vive en deno-utils, cuando haya que subir el pin, o cuando el typecheck estricto no resuelva el modulo.
 - [preparar-nucleo-para-plugins](agents/runbooks/preparar-nucleo-para-plugins.md) — Preparar iswc-base para repartirse en plugins (protocolo 17): que el núcleo deje de importar los dominios que se van, que los pida por tag (static deps) y que el loader sepa de qué plugin sale cada tag (registro del kit).
 
@@ -216,7 +216,7 @@ su enlace y una línea de para qué sirve. Cero huérfanos (lo vigila `migrar-ag
 - [reference](agents/skills/is-cdn-install/reference.md) — is-cdn-install — referencia de espejos
 - [PROMPT](agents/skills/iswc-base/PROMPT.md) — ISWC (Instrucciones para LLM)
 - [SKILL](agents/skills/iswc-base/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
-- [catalog](agents/skills/iswc-base/catalog.md) — Fuente viva: regenerar con `node scripts/sondas/sync-skill-catalog.mjs`.
+- [catalog](agents/skills/iswc-base/catalog.md) — Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
 - [inventario](agents/skills/iswc-base/inventario.md) — Inventario de componentes ISWC
 - [reference](agents/skills/iswc-base/reference.md) — Intención → componente is-
 - [build](agents/skills/iswc-base/tools/build.md) — /iswc-base:build
@@ -382,10 +382,10 @@ su enlace y una línea de para qué sirve. Cero huérfanos (lo vigila `migrar-ag
 - [demo-g05](base/is-webcomponents/.audit/proposals/demo-g05.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
 - [demo-g06](base/is-webcomponents/.audit/proposals/demo-g06.md) — Categoría: **diagrams** · 4 demos · ≥12 propuestas por demo · foco: zoom, pan, select, drag, export, animation, large graph.
 - [demo-g07](base/is-webcomponents/.audit/proposals/demo-g07.md) — - Cobertura básica de render y valor numérico.
-- [demo-g08](base/is-webcomponents/.audit/proposals/demo-g08.md) — Generado por capitán-led fallback (scripts/captain-proposals.mjs) tras sub-agente fallido.
+- [demo-g08](base/is-webcomponents/.audit/proposals/demo-g08.md) — Generado por capitán-led fallback (agents/scripts/captain-proposals.mjs) tras sub-agente fallido.
 - [demo-g09](base/is-webcomponents/.audit/proposals/demo-g09.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
 - [demo-g10](base/is-webcomponents/.audit/proposals/demo-g10.md) — Librería **iswc-base** (Web Components vanilla TypeScript + Shadow DOM). Categoría `isp` agrupa primitives de layout, controles base y overlays. Foco del grupo:
-- [demo-g11](base/is-webcomponents/.audit/proposals/demo-g11.md) — Generado por capitán-led fallback (scripts/captain-proposals.mjs) tras sub-agente fallido.
+- [demo-g11](base/is-webcomponents/.audit/proposals/demo-g11.md) — Generado por capitán-led fallback (agents/scripts/captain-proposals.mjs) tras sub-agente fallido.
 - [demo-g12](base/is-webcomponents/.audit/proposals/demo-g12.md) — Categoría: **media**. Enfoque: carga de archivos, estados de error, scrubbing, controles de autoplay, captions/subtítulos, Fullscreen API, teclado, browser stor
 - [demo-g13](base/is-webcomponents/.audit/proposals/demo-g13.md) — - Cobertura básica previa limitada a render del markup, presencia de la etiqueta del componente y un click genérico sobre el trigger para verificar que el panel
 - [demo-g14](base/is-webcomponents/.audit/proposals/demo-g14.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
@@ -411,7 +411,7 @@ su enlace y una línea de para qué sirve. Cero huérfanos (lo vigila `migrar-ag
 - [NOTES](base/is-webcomponents/labs/iss-ayudascpia-flujos/NOTES.md) — Inicio:** 2026-10-09
 - [NOTES](base/is-webcomponents/labs/iss-ayudascpia-secuencias/NOTES.md) — Inicio:** 2026-10-07
 - [NOTES](base/is-webcomponents/labs/rieles-curvos/NOTES.md) — Matriz de estilos de riel sobre diagramas reales del ISS (flujo con carriles, secuencia, clases,
-- [README](scripts/README.md) — scripts — las herramientas del repo
+- [README](agents/scripts/README.md) — scripts — las herramientas del repo
 - [README](base/is-webcomponents/src/README.md) — src — el codigo del kit
 - [README](base/is-webcomponents/src/ai/README.md) — src/ai — las herramientas de IA del kit
 - [ai](base/is-webcomponents/src/ai/ai.md) — Utilidades del kit para correr modelos con `runonweb@0.1.0` sin servidor. No dependen de ninguna UI: cualquier componente las usa directo, y `<iswc-ai-tool>` es
@@ -602,17 +602,17 @@ su enlace y una línea de para qué sirve. Cero huérfanos (lo vigila `migrar-ag
 - [obj](base/is-webcomponents/src/vendor-distributions/shared/lib/obj.md) — Biblioteca común de ISWC (sin dependencias de DOM), en dos objetos separados:
 - [README](base/is-webcomponents/tests/.audit/motor/README.md) — Plugin auditor disciplinado, especializado en testear y probar las
 - [README](base/is-webcomponents/tests/README.md) — Pruebas del kit
-- [README](base/is-webcomponents/tests/_shared/README.md) — tests/shared — los ayudantes de las pruebas
-- [README](base/is-webcomponents/tests/auditoria/README.md) — tests/auditoria — la auditoria del repo
-- [README](base/is-webcomponents/tests/componentes/README.md) — tests/componentes — los componentes, uno a uno
+- [README](base/is-webcomponents/tests/_shared/README.md) — agents/tests/shared — los ayudantes de las pruebas
+- [README](base/is-webcomponents/tests/auditoria/README.md) — agents/tests/auditoria — la auditoria del repo
+- [README](base/is-webcomponents/tests/componentes/README.md) — agents/tests/componentes — los componentes, uno a uno
 - [README](base/is-webcomponents/tests/core/README.md) — README
-- [README](base/is-webcomponents/tests/e2e/README.md) — tests/e2e — el recorrido completo
+- [README](base/is-webcomponents/tests/e2e/README.md) — agents/tests/e2e — el recorrido completo
 - [README](base/is-webcomponents/tests/exhaustivo/README.md) — Todos los tests exhaustivos de una categoría
-- [README](base/is-webcomponents/tests/fixtures/README.md) — tests/fixtures — los datos de ejemplo
+- [README](base/is-webcomponents/tests/fixtures/README.md) — agents/tests/fixtures — los datos de ejemplo
 - [README](base/is-webcomponents/tests/fixtures/ayudas-ejemplo/README.md) — Fixture Kit (mínimo, versionado)
-- [README](base/is-webcomponents/tests/gobernanza/README.md) — tests/gobernanza — las reglas del repo
-- [README](base/is-webcomponents/tests/navegador/README.md) — tests/navegador — lo que pasa en el navegador
-- [README](base/is-webcomponents/tests/server/README.md) — tests/server — el servidor y el componente de API
+- [README](base/is-webcomponents/tests/gobernanza/README.md) — agents/tests/gobernanza — las reglas del repo
+- [README](base/is-webcomponents/tests/navegador/README.md) — agents/tests/navegador — lo que pasa en el navegador
+- [README](base/is-webcomponents/tests/server/README.md) — agents/tests/server — el servidor y el componente de API
 
 ## Documentación
 
@@ -620,7 +620,7 @@ su enlace y una línea de para qué sirve. Cero huérfanos (lo vigila `migrar-ag
 
 ## Excepciones
 
-- `scripts/` no se mueve: scripts/ es el build y el deploy del producto: lo invocan las tareas de deno.json (build, bundle, test:all, indice, ecosistema) y sus rutas son contrato con el pipeline y con dist/cdn/. No se mueve.
+- `agents/scripts/` no se mueve: agents/scripts/ es el build y el deploy del producto: lo invocan las tareas de deno.json (build, bundle, test:all, indice, ecosistema) y sus rutas son contrato con el pipeline y con dist/cdn/. No se mueve.
 
 <!-- FIN ÍNDICE GENERADO POR migrar-agents.mjs -->
 

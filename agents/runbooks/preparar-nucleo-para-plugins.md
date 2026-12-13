@@ -48,7 +48,7 @@ nuevo que se vaya.
    `static deps` (el loader lo trae al conectar) o por `iswcLoader.ensure(tag)` (perezoso). Nunca con `import`.
 2. **Los tags no cambian de nombre.** `iswc-bar-chart` sigue siendo `iswc-bar-chart`, aunque viva en un plugin.
 3. **Un plugin importa el núcleo y los plugins anteriores de la tabla**; el núcleo no importa a nadie.
-4. **El SHA de un plugin vive en un solo sitio**: el registro del kit (`scripts/plugins.json`).
+4. **El SHA de un plugin vive en un solo sitio**: el registro del kit (`agents/scripts/plugins.json`).
 5. **Nada en rojo**: cada paso se verifica antes del siguiente.
 
 ## To-do (los 6 pasos)
@@ -89,7 +89,7 @@ núcleo», hay un import a otro repo: quítalo (el núcleo no conoce plugins).
 
 ### Paso 4 — Registrar el plugin en el kit (el registro que usa el loader)
 
-En `scripts/plugins.json`, la entrada del plugin lleva `sha` (40 hex) y `tags` (los que trae):
+En `agents/scripts/plugins.json`, la entrada del plugin lleva `sha` (40 hex) y `tags` (los que trae):
 
 ```jsonc
 { "app": "datos", "repo": "Jeff-Aporta/iswc-datos", "rama": "main", "prefijo": "iswdt-",

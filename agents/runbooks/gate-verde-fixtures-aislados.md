@@ -59,8 +59,8 @@ prueba, cuando los fallos son de **fixtures que se pisan entre sí** o de **alma
 ### 1. Clasificar cada rojo: ¿fixture pisado, almacen o entorno?
 
 ```bash
-node agents/runbooks/scripts/gate-verde-fixtures-aislados/fixtures-aislados.mjs --repo=.
-node agents/runbooks/scripts/gate-verde-fixtures-aislados/almacen-falso.mjs --repo=.
+node agents/runbooks/agents/scripts/gate-verde-fixtures-aislados/fixtures-aislados.mjs --repo=.
+node agents/runbooks/agents/scripts/gate-verde-fixtures-aislados/almacen-falso.mjs --repo=.
 ```
 
 **Verificación**: `colisiones: []` y `asignaciones: []`.
@@ -126,7 +126,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 ### 4. Preparar las cachés escribibles (VPS)
 
 ```bash
-node agents/runbooks/scripts/gate-verde-iswc-base/deno-dir.mjs --repo=.
+node agents/runbooks/agents/scripts/gate-verde-iswc-base/deno-dir.mjs --repo=.
 ```
 
 **Verificación**: `deno_dir_usar` y `npm_cache_usar` no son `null`.
@@ -136,7 +136,7 @@ node agents/runbooks/scripts/gate-verde-iswc-base/deno-dir.mjs --repo=.
 ### 5. Forzar el cooldown (nunca `--sin-cooldown`)
 
 ```bash
-node agents/runbooks/scripts/gate-verde-iswc-base/cooldown.mjs --repo=. --todos
+node agents/runbooks/agents/scripts/gate-verde-iswc-base/cooldown.mjs --repo=. --todos
 ```
 
 **Verificación**: `"forzadas": <N>` con N = total de pruebas.

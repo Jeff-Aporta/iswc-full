@@ -55,7 +55,7 @@ Siempre de la más barata y determinista a la más cara:
    `prefiere(texto, deseado, contrario)`, `masCercana(texto, opciones)`. Modelo `Xenova/multilingual-e5-base`
    (ONNX q8) desde la caché de Hugging Face del equipo o `TEST_E5_MODEL_DIR`; nunca descarga. Sin modelo
    el test se salta con motivo. Orientaciones = textos PLAUSIBLES del asistente, nunca meta-descripciones.
-   Calibración viva: ISS `tests/unit/74-semantica-what.test.ts`.
+   Calibración viva: ISS `agents/tests/unit/74-semantica-what.test.ts`.
 3. **JEV** (TypeSafe): `noul` (sí/no con probabilidad), `choice`, `score`. Umbrales de
    [[12-jueces|12-jueces.md]]: p < 0,3 rechazo, 0,3–0,5 aviso, ≥ 0,5 cumple.
 4. **LLM** (MiniMax y la pila de [[11-stagehand|11-stagehand.md]]): misma lectura de probabilidad, mismo

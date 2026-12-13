@@ -17,15 +17,15 @@ Guardianes: [`base/is-webcomponents/tests/gobernanza/src-layout.test.ts`](base/i
 ## Contexto
 
 Hasta el 31-ago-2026 el kit era ESM vanilla con JSDoc. La migración pasó los
-388 ficheros de `base/is-webcomponents/src/` a `.ts`, más los 120 `.mjs` de `base/is-webcomponents/tests/` y `scripts/`.
+388 ficheros de `base/is-webcomponents/src/` a `.ts`, más los 120 `.mjs` de `base/is-webcomponents/tests/` y `agents/scripts/`.
 No hay paso de compilación para desarrollar ni para probar: Deno carga el
 TypeScript directo (`--no-check` en las tareas; el typecheck estricto es
 `deno task typecheck`) y esbuild borra los tipos al construir.
 
 ## S-TS1 Extensión en disco
 
-- `base/is-webcomponents/src/`, `base/is-webcomponents/tests/` y `scripts/` son **`.ts`**. No quedan `.js` ni `.mjs`
-  salvo `scripts/build.mjs` y `scripts/serve.mjs`.
+- `base/is-webcomponents/src/`, `base/is-webcomponents/tests/` y `agents/scripts/` son **`.ts`**. No quedan `.js` ni `.mjs`
+  salvo `agents/scripts/build.mjs` y `agents/scripts/serve.mjs`.
 - `base/is-webcomponents/dist/cdn/` publica **solo `.js` minificado**, uno por componente. El `.ts`
   nunca se publica; lo único que viaja como fuente es `core/`.
 
@@ -45,7 +45,7 @@ edita. La traducción `.js` → `.ts` ocurre en **tres sitios y solo tres**:
 | Entorno | Quién traduce |
 |---|---|
 | Deno (tests, selfchecks, scripts) | `unstable: ["sloppy-imports"]` en `deno.json` |
-| Navegador en desarrollo | `scripts/serve.mjs` (transpila al vuelo) |
+| Navegador en desarrollo | `agents/scripts/serve.mjs` (transpila al vuelo) |
 | Build | esbuild |
 
 Esto vale también para los datos que se importan en runtime —
@@ -63,8 +63,8 @@ la ruta desde `base/is-webcomponents/src/` y la extensión `.js` de S-TS2: `'@je
 `base/is-webcomponents/src/` (p. ej. `../../dist/cdn/core/loader.min.mjs`) no lo cubre el alias.
 
 **HOW.** `deno.json` (`"@jeff-aporta/iswc-base/": "./src/"`), `tsconfig.json` (`paths`), el plugin esbuild `aliasKit()`
-(`base/is-webcomponents/src/cdn/build/alias.ts`, incluido en `bundleMinJs`) y la reescritura de `scripts/serve.mjs`. El `base/is-webcomponents/dist/cdn/` publicado
-va con rutas relativas (agents/specs/cdn.md §Alias). Migración mecánica: `deno run -A scripts/codemods/alias-imports.mjs
+(`base/is-webcomponents/src/cdn/build/alias.ts`, incluido en `bundleMinJs`) y la reescritura de `agents/scripts/serve.mjs`. El `base/is-webcomponents/dist/cdn/` publicado
+va con rutas relativas (agents/specs/cdn.md §Alias). Migración mecánica: `deno run -A agents/scripts/codemods/alias-imports.mjs
 [--dry-run]`. Guardián: `base/is-webcomponents/tests/gobernanza/alias-imports.test.ts`.
 
 ## S-TS3 `strict: true`, sin excepciones
@@ -101,7 +101,7 @@ La regla **no** aplica cuando el elemento viene del documento del usuario
 (`document.querySelector`, un slot que puede estar vacío, un argumento): ahí el
 `null` es real y se trata como tal.
 
-Automatizado en `scripts/ts-campos-dom.ts`.
+Automatizado en `agents/scripts/ts-campos-dom.ts`.
 
 ## S-TS5 Listas de valores válidos
 
@@ -149,13 +149,13 @@ salidas de esbuild, así que no se pone uno donde basta una función.
 
 ## S-TS8 Herramientas de migración
 
-En `scripts/`. Todas son idempotentes y todas vuelven a parsear lo que
+En `agents/scripts/`. Todas son idempotentes y todas vuelven a parsear lo que
 escribirían antes de escribirlo: si la reescritura rompiese la sintaxis, el
 fichero se deja intacto y se avisa. Se invocan con Deno,
 porque entre ellas se importan con `.js` según S-TS2:
 
 ```bash
-deno run -A --no-check scripts/<script>.ts src/components
+deno run -A --no-check agents/scripts/<script>.ts src/components
 ```
 
 | Script | Qué hace |
@@ -177,10 +177,10 @@ qué dice `tsc`, revertir lo desmentido**:
 
 ```bash
 deno task typecheck > /tmp/err.txt
-deno run -A --no-check scripts/ts-revertir-inferencia.ts /tmp/err.txt
+deno run -A --no-check agents/scripts/ts-revertir-inferencia.ts /tmp/err.txt
 ```
 
-Los dos comparten `scripts/ts-descartes.json`, donde la reversión apunta qué
+Los dos comparten `agents/scripts/ts-descartes.json`, donde la reversión apunta qué
 parámetros resultaron mal deducidos y el inferidor los respeta. **Ese fichero se
 versiona**: sin él los dos scripts se deshacían el trabajo en bucle —uno ponía
 en cada pasada justo lo que el otro acababa de quitar— y además señala dónde
@@ -189,7 +189,7 @@ falla la heurística, que es información que merece conservarse.
 ## S-TS9 Importar del archivo de origen (sin re-exports ni barriles)
 
 **WHAT.** Todo símbolo se importa del archivo que lo declara. En el código del kit (`base/is-webcomponents/src/`, `agents/skills/` y
-`scripts/`) no hay barriles (`index.ts` que reúnen exports), ni re-exports (`export … from`), ni
+`agents/scripts/`) no hay barriles (`index.ts` que reúnen exports), ni re-exports (`export … from`), ni
 re-exportación de un nombre importado (`export { a }`, `export default a`, `export const b = a`). Lo que
 el kit publica en `base/is-webcomponents/dist/cdn/` resuelve sus imports relativos sin barriles: lo que un consumidor importa o
 vendoriza no apunta a un archivo inexistente.
@@ -199,7 +199,7 @@ vendoriza no apunta a un archivo inexistente.
 la plantilla de apps—. Una excepción cuyo archivo ya no existe es un error.
 
 **HOW débil.** El guardián lee los fuentes sin comentarios ni plantillas de texto y busca las formas
-prohibidas; al publicar, `scripts/build.mjs` reescribe en los `.ts` de `base/is-webcomponents/dist/cdn/core/` la ruta
+prohibidas; al publicar, `agents/scripts/build.mjs` reescribe en los `.ts` de `base/is-webcomponents/dist/cdn/core/` la ruta
 `../cdn/build/` a `../build/` (el layout publicado).
 
 Guardián: [`base/is-webcomponents/tests/gobernanza/no-reexports.test.ts`](base/is-webcomponents/tests/gobernanza/no-reexports.test.ts) (X1-X7).
@@ -212,7 +212,7 @@ Guardián: [`base/is-webcomponents/tests/gobernanza/no-reexports.test.ts`](base/
 | Re-export de un import con alias, de un tipo, de un namespace, `export default` de un import | Implementado | X4 |
 | Alias `export const b = a` (con y sin tipo anotado) | Implementado | X4 |
 | Formas legítimas no se reportan: declaración local, valor derivado (`z.object`), expresión, ejemplos en comentarios y plantillas | Implementado | X4 |
-| La regla cubre `agents/skills/` y `scripts/`, no solo `base/is-webcomponents/src/` | Implementado | X5 (encontró `scripts/highlight-pre.js`, corregido) |
+| La regla cubre `agents/skills/` y `agents/scripts/`, no solo `base/is-webcomponents/src/` | Implementado | X5 (encontró `agents/scripts/highlight-pre.js`, corregido) |
 | La excepción declarada existe y publica su entrada CDN | Implementado | X6 |
 | `base/is-webcomponents/dist/cdn/` sin imports relativos rotos | Implementado | X7 (encontró `dist/cdn/core/iswc-element.ts → ../cdn/build/`, corregido en el build) |
 | Ninguna página o demo cita un barril retirado (`core/index.min.js`) | Descartado | lo cubre X7 para módulos; las páginas se regeneran en el build y el gate e2e las abre |
@@ -222,4 +222,4 @@ Guardián: [`base/is-webcomponents/tests/gobernanza/no-reexports.test.ts`](base/
 ## Fuera de alcance
 
 - El pipeline de `base/is-webcomponents/dist/cdn/` (ver [[agents/specs/cdn|cdn/spec.md]]).
-- Migrar `scripts/build.mjs` y `scripts/serve.mjs`.
+- Migrar `agents/scripts/build.mjs` y `agents/scripts/serve.mjs`.

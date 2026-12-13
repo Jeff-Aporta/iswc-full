@@ -90,7 +90,7 @@ Prueba de fuego: **si un refactor que respeta el WHAT rompe el guardián, el gua
 |---|---|
 | Lógica pura (layout, parsers, libs) | llamar la función exportada y afirmar sobre su salida |
 | E2E de un servicio o parches SQL | el test habla con el servicio como un consumidor y verifica el estado por la misma vía |
-| UI/UX (interacción, legibilidad) | Stagehand sobre la página real (`tests/*.stagehand.test.mjs`) |
+| UI/UX (interacción, legibilidad) | Stagehand sobre la página real (`agents/tests/*.stagehand.test.mjs`) |
 | Render de diagramas | SVG exportado (XML válido, sin texto fuera de su caja), no el código del pintor |
 | Contratos de estructura | solo los congelados por constitution/constraints como HOW fuerte, citándolos |
 
@@ -172,7 +172,7 @@ no el repositorio.
 | Qué | Cómo |
 |---|---|
 | Detección | el error de Playwright (`Chromium distribution 'msedge' is not found`) |
-| Qué hace el runner | la marca **saltada con el motivo** (`base/is-webcomponents/tests/.audit/run.ts`; el plugin, en `scripts/gate/test-health.mjs`) |
+| Qué hace el runner | la marca **saltada con el motivo** (`base/is-webcomponents/tests/.audit/run.ts`; el plugin, en `agents/scripts/gate/test-health.mjs`) |
 | Qué ve el gate | `⚠ N prueba(s) de navegador saltadas: no hay Edge en esta maquina…` y `rojos=0` |
 | Con Edge instalado | nada cambia: se corren todas, con el mismo canal |
 

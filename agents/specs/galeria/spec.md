@@ -40,7 +40,7 @@ La galería (`index.html` + `base/is-webcomponents/src/previews/`) es el laborat
 
 - CSS en `<link>` estático; shell mínimo con `await`; resto on-demand (`GALLERY_CHROME_TAGS` + tags del JSON activo).
 - `setHostPreview`: borrar own-property `.preview` antes de asignar al CE.
-- Dev server oficial: `deno run -A --no-check scripts/serve.mjs` (puerto 8391, `Cache-Control: no-store`).
+- Dev server oficial: `deno run -A --no-check agents/scripts/serve.mjs` (puerto 8391, `Cache-Control: no-store`).
 
 ## S-G5 Demo compartida de las apps (el armazón es del kit)
 
@@ -74,7 +74,7 @@ el catálogo de componentes de la app.** Nada de UI propia reinventada.
 | **W-DEMO-03** | todo componente registrado (`APP_TAGS` + `VIEW_TAGS`) está en el catálogo |
 | **W-DEMO-04** | cada entrada apunta a su definición `iswc-preview/v1`, del mismo tag, con ≥1 bloque `demo` |
 
-- En la app: `tests/vistas/demo-compartida.test.ts` (gate) y `deno run -A src/vendor/iswc-base/tools/demo-compartida.ts`.
+- En la app: `agents/tests/vistas/demo-compartida.test.ts` (gate) y `deno run -A src/vendor/iswc-base/tools/demo-compartida.ts`.
 - En el kit: `base/is-webcomponents/tests/gobernanza/demo-compartida.test.ts` (además exige que la plantilla lo pase).
 - Doc del COMO: `agents/skills/iswc-foundation/references/17-demo-compartida.md`.
 
@@ -85,7 +85,7 @@ el catálogo de componentes de la app.** Nada de UI propia reinventada.
 | Manifest | `page: "<cat>/<tag>.json"` |
 | Schema | `$schema: "iswc-preview/v1"` |
 | URL | `?s=` único; sin params sueltos |
-| Servidor dev | `scripts/serve.mjs` :8391 |
+| Servidor dev | `agents/scripts/serve.mjs` :8391 |
 
 ## Aceptación
 

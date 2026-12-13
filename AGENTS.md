@@ -52,7 +52,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [gate-verde-iswc-base](agents/runbooks/gate-verde-iswc-base.md) — Dejar el gate de iswc-base en verde cuando W54 marca type/interface top-level en src/, cuando la plantilla del kit no arma la demo compartida (W-DEMO-01/02), cuando W-HERM-01 encuentra una ruta local en lo versionado y cuando el cooldown esconde un rojo.
 - [gate-verde-iswc](agents/runbooks/gate-verde-iswc.md) — Dejar el gate de una app ISWC en verde cuando el typecheck ve el kit sin tipos (import map) y cuando las cajas negras de navegador fallan por no haber Edge.
 - [gate-verde-tras-avance-del-autor](agents/runbooks/gate-verde-tras-avance-del-autor.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando el repo AVANZÓ mientras la sesión estaba abierta (el autor commiteó), cuando el reporte de rojos que te pasaron está obsoleto, cuando un md nuevo rompe la hermeticidad por nombrar carpetas locales o cuando no está indexado, o cuando un repo hermano (plugin) hay que entregar por parche.
-- [indices-ecosistema-iswc](agents/runbooks/indices-ecosistema-iswc.md) — Runbook para poner al dia los indices de un repo ISWC (INDICE.md, el bloque «Los md que cubre» de cada SKILL.md y el indice de agents/skills/README.md): componentes con su md y su skill, libs y apps con sus md y demos, todo desde una sola fuente (scripts/ecosistema.json). A prueba de Nemotron: pasos numerados, un comando por accion, verificacion y que hacer si falla.
+- [indices-ecosistema-iswc](agents/runbooks/indices-ecosistema-iswc.md) — Runbook para poner al dia los indices de un repo ISWC (INDICE.md, el bloque «Los md que cubre» de cada SKILL.md y el indice de agents/skills/README.md): componentes con su md y su skill, libs y apps con sus md y demos, todo desde una sola fuente (agents/scripts/ecosistema.json). A prueba de Nemotron: pasos numerados, un comando por accion, verificacion y que hacer si falla.
 - [modulo-compartido-deno-utils](agents/runbooks/modulo-compartido-deno-utils.md) — Usar el MODULO COMPARTIDO del repo publico Jeff-Aporta/deno-utils en vez de una copia propia (el reintento con espera creciente y Retry-After, la escritura atomica): vendorizar el modulo con su PIN por SHA, cambiar el codigo para que lo use, borrar la copia y dejar el pin registrado. Usar cuando el repo tenga una copia de algo que ya vive en deno-utils, cuando haya que subir el pin, o cuando el typecheck estricto no resuelva el modulo.
 - [preparar-nucleo-para-plugins](agents/runbooks/preparar-nucleo-para-plugins.md) — Preparar iswc-base para repartirse en plugins (protocolo 17): que el núcleo deje de importar los dominios que se van, que los pida por tag (static deps) y que el loader sepa de qué plugin sale cada tag (registro del kit).
 - [regla-vistas-y-demo](agents/runbooks/regla-vistas-y-demo.md) — Aplicar la regla del autor (10-dic-2026) a un front ISWC — view/ solo vistas y demo/ como playground de todos los componentes, incluidas las vistas. Úsala cuando un front tenga componentes dentro de view/, cuando el catálogo de la galería viva en view/demo/, o cuando haya que mover la galería a demo/ en la raíz.
@@ -103,6 +103,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [file-locks-editors](agents/specs/health/wip-history/file-locks-editors.md) — File locks — iswc-editors
 - [file-locks](agents/specs/health/wip-history/file-locks.md) — File locks — types-strong-2026
 - [plan-activo](agents/specs/health/wip-history/plan-activo.md) — Plan activo — types-strong-2026
+- [tipado-iswc-kit-fase1](agents/specs/health/wip-history/tipado-iswc-kit-fase1.md) — Checkpoint — tipado-iswc-kit fase 1 (pausa del autor 9-dic-2026)
 - [tour-deploy-spec](agents/specs/health/wip-history/tour-deploy-spec.md) — tour-deploy — Spec del tour pre-push + post-push
 - [spec](agents/specs/herramientas/spec.md) — Spec — herramientas online y pines
 - [iconos](agents/specs/iconos.md) — Spec — Iconos
@@ -119,6 +120,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [paridad-webawesome](agents/specs/paridad-webawesome.md) — Paridad con Web Awesome — F8 «nada que envidiarle» (2026-11-06)
 - [spec.template](agents/specs/plantillas/spec.template.md) — Copiar a `agents/specs/<dominio>/spec.md`. Plantilla canónica de este repo.
 - [tasks.template](agents/specs/plantillas/tasks.template.md) — Vive en `docs/superpowers/plans/AAAA-MM-DD-<tema>.md` mientras la feature está abierta.
+- [spec](agents/specs/public-controllers/spec.md) — Spec — Public-controllers (los controllers de cliente los sirve el API)
 - [spec](agents/specs/repo/spec.md) — Spec — El repo y cómo se trabaja en él
 - [testing](agents/specs/testing.md) — Spec — Testing y gate
 - [spec](agents/specs/typescript/spec.md) — Spec — TypeScript
@@ -145,7 +147,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [reference](agents/skills/is-cdn-install/reference.md) — is-cdn-install — referencia de espejos
 - [PROMPT](agents/skills/iswc-base/PROMPT.md) — ISWC (Instrucciones para LLM)
 - [SKILL](agents/skills/iswc-base/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
-- [catalog](agents/skills/iswc-base/catalog.md) — Fuente viva: regenerar con `node scripts/sondas/sync-skill-catalog.mjs`.
+- [catalog](agents/skills/iswc-base/catalog.md) — Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
 - [inventario](agents/skills/iswc-base/inventario.md) — Inventario de componentes ISWC
 - [reference](agents/skills/iswc-base/reference.md) — Intención → componente is-
 - [build](agents/skills/iswc-base/tools/build.md) — /iswc-base:build
@@ -347,6 +349,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [tests-to-implement](base/is-webcomponents/.audit/tests-to-implement.md) — Proyecto**: .
 - [zod-migration-audit](base/is-webcomponents/.audit/zod-migration-audit.md) — Fecha:** 2026 (sesión de auditoría).
 - [AGENTS](base/is-webcomponents/AGENTS.md) — AGENTS.md — Cerebro de agentes para ISWC
+- [INDICE](base/is-webcomponents/INDICE.md) — El indice de todo lo que hay que leer. La jerarquia para un agente es:
 - [README](base/is-webcomponents/README.md) — ISWC
 - [README](base/is-webcomponents/agents/runbooks/README.md) — runbooks — tareas aprendidas de este repo
 - [crear-lib-iswc](base/is-webcomponents/agents/runbooks/crear-lib-iswc.md) — Runbook para crear una LIB (plugin) ISWC con create-iswc-lib, moverle dominios del núcleo con migrar-a-plugin y calibrar con comparar-estructura. A prueba de Nemotron: pasos numerados, un comando por acción, verificación y qué hacer si falla.
@@ -415,8 +418,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/references/README.md) — Referencias de iswc-foundation
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
-- [labs](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/labs.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
-- [30-galeria-y-estilos](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/specs/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
+- [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/labs/README.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
+- [30-galeria-y-estilos](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/specs/foundation/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates/AGENTS.md) — Punto de entrada para cualquier agente. App de web components sobre el kit **iswc-base**, creada con
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [FOUNDATION](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
@@ -491,7 +494,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/tests/.audit/motor/README.md) — Plugin auditor disciplinado, especializado en testear y probar las
 - [README](base/is-webcomponents/agents/tests/README.md) — Pruebas del kit
 - [README](base/is-webcomponents/agents/tests/_shared/README.md) — agents/tests/shared — los ayudantes de las pruebas
-- [auditoria](base/is-webcomponents/agents/tests/auditoria.md) — agents/tests/auditoria — la auditoria del repo
+- [README](base/is-webcomponents/agents/tests/auditoria/README.md) — agents/tests/auditoria — la auditoria del repo
 - [README](base/is-webcomponents/agents/tests/componentes/README.md) — agents/tests/componentes — los componentes, uno a uno
 - [README](base/is-webcomponents/agents/tests/core/README.md) — README
 - [README](base/is-webcomponents/agents/tests/e2e/README.md) — agents/tests/e2e — el recorrido completo
@@ -500,10 +503,10 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/tests/fixtures/ayudas-ejemplo/README.md) — Fixture Kit (mínimo, versionado)
 - [README](base/is-webcomponents/agents/tests/gobernanza/README.md) — agents/tests/gobernanza — las reglas del repo
 - [README](base/is-webcomponents/agents/tests/navegador/README.md) — agents/tests/navegador — lo que pasa en el navegador
-- [server](base/is-webcomponents/agents/tests/server.md) — agents/tests/server — el servidor y el componente de API
+- [README](base/is-webcomponents/agents/tests/server/README.md) — agents/tests/server — el servidor y el componente de API
 - [README](base/is-webcomponents/assets/README.md) — assets — los recursos que se descargan
 - [README](base/is-webcomponents/demos/README.md) — demos — las demos
-- [010-Que-es](base/is-webcomponents/docs/010-Que-es.md) — Qué es el kit iswc-base, las tareas de Deno que lo construyen y lo prueban, y qué reglas mandan.
+- [010-Que-es](base/is-webcomponents/docs/010-General/010-Que-es.md) — Qué es el kit iswc-base, las tareas de Deno que lo construyen y lo prueban, y qué reglas mandan.
 - [README](base/is-webcomponents/docs/README.md) — El índice de la documentación del kit: qué hay en cada sección de docs/ y para qué sirve cada documento.
 - [APLICAR](base/is-webcomponents/entregables/apps/APLICAR.md) — La sesión no pudo escribir fuera de `iswc-base` (el sandbox solo concede escritura en la carpeta de trabajo), así
 - [README](base/is-webcomponents/entregables/apps/cuestralo-v2/README.md) — App de web components (vanilla, sin framework) sobre el kit

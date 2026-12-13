@@ -18,7 +18,7 @@ aliases: [iswc-refactor-f6]
 | 1. `deno task typecheck` | ✅ PASS exit 0 |
 | 2. `deno task test` | ✅ PASS 286/286 |
 | 3. `deno task build` | ✅ PASS dist/cdn 212 components |
-| 4. `python -B -m pytest tests/` (motor) | ✅ 908 passed, 1 skipped, 1 xfailed |
+| 4. `python -B -m pytest agents/tests/` (motor) | ✅ 908 passed, 1 skipped, 1 xfailed |
 | 5. `auditor.py audit --sin-deep` | ✅ 0 hallazgos canónicos H1-H10 |
 | 6. `auditor.py fast iswc-base` | ✅ 0 categorías de perfil-violation |
 
@@ -100,11 +100,11 @@ EXIT_CODE: 0
 
 ---
 
-## Gate 4 — Motor tests (`python -B -m pytest tests/`)
+## Gate 4 — Motor tests (`python -B -m pytest agents/tests/`)
 
 ```bash
 cd $env:DSH_HOME\profiles\auditor\motor
-python -B -m pytest tests/
+python -B -m pytest agents/tests/
 ```
 
 **Resultado:**
@@ -114,9 +114,9 @@ python -B -m pytest tests/
 
 ✅ **PASS** — 908 tests del motor pasan (0 regresiones). Pre-refactor: 883.
 +25 nuevos tests:
-- `tests/test_tipos_kit_aware.py` (9 tests)
-- `tests/test_fast_misplaced_docs.py` (10 tests)
-- `tests/test_fast_dts_shame.py` (6 tests ya existían desde commit anterior)
+- `agents/tests/test_tipos_kit_aware.py` (9 tests)
+- `agents/tests/test_fast_misplaced_docs.py` (10 tests)
+- `agents/tests/test_fast_dts_shame.py` (6 tests ya existían desde commit anterior)
 
 ---
 
@@ -219,8 +219,8 @@ NO bloqueantes del perfil ISWC.
 11. **`motor/perfil-proyectos.json`** (NUEVO entry)
     - `iswc-base` registrado como `iswc/kit`.
 
-12. **`motor/tests/test_tipos_kit_aware.py`** (NUEVO, 9 tests)
-13. **`motor/tests/test_fast_misplaced_docs.py`** (NUEVO, 10 tests)
+12. **`motor/agents/tests/test_tipos_kit_aware.py`** (NUEVO, 9 tests)
+13. **`motor/agents/tests/test_fast_misplaced_docs.py`** (NUEVO, 10 tests)
 
 ---
 

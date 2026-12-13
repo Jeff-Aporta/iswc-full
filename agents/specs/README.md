@@ -75,4 +75,4 @@ Orden de lectura para un agente: este README → `especificar-what.md` → `agen
 
 Un cambio nuevo = sección en el spec del dominio, o carpeta nueva bajo `agents/specs/` si el dominio no existe. **Prohibido** `spec-foo.md` suelto en la raíz de `agents/specs/`.
 
-Cada regla irreversible debe tener verificación en `tests/*.test.mjs` o comando documentado en el spec. Un spec sin guardián citado es una intención, no una regla.
+Cada regla irreversible debe tener verificación en `agents/tests/*.test.mjs` o comando documentado en el spec. Un spec sin guardián citado es una intención, no una regla.

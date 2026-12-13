@@ -129,7 +129,7 @@ padre lleva su propio `.md` y `.json`, y su `.json` declara de dónde salen los 
 `deno task audit` validan cada tag de `base/is-webcomponents/src/manifest.ts` con la misma regla
 (`base/is-webcomponents/tests/.audit/motor/validators/cuatro-archivos.ts`): los cuatro archivos, frontmatter con rutas reales,
 secciones de la ficha y demo con `controls`. Un tag registrado fuera del manifest también falla. En las
-apps lo hace `tests/vistas/contrato-componentes.test.ts`. Los contratos por carpeta añaden lo suyo:
+apps lo hace `agents/tests/vistas/contrato-componentes.test.ts`. Los contratos por carpeta añaden lo suyo:
 `contrato-controles`, `contrato-anatomia` y `contrato-estructura`.
 
 **Todo control interactivo cumple lo mismo:**
@@ -680,7 +680,7 @@ Cada `.min.js` enlaza la guía de su fila y esta skill.
 ## Los md que cubre esta skill
 
 Que documentos hay que leer cuando el encargo es de este dominio. La lista sale de
-`scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
+`agents/scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
 
 - **En este repo**: [src/components/README.md](base/is-webcomponents/src/components/README.md) · [src/core/README.md](base/is-webcomponents/src/core/README.md) · [src/cdn/README.md](base/is-webcomponents/src/cdn/README.md) · [src/cdn/loader.md](base/is-webcomponents/src/cdn/loader.md) · [src/cdn/build/README.md](base/is-webcomponents/src/cdn/build/README.md) · [src/styles/README.md](base/is-webcomponents/src/styles/README.md) · [src/utils/README.md](base/is-webcomponents/src/utils/README.md) · [src/app/README.md](base/is-webcomponents/src/app/README.md) · [src/pages/README.md](base/is-webcomponents/src/pages/README.md) · [src/previews/README.md](base/is-webcomponents/src/previews/README.md) · [src/ai/README.md](base/is-webcomponents/src/ai/README.md) · [agents/skills/iswc-base/catalog.md](agents/skills/iswc-base/catalog.md) · [agents/skills/iswc-base/inventario.md](agents/skills/iswc-base/inventario.md) · [agents/skills/iswc-base/reference.md](agents/skills/iswc-base/reference.md) · [agents/skills/iswc-base/tools/build.md](agents/skills/iswc-base/tools/build.md) · [agents/skills/iswc-base/tools/local.md](agents/skills/iswc-base/tools/local.md) · [agents/skills/iswc-base/tools/migrate.md](agents/skills/iswc-base/tools/migrate.md) · [agents/skills/iswc-base/tools/runtime.md](agents/skills/iswc-base/tools/runtime.md) · [agents/specs/componentes.md](agents/specs/componentes.md) · [agents/specs/documentacion.md](agents/specs/documentacion.md) · [agents/specs/iconos.md](agents/specs/iconos.md) · [agents/specs/repo/spec.md](agents/specs/repo/spec.md)
 - **Las fichas de cada componente** (`src/components/<categoria>/<tag>.md`): las lista una a una el [catalogo](agents/skills/iswc-base/catalog.md).

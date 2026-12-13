@@ -11,7 +11,7 @@ aliases: [PLAN-GATE-NUCLEO-ROJOS]
 **Medido el 6-dic-2026** en `base/is-webcomponents` (kit `main` = `39c68aa6`, antes de los cambios de
 `create-iswc-lib`): `deno task typecheck` FALLA (138 errores nuevos sobre la linea base 67) y
 `deno task test` da **937 pruebas, 914 ok, 23 rojas** (1 h 4 min). Ninguno de los rojos lo introdujo el
-trabajo de `create-iswc-lib` (que tiene su propia prueba, `tests/gobernanza/create-iswc-lib.test.ts`, 6/6 verde).
+trabajo de `create-iswc-lib` (que tiene su propia prueba, `agents/tests/gobernanza/create-iswc-lib.test.ts`, 6/6 verde).
 El gate completo (`deno task gate:run`) se detiene en el typecheck.
 
 ## 1. Grupo A — typecheck (138 errores sobre la linea base)
@@ -20,7 +20,7 @@ El gate completo (`deno task gate:run`) se detiene en el typecheck.
 |---|---|---|---|
 | `src/app/app.ts` | 17 (`frame` es `unknown`, `Property 'definition'/'hidden' does not exist`, `HTMLElement` constraint) | tipos Zod inferidos que ya no encajan (el esquema de la galeria cambio con el rescate de fuentes `a867c431`) | `deno task typecheck`, abrir `src/app/app.ts` en las lineas 88-89, 317-420, 528 y tipar `frame` como `HTMLElement` con el esquema `preview` correcto |
 | `src/vendor-distributions/shared` / `client` | 42 / 35 | copias vendorizadas con tipos sin podar | `deno task vendor:stamp` y volver a correr el typecheck |
-| `node_modules/runonweb/**` | 19 | tipos de una dependencia | excluirlos de `scripts/typecheck.mjs` (ruta `node_modules`) o subir `runonweb` |
+| `node_modules/runonweb/**` | 19 | tipos de una dependencia | excluirlos de `agents/scripts/typecheck.mjs` (ruta `node_modules`) o subir `runonweb` |
 
 Cierre: `deno task typecheck` -> `typecheck: OK` y, si baja de 67, bajar `iswc.typecheckBaseline` en `deno.json`.
 
@@ -36,11 +36,11 @@ viven en `iswc-ui` (`iswc-doc-demo`, `iswc-button`, `iswc-theme-toggle`...). Pas
 
 1. `smoke` 404: el HTML del kit pide `dist/cdn/<cat>/doc-demo.min.mjs`. Cambiar la pagina para que pida el tag por el loader
    (`await L.load('iswc-doc-demo')`) en vez del modulo directo; el registro (`dist/cdn/plugins.json`) ya lo enruta a `iswc-ui`.
-2. `classic-artifact`: `scripts/build-classic.mjs` debe resolver el tag contra `scripts/plugins.json` cuando no esta en el
+2. `classic-artifact`: `agents/scripts/build-classic.mjs` debe resolver el tag contra `agents/scripts/plugins.json` cuando no esta en el
    catalogo y construir el clasico desde el SHA del plugin, o la prueba debe usar un tag que siga en el nucleo
    (`iswc-icon`, `iswc-observer`).
 3. `carga` (`iswc-icon` +4 B): re-medir con `deno task medir` y subir el techo de 8517 B a 8521 B en
-   `tests/navegador/carga.test.ts` (o recortar 4 B en `media/icon.ts`).
+   `agents/tests/navegador/carga.test.ts` (o recortar 4 B en `media/icon.ts`).
 4. `cdn-folders`, `theme-contract`, `home-coverage`, `toc-render`: correr cada una con
    `deno task test -- --solo=<id> --sin-cooldown`, leer la salida exacta y aplicar el paso 1 si nombra un modulo movido.
 
@@ -49,7 +49,7 @@ plugin del registro del pin (antes fallaba con `iswc-theme-toggle no esta en el 
 
 ## 3. Grupo C — paletas (4 rojos)
 
-`palettes-contrast.test.ts`: hay **25** paletas donde se esperan **27** (`25 !== 27`). Paso: `deno run -A scripts/gen-palettes.mjs`
+`palettes-contrast.test.ts`: hay **25** paletas donde se esperan **27** (`25 !== 27`). Paso: `deno run -A agents/scripts/gen-palettes.mjs`
 (o `deno task build:scss`) y comprobar `src/styles/palettes/`; si las 2 faltantes se retiraron a proposito, bajar la cifra
 de la prueba y de `core/app-init`.
 

@@ -64,7 +64,7 @@ deno run -A --reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcompone
 ```
 
 **Verificación**: la carpeta tiene `deno.json`, `src/js/kit-tags.ts`, `view/demo/manifest.json` (vacío `[]`),
-`index.html`, `scripts/` y `agents/specs/`. Si el comando falla: lee su salida exacta y PARA con ella
+`index.html`, `agents/scripts/` y `agents/specs/`. Si el comando falla: lee su salida exacta y PARA con ella
 (`[[ENCARGO DETENIDO: <salida exacta>]]`). No armes el esqueleto a mano.
 
 ## 2. Gate de la LIB

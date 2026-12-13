@@ -72,7 +72,7 @@ esta bien.
 ## G. Plugin y despliegue
 
 - [ ] `deno task build` y `dist/cdn/plugin.json` con `version`, `ruta` y `vistas` (lo prueba
-      `tests/plugin/plugin-manifiesto.test.ts`).
+      `agents/tests/plugin/plugin-manifiesto.test.ts`).
 - [ ] Si el CRM se monta en otra app: `loadPlugin` con `sha` de 40 hex y `ruta` o `host`
       correctos (ver [[05-consumo-como-plugin|05]]).
 - [ ] `window.CRM_API` del front apunta al API publico con TLS valido.

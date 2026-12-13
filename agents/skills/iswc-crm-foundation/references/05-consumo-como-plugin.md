@@ -21,7 +21,7 @@ Todo en `front-crm/dist/cdn/` (lo escribe `deno task build`; no se edita a mano)
 
 El manifiesto se genera en dos tiempos: `construirApp` (build del kit) escribe schema/repo/tags/deps
 y `front-crm/src/utils/plugin-manifiesto.ts` le suma `version`, `ruta` y `vistas` desde
-`src/js/kit-tags.ts`. Lo vigila `tests/plugin/plugin-manifiesto.test.ts`.
+`src/js/kit-tags.ts`. Lo vigila `agents/tests/plugin/plugin-manifiesto.test.ts`.
 
 ## 2. La app externa: script + tag + JSON
 

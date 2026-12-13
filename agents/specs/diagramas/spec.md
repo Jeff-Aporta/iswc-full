@@ -88,7 +88,7 @@ El estilo vale para todo tipo de diagrama. En el DER pinta tablas con PK/FK y ar
 cardinalidad (pata de gallo), y el SVG exportado es estático (con el CSS del tema embebido): es lo
 que el DER publica en su build.
 
-> Los guardianes de los diagramas viven en el plugin de diagramas (repo `iswc-diagrams`, carpeta `tests/diagramas/`), no en este kit: el kit solo fija el QUÉ (esta tabla).
+> Los guardianes de los diagramas viven en el plugin de diagramas (repo `iswc-diagrams`, carpeta `agents/tests/diagramas/`), no en este kit: el kit solo fija el QUÉ (esta tabla).
 
 ## HOW
 

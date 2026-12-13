@@ -24,13 +24,13 @@ Cada tag es un Custom Element con Shadow DOM. El inventario y rutas de build sal
 
 ## S-K2 Shadow DOM y estilos
 
-- Tokens `--iswc-*` desde light DOM (`is-base.css` / paletas). Default paleta: `delfin`. 25 paletas generales (`base/is-webcomponents/src/styles/palettes.json` → `scripts/gen-palettes.mjs` escribe `palettes.scss`) con main, contraste, bright, superficies y textos tintados; `data-panda` junto a `data-theme` invierte las superficies. Contrato AA 25 × claro/oscuro × panda: `base/is-webcomponents/tests/gobernanza/palettes-contrast.test.ts`.
+- Tokens `--iswc-*` desde light DOM (`is-base.css` / paletas). Default paleta: `delfin`. 25 paletas generales (`base/is-webcomponents/src/styles/palettes.json` → `agents/scripts/gen-palettes.mjs` escribe `palettes.scss`) con main, contraste, bright, superficies y textos tintados; `data-panda` junto a `data-theme` invierte las superficies. Contrato AA 25 × claro/oscuro × panda: `base/is-webcomponents/tests/gobernanza/palettes-contrast.test.ts`.
 - **Forma canónica (molde reactivo, F8 — [[paridad-webawesome|paridad-webawesome.md]]).** Todo componente nuevo o migrado:
   1. **Base.** Extiende `IswcReactive` (`base/is-webcomponents/src/core/iswc-reactive.ts`); si es control de formulario, `IswcFormControl` (`base/is-webcomponents/src/core/iswc-form-control.ts`, que ya es `IswcReactive`). `IswcElement` (`base/is-webcomponents/src/core/iswc-element.ts`) solo cuando el cierre lo exige: `iswc-button` volvió al molde con sus `internals` y estados propios para no pesar más que antes de F8. Las subclases del molde siguen valiendo (`PropsElement` ya es `IswcReactive`, `ModalBase`, `DiagramElementBase`, `BreakpointHost`, `withStyleAttrs(IswcReactive)`). Se registra con `define(Clase)`.
   2. **Propiedades con `@prop`** (`type: 'str' | 'bool' | 'num' | 'json'`, `enum`, `attr`, `reflect: false`, `vacio: true`); estado interno con `@state()`; reacciones con `@watch('prop')` `(anterior, nuevo)` antes de pintar. **Nunca** un par get/set que refleja a mano (`set x(v) { this.setAttribute(…) }`), ni el mismo atributo en `static observed` y en `@prop` (lo suma `IswcReactive` a `observedAttributes`).
   3. **DOM.** Si depende del estado, `render()` devuelve `` html`…` `` de `core/plantilla.ts` (partes hijo, `a=${x}`, `?a=${x}`, `.p=${x}`, `@e=${fn}`, listas con `repetir(items, clave, plantilla)`, `` svg`…` ``); si no, `static template` + sincronización en `actualizado(cambios)`. Repintado agrupado por microtarea, primer pintado síncrono al conectar; `actualizarAhora()` y `await el.actualizacionCompleta` para quien lea el shadow tras escribir. `value`/`validity` se actualizan en el setter, no en el pintado.
   4. **Textos de interfaz por `this.t('clave', …args)`** (`core/localize.ts`): los términos propios se registran en español junto al código (`registrarTerminos('es', { … })` al cargar el módulo) y se traducen en `base/is-webcomponents/src/core/i18n/en.ts`; `lang`/`dir` se heredan de los ancestros. Ningún `aria-label` literal en las plantillas.
-  5. **Eventos declarados en un tipo** de una línea `export type XEventos = { 'iswc-change': { value: string } };` en `schemas/<tag>.schemas.ts` (sumando el de la base: `IswcFormControlEventos`, `ModalBaseEventos`) y enlazado con `declare static events: XEventos;` (cero bytes). La ficha `.json` (`events`) y la tabla «Eventos» del `.md` las escribe `scripts/sondas/eventos.ts`, no se tocan a mano.
+  5. **Eventos declarados en un tipo** de una línea `export type XEventos = { 'iswc-change': { value: string } };` en `schemas/<tag>.schemas.ts` (sumando el de la base: `IswcFormControlEventos`, `ModalBaseEventos`) y enlazado con `declare static events: XEventos;` (cero bytes). La ficha `.json` (`events`) y la tabla «Eventos» del `.md` las escribe `agents/scripts/sondas/eventos.ts`, no se tocan a mano.
   6. **Overlays por la pila de capas** de `core/position.ts`: modales con `abrirCapaModal`/`cerrarCapaModal` (`inert` alrededor, trampa de Tab que cruza shadows, foco devuelto; `inertizar: false` para ventanas que conviven como `iswc-window`), flotantes con `createPopupDismiss` (se apilan: Escape y clic fuera solo para la capa de arriba, `esCapaSuperior`).
   7. **Estados CSS con `this.estado('nombre', activo)`** (`:state(nombre)`, respaldo `[data-nombre]`).
 
@@ -64,7 +64,7 @@ Cada tag es un Custom Element con Shadow DOM. El inventario y rutas de build sal
   define(IswcFoo);
   ```
 
-  Nada de `adoptCss(…, import.meta.url)`, `<link>` al `.css` hermano ni `static get observedAttributes` a mano. Las hojas adoptadas sobreviven a `shadow.innerHTML = …`. `static deps` solo para hijos que el padre pinta sin usar su API síncrona; si el padre necesita una clase o un helper del hijo, `import` normal. En Deno sin build, `iswc:css` resuelve a `''` (`deno.json` → `core/iswc-css-vacio.ts`); `scripts/serve.mjs` lo sirve desde `.tmp-scss`. Quien sobrescriba `connectedCallback`/`attributeChangedCallback` **debe** llamar a `super` (si no, los `@prop` no siguen a los atributos); lo normal es `onConnected`/`onAttributeChanged`. Los controles de forms (`IswcFormChrome`) declaran además `attributeChangedCallback` explícito —con `super` y el guard `!this.mounted` o `oldVal === newVal` del molde— porque las auditorías textuales (`scripts/sondas/components.ts` y el validador de runtime del motor) exigen que todo componente que observa atributos declare su callback.
+  Nada de `adoptCss(…, import.meta.url)`, `<link>` al `.css` hermano ni `static get observedAttributes` a mano. Las hojas adoptadas sobreviven a `shadow.innerHTML = …`. `static deps` solo para hijos que el padre pinta sin usar su API síncrona; si el padre necesita una clase o un helper del hijo, `import` normal. En Deno sin build, `iswc:css` resuelve a `''` (`deno.json` → `core/iswc-css-vacio.ts`); `agents/scripts/serve.mjs` lo sirve desde `.tmp-scss`. Quien sobrescriba `connectedCallback`/`attributeChangedCallback` **debe** llamar a `super` (si no, los `@prop` no siguen a los atributos); lo normal es `onConnected`/`onAttributeChanged`. Los controles de forms (`IswcFormChrome`) declaran además `attributeChangedCallback` explícito —con `super` y el guard `!this.mounted` o `oldVal === newVal` del molde— porque las auditorías textuales (`agents/scripts/sondas/components.ts` y el validador de runtime del motor) exigen que todo componente que observa atributos declare su callback.
 
   Guardianes: `base/is-webcomponents/tests/gobernanza/molde-iswc-element.test.ts` (molde), `base/is-webcomponents/tests/gobernanza/reactivo.test.ts` (reflejo a mano, forms sobre `IswcFormControl`, `aria-label` literal, `@prop` + `observed`; trinquetes que solo bajan), `base/is-webcomponents/tests/gobernanza/eventos.test.ts` (emitidos = declarados, fichas al día con la sonda), `base/is-webcomponents/tests/gobernanza/a11y-patrones.test.ts` (roles y pares ARIA en plantillas), `base/is-webcomponents/tests/navegador/core-f8.test.ts` (reactivo, plantilla, form-control, localize, capas en Edge), `base/is-webcomponents/tests/navegador/textos-f8.test.ts` (es/en por `lang` heredado), `base/is-webcomponents/tests/navegador/overlays-f8.test.ts` (pila de capas), `base/is-webcomponents/tests/navegador/a11y-axe.test.ts` (axe-core, solo dev) y los topes de `base/is-webcomponents/tests/navegador/carga.test.ts` (unión base ≤ 14 500 B br; cierres de `iswc-button` ≤ 9 108 e `iswc-input` ≤ 14 971).
 - Hojas base (`host-base`, `scrollbars`): las adopta el molde desde `core/iswc-element.ts` (`iswc:css/host-base`, `iswc:css/scrollbars`), compartidas por toda la página.
@@ -105,13 +105,13 @@ Cada tag es un Custom Element con Shadow DOM. El inventario y rutas de build sal
 > **Las gráficas ya NO viven en el kit** (protocolo 17): `charts/` y `data-viz/` se movieron a la LIB
 > **`iswc-diagrams`** (`Jeff-Aporta/iswc-diagrams`, prefijo `iswd-`), que los publica como `iswd-*` **y** como
 > los tags `iswc-*` que ya existian (esos nombres no cambian). El nucleo los carga por el loader: el registro
-> del kit (`scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`) dice de que repo y SHA sale cada tag.
+> del kit (`agents/scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`) dice de que repo y SHA sale cada tag.
 > Lo que sigue describe el motor que **sigue en el kit** (`core/svg-chart-engine.js`, `core/path-turtle.js`).
 
 - **Comparten `svg-chart-engine.js` + `chart-palette.js`; marks** (`marks-cartesian.js`, `marks-radial.js`), `path-turtle.js`. **No** duplicar engine ni asumir config idéntica entre wrappers.
 - **`viewBox` 1:1 con píxeles** — el SVG NO escala: al crecer se re-maqueta. El `font-size` base del SVG se ata a su propia geometría con exponente < 1 (crecer lineal lo dispara). La leyenda es HTML fuera del SVG: hay que escalarla aparte y reaplicar `--chart-legend-size` (0.75).
 - **Hit-test de hover por proximidad a un punto deja zonas muertas en marks grandes.** Primero la geometría real (`e.target.closest('.mark')`, sin retargeting porque el listener vive en el mismo shadow root); la proximidad queda de respaldo (para line/scatter sí es el modelo correcto).
-- **`@import` a hermanos se resuelve contra el CSS publicado:** el navegador lo resuelve contra la ruta del `.css` en `dist`, no el bundler. Reescribir a nombre publicado (`./chart.css` → `chart.min.css`); si el archivo no se emite, el import da 404 en silencio. `tests/css-imports.test.ts`.
+- **`@import` a hermanos se resuelve contra el CSS publicado:** el navegador lo resuelve contra la ruta del `.css` en `dist`, no el bundler. Reescribir a nombre publicado (`./chart.css` → `chart.min.css`); si el archivo no se emite, el import da 404 en silencio. `agents/tests/css-imports.test.ts`.
 - **Rampa de intensidad** (heatmap, data-viz) = valores de dato, **no** tokens `--iswc-*`.
 
 ### S-K8 code
@@ -128,14 +128,14 @@ Cada tag es un Custom Element con Shadow DOM. El inventario y rutas de build sal
 - **Lenguajes nuevos:** `registerLanguage` (campo `heavy` + `load`), no un segundo editor.
 - **Roadmap LaTeX (aún no existe):** `<iswc-latex>` (ecuaciones) y `<iswc-latex-doc>` (IDE `.tex`: TOC, BibTeX `\cite`, `\label`/`\ref`, autocomplete, auto-`\end{}`). **Reutilizar** `<iswc-code>` + `registerLanguage('latex')` + `iswc-dialog`/`layout`; motor math por CDN (KaTeX preferido). No implementar sin diseño aprobado; no "todo de una vez".
 - **`all.min.js` importa módulos en orden:** un fallo de evaluación en un entry anterior impide registrar los posteriores. **Nunca** dejar un `import` dentro de un bloque de comentario JSDoc.
-- Guardianes: `tests/code-infer-lang.test.ts`, `tests/code-theme-native.test.ts`, `tests/gallery-sources-meta.test.ts`.
+- Guardianes: `agents/tests/code-infer-lang.test.ts`, `agents/tests/code-theme-native.test.ts`, `agents/tests/gallery-sources-meta.test.ts`.
 
 ### S-K9 data
 
 > **Los componentes de datos ya NO viven en el kit** (protocolo 17): el dominio `data/` se movió a la LIB
 > **`iswc-datos`** (`Jeff-Aporta/iswc-datos`, prefijo `iswdt-`), que los publica con los tags `iswc-*` que ya
 > existían (esos nombres no cambian). El núcleo los carga por el loader: el registro del kit
-> (`scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`) dice de qué repo y SHA sale cada tag.
+> (`agents/scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`) dice de qué repo y SHA sale cada tag.
 > Lo que sigue describe el contrato que **sigue vigente** (los guardiánes los vigilan en la LIB y aquí).
 
 - **`iswc-data-grid` toolbar:** `toolbar-tools` (bool) oculta Columnas/Filtros/Densidad/Exportar; `quick-filter` solo la búsqueda; `show-toolbar` fuerza la barra. Sin search y sin tools → la toolbar no se pinta. Para tablas de solo lectura (documentos embebidos, matrices, previews estáticas) pasar `toolbar-tools="false"` y **no** activar `quick-filter`/`show-toolbar`.
@@ -167,7 +167,7 @@ Cada tag es un Custom Element con Shadow DOM. El inventario y rutas de build sal
 - **Sequence:** `<iswc-sequence-diagram>` pinta el SVG en su shadow (selector `shadowRoot.querySelector('svg')`, no `#d svg`). Leyenda en grid **máx 3 filas × N cols** (`legendMaxRows:3`), arranca **pasada la caja del último actor** (`baseW + boxW[n-1]/2 + 16`), no en `W - legendW - 8`. **Self-loop a mano** 4 esquinas (`M→out→up→back`); **no** delegar al A* con waypoints (`collapseJogs`/`collapseColinear` colapsan el 3er segmento a 1 celda → línea vertical con banderín).
 - **Component-diagram:** 3 primitivas — `packages` (folder con pestaña), `components` (rect con estereotipo `«name»`), `interfaces` (lollipop, `provided` = círculo lleno, `required` = semicírculo). Posiciones **explícitas** en el payload. Aristas: `dependency` dashed, `realization` con flecha hueca. `layout.mode` = `pack` | `triptych` | `manual`; attrs `minGap`, `ungroup`, `sources`, `sourceSides`, `sourceGap`, `colGutter`, `pkgCorridor`, `rowGap`. **`ifaceById` se rellena DESPUÉS** de calcular `cx`/`cy` (si no, aristas caen a `(0,0)` sin error). Sin `edges`/`links` sale solo con cajas.
 - **`iswc-org-chart` es el outlier:** no extiende `DiagramElementBase`, su slot JSON es el arreglo de nodos, usa `name`/`title` (no `label`) y pinta en `foreignObject` (no sobrevive a screenshot headless). **No** usarlo cuando el entregable sea una imagen exportada; `iswc-mindmap` con `layout:"tree"` cubre el caso.
-- Guardianes (plugin `iswc-diagrams`): `tests/er-clusters.test.ts`, `tests/sequence-legend-grid.test.ts`, `tests/sequence-self-loop.test.ts`, `tests/component-diagram-ifaces.test.ts`.
+- Guardianes (plugin `iswc-diagrams`): `agents/tests/er-clusters.test.ts`, `agents/tests/sequence-legend-grid.test.ts`, `agents/tests/sequence-self-loop.test.ts`, `agents/tests/component-diagram-ifaces.test.ts`.
 
 ### S-K12 feedback
 
@@ -218,7 +218,7 @@ Cada tag es un Custom Element con Shadow DOM. El inventario y rutas de build sal
 > **Los componentes de medios ya NO viven en el kit** (protocolo 17): el dominio `media/` (MENOS el ícono, que se
 > queda en el núcleo) y el dominio `files/` se movieron a la LIB **`iswc-medios`** (`Jeff-Aporta/iswc-medios`, prefijo
 > `iswm-`), que los publica con los tags `iswc-*` que ya existían (esos nombres no cambian). El núcleo los carga por
-> el loader: el registro del kit (`scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`) dice de qué repo y SHA sale cada
+> el loader: el registro del kit (`agents/scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`) dice de qué repo y SHA sale cada
 > tag. Lo que sigue describe el contrato que **sigue vigente** (los guardianes los vigilan en la LIB y aquí).
 > El ícono (`iswc-icon`) y su explorador (`iswc-icon-explorer`) **siguen en el núcleo**.
 

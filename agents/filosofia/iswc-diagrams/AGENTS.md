@@ -84,7 +84,7 @@ todas las apps iswc.
 - [diagram-flow](base/iswc-diagrams/src/js/diagrams/utils/diagram-flow.md) — Estándar de **todos** los diagramas del kit: cada riel muestra hacia dónde va lo que transporta.
 - [diagram-studio](base/iswc-diagrams/src/js/diagrams/utils/diagram-studio.md) — tag: iswc-diagram-studio
 - [vector-flow](base/iswc-diagrams/src/js/diagrams/utils/vector-flow.md) — Un **vector de diagramas**: cada columna es un sub-diagrama restringido a los tipos de entidad que
-- [README](base/iswc-diagrams/tests/diagramas/README.md) — tests/diagramas — los diagramas
+- [README](base/iswc-diagrams/tests/diagramas/README.md) — agents/tests/diagramas — los diagramas
 - [README](base/iswc-diagrams/tests/fixtures/ayudas-ejemplo/README.md) — Fixture Kit (mínimo, versionado)
 - [iswd-er-editor](base/iswc-diagrams/view/editores/components/iswd-er-editor.md) — Editor visual del diagrama entidad-relación.
 - [iswd-diagram-edit-app](base/iswc-diagrams/view/estudio/iswd-diagram-edit-app.md) — tag: iswd-diagram-edit-app
@@ -115,7 +115,7 @@ todas las apps iswc.
 
 ## Excepciones
 
-- `scripts/` no se mueve: scripts/ es el pipeline del producto (build, vendor y gate): lo invocan las tareas de deno.json y usa rutas relativas a src/, assets/ y view/. No se mueve.
+- `agents/scripts/` no se mueve: agents/scripts/ es el pipeline del producto (build, vendor y gate): lo invocan las tareas de deno.json y usa rutas relativas a src/, assets/ y view/. No se mueve.
 
 <!-- FIN ÍNDICE GENERADO POR migrar-agents.mjs -->
 
@@ -142,7 +142,7 @@ todas las apps iswc.
 
 ```bash
 deno install                 # dependencias (npm: por deno.json; sin package.json)
-deno run -A scripts/gen-import-map.mjs --escribir   # regenera el import map (kit con tipos)
+deno run -A agents/scripts/gen-import-map.mjs --escribir   # regenera el import map (kit con tipos)
 deno task icons              # íconos usados (+ extra de dl.js) → assets/iconify/<set>/<n>.svg (va dentro de build)
 deno task build              # icons + src/ + view/ → dist/cdn/ (SCSS, ?v=<hash>, registrador)
 deno task dev                # build en vigilancia
@@ -164,7 +164,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 5. Tipos con Zod en `src/js/consts/schemas/*.schemas.ts`; datos externos se parsean, nunca `as`.
 6. Pines fijos: un SHA de 40 hex del kit en toda la app; tools vendorizadas al mismo SHA. Nunca `@main`.
 6.bis. El bloque `imports` de `deno.json` mapea el kit a sus fuentes `.ts` (con tipos): lo genera
-   `scripts/gen-import-map.mjs`; si se toca el pin o se usa un módulo nuevo del kit, se regenera.
+   `agents/scripts/gen-import-map.mjs`; si se toca el pin o se usa un módulo nuevo del kit, se regenera.
 7. `base/iswc-diagrams/src/vendor/` no se edita: se cambia en el kit y se re-vendoriza (`deno task vendor:ISWC`).
 8. Specs WHAT primero; pruebas de caja negra en `base/iswc-diagrams/tests/` con el formato común del kit.
 9. Íconos: `<iswc-icon icon="set:nombre">` con el id literal; viven en `base/iswc-diagrams/assets/` (no se piden a mano a la
@@ -200,12 +200,12 @@ iswc-diagrams/
 ├── view/estudio/               ← la app que abre un diagrama por enlace: index.html, README.md, view.html (visor), edit.html (editor)
 ├── view/demo/                  ← galería de componentes (manifest.json)
 ├── docs/                       ← la documentación: README.md (índice), index.html (visor), 010-General/, 020-Vistas/, 999-Adjuntos/
-├── scripts/{build,gate,vendor}/ ← pipeline del producto (build, vendor, gate): no se mueve
-├── tests/<area>/*.test.ts      ← pruebas (formato común del kit)
+├── agents/scripts/{build,gate,vendor}/ ← pipeline del producto (build, vendor, gate): no se mueve
+├── agents/tests/<area>/*.test.ts      ← pruebas (formato común del kit)
 ├── agents/                     ← lo de los agentes (estándar agents/)
 │   ├── specs/                  ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
 │   ├── runbooks/               ← tareas aprendidas de este repo (con sus scripts)
-│   └── scripts/                ← las herramientas (con su README)
+│   └── agents/scripts/                ← las herramientas (con su README)
 └── dist/cdn/                   ← artefactos del build (se versionan: es lo que se sirve)```
 
 <!-- INICIO-INDEX-DOCS -->
@@ -255,7 +255,7 @@ iswc-diagrams/
 | [agents/specs/iswc/nuevo-componente.md](agents/specs/iswc/nuevo-componente.md) | Referencia viva: `<iswd-hola>` (`view/hola/components/`). Copia su forma. |
 | [agents/skills/iswc-base/PROMPT.md](agents/skills/iswc-base/PROMPT.md) | Utiliza **ISWC** exclusivamente mediante **CDN** (o copia local vía `/iswc-base:local`). |
 | [agents/skills/iswc-base/SKILL.md](agents/skills/iswc-base/SKILL.md) | name: iswc-base description: >- Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base… |
-| [agents/skills/iswc-base/catalog.md](agents/skills/iswc-base/catalog.md) | Fuente viva: regenerar con `node scripts/sync-skill-catalog.mjs`. Skill general: [[agents/skills/iswc-base/SKILL|SKILL.md]] · Runtime sin tag: [[agents/skills/iswc-base/tools/runtime… |
+| [agents/skills/iswc-base/catalog.md](agents/skills/iswc-base/catalog.md) | Fuente viva: regenerar con `node agents/scripts/sync-skill-catalog.mjs`. Skill general: [[agents/skills/iswc-base/SKILL|SKILL.md]] · Runtime sin tag: [[agents/skills/iswc-base/tools/runtime… |
 | [agents/skills/iswc-base/reference.md](agents/skills/iswc-base/reference.md) | Usar este mapa al elegir tag. API exacta: MD del módulo en el repo. |
 | [agents/skills/iswc-base/tools/build.md](agents/skills/iswc-base/tools/build.md) | Fundar una app nueva o extender una existente reusando el kit `is-*` por CDN (o por copia local si la app ya corrió [[agents/skills/iswc-base/tools/local|/iswc-base:local]]). |
 | [agents/skills/iswc-base/tools/local.md](agents/skills/iswc-base/tools/local.md) | Preferir copias **locales** del kit (JS + CSS) sobre CDN para una app consumidora, con CDN solo como fallback. |

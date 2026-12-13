@@ -32,13 +32,13 @@ Flujo: [[flujo-sdd|flujo-sdd.md]].
 
 ## C-3 Layout `base/is-webcomponents/src/`
 
-- Toda la fuente de producto bajo `base/is-webcomponents/src/` (incl. `base/is-webcomponents/src/manifest.ts`). En la raíz: `scripts/`, `base/is-webcomponents/dist/`, `base/is-webcomponents/tests/`, `index.html`, `base/is-webcomponents/docs/` (HTML SEO generado).
+- Toda la fuente de producto bajo `base/is-webcomponents/src/` (incl. `base/is-webcomponents/src/manifest.ts`). En la raíz: `agents/scripts/`, `base/is-webcomponents/dist/`, `base/is-webcomponents/agents/tests/`, `index.html`, `base/is-webcomponents/docs/` (HTML SEO generado).
 - **Prohibido** recrear `components/`, `styles/`, `previews/`, `agents/skills/` en la raíz del repo.
-- Guardián: `base/is-webcomponents/tests/gobernanza/src-layout.test.ts`.
+- Guardián: `base/is-webcomponents/agents/tests/gobernanza/src-layout.test.ts`.
 
 ## C-4 Guardianes
 
-- Los tests viven en `tests/*.test.mjs` y **se commitean**.
+- Los tests viven en `agents/tests/*.test.mjs` y **se commitean**.
 - Gate local: `deno task test` (guardianes con cooldown; `-- --sin-cooldown` corre todo) y `deno task test:all` (typecheck + test + audit).
 - Ningún cambio de comportamiento entra sin spec y sin guardián que lo verifique. Detalle: [[testing|testing.md]].
 

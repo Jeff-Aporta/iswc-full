@@ -14,7 +14,7 @@ Que hay, donde vive y como se carga. El **que** exige cada pieza esta en
 pendiente, esta en [[agents/specs/ESTADO-ECOSISTEMA|ESTADO-ECOSISTEMA.md]].
 
 El mapa del ecosistema (que skill cubre que md, que LIBs y que APPs hay) tiene **una sola fuente**:
-`scripts/ecosistema.json` del kit. El indice (`INDICE.md`) y los bloques de las skills se **regeneran**
+`agents/scripts/ecosistema.json` del kit. El indice (`INDICE.md`) y los bloques de las skills se **regeneran**
 desde ahi; nadie los escribe a mano. La copia del registro de plugins que hay en este repo
 ([[registro/plugins.json|registro/plugins.json]]) es **una copia**: la fuente sigue siendo el kit.
 
@@ -51,8 +51,8 @@ Jeff-Aporta/is-webcomponents
 ├── src/cdn/                 build, mirrors, bundle de scripts
 ├── src/styles/              tokens y paletas
 ├── src/manifest.ts          206 entradas: 23 propias + 183 de plugin (con su repo)
-├── scripts/plugins.json     EL REGISTRO: que plugin trae cada tag, de que repo y con que SHA
-└── scripts/ecosistema.json  EL MAPA: que skill cubre que md, que LIBs y que APPs hay
+├── agents/scripts/plugins.json     EL REGISTRO: que plugin trae cada tag, de que repo y con que SHA
+└── agents/scripts/ecosistema.json  EL MAPA: que skill cubre que md, que LIBs y que APPs hay
 ```
 
 ### 2.2 La LIB de interfaz (`iswc-ui`)
@@ -94,7 +94,7 @@ una pagina pide un tag  →  L.load('iswc-button')
 
 Detalles:
 
-- **El SHA de cada plugin vive en un solo sitio**: el registro (`scripts/plugins.json` del kit, publicado
+- **El SHA de cada plugin vive en un solo sitio**: el registro (`agents/scripts/plugins.json` del kit, publicado
   en `dist/cdn/plugins.json`). Un tag lo trae **un solo** plugin.
 - El nucleo **no importa** un plugin: lo pide por tag (`static deps` en el manifiesto, `pedir-tag` en el
   runtime). Por eso un plugin puede pedir del nucleo y el nucleo pedir de un plugin, sin ciclo.
@@ -116,12 +116,12 @@ El detalle (que SHA pinea quien y que hacer en su lugar) esta en
 
 | Que | Comando | Donde |
 |---|---|---|
-| El mapa del ecosistema | se edita **solo** `scripts/ecosistema.json` | kit |
+| El mapa del ecosistema | se edita **solo** `agents/scripts/ecosistema.json` | kit |
 | `INDICE.md` (todos los md, las libs, las apps, los plugins) | `deno task indice` | kit |
 | El bloque «Los md que cubre esta skill» de cada `SKILL.md` | `deno task skills:ecosistema` | kit |
 | Que el mapa siga siendo cierto | `deno task verificar:ecosistema` | kit |
-| El registro de plugins (que plugin trae cada tag) | `scripts/plugins.json` → `dist/cdn/plugins.json` (build) | kit |
-| La copia del registro en este repo | copia de `scripts/plugins.json` del kit ([[registro/README|registro/README.md]]) | este repo |
+| El registro de plugins (que plugin trae cada tag) | `agents/scripts/plugins.json` → `dist/cdn/plugins.json` (build) | kit |
+| La copia del registro en este repo | copia de `agents/scripts/plugins.json` del kit ([[registro/README|registro/README.md]]) | este repo |
 | El indice maestro de este repo | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta> --aplicar` | este repo |
 
 Los enlaces **del kit** son relativos; los de **otro repo**, URL absoluta (raw si el repo es publico,

@@ -159,7 +159,7 @@ Prioridad: **P1** = alto valor y bajo/medio coste, entra en F8; **P2** = entra e
 ### HOW-0. Prototipos y cifras de la decisión (a) / (b)
 
 Prototipos fuera del repo (carpeta temporal de la sesión), compilados con el `esbuild` 0.25.0 del kit, `target: es2022`,
-`minify`, `splitting` (como `scripts/build.mjs`), y medidos en **Edge headless 157** (`channel: 'msedge'`, Playwright
+`minify`, `splitting` (como `agents/scripts/build.mjs`), y medidos en **Edge headless 157** (`channel: 'msedge'`, Playwright
 1.63). Piezas: `iswc-reactive` (prop/state/watch + planificador), `plantilla-html` (variante a),
 `vincular` (variante b), `iswc-form-control`, `localize` + diccionario `es`, `pila-modal`. El molde se sustituyó por un
 stub con el mismo ciclo de vida y quedó **externo** en la medición de bytes. Componente de banco: un campo con
@@ -495,7 +495,7 @@ Igual que F2: un lote = una carpeta (o media), codemod + revisión a mano, gate 
 | 6 | `diagrams/`, `charts/`, `data-viz/` | solo setters → `@prop` | nada de `render()`: siguen con su motor SVG |
 | 7 | docs y skills | — | `agents/specs/componentes.md`, `build-component`, `iswc-foundation`, `lessons.md`, `adr.md` |
 
-El codemod nuevo (`scripts/codemods/reactivo.mjs`, con mapa JSON por lote como `aplanar.mjs`) hace solo lo mecánico y
+El codemod nuevo (`agents/scripts/codemods/reactivo.mjs`, con mapa JSON por lote como `aplanar.mjs`) hace solo lo mecánico y
 verificable: (1) pares `get x() { return this.hasAttribute('x'); }` / `set x(v) { this.toggleAttribute('x', !!v); }` →
 `@prop({ type: 'bool' }) accessor x = false;`; (2) `getAttribute('x') ?? ''` + `setStringAttr`/`setOptionalAttr` →
 `@prop() accessor x = '';` (con `attr` si el nombre difiere, p. ej. `prefixText`/`prefix`); (3) `getNumberAttr` →
@@ -584,7 +584,7 @@ cambia ni un byte). Los que heredan suman el tipo de la base (`DialogEventos = M
 `IswcFormControlEventos` de `core/schemas/iswc-form-control.schemas.ts`, el `iswc-invalid` del molde). No se declara
 `HTMLElementEventMap` global: `iswc-change` lleva otro `detail` en cada componente y la fusión de interfaces lo
 rechaza (TS2717); queda para F8b con `web-types.json`. El tipado de `emit` del molde con el mapa queda fuera: su
-firma es contrato de D4 (`molde-iswc-element` M5) y cambiarla toca la API pública. `scripts/sondas/eventos.ts` escribe desde la fuente el `"events"` de cada ficha `.json` (antes de
+firma es contrato de D4 (`molde-iswc-element` M5) y cambiarla toca la API pública. `agents/scripts/sondas/eventos.ts` escribe desde la fuente el `"events"` de cada ficha `.json` (antes de
 `sections`, en `RAIZ_PROPS` del validador y en `ComponentJsonSchema`) y la tabla «Eventos» del `.md` (bloque marcado,
 sustituye la tabla vieja de bubbles/composed). Guardián `base/is-webcomponents/tests/gobernanza/eventos.test.ts`: E1 todo `iswc-*` emitido está
 declarado y todo lo declarado se emite, por archivo con trinquete en `eventos-pendientes.json`; E2 fichas al día con la

@@ -30,7 +30,7 @@ vendoriza.
 ## Qué vendoriza un server
 
 - `shared/testing/`: `pruebas.ts`, `test-cooldown.ts`, `jueces.ts`, `semantica.ts`, `proveedores-llm.ts` → su carpeta de
-  tests (ISS: `tests/.audit/ISU/`), con el `shared/schemas.ts` único (podado a esas secciones).
+  tests (ISS: `agents/tests/.audit/ISU/`), con el `shared/schemas.ts` único (podado a esas secciones).
 - `shared/tools/sync-entregable.ts` (lo importa el sync con tsx) y `shared/lib/obj.ts` + `schemas.ts` (sección `obj`) si
   el código lo usa.
 - Skills: `agents/skills/iswc-server` (esta) y, si renderiza docs con diagramas del kit, `agents/skills/iswc-diagramas-enriquecidos`; si sirve la documentación de su API (`GET /api/docs`), la sección «La página de la API» de esta misma skill (componente `<iswc-server-api-docs>` del kit por CDN, sin vendor).
@@ -44,7 +44,7 @@ sus carpetas `ISU/` y `agents/skills/`, y las altas de arriba (las referencias s
 
 Regla (Jeff, 2026-10-13): los scripts de `tools/` de una skill y los CLI de `vendor-distributions/` (`vendor.ts`,
 `pin-update.mjs`, `download-iconify.ts`, `render-lote.ts`) NO se descargan nunca al consumidor: se ejecutan online con
-Deno desde `@main` del kit, y lo que se ejecuta es un BUNDLE autocontenido en `dist/cdn/…` (`scripts/build-online.mjs`:
+Deno desde `@main` del kit, y lo que se ejecuta es un BUNDLE autocontenido en `dist/cdn/…` (`agents/scripts/build-online.mjs`:
 schemas y pin-update inlineados, `zod` como `npm:`; sin imports relativos). `--reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/`
 es obligatorio (Deno cachea los módulos remotos para siempre). Nunca una ruta local del checkout ni un SHA en estos
 comandos: el pin del proyecto gobierna lo vendorizado, no los scripts.
@@ -158,7 +158,7 @@ Un solo CDN: el kit, pineado por SHA de 40 (nunca `@main`). Nada de `isc-swagger
 ## Los md que cubre esta skill
 
 Que documentos hay que leer cuando el encargo es de este dominio. La lista sale de
-`scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
+`agents/scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
 
 - **En este repo**: [agents/specs/urls-cortas/spec.md](agents/specs/urls-cortas/spec.md) · [src/components/layout/server-api-docs.md](base/is-webcomponents/src/components/layout/server-api-docs.md) · [agents/skills/iswc-foundation/references/05-zod-y-tipos.md](agents/skills/iswc-foundation/references/05-zod-y-tipos.md) · [agents/skills/iswc-foundation/references/06-pines-y-vendor.md](agents/skills/iswc-foundation/references/06-pines-y-vendor.md) · [agents/skills/iswc-foundation/references/07-pruebas-y-gate.md](agents/skills/iswc-foundation/references/07-pruebas-y-gate.md) · [agents/skills/iswc-foundation/references/12-jueces.md](agents/skills/iswc-foundation/references/12-jueces.md)
 - Sus referencias propias se vendorizan al consumidor: no viven en este repo.

@@ -108,10 +108,10 @@ Sin red no rompe el build: conserva lo que hay en disco, no poda y avisa.
 
 ## Pruebas (plantilla)
 
-- `tests/iconos/iconos.test.ts`: [W-ICO-01] todo ícono usado está como archivo en `base/is-webcomponents/assets/iconify/` (y no
+- `agents/tests/iconos/iconos.test.ts`: [W-ICO-01] todo ícono usado está como archivo en `base/is-webcomponents/assets/iconify/` (y no
   queda `iconify.json`); [W-ICO-02] `deno.json` declara `iswc.host`; [W-ICO-03] el registrador publicado
   declara `<html data-icons>` = host + `base/is-webcomponents/assets/iconify/`.
-- `tests/e2e/00.bienvenida.test.ts`: [W-ICO-04] `data-icons` es absoluto, los íconos se pintan y quedan en
+- `agents/tests/e2e/00.bienvenida.test.ts`: [W-ICO-04] `data-icons` es absoluto, los íconos se pintan y quedan en
   localStorage (`iswc:icon:*`); [W-ICO-05] la consola no registra violaciones de CSP.
 
 ## Cuándo NO

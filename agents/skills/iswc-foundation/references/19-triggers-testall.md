@@ -26,7 +26,7 @@ deno task test:all:e2e --trigger   # …las variantes también lo aceptan
 
 Sin `--trigger` el gate se comporta **exactamente igual que antes**: no escribe nada ni lanza nada.
 
-En el kit, `test:all` es `deno task gate:run` (el runner `scripts/triggers/test-all.mjs`), que corre
+En el kit, `test:all` es `deno task gate:run` (el runner `agents/scripts/triggers/test-all.mjs`), que corre
 los mismos pasos que la antigua cadena `deno task typecheck && deno task test && deno task audit`, con
 el mismo atajo (corta en el primer rojo) y el mismo código de salida. Las variantes son
 `--variante=e2e|demos|full`.
@@ -39,7 +39,7 @@ verde (con la marca `.tmp/ultimo-verde.json` como referencia).
 
 En el kit la plantilla vive en
 `agents/skills/iswc-foundation/templates/scripts/gate/plantilla-tests-dsh.ts`; en la app, en
-`scripts/gate/plantilla-tests-dsh.ts` (la copia que deja `create-iswc-app`).
+`agents/scripts/gate/plantilla-tests-dsh.ts` (la copia que deja `create-iswc-app`).
 
 ### Personalizarlo (la app manda)
 
@@ -47,7 +47,7 @@ Es una **función pura**: recibe el contexto y devuelve el markdown. La app lo a
 kit no sabe (su API, sus endpoints, cómo se despliega):
 
 ```js
-// scripts/gate/run-test-all.mjs (en la app)
+// agents/scripts/gate/run-test-all.mjs (en la app)
 import { plantillaTestsDsh } from './plantilla-tests-dsh.ts';
 const md = plantillaTestsDsh({ ...ctx, extra: 'API: https://mi-app.deno.dev · DB: Postgres' });
 ```
@@ -63,7 +63,7 @@ umbrales) está en [[agents/skills/iswc-foundation/TRIAJE-REFACTOR|TRIAJE-REFACT
   solo los de humo, gate en verde, commit, y luego los tests adaptados, uno por módulo).
 - Si no es refactor: corregir el código o el test, sin bajar la cobertura.
 
-La misma regla, como código, está en `scripts/gate/triaje-refactor.ts` (`esRefactorMasivo`), para que
+La misma regla, como código, está en `agents/scripts/gate/triaje-refactor.ts` (`esRefactorMasivo`), para que
 el agente y las pruebas decidan igual.
 
 **Dónde lo encuentra `dsh-trigger`** (lo antepone al contexto cuando el origen es `test-all`):

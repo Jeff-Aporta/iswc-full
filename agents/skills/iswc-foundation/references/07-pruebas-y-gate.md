@@ -18,7 +18,7 @@ y sus contratos en el `shared/schemas.ts` único (secciones `pruebas`, `test-coo
 El LLM de Stagehand (proveedores en orden, barrido, fallback) y el destino por protocolo: [[11-stagehand|11-stagehand.md]].
 Los jueces opcionales (semántica local, JEV, LLM): [[12-jueces|12-jueces.md]].
 
-- Todas las pruebas en `tests/<area>/*.test.ts`; cada archivo `export default definirPruebas([...], hooks?)`.
+- Todas las pruebas en `agents/tests/<area>/*.test.ts`; cada archivo `export default definirPruebas([...], hooks?)`.
 - Prueba: `{ nombre (id único, incluye su [W-*]), categoria: 'what'|'how', correr(ctx), timeoutMs?, nivel?: 'error'|'aviso', saltar? }`.
 - `ctx`: `expect(etiqueta, ok, detalle?)`, `eq(etiqueta, actual, esperado)`, `aviso`, `diag`, `saltar(motivo)`, `signal`.
 - Corren una por una; un id repetido aborta antes de correr; un archivo que no carga es rojo.
@@ -44,15 +44,15 @@ Los jueces opcionales (semántica local, JEV, LLM): [[12-jueces|12-jueces.md]].
 | --- | --- |
 | Dominio puro (`utils/`, `core/`, `dominio/`) | importar el módulo **publicado** (`dist/cdn/…`) |
 | API / datos sin UI | controladores de cliente de la app (fachada tipada), nunca `fetch` a mano |
-| UI | Stagehand determinista: `scripts/gate/e2e/harness.ts` |
+| UI | Stagehand determinista: `agents/scripts/gate/e2e/harness.ts` |
 | Estructura (anatomía, pines, tokens) | guardianes de fuente declarados como tales (`categoria: 'how'`) |
-| Los cuatro archivos de cada componente | `tests/vistas/contrato-componentes.test.ts`, que nace con la app y lee `kit-tags.ts` |
-| La demo de la app con el armazón del kit | `tests/vistas/demo-compartida.test.ts` (nace con la app): `W-DEMO-01..04`; también `deno task demo:verificar` |
+| Los cuatro archivos de cada componente | `agents/tests/vistas/contrato-componentes.test.ts`, que nace con la app y lee `kit-tags.ts` |
+| La demo de la app con el armazón del kit | `agents/tests/vistas/demo-compartida.test.ts` (nace con la app): `W-DEMO-01..04`; también `deno task demo:verificar` |
 
-## E2E con Stagehand (`scripts/gate/e2e/`)
+## E2E con Stagehand (`agents/scripts/gate/e2e/`)
 
 - `run.ts`: asegura servidor (`servidor.ts`: `E2E_BASE_URL` externa, o puerto 8851+ — reusa uno vivo
-  y lo deja vivo; si lo levanta, lo apaga), fija `E2E_BASE_URL` y corre `tests/e2e/*.test.ts`, cada
+  y lo deja vivo; si lo levanta, lo apaga), fija `E2E_BASE_URL` y corre `agents/tests/e2e/*.test.ts`, cada
   archivo en su proceso. `E2E_FILES=a,b` filtra; `E2E_HEADLESS=false` muestra el navegador.
 - `harness.ts`: `abrir(ruta)` (lanza Chromium con `localBrowser`, adjunta `Stagehand.create({ browser })`
   sin LLM, espera `data-app-ready`, recoge errores de consola), `enSombra(page, [selectores…], 'text'|'existe'|'click')`
@@ -61,7 +61,7 @@ Los jueces opcionales (semántica local, JEV, LLM): [[12-jueces|12-jueces.md]].
 - `<iswc-preview-component>` pinta en light DOM (`#preview <tag>`), no en un shadow root.
 - `act()`/`extract()` (LLM) solo en pruebas exploratorias fuera del gate.
 
-## Gate `deno task test:all` (`scripts/gate/run-test-all.mjs`)
+## Gate `deno task test:all` (`agents/scripts/gate/run-test-all.mjs`)
 
 `build` → `check` → `pin` → `test:health` → `test:e2e`. Corre todo y sale con el peor código (resumen
 PASS/FAIL por paso); `test:all:halt` corta en el primer rojo. `gate-cooldown.mjs`: los pasos con
@@ -75,7 +75,7 @@ contexto del agente en `.tmp/trigger-tests.md` y se llama a
 `dsh-trigger <repo> --origen test-all --huella tests-<app>-<sha8>`; si sale **verde**, se marca el
 último verde en `.tmp/ultimo-verde.json`. Sin `--trigger` el gate no cambia en nada.
 
-El contexto lo arma `plantillaTestsDsh(ctx)` (`scripts/gate/plantilla-tests-dsh.ts`, una función pura:
+El contexto lo arma `plantillaTestsDsh(ctx)` (`agents/scripts/gate/plantilla-tests-dsh.ts`, una función pura:
 la app la personaliza) y el **paso 0 del agente** es el triaje de refactor
 ([[agents/skills/iswc-foundation/TRIAJE-REFACTOR|TRIAJE-REFACTOR.md]]).
 Detalle: [[19-triggers-testall|19-triggers-testall.md]].

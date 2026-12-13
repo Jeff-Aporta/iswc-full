@@ -194,8 +194,8 @@ if (!emitCancelable(this, 'iswc-before-hide')) return;   // false = cancelado
 ### Documentación
 
 La tabla «Eventos» del `.md` y el campo `events` de la ficha `.json` **no se
-escriben a mano**: los genera la sonda `scripts/sondas/eventos.ts` desde
-`declare static events` (`deno run -A --no-check scripts/sondas/eventos.ts`;
+escriben a mano**: los genera la sonda `agents/scripts/sondas/eventos.ts` desde
+`declare static events` (`deno run -A --no-check agents/scripts/sondas/eventos.ts`;
 `--comprobar` solo informa lo desfasado).
 
 ## 6. Trampas

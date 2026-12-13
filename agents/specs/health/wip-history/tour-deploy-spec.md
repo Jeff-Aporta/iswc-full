@@ -20,7 +20,7 @@ Si el tour rojo (cualquier 404), NO hacer push hasta corregir.
 
 ### Capa 1 — HEAD checks (binarios)
 
-`scripts/tour-deploy.mjs` hace `HEAD` contra cada bundle crítico:
+`agents/scripts/tour-deploy.mjs` hace `HEAD` contra cada bundle crítico:
 
 ```javascript
 const CRITICAL_PATHS = [
@@ -91,5 +91,5 @@ Captura console errors con playwright/stagehand. Para añadir:
 
 - [ ] Capa 3: integrar `@browserbasehq/stagehand` ya instalado para captura real de console errors.
 - [ ] Capa 4: comparar screenshots antes/después (drift visual).
-- [ ] Crear `tests/tour-deploy.test.ts` con fixtures que mockean fetch para CI.
+- [ ] Crear `agents/tests/tour-deploy.test.ts` con fixtures que mockean fetch para CI.
 - [ ] Integrar con CI (`.github/workflows/deploy.yml` pre-push + post-deploy step).

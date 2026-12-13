@@ -22,7 +22,7 @@ tienen retención configurable. Referencia viva: el CRM (`Jeff-Aporta/crm`: `fro
   rutas de sección se declaran en la lista `RUTAS` de ese script (si no, la `<base>` sale mal).
 - **Estado y sesión**: navegar no recarga, así que la sesión y el estado de los componentes sobreviven; lo que deba
   perderse se resetea a mano al cambiar de vista.
-- **Prueba obligatoria** (`tests/vistas/spa-rutas.test.ts`): con jsdom, un contador en `window` que sobrevive a
+- **Prueba obligatoria** (`agents/tests/vistas/spa-rutas.test.ts`): con jsdom, un contador en `window` que sobrevive a
   navegar entre dos rutas; el clic en un `data-ruta` cambia la URL; `popstate` re-emite el evento; los enlaces
   profundos resuelven su vista. Sin esta prueba, "parece SPA" no es SPA.
 
@@ -118,7 +118,7 @@ Contrato: `base/is-webcomponents/src/cdn/loader.md` § «Forma declarativa».
   (`/demo`, `/demo/<componente>`) es el mismo armazón con la selección en la URL. Detalle:
   [[17-demo-compartida|17-demo-compartida.md]].
 - En GitHub Pages hay que publicar los `.json` de las definiciones (solo los `.json`): Pages no sirve `view/` del
-  repo. Ver `scripts/build/pages.mjs`.
+  repo. Ver `agents/scripts/build/pages.mjs`.
 
 ## 4. Deberes transversales de un SaaS
 
@@ -134,5 +134,5 @@ Contrato: `base/is-webcomponents/src/cdn/loader.md` § «Forma declarativa».
 ## 5. Cómo se verifica
 
 - `deno task test:all` en verde (build + check + pin + health + e2e).
-- Pruebas de caja negra: la SPA con jsdom (`tests/vistas/spa-rutas.test.ts`), el API con `deno test`
-  (`tests/retencion.test.ts` del CRM), y el contrato de componentes (`tests/vistas/contrato-componentes.test.ts`).
+- Pruebas de caja negra: la SPA con jsdom (`agents/tests/vistas/spa-rutas.test.ts`), el API con `deno test`
+  (`agents/tests/retencion.test.ts` del CRM), y el contrato de componentes (`agents/tests/vistas/contrato-componentes.test.ts`).

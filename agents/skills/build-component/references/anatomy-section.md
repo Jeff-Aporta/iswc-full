@@ -72,11 +72,11 @@ import './foo.js';
 ## Reglas duras del frontmatter
 
 - `tag` siempre en kebab-case, prefijo `iswc-`.
-- `category` debe existir en `base/is-webcomponents/src/manifest.ts` (ver `tests/manifest-paths.test.mjs`).
+- `category` debe existir en `base/is-webcomponents/src/manifest.ts` (ver `agents/tests/manifest-paths.test.mjs`).
 - `status: public` solo si la guía dice "API de producto". Lo demás es
   `internal` y no debe aparecer en el catálogo público.
 - `source`/`style`/`preview` deben apuntar a **archivos reales**. El
-  test `tests/manifest-paths.test.mjs` lo valida y falla si falta
+  test `agents/tests/manifest-paths.test.mjs` lo valida y falla si falta
   alguno.
 
 ## Título H1

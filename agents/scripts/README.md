@@ -43,7 +43,7 @@ Los **scripts de agente** (los de esta carpeta) no son producto: son herramienta
 
 ## Qué NO va aquí
 
-- `scripts/` (en la raíz de cada repo base): es el **build y el deploy del producto**. Lo invocan las tareas de
+- `agents/scripts/` (en la raíz de cada repo base): es el **build y el deploy del producto**. Lo invocan las tareas de
   `deno.json` (`build`, `bundle`, `test:all`, `indice`, `ecosistema`) y sus rutas son contrato con el pipeline y
   con `base/is-webcomponents/dist/cdn/`. Está declarado como excepción en `.agents.json`: no se mueve.
 - `base/is-webcomponents/src/` de cada repo base: el código del producto.

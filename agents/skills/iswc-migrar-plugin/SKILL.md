@@ -72,7 +72,7 @@ Y lo que hay que tener a mano (el verificador lo dice si falta):
 - el `registra` del plugin lo pone la **plantilla** de la LIB (`registra: [...APP_TAGS]`); si la LIB se creó con una
   plantilla vieja, se añade a mano;
 - los **parciales SCSS del núcleo** que usa un componente (`@use '../../core/popover-panel'`) los baja
-  `deno task vendor:scss`: si el parcial no está en `scripts/vendor/vendor-scss.mjs`, el build falla;
+  `deno task vendor:scss`: si el parcial no está en `agents/scripts/vendor/vendor-scss.mjs`, el build falla;
 - las **fichas con `@main`** las vigila `deno task pin` de la LIB: se fijan al SHA del pin.
 
 ## Antes de empezar, escribe tu to-do con ESTOS 8 pasos (uno por tarea)
@@ -82,7 +82,7 @@ Y lo que hay que tener a mano (el verificador lo dice si falta):
 4. Registrar los tags en `kit-tags.ts` del plugin (`APP_TAGS` + `RUTAS`) y en `plugin.registra` (los que no llevan su prefijo).
 5. Demo y galería (copiar `iswc-diagrams/index.html`, manifest con todos los componentes).
 6. Publicar: commit, `gh repo create … --public --push`, GitHub Pages; anotar el SHA.
-7. **iswc-base consume el plugin por el loader**: la entrada en `scripts/plugins.json` del kit (con `sha` y `tags`; es el
+7. **iswc-base consume el plugin por el loader**: la entrada en `agents/scripts/plugins.json` del kit (con `sha` y `tags`; es el
    registro que publica `base/is-webcomponents/dist/cdn/plugins.json` y usa el loader), la marca «Plugin» en `base/is-webcomponents/src/manifest.ts` (+ su schema),
    `INDICE.md` y el catálogo (`agents/skills/iswc-base/catalog.md`: cada componente movido, con enlace a su `.md` en el repo del plugin).
 8. Buscar consumidores y escribir el informe con el formato fijo.
@@ -95,8 +95,8 @@ El núcleo **ya no importa** los dominios que se van: `md-docs-vault` pide `iswc
 tag de un plugin, se pide por `static deps` (o por `iswcLoader.ensure(tag)`), nunca importándolo.
 
 El loader ya resuelve un **tag de plugin** por su nombre (`L.load('iswc-meta-list')`): busca el tag en el **registro del
-kit** (`base/is-webcomponents/dist/cdn/plugins.json`, que sale de `scripts/plugins.json`), carga ese plugin y su tag. Por eso el paso 7 mete en
-`scripts/plugins.json` la entrada del plugin con su `sha` (40 hex) y la lista de `tags` que trae.
+kit** (`base/is-webcomponents/dist/cdn/plugins.json`, que sale de `agents/scripts/plugins.json`), carga ese plugin y su tag. Por eso el paso 7 mete en
+`agents/scripts/plugins.json` la entrada del plugin con su `sha` (40 hex) y la lista de `tags` que trae.
 
 ## Las 6 reglas (si dudas, vuelve aquí)
 1. **No reescribes lógica.** Solo MUEVES archivos y cambias texto de rutas y registros. Si algo pide cambiar lógica: PARA y repórtalo.
@@ -117,7 +117,7 @@ kit** (`base/is-webcomponents/dist/cdn/plugins.json`, que sale de `scripts/plugi
 **Un plugin publica tags que NO llevan su prefijo (RESUELTO, 2-dic-2026):** los plugins del ecosistema publican tags
 `iswc-*` (el kit no renombra tags) con su propio prefijo (`iswd-`, `iswdt-`…). El build lo acepta si la app declara esos
 tags en `plugin.registra` (`src/utils/build.ts`): `registra: ['iswc-chart', …]`. El manifiesto los publica en `registra` y
-el REGISTRO del kit (`scripts/plugins.json`) lista **los mismos tags** en su entrada: si no, `loadPlugin` falla con
+el REGISTRO del kit (`agents/scripts/plugins.json`) lista **los mismos tags** en su entrada: si no, `loadPlugin` falla con
 «no registró <tag>».
 
 > **El verificador mira la carpeta real de una LIB:** `src/js/components/<prefijo>/<dominio>/` (el prefijo lo saca del
@@ -154,7 +154,7 @@ reconocer los plugins**) está en el protocolo 17, §3.1.
 
 ## Si el kit del pin todavía NO está publicado (o no hay red)
 La LIB se construye contra un **espejo local** del kit (el árbol local en vez de jsDelivr). El runbook del perfil
-`dsh-iswc` (`runbooks/migrar-dominio-a-plugin.md`) trae el script: `scripts/migrar-dominio-a-plugin/espejo-local.mjs`.
+`dsh-iswc` (`runbooks/migrar-dominio-a-plugin.md`) trae el script: `agents/scripts/migrar-dominio-a-plugin/espejo-local.mjs`.
 Reglas: el alias `@jeff-aporta/iswc-base/` **no se toca** (sigue siendo la URL del CDN), el `base/is-webcomponents/dist/` publicado **no puede
 llevar ninguna ruta `file://`**, y el grafo de módulos (`deps.json` + `deps/<cat>.json`) hay que unirlo a mano.
 
@@ -162,7 +162,7 @@ llevar ninguna ruta `file://`**, y el grafo de módulos (`deps.json` + `deps/<ca
 ## Los md que cubre esta skill
 
 Que documentos hay que leer cuando el encargo es de este dominio. La lista sale de
-`scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
+`agents/scripts/ecosistema.json` (la misma fuente que el indice): no se escribe a mano.
 
 - **En este repo**: [agents/skills/iswc-foundation/references/17-protocolo-plugins.md](agents/skills/iswc-foundation/references/17-protocolo-plugins.md) · [src/cdn/loader.md](base/is-webcomponents/src/cdn/loader.md) · [agents/specs/cdn.md](agents/specs/cdn.md) · [agents/runbooks/crear-lib-iswc.md](agents/runbooks/crear-lib-iswc.md) · [agents/runbooks/preparar-nucleo-para-plugins.md](agents/runbooks/preparar-nucleo-para-plugins.md)
 - El protocolo canonico esta en la referencia 17 de iswc-foundation.

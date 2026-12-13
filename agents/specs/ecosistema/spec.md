@@ -35,12 +35,12 @@ de la lib, la pide. Las apps base (`crm`, `muestralo`) se distribuyen igual, com
 
 Ningun componente se reimplementa si ya existe en otra lib o app del ecosistema. Antes de crear
 algo, se busca en el catalogo del kit ([[componentes|componentes.md]]), en el registro de plugins
-(`scripts/plugins.json`) y en la lib o app donde vive.
+(`agents/scripts/plugins.json`) y en la lib o app donde vive.
 
 ### S-E2 Distribucion por loader plugin
 
 Toda lib y todo componente de app se distribuyen por `iswcLoader.loadPlugin`. El kit publica el
-registro (`scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`); el loader resuelve el tag que pide la
+registro (`agents/scripts/plugins.json` → `base/is-webcomponents/dist/cdn/plugins.json`); el loader resuelve el tag que pide la
 pagina y carga el plugin que lo trae. El pin es un **SHA de 40 hex** verificado, nunca `main`.
 
 Detalle del contrato: [[agents/specs/cdn|cdn.md]] y `base/is-webcomponents/src/cdn/loader.md`.
@@ -70,11 +70,11 @@ SHA al commit verificado funcional.
 ### S-E7 Una sola fuente del mapa
 
 El mapa del ecosistema (que skill cubre que md, que libs y que apps hay) vive en **un** sitio:
-`scripts/ecosistema.json`. El indice y las skills lo leen de ahi; nadie lo escribe a mano.
+`agents/scripts/ecosistema.json`. El indice y las skills lo leen de ahi; nadie lo escribe a mano.
 
 ### S-E10 El registro vigila los pines de todo el ecosistema
 
-`scripts/plugins.json` es el registro: que plugins hay (repo, rama, prefijo, SHA de 40 hex y los
+`agents/scripts/plugins.json` es el registro: que plugins hay (repo, rama, prefijo, SHA de 40 hex y los
 tags que trae), que apps los consumen (`consumidores[]`: quien, en que archivo esta su pin y con
 que comando se sube) y el pin del kit.
 
@@ -104,7 +104,7 @@ Una fila que apunte a un fichero que ya no existe se **borra** (no se deja muert
 
 ### S-E9 Anadir un componente, una lib o una app al mapa
 
-1. Se edita `scripts/ecosistema.json` (la fuente unica).
+1. Se edita `agents/scripts/ecosistema.json` (la fuente unica).
 2. `deno task indice` y `deno task skills:ecosistema`.
 3. `deno task verificar:ecosistema`.
 

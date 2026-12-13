@@ -10,7 +10,7 @@ aliases: [ui-textos-paleta-modulos]
 
 | Que texto | Donde vive | Ojo |
 | --- | --- | --- |
-| Titulo y descripcion de cada vista (riel, pestana, metadatos) | `front-crm/src/js/core/rutas.ts` -> `VISTAS` (`titulo`, `descripcion`) | La descripcion tambien la usa `scripts/serve.ts` para el `<title>`; si cambia, cambia en los dos |
+| Titulo y descripcion de cada vista (riel, pestana, metadatos) | `front-crm/src/js/core/rutas.ts` -> `VISTAS` (`titulo`, `descripcion`) | La descripcion tambien la usa `agents/scripts/serve.ts` para el `<title>`; si cambia, cambia en los dos |
 | Titulo y descripcion de las paginas sueltas (`/legal`, `/demo`) | `rutas.ts` -> `PAGINAS_SUELTAS` y `view/<vista>/index.html` | Son paginas fuera del shell |
 | Cadenas dentro de un componente (botones, avisos, vacios) | El propio `view/<vista>/components/<tag>.ts` (y `src/js/components/crm/`) | No hay i18n: la cadena va donde se pinta. Si la empresa necesita otro idioma, es un cambio de producto |
 | Documentos legales (version, fecha, contactos, textos) | `view/legal/utils/documentos.ts` (`VERSION_LEGAL`, `ACTUALIZADO_LEGAL`, `CONTACTO_LEGAL`, `CONTACTO_DATOS`, `DOCUMENTOS`) y `view/legal/components/crm-legal.ts` | Subir `VERSION_LEGAL` y `ACTUALIZADO_LEGAL` es parte del cierre de un montaje |

@@ -16,7 +16,7 @@ aliases: [estructura, iswc-full-estructura]
 | --- | --- | --- |
 | El **kit** (`iswc-*`) | [`base/is-webcomponents/`](../../base/is-webcomponents/) · GitHub: `Jeff-Aporta/is-webcomponents` | Los web components, el loader, los estilos y el build. **Es la fuente de publicación del CDN.** |
 | La **app de diagramas** (`iswd-*`) | [`base/iswc-diagrams/`](../../base/iswc-diagrams/) · GitHub: `Jeff-Aporta/iswc-diagrams` | Los componentes de diagramas, que se apoya en el kit. Desde el 4-dic-2026 vive **dentro** de este repo (subtree). |
-| La **capa de agentes** | [`agents/`](../) | `specs/`, `skills/`, `runbooks/`, `scripts/`, `herramientas/` y la filosofía de cada repo, **consolidada de los dos**. |
+| La **capa de agentes** | [`agents/`](../) | `specs/`, `skills/`, `runbooks/`, `agents/scripts/`, `herramientas/` y la filosofía de cada repo, **consolidada de los dos**. |
 | La puerta de entrada | [`AGENTS.md`](../../AGENTS.md) · [`README.md`](../../README.md) | Índice maestro (cero huérfanos) y mapa del repo. |
 
 Las dos bases viven en `base/*` de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron):

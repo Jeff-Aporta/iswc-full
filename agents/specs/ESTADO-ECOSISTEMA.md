@@ -12,7 +12,7 @@ aliases: [estado-ecosistema, ESTADO-ECOSISTEMA, estado]
 El **estado del dia**: que repos hay, si estan publicados, con que SHA los sirve el CDN, cuantos tags
 trae cada uno y que queda pendiente. La arquitectura (que es cada pieza y como se carga) esta en
 [[agents/ARQUITECTURA|ARQUITECTURA.md]]; el mapa con las skills esta en el kit
-(`scripts/ecosistema.json`).
+(`agents/scripts/ecosistema.json`).
 
 Ultima revision: **7-dic-2026** (el kit migrado ya esta publicado en `main`; los 4 plugins son submodulos de `base/`).
 
@@ -51,7 +51,7 @@ Estan en [[agents/specs/iswc-full-estructura|iswc-full-estructura.md]] §2 y en 
 
 ## 2. Lo que hay en el mapa del kit
 
-El mapa (`scripts/ecosistema.json` del kit) tiene **2 LIBs** y **2 APPs**:
+El mapa (`agents/scripts/ecosistema.json` del kit) tiene **2 LIBs** y **2 APPs**:
 
 | Tipo | Proyecto | Repo | Componentes | Skill que lo cubre |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ Las fichas de los **130 componentes movidos** a la LIB `iswc-ui` estan enlazadas
 | 3 | ~~Alinear `iswc-datos`~~ HECHO (6-dic-2026, `iswc-datos@03c4d343`): importa del kit solo `.min.mjs` (pin del kit `4567b90c`) y pide por tag (`pedirTag`) los controles que viven en `iswc-ui`; guardian `W-DATOS-05`. `iswc-ui@92595427` tambien alineada (`helpers/` y `media/icon`). `iswc-medios` ya estaba bien. Registro del kit en `74794341`. Resto en `iswc-ui`: `collect-iswc-tags.js`, `previews/_kit/*.js` y `styles/palette-*.js` siguen dando 404 (es el punto 5, del kit) | `Jeff-Aporta/iswc-datos` | La vista `admin-agentes` de `iswc-views` ya usa el `iswc-data-grid` real. |
 | 4 | **Alinear las apps que importan del kit componentes movidos**: `projs/cocontable` (`iswc-preview-controls`, `iswc-callout`) y `transversales/dsh-full` (`iswc-preview-controls`, `iswc-callout`) | esos repos | Mismo motivo que el anterior: hoy funcionan porque el pin viejo aun los tiene. |
 | 5 | **Publicar en el kit las rutas que la LIB referencia y el kit no publica**: `styles/palette-build.js`, `styles/palette-registry.js`, `previews/_kit/anatomia.js`, `previews/_kit/render.js`, `cdn/collect-iswc-tags.js` | `Jeff-Aporta/is-webcomponents` | Rompen la **galeria** de la LIB (no los componentes). |
-| 6 | **Meter `iswc-medios` e `iswc-datos` en el mapa** (`scripts/ecosistema.json` del kit) | kit | estan en el registro de plugins, pero no en el mapa: sus md y sus demos no salen en `INDICE.md` ni en ninguna skill. |
+| 6 | **Meter `iswc-medios` e `iswc-datos` en el mapa** (`agents/scripts/ecosistema.json` del kit) | kit | estan en el registro de plugins, pero no en el mapa: sus md y sus demos no salen en `INDICE.md` ni en ninguna skill. |
 | 7 | **Refrescar la copia del registro** ([[registro/plugins.json|registro/plugins.json]]) cuando cambie el registro del kit | este repo | Es una copia: se queda vieja si no se copia. |
 
 ## 4. Como se comprueba este estado

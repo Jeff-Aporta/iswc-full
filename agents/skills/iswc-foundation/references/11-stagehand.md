@@ -20,10 +20,10 @@ puras + `fetch`, y el consumidor pasa el generador a `Stagehand.create`.
 
 | Archivo | Hacia (sugerido) |
 | --- | --- |
-| `base/is-webcomponents/dist/cdn/vendor-distributions/client/testing/stagehand.ts` | `tests/e2e/ISU/stagehand.ts` |
-| `base/is-webcomponents/dist/cdn/vendor-distributions/shared/testing/proveedores-llm.ts` | `tests/e2e/ISU/proveedores-llm.ts` |
-| `base/is-webcomponents/dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts` | `tests/e2e/ISU/test-cooldown.ts` |
-| `base/is-webcomponents/dist/cdn/vendor-distributions/shared/schemas.ts` (podado a `comun`, `stagehand`, `proveedores-llm`, `test-cooldown`) | `tests/e2e/ISU/schemas.ts` |
+| `base/is-webcomponents/dist/cdn/vendor-distributions/client/testing/stagehand.ts` | `agents/tests/e2e/ISU/stagehand.ts` |
+| `base/is-webcomponents/dist/cdn/vendor-distributions/shared/testing/proveedores-llm.ts` | `agents/tests/e2e/ISU/proveedores-llm.ts` |
+| `base/is-webcomponents/dist/cdn/vendor-distributions/shared/testing/test-cooldown.ts` | `agents/tests/e2e/ISU/test-cooldown.ts` |
+| `base/is-webcomponents/dist/cdn/vendor-distributions/shared/schemas.ts` (podado a `comun`, `stagehand`, `proveedores-llm`, `test-cooldown`) | `agents/tests/e2e/ISU/schemas.ts` |
 
 El consumidor declara `"perfil": "client"`. `stagehand.ts` importa `../../shared/testing/…`; al aplanar en `ISU/`,
 `vendor.ts` reescribe esas rutas a `./…`. `stagehand.ts` reexporta la pila de proveedores (`leerProveedoresDeArchivo`,
@@ -117,7 +117,7 @@ const ctx = await resolverDestino({ destinos, preferido: destinoPreferido(proces
 `prepararStagehand` junta 2 + 3 + 4 para el `antes` de `definirPruebas` (07-pruebas-y-gate.md):
 
 ```ts
-// tests/e2e/lib/stagehand.ts del consumidor
+// agents/tests/e2e/lib/stagehand.ts del consumidor
 import { leerProveedoresDeArchivo, prepararStagehand, unaVezPorProceso } from './ISU/stagehand.ts';
 export const sh = unaVezPorProceso(() => prepararStagehand({
   proveedores: leerProveedoresDeArchivo(RUTA_KEYS),       // fuera del repo
@@ -125,7 +125,7 @@ export const sh = unaVezPorProceso(() => prepararStagehand({
   rutaCache: '.tmp/stagehand-proveedor.json',
 }));
 
-// tests/e2e/10.login.test.ts
+// agents/tests/e2e/10.login.test.ts
 export default definirPruebas([...], {
   antes: async () => {
     const { generate, contexto } = await sh.obtener();

@@ -10,7 +10,7 @@ Esta carpeta es un **subproyecto**: tiene su propio `AGENTS.md`, sus propias ref
 plantillas, y **sus rutas son las de la app que la skill crea**, no las del repo maestro.
 
 - `references/` — el CÓMO de fundar o extender una app ISWC.
-- `templates/` — la semilla de una app nueva (`specs/`, `src/`, `view/`, `tests/`).
+- `templates/` — la semilla de una app nueva (`specs/`, `src/`, `view/`, `agents/tests/`).
 - `templates-lib/` — la semilla de una LIB (plugin) nueva.
 - `tools/` — `create-iswc-app`, `create-iswc-lib`, `migrar-a-plugin`, `comparar-estructura`… (se ejecutan
   contra la app que se está creando).

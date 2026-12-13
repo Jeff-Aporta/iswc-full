@@ -17,5 +17,5 @@ view/**/*.css
 
 # Memoria de pruebas (cooldown, huellas del gate, reportes).
 .tmp/
-tests/e2e/.artifacts/
-tests/e2e/.cobertura/
+agents/tests/e2e/.artifacts/
+agents/tests/e2e/.cobertura/

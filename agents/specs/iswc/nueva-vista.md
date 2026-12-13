@@ -30,6 +30,6 @@ view/<v>/
 5. Galería: cada componente de la vista en `base/iswc-diagrams/view/demo/manifest.json`.
 6. Lo que usen dos vistas sube a `base/iswc-diagrams/src/js/` (componentes a `base/iswc-diagrams/src/js/components/iswd/`, lógica a
    `src/js/core` o `src/js/dominio`).
-7. Pruebas: `base/iswc-diagrams/tests/vistas/` (utils) y `tests/e2e/` (UI); `deno task test:all` en verde.
+7. Pruebas: `base/iswc-diagrams/tests/vistas/` (utils) y `agents/tests/e2e/` (UI); `deno task test:all` en verde.
 
 Siguiente: [[agents/specs/iswc/nuevo-componente|nuevo-componente.md]].

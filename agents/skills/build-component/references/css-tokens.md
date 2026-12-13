@@ -17,7 +17,7 @@ los hex literales.
   `--iswc-color-brand-500`, `--iswc-foo-border-radius`, etc.
 - **Legacy (migrar si aparece)**: `--pg-*` (prefijo de un sistema
   anterior). El kit está migrando a `--iswc-*` y los tests lo
-  comprueban (`tests/theme-contract.test.mjs`).
+  comprueban (`agents/tests/theme-contract.test.mjs`).
 - **Privado del componente**: prefijo `--_foo` para variables que solo
   viven dentro del Shadow DOM.
 
@@ -179,13 +179,13 @@ la opacidad. Evita hardcodear la opacidad en el componente.
 Antes de hacer PR, corre:
 
 ```bash
-node tests/theme-contract.test.mjs
+node agents/tests/theme-contract.test.mjs
 ```
 
 Este test:
 
 - Verifica que los 2 temas (`light`, `dark`) están definidos.
-- Verifica que las 25 paletas (`deno run -A --no-check scripts/verify-theme-contract.cjs`)
+- Verifica que las 25 paletas (`deno run -A --no-check agents/scripts/verify-theme-contract.cjs`)
   declaran las ramps `--iswc-color-brand-*`, `--iswc-color-success-*`,
   etc.
 - Busca hex literales en CSS de componentes que **no** estén dentro
@@ -205,4 +205,4 @@ en el `.scss` del componente.
       consumirse.
 - [ ] `static styleAttrs` para atributos de personalización obvios
       (radius, font-weight, duration).
-- [ ] `tests/theme-contract.test.mjs` pasa.
+- [ ] `agents/tests/theme-contract.test.mjs` pasa.

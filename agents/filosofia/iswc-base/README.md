@@ -88,7 +88,7 @@ y [`17-protocolo-plugins.md`](agents/skills/iswc-foundation/references/17-protoc
 | `base/is-webcomponents/src/manifest.ts` | Índice de la galería |
 | `AGENTS.md` | Carta de leyes + guía para agentes (único diario en raíz) |
 | `robots.txt` | Crawl de GitHub Pages (`Allow: /`) |
-| `scripts/` · `base/is-webcomponents/dist/cdn/` · `base/is-webcomponents/tests/` | Build, CDN, invariantes (`*.test.mjs` commiteados) |
+| `agents/scripts/` · `base/is-webcomponents/dist/cdn/` · `base/is-webcomponents/tests/` | Build, CDN, invariantes (`*.test.mjs` commiteados) |
 
 ## Agentes / LLM (CDN)
 

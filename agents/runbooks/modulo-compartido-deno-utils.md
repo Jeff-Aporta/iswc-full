@@ -96,15 +96,15 @@ node <repo-publico>/agents/scripts/vendorizar.mjs <repo-consumidor> <sha40> <mod
    base.
 
 - **Verifica**: el código ya no importa la copia propia y el guardián
-  `base/is-webcomponents/tests/gobernanza/deno-utils-pin.test.ts` está en verde.
+  `base/is-webcomponents/agents/tests/gobernanza/deno-utils-pin.test.ts` está en verde.
 - **Si falla**: si algo sigue importando la copia, se actualiza ese import.
 
 ### Paso 5 - Los guardianes que hay que dejar con la excepción
 
-- `base/is-webcomponents/tests/gobernanza/vendor-perfiles.test.ts` (P2) — «ningún relativo sale de `vendor-distributions/`»: el
+- `base/is-webcomponents/agents/tests/gobernanza/vendor-perfiles.test.ts` (P2) — «ningún relativo sale de `vendor-distributions/`»: el
   módulo compartido es **la única excepción** (es transversal, sin navegador). El spec se resuelve **en el
   marco del repo** (el spec es relativo al archivo, no a `base/is-webcomponents/src/vendor-distributions/`).
-- `base/is-webcomponents/tests/gobernanza/vendor.test.ts` (V11) — el fixture del consumidor necesita el **ALTA** del módulo en su
+- `base/is-webcomponents/agents/tests/gobernanza/vendor.test.ts` (V11) — el fixture del consumidor necesita el **ALTA** del módulo en su
   `vendor.json` (`vendor/deno-utils/<modulo>/<fichero>` → el mismo sitio): sin ella, el `vendor.ts` marca
   `faltan` y el import queda colgando.
 
@@ -123,7 +123,7 @@ deno task test:all
 ### Paso 7 - Commit selectivo y push
 
 ```bash
-git add vendor/deno-utils src/vendor-distributions tests/gobernanza agents
+git add vendor/deno-utils src/vendor-distributions agents/tests/gobernanza agents
 git commit -F <mensaje.txt>
 git pull --rebase --autostash
 git push

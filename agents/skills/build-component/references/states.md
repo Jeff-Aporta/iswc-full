@@ -128,7 +128,7 @@ en `base/is-webcomponents/tests/_shared/paginas/` corrida por `correrCasos()` (m
 2. Para enums: solo el state del valor activo es `true`.
 
 ```ts
-// tests/_shared/paginas/foo.ts — cada caso devuelve true o el motivo
+// agents/tests/_shared/paginas/foo.ts — cada caso devuelve true o el motivo
 export async function estadoLoading(): Promise<true | string> {
   const el = document.createElement('iswc-foo') as IswcFoo;
   document.body.append(el);
