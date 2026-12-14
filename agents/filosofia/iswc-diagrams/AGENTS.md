@@ -4,7 +4,7 @@ tags: [iswc-diagrams, raiz]
 aliases: [AGENTS, agents]
 ---
 
-> **Copia de contexto.** Este documento es el `AGENTS.md`/`README.md` del app de diagramas (`Jeff-Aporta/iswc-diagrams`), que en este repo
+> **Copia de contexto.** Este documento es el `AGENTS.md`/`README.md` del app de diagramas (`Jeff-Aporta/iswc-data-kit`), que en este repo
 > maestro vive como submódulo en `base/iswc-diagrams/`. Se copia aquí para que un agente del meta repo
 > tenga la filosofía de cada repo a mano. **La fuente de verdad es el submódulo**: si algo cambia
 > allí, se actualiza allí y se vuelve a copiar aquí. Sus enlaces apuntan a las rutas de este repo

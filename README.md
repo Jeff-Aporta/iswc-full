@@ -7,15 +7,16 @@ el código vive en los repos base, aquí como **submódulos git**.
 | Qué | Dónde | Repo |
 | --- | --- | --- |
 | El **kit** (`iswc-*`): web components, loader, estilos, build | [`base/is-webcomponents/`](base/is-webcomponents/) | [Jeff-Aporta/is-webcomponents](https://github.com/Jeff-Aporta/is-webcomponents) |
-| Los **plugins** (componentes `iswc-*` servidos por el registro del kit): interfaz, datos, medios | [`base/iswc-ui/`](base/iswc-ui/) · [`base/iswc-datos/`](base/iswc-datos/) · [`base/iswc-medios/`](base/iswc-medios/) | [iswc-ui](https://github.com/Jeff-Aporta/iswc-ui) · [iswc-datos](https://github.com/Jeff-Aporta/iswc-datos) · [iswc-medios](https://github.com/Jeff-Aporta/iswc-medios) |
-| Las **vistas** (paneles front por template HTML con `{{variables}}`, solo con componentes `iswc-*`; las sirve el soporte de DER) | [`base/iswc-views/`](base/iswc-views/) | [Jeff-Aporta/iswc-views](https://github.com/Jeff-Aporta/iswc-views) |
-| **IS-Swagger** (visor OpenAPI; aún no es plugin registrado) | [`base/iswc-docs/`](base/iswc-docs/) | [Jeff-Aporta/iswc-docs](https://github.com/Jeff-Aporta/iswc-docs) |
-| La **app de diagramas** (`iswd-*`): plugin sobre el kit | [`base/iswc-diagrams/`](base/iswc-diagrams/) | [Jeff-Aporta/iswc-diagrams](https://github.com/Jeff-Aporta/iswc-diagrams) |
+| Los **plugins** (componentes `iswc-*` servidos por el registro del kit): interfaz y medios, datos y diagramas, documentacion | [`base/iswc-ui-kit/`](base/iswc-ui-kit/) · [`base/iswc-data-kit/`](base/iswc-data-kit/) · [`base/iswc-docs-kit/`](base/iswc-docs-kit/) | [iswc-ui-kit](https://github.com/Jeff-Aporta/iswc-ui-kit) · [iswc-data-kit](https://github.com/Jeff-Aporta/iswc-data-kit) · [iswc-docs-kit](https://github.com/Jeff-Aporta/iswc-docs-kit) |
+| Las **vistas** (paneles front por template HTML con `{{variables}}`, solo con componentes `iswc-*`; las sirve el soporte de DER) | [`base/iswc-ui-kit/views/`](base/iswc-ui-kit/views/) | [Jeff-Aporta/iswc-ui-kit](https://github.com/Jeff-Aporta/iswc-ui-kit) |
+| **IS-Swagger** (visor OpenAPI; ya es plugin registrado) | [`base/iswc-docs-kit/`](base/iswc-docs-kit/) | [Jeff-Aporta/iswc-docs-kit](https://github.com/Jeff-Aporta/iswc-docs-kit) |
+| La **app de diagramas** (`iswd-*`): plugin sobre el kit | [`base/iswc-data-kit/`](base/iswc-data-kit/) | [Jeff-Aporta/iswc-data-kit](https://github.com/Jeff-Aporta/iswc-data-kit) |
 | La **capa de agentes** (consolidada de los dos) | [`agents/`](agents/) | este repo |
 | Los **pines** (submódulos y CDN) | [`base/PINES.json`](base/PINES.json) | este repo |
 | La **arquitectura** (las piezas, el árbol y el flujo de carga) | [`agents/ARQUITECTURA.md`](agents/ARQUITECTURA.md) | este repo |
 | El **estado** del ecosistema (repos, SHA, tags y pendientes) | [`agents/specs/ESTADO-ECOSISTEMA.md`](agents/specs/ESTADO-ECOSISTEMA.md) | este repo |
 | La **copia del registro** de plugins (la fuente es el kit) | [`registro/plugins.json`](registro/plugins.json) | este repo |
+| Los **repos apartados** (los clones viejos: no se borran, se apartan) | [`agents/specs/APARTADOS.md`](agents/specs/APARTADOS.md) | este repo |
 | El **plan y el informe del refactor a plugins** | [`planes/REFACTOR-PLUGINS.md`](planes/REFACTOR-PLUGINS.md) · [`INFORME-REFACTOR-PLUGINS.md`](INFORME-REFACTOR-PLUGINS.md) · [`briefs/refactor-plugins/`](briefs/refactor-plugins/) | este repo |
 | El **índice maestro** (todos los `.md`, cero huérfanos) | [`AGENTS.md`](AGENTS.md) | este repo |
 | La **estructura** y el aviso del CDN | [`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md) | este repo |
@@ -31,7 +32,7 @@ node agents/scripts/verificar-estructura.mjs   # submódulos en su pin + CDN del
 
 | Acción | Cómo |
 | --- | --- |
-| Ver qué SHA fija cada base | `git submodule status` (o [`base/PINES.json`](base/PINES.json); `base/iswc-diagrams/` es un subtree, no un submódulo) |
+| Ver qué SHA fija cada base | `git submodule status` (o [`base/PINES.json`](base/PINES.json)) |
 | Avanzar un base a lo último de `main` | `git submodule update --remote --merge` y commit del meta repo |
 | Copiar la capa de agentes de un base | `cp -a <base>/agents/. agents/` y unificar (ver [`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md) §3) |
 | Re-anclar los enlaces a las rutas nuevas | `node agents/scripts/reencaminar-enlaces.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
@@ -53,10 +54,9 @@ iswc-full/
 │   ├── PINES.json       los SHA fijados (submódulos y CDN)
 │   ├── README.md        qué es cada submódulo y cómo se actualiza
 │   ├── is-webcomponents/  submódulo: el kit = núcleo + enrutador (fuente de publicación del CDN)
-│   ├── iswc-ui/ iswc-datos/ iswc-medios/   submódulos: los plugins (interfaz, datos, medios)
-│   ├── iswc-docs/         submódulo: IS-Swagger (aún no es plugin registrado)
-│   ├── iswc-views/        submódulo: las vistas por template (iswv-)
-│   └── iswc-diagrams/     subtree: la app de diagramas
+│   ├── iswc-ui-kit/ iswc-data-kit/          submódulos: los plugins (interfaz y medios, datos y diagramas)
+│   ├── iswc-docs-kit/     submódulo: IS-Swagger (plugin registrado)
+│   └── (vistas por template y diagramas: viven en los plugins de arriba)
 └── agents/              la capa de agentes consolidada
     ├── ARQUITECTURA.md  las piezas, el árbol y el flujo de carga
     ├── specs/           el QUÉ (kit + apps + la estructura de este repo)

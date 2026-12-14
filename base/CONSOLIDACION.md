@@ -46,8 +46,12 @@ manifest.ts (130+23 tags -> iswc-ui-kit, 14+16 -> iswc-data-kit), scripts/plugin
 
 Nota de entorno: el build del kit necesitó copiar onnxruntime-web, onnxruntime-common, paddleocr y phonemizer a node_modules (solo local, no versionado) y el build borró chunks previos de dist (se restauraron desde HEAD antes de commitear).
 
-## 4. PENDIENTE (último paso, NO ejecutado: revisión del orquestador)
+## 4. HECHO (11-dic-2026): los clones viejos quedan APARTADOS (no se borran)
 
-- Archivar en GitHub: iswc-ui, iswc-medios, iswc-views, iswc-datos, iswc-diagrams (iswc-docs ya estaba archivado). No borrar: sus SHAs siguen vivos como pines CDN para consumidores antiguos.
-- Borrar carpetas locales base/iswc-ui, iswc-medios, iswc-views, iswc-datos, iswc-diagrams (esta última es subtree del meta repo iswc-full) y base/iswc-docs, tras actualizar el meta repo (submódulos -> repos nuevos).
-- Migrar consumidores que importen loaders o URLs de los repos viejos (ISW, ISS, avatar, crm...) a los repos nuevos con el SHA nuevo.
+Ver [`agents/specs/APARTADOS.md`](../agents/specs/APARTADOS.md) para el detalle.
+
+- GitHub: iswc-ui, iswc-medios, iswc-views, iswc-datos e iswc-diagrams se renombraron a `zz-vacio-iswc-*`, quedaron privados y archivados, con la descripcion de la convencion del equipo. El nombre viejo sigue funcionando (GitHub redirige) y sus pines CDN siguen sirviendo.
+- Disco: los clones se movieron a `transversales/_apartados/zz-vacio-iswc-*` con su `AVISO-APARTADO.md`. Las carpetas `base/` del meta repo ya solo tienen los repos nuevos (submodulos `iswc-ui-kit`, `iswc-data-kit`, `iswc-docs-kit`).
+- Consumidores: el consumo vivo se migro a los plugins nuevos antes de poner los repos privados (la plantilla `admin-agentes` al `iswc-ui-kit`, los diagramas `iswd-*` al `iswc-data-kit`).
+- El registro del kit (`iswc-base/agents/scripts/plugins.json`) ya no lista estos repos como consumidores.
+- El checkout duplicado del CRM (el `muestralo-crm` de `muestralo-full/base/`) se aparto tambien: el checkout vivo es `projs/crm`.

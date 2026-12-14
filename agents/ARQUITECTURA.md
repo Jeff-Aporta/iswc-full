@@ -23,10 +23,10 @@ desde ahi; nadie los escribe a mano. La copia del registro de plugins que hay en
 | Pieza | Repo | Que es | Prefijo | Tags | SHA publicado |
 |---|---|---|---|---|---|
 | **Kit (nucleo)** | [Jeff-Aporta/is-webcomponents](https://github.com/Jeff-Aporta/is-webcomponents) | Web components, loader, estilos, tokens y build. Lo que **no** se reparte. | `iswc-` | 23 propios | `95ee962f8a8d2458b98b741fb5ff024eec22e5a8` (`main`) |
-| **LIB de interfaz** | [Jeff-Aporta/iswc-ui](https://github.com/Jeff-Aporta/iswc-ui) | Los dominios de interfaz: `actions`, `code`, `feedback`, `forms`, `isp`, `layout`, `navigation`, `overlays`. | `iswu-` | 130 | `e78ba8580df128d65a649d086be01bb410666fab` |
-| **LIB de medios** | [Jeff-Aporta/iswc-medios](https://github.com/Jeff-Aporta/iswc-medios) | Foto, video, audio, ficheros y persons. | `iswm-` | 23 | `8c1223cd194bbe6375ba0ba73200888e4470852f` |
-| **LIB de datos** | [Jeff-Aporta/iswc-datos](https://github.com/Jeff-Aporta/iswc-datos) | Metas, tablas, formularios de datos. | `iswdt-` | 14 | `d4b658163bbc08b55cec901f9caa22138ac1ff0f` |
-| **APP de diagramas** | [Jeff-Aporta/iswc-diagrams](https://github.com/Jeff-Aporta/iswc-diagrams) | La app de diagramas (`iswd-*`), un plugin sobre el kit. | `iswd-` | 35 | `1d56c75e0b649046728e04ec0acde4d71659607b` (pin CDN) |
+| **Plugin de interfaz** | [Jeff-Aporta/iswc-ui-kit](https://github.com/Jeff-Aporta/iswc-ui-kit) | Los dominios de interfaz: `actions`, `code`, `feedback`, `forms`, `isp`, `layout`, `navigation`, `overlays`. | `iswu-` | 155 | `639c61b246dce13bf2d6973ce2e7b9845da13ec0` (registro) |
+| **Plugin de medios** | [Jeff-Aporta/iswc-ui-kit](https://github.com/Jeff-Aporta/iswc-ui-kit) | Foto, video, audio, ficheros y persons. | `iswm-` | (en el plugin de interfaz) | `639c61b246dce13bf2d6973ce2e7b9845da13ec0` (registro) |
+| **Plugin de datos** | [Jeff-Aporta/iswc-data-kit](https://github.com/Jeff-Aporta/iswc-data-kit) | Metas, tablas, formularios de datos. | `iswdt-` | 50 | `ce4150cc2253af097877411d6cd7db9bdf8e0037` (registro) |
+| **Plugin de diagramas** | [Jeff-Aporta/iswc-data-kit](https://github.com/Jeff-Aporta/iswc-data-kit) | Los diagramas (`iswd-*`), un plugin sobre el kit. | `iswd-` | (en el plugin de datos) | `ce4150cc2253af097877411d6cd7db9bdf8e0037` (registro) |
 | **APP CRM** | [Jeff-Aporta/muestralo-crm](https://github.com/Jeff-Aporta/muestralo-crm) | El CRM (front y API). | `crm-` | 26 | `1f91ea4d08800253ef0e45d57bf1ede87406750b` |
 | **APP Muestralo CLI** | [Jeff-Aporta/muestralo-cli](https://github.com/Jeff-Aporta/muestralo-cli) | El CLI de Muestralo. | `m2-` | 25 | `d00efe6118e343a3d133c983d6500f721bb8a9ff` |
 

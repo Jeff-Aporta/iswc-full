@@ -123,15 +123,15 @@
         "categoria": "vistas (templates HTML con {{variables}}, solo iswc-*; sin tags propios)",
         "prefijo": "iswv-",
         "sha": "11582b89cd0e72a2559f03dadc015fe1fd5cb419",
-        "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@{sha}/views/{vista}.template.html",
+        "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/views/{vista}.template.html",
         "registrado": false,
         "vistas": {
-          "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-views@11582b89cd0e72a2559f03dadc015fe1fd5cb419/views/admin-agentes.template.html"
+          "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@357fe0ef0875a7abe897ae426c24b16cabde23ed/views/admin-agentes.template.html"
         },
-        "nota": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md."
+        "nota": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md. El repo iswc-views se apartó el 11-dic-2026: su contenido vive en el iswc-ui-kit."
       }
     },
-    "nota": "Los 6 repos viejos NO estan archivados ni borrados: sus pines CDN siguen vivos para consumidores antiguos. Ver CONSOLIDACION.md.",
+    "nota": "Los 6 repos viejos se APARTARON el 11-dic-2026 (no se borraron): renombrados a zz-vacio-*, privados y archivados. Sus pines CDN siguen sirviendo (GitHub redirige el nombre viejo). Ver agents/specs/APARTADOS.md.",
     "antes_diagramas_subtree": {
       "repo": "Jeff-Aporta/iswc-diagrams",
       "submodulo": "base/iswc-diagrams",
@@ -143,5 +143,36 @@
       ],
       "nota": "La app de diagramas vive DENTRO del meta repo (subtree, desde el 4-dic-2026): su código y su historial están aquí. Su repo de GitHub NO se borra (tiene un pin CDN vivo, ver agents/specs/iswc-full-estructura.md §2): se retira solo su clon."
     }
+  },
+  "apartados": {
+    "fecha": "2026-12-11",
+    "nota": "Repos apartados (no se borran): renombrados a zz-vacio-*, privados y archivados. Su contenido vive en el repo destino. Ver agents/specs/APARTADOS.md.",
+    "repos": [
+      {
+        "repo": "Jeff-Aporta/iswc-ui",
+        "ahora": "Jeff-Aporta/zz-vacio-iswc-ui",
+        "contenido": "Jeff-Aporta/iswc-ui-kit"
+      },
+      {
+        "repo": "Jeff-Aporta/iswc-medios",
+        "ahora": "Jeff-Aporta/zz-vacio-iswc-medios",
+        "contenido": "Jeff-Aporta/iswc-ui-kit"
+      },
+      {
+        "repo": "Jeff-Aporta/iswc-views",
+        "ahora": "Jeff-Aporta/zz-vacio-iswc-views",
+        "contenido": "Jeff-Aporta/iswc-ui-kit"
+      },
+      {
+        "repo": "Jeff-Aporta/iswc-datos",
+        "ahora": "Jeff-Aporta/zz-vacio-iswc-datos",
+        "contenido": "Jeff-Aporta/iswc-data-kit"
+      },
+      {
+        "repo": "Jeff-Aporta/iswc-diagrams",
+        "ahora": "Jeff-Aporta/zz-vacio-iswc-diagrams",
+        "contenido": "Jeff-Aporta/iswc-data-kit"
+      }
+    ]
   }
 }
