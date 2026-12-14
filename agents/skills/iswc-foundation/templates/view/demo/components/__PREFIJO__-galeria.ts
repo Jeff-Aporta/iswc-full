@@ -12,7 +12,7 @@
  * El módulo del kit se pide por la ruta publicada del propio loader (`L.selfBase`), así que va al
  * MISMO pin que el resto del kit y no hay ninguna URL escrita a mano.
  */
-import { type LoaderGaleria, ManifestDemoSchema } from '../../../src/js/consts/schemas/demo/schemas.js';
+import { type LoaderGaleria, ManifestDemoSchema } from '../../../src/js/consts/schemas.js';
 import type { ModuloDemo } from "./schemas.ts";
 
 const L = (globalThis as { iswcLoader?: LoaderGaleria }).iswcLoader;

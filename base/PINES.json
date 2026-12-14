@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "9bb9b402afebd410c680efd6aede5ac0b92ca4b8",
+    "sha": "98749424976db2982553b4ffde37e7f9519c5d9b",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -26,10 +26,10 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "ffdcd9a04c0b02bdf13bda053034ae3c0b4dac4e",
+      "sha": "a1ebd91d2c136bedca1832577d0bb8ed41fcd04a",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "9bb9b402afebd410c680efd6aede5ac0b92ca4b8",
+      "pinRegistro": "5b0ea1dfdde9b81fbf4ea58bd3c04c956581f0da",
       "vistas": {
         "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@357fe0ef0875a7abe897ae426c24b16cabde23ed/views/admin-agentes.template.html"
       },
@@ -46,10 +46,10 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "bfbb048a3550e27c954957bf018573642ac98dde",
+      "sha": "013369a8f619a78a1b5d033c9cb77f581880dfb1",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "62b2da5dbea1669ac33e7e69bb921f85a83c713f",
+      "pinRegistro": "ce4150cc2253af097877411d6cd7db9bdf8e0037",
       "absorbe": [
         "iswc-datos",
         "iswc-diagrams"
@@ -62,7 +62,7 @@
       "modo": "repo-hermano",
       "categoria": "documentacion (IS-Swagger, prefijo docs-)",
       "prefijo": "docs-",
-      "sha": "68e0be4d4c0b507b4ff22fe973fbf9c47f0d0787",
+      "sha": "b6e0a8ff59b1db24b69213cded843be2b11e8f89",
       "registrado": false,
       "absorbe": [
         "iswc-docs"

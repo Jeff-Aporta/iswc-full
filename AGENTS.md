@@ -242,112 +242,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 - [CONSOLIDACION](base/CONSOLIDACION.md) — Fecha: 2026-12-10. Repos nuevos (públicos, Jeff-Aporta): `iswc-ui-kit`, `iswc-data-kit`, `iswc-docs-kit`.
 - [README](base/README.md) — Las bases del ecosistema ISWC viven aquí de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron) y,
-- [AUDIT-UI-UX-DATA-CHARTS-DIAGRAMS](base/is-webcomponents/.audit/AUDIT-UI-UX-DATA-CHARTS-DIAGRAMS.md) — Componentes auditados: 10 data + 13 charts + 16 diagrams = **39** elementos.
-- [INDEX-archive](base/is-webcomponents/.audit/INDEX-archive.md) — Mapa de toda la documentación del repositorio. Punto de entrada único para agentes y humanos que quieren entender cómo funciona el kit.
-- [README](base/is-webcomponents/.audit/README.md) — Las herramientas que revisan el repo y escriben el informe: que cada componente tenga su ficha,
-- [anti-pattern-internal-vars](base/is-webcomponents/.audit/anti-pattern-internal-vars.md) — - **Phase:** I1 (zod migration, audit only)
-- [auditoria-exhaustiva](base/is-webcomponents/.audit/auditoria-exhaustiva.md) — Fecha**: 2026-09-09
-- [auditoria-final](base/is-webcomponents/.audit/auditoria-final.md) — - **Motor**: v1.0.0
-- [css-parts-audit-iswc](base/is-webcomponents/.audit/css-parts-audit-iswc.md) — - **Generated:** 2026-10-03
-- [demo-audit-charts](base/is-webcomponents/.audit/demo-audit-charts.md) — Audit de los demos en `demos/charts/<componente>/<componente>.html` y `demos/charts/<utility>/<utility>.html`, más el índice `demos/charts/index.html`. La categ
-- [demo-audit-data-viz](base/is-webcomponents/.audit/demo-audit-data-viz.md) — Audit de los demos en `demos/data-viz/<Componente>/<componente>.html`. La categoría `data-viz` agrupa:
-- [demo-audit-data](base/is-webcomponents/.audit/demo-audit-data.md) — Audit de los demos en `demos/data/<componente>/<componente>.html`. La categoría `data` agrupa:
-- [demo-audit-diagrams](base/is-webcomponents/.audit/demo-audit-diagrams.md) — Audit de los demos en `demos/diagramas/<componente>/<componente>.html` (la carpeta física se llama `diagramas`, en español; la categoría lógica en el manifest e
-- [demo-audit-files](base/is-webcomponents/.audit/demo-audit-files.md) — Nota (protocolo 17):** el dominio `files/` ya no vive en el kit: lo publica la LIB `iswc-medios`
-- [demo-audit-helpers](base/is-webcomponents/.audit/demo-audit-helpers.md) — Audit de los demos en `demos/helpers/<componente>/<componente>.html`. La categoría `helpers` agrupa:
-- [demo-audit-isp](base/is-webcomponents/.audit/demo-audit-isp.md) — Audit de los demos en `demos/isp/<componente>/<componente>.html` y `demos/isp/index.html`. La categoría `isp` (ISWC Studio Pattern) agrupa:
-- [demo-audit-layout](base/is-webcomponents/.audit/demo-audit-layout.md) — Audit de los demos en `demos/layout/<componente>/<componente>.html`. La categoría `layout` agrupa:
-- [demo-audit-media](base/is-webcomponents/.audit/demo-audit-media.md) — Nota (protocolo 17):** la categoría `media` ya NO vive entera en el kit: sus componentes (menos el
-- [demo-audit-navigation](base/is-webcomponents/.audit/demo-audit-navigation.md) — Audit de los demos en `demos/navigation/<componente>/<componente>.html`. La categoría `navigation` agrupa:
-- [demo-audit-overlays](base/is-webcomponents/.audit/demo-audit-overlays.md) — Nota (protocolo 17):** el visor de PDF (`overlays/pdf-viewer`) ya no vive en el kit: lo publica la LIB
-- [demo-audit-preview](base/is-webcomponents/.audit/demo-audit-preview.md) — Nota (protocolo 17):** el playground sigue en el núcleo, pero los componentes de INTERFAZ que este informe
-- [last](base/is-webcomponents/.audit/last.md) — - **Motor**: v1.0.0
-- [media-test-proposals](base/is-webcomponents/.audit/media-test-proposals.md) — Proyecto:** `<repo>`
-- [phase-l-token-sections](base/is-webcomponents/.audit/phase-l-token-sections.md) — Scope:** All `.html` files under `Personal\apps\iswc-base\demos\` (168 files).
-- [plan-er-editor-archify-alignment](base/is-webcomponents/.audit/plan-er-editor-archify-alignment.md) — Documento vivo del laboratorio de diagramas editables en `iswc-base`.
-- [g17](base/is-webcomponents/.audit/prompts-deep/g17.md) — Proyecto**: <repo>
-- [g26](base/is-webcomponents/.audit/prompts-deep/g26.md) — Proyecto**: <repo>
-- [g39](base/is-webcomponents/.audit/prompts-deep/g39.md) — Proyecto**: <repo>
-- [g40](base/is-webcomponents/.audit/prompts-deep/g40.md) — Proyecto**: <repo>
-- [g41](base/is-webcomponents/.audit/prompts-deep/g41.md) — Proyecto**: <repo>
-- [g42](base/is-webcomponents/.audit/prompts-deep/g42.md) — Proyecto**: <repo>
-- [g43](base/is-webcomponents/.audit/prompts-deep/g43.md) — Proyecto**: <repo>
-- [g44](base/is-webcomponents/.audit/prompts-deep/g44.md) — Proyecto**: <repo>
-- [g54](base/is-webcomponents/.audit/prompts-deep/g54.md) — Proyecto**: <repo>
-- [g56](base/is-webcomponents/.audit/prompts-deep/g56.md) — Proyecto**: <repo>
-- [g64](base/is-webcomponents/.audit/prompts-deep/g64.md) — Proyecto**: <repo>
-- [g9](base/is-webcomponents/.audit/prompts-deep/g9.md) — Proyecto**: <repo>
-- [demo-g01](base/is-webcomponents/.audit/prompts/demo-g01.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g02](base/is-webcomponents/.audit/prompts/demo-g02.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g03](base/is-webcomponents/.audit/prompts/demo-g03.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g04](base/is-webcomponents/.audit/prompts/demo-g04.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g05](base/is-webcomponents/.audit/prompts/demo-g05.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g06](base/is-webcomponents/.audit/prompts/demo-g06.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g07](base/is-webcomponents/.audit/prompts/demo-g07.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g08](base/is-webcomponents/.audit/prompts/demo-g08.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g09](base/is-webcomponents/.audit/prompts/demo-g09.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g10](base/is-webcomponents/.audit/prompts/demo-g10.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g11](base/is-webcomponents/.audit/prompts/demo-g11.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g12](base/is-webcomponents/.audit/prompts/demo-g12.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g13](base/is-webcomponents/.audit/prompts/demo-g13.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g14](base/is-webcomponents/.audit/prompts/demo-g14.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g15](base/is-webcomponents/.audit/prompts/demo-g15.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [g13](base/is-webcomponents/.audit/prompts/g13.md) — Proyecto**: .
-- [g14](base/is-webcomponents/.audit/prompts/g14.md) — Proyecto**: .
-- [g16](base/is-webcomponents/.audit/prompts/g16.md) — Proyecto**: .
-- [g18](base/is-webcomponents/.audit/prompts/g18.md) — Proyecto**: .
-- [g19](base/is-webcomponents/.audit/prompts/g19.md) — Proyecto**: .
-- [g21](base/is-webcomponents/.audit/prompts/g21.md) — Proyecto**: .
-- [g22](base/is-webcomponents/.audit/prompts/g22.md) — Proyecto**: .
-- [g29](base/is-webcomponents/.audit/prompts/g29.md) — Proyecto**: .
-- [g31](base/is-webcomponents/.audit/prompts/g31.md) — Proyecto**: .
-- [g34](base/is-webcomponents/.audit/prompts/g34.md) — Proyecto**: .
-- [g35](base/is-webcomponents/.audit/prompts/g35.md) — Proyecto**: .
-- [g36](base/is-webcomponents/.audit/prompts/g36.md) — Proyecto**: .
-- [g37](base/is-webcomponents/.audit/prompts/g37.md) — Proyecto**: .
-- [g38](base/is-webcomponents/.audit/prompts/g38.md) — Proyecto**: .
-- [g39](base/is-webcomponents/.audit/prompts/g39.md) — Proyecto**: .
-- [g43](base/is-webcomponents/.audit/prompts/g43.md) — Proyecto**: .
-- [g48](base/is-webcomponents/.audit/prompts/g48.md) — Proyecto**: .
-- [g5](base/is-webcomponents/.audit/prompts/g5.md) — Proyecto**: .
-- [g50](base/is-webcomponents/.audit/prompts/g50.md) — Proyecto**: .
-- [g56](base/is-webcomponents/.audit/prompts/g56.md) — Proyecto**: .
-- [g61](base/is-webcomponents/.audit/prompts/g61.md) — Proyecto**: .
-- [g67](base/is-webcomponents/.audit/prompts/g67.md) — Proyecto**: .
-- [g8](base/is-webcomponents/.audit/prompts/g8.md) — Proyecto**: .
-- [g17](base/is-webcomponents/.audit/proposals-deep/g17.md) — - **Testables del grupo** (44 items): `cdn-ref.ts`, `code-highlight.ts`, `diagram-arrow.ts`, `diagram-edit.ts`, `prompt-md.ts`, `tk-icon-inline.ts`, `button.css
-- [g26](base/is-webcomponents/.audit/proposals-deep/g26.md) — - **Testables del grupo** (34 items):
-- [g39](base/is-webcomponents/.audit/proposals-deep/g39.md) — - **Testables del grupo** (52 items):
-- [g40](base/is-webcomponents/.audit/proposals-deep/g40.md) — - **Testables del grupo** (33 items):
-- [g41](base/is-webcomponents/.audit/proposals-deep/g41.md) — - **Testables del grupo** (56 items): ver `LISTA` completa abajo en la sección *Discrepancias de nomenclatura*.
-- [g42](base/is-webcomponents/.audit/proposals-deep/g42.md) — - **Testables del grupo** (30 items):
-- [g43](base/is-webcomponents/.audit/proposals-deep/g43.md) — - **Testables del grupo** (25 items):
-- [g44](base/is-webcomponents/.audit/proposals-deep/g44.md) — - **Testables del grupo** (25 items):
-- [g54](base/is-webcomponents/.audit/proposals-deep/g54.md) — Proyecto**: `<repo>`
-- [g56](base/is-webcomponents/.audit/proposals-deep/g56.md) — - **Testables del grupo** (20 items):
-- [g64](base/is-webcomponents/.audit/proposals-deep/g64.md) — - **Testables del grupo** (40 items):
-- [g9](base/is-webcomponents/.audit/proposals-deep/g9.md) — - **Testables del grupo** (20 items):
-- [demo-g01](base/is-webcomponents/.audit/proposals/demo-g01.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g02](base/is-webcomponents/.audit/proposals/demo-g02.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g03](base/is-webcomponents/.audit/proposals/demo-g03.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g04](base/is-webcomponents/.audit/proposals/demo-g04.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g05](base/is-webcomponents/.audit/proposals/demo-g05.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g06](base/is-webcomponents/.audit/proposals/demo-g06.md) — Categoría: **diagrams** · 4 demos · ≥12 propuestas por demo · foco: zoom, pan, select, drag, export, animation, large graph.
-- [demo-g07](base/is-webcomponents/.audit/proposals/demo-g07.md) — - Cobertura básica de render y valor numérico.
-- [demo-g08](base/is-webcomponents/.audit/proposals/demo-g08.md) — Generado por capitán-led fallback (scripts/captain-proposals.mjs) tras sub-agente fallido.
-- [demo-g09](base/is-webcomponents/.audit/proposals/demo-g09.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g10](base/is-webcomponents/.audit/proposals/demo-g10.md) — Librería **iswc-base** (Web Components vanilla TypeScript + Shadow DOM). Categoría `isp` agrupa primitives de layout, controles base y overlays. Foco del grupo:
-- [demo-g11](base/is-webcomponents/.audit/proposals/demo-g11.md) — Generado por capitán-led fallback (scripts/captain-proposals.mjs) tras sub-agente fallido.
-- [demo-g12](base/is-webcomponents/.audit/proposals/demo-g12.md) — Categoría: **media**. Enfoque: carga de archivos, estados de error, scrubbing, controles de autoplay, captions/subtítulos, Fullscreen API, teclado, browser stor
-- [demo-g13](base/is-webcomponents/.audit/proposals/demo-g13.md) — - Cobertura básica previa limitada a render del markup, presencia de la etiqueta del componente y un click genérico sobre el trigger para verificar que el panel
-- [demo-g14](base/is-webcomponents/.audit/proposals/demo-g14.md) — iswc-base** — librería de Web Components vanilla TypeScript con Shadow DOM, tokens `--is-*`, y un kit de 67 demos servidos desde GitHub Pages. Stack: Playwright
-- [demo-g15](base/is-webcomponents/.audit/proposals/demo-g15.md) — Grupo:** pages-gallery
-- [sections-audit-iswc](base/is-webcomponents/.audit/sections-audit-iswc.md) — Generado por `.audit/audit-sections.mjs`. Cada fila es un `.md`
-- [states-audit-iswc](base/is-webcomponents/.audit/states-audit-iswc.md) — Fecha:** 2026 (sesión de auditoría).
-- [tests-to-implement-F0.4](base/is-webcomponents/.audit/tests-to-implement-F0.4.md) — Proyecto**: .
-- [tests-to-implement-captain-2026](base/is-webcomponents/.audit/tests-to-implement-captain-2026.md) — Proyecto**: .
-- [tests-to-implement](base/is-webcomponents/.audit/tests-to-implement.md) — Proyecto**: .
-- [zod-migration-audit](base/is-webcomponents/.audit/zod-migration-audit.md) — Fecha:** 2026 (sesión de auditoría).
 - [AGENTS](base/is-webcomponents/AGENTS.md) — AGENTS.md — Cerebro de agentes para ISWC
 - [INDICE](base/is-webcomponents/INDICE.md) — El indice de todo lo que hay que leer. La jerarquia para un agente es:
 - [README](base/is-webcomponents/README.md) — ISWC
@@ -357,10 +251,14 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [gate-verde-fixtures-aislados](base/is-webcomponents/agents/runbooks/gate-verde-fixtures-aislados.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando las pruebas de fixture se pisan entre sí (ENOTEMPTY, ENOENT, Unexpected end of JSON input), cuando el localStorage falso no sustituye el real en Deno (fallos intermitentes de lectura) o cuando npm pack falla con EACCES en la caché.
 - [gate-verde-iswc-base](base/is-webcomponents/agents/runbooks/gate-verde-iswc-base.md) — Dejar el gate de iswc-base en verde cuando W54 marca type/interface top-level en src/, cuando la plantilla del kit no arma la demo compartida (W-DEMO-01/02), cuando W-HERM-01 encuentra una ruta local en lo versionado y cuando el cooldown esconde un rojo.
 - [gate-verde-tras-avance-del-autor](base/is-webcomponents/agents/runbooks/gate-verde-tras-avance-del-autor.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando el repo AVANZÓ mientras la sesión estaba abierta (el autor commiteó), cuando el reporte de rojos que te pasaron está obsoleto, cuando un md nuevo rompe la hermeticidad por nombrar carpetas locales o cuando no está indexado, o cuando un repo hermano (plugin) hay que entregar por parche.
+- [gate-verde-tras-el-protocolo-17](base/is-webcomponents/agents/runbooks/gate-verde-tras-el-protocolo-17.md) — Dejar el gate de iswc-base en verde cuando el núcleo se quedó SIN los componentes de interfaz (protocolo 17): el shell doc-demo y tags como iswc-button o iswc-tree-view viven ahora en la LIB iswc-ui-kit y las pruebas del kit siguen pidiendo lo que el kit ya no publica.
 - [indices-ecosistema-iswc](base/is-webcomponents/agents/runbooks/indices-ecosistema-iswc.md) — Runbook para poner al dia los indices de un repo ISWC (INDICE.md, el bloque «Los md que cubre» de cada SKILL.md y el indice de agents/skills/README.md): componentes con su md y su skill, libs y apps con sus md y demos, todo desde una sola fuente (agents/scripts/ecosistema.json). A prueba de Nemotron: pasos numerados, un comando por accion, verificacion y que hacer si falla.
+- [inventario-tags-plugin](base/is-webcomponents/agents/runbooks/inventario-tags-plugin.md) — Runbook para meter en el INVENTARIO del kit (src/manifest.ts) los tags que publica un plugin del ecosistema, con su fila en la skill y en el catalogo, y el guardian que lo exige. A prueba de Nemotron: pasos numerados, un comando por accion, verificacion y que hacer si falla.
 - [modulo-compartido-deno-utils](base/is-webcomponents/agents/runbooks/modulo-compartido-deno-utils.md) — Usar el MODULO COMPARTIDO del repo publico Jeff-Aporta/deno-utils en vez de una copia propia (el reintento con espera creciente y Retry-After, la escritura atomica): vendorizar el modulo con su PIN por SHA, cambiar el codigo para que lo use, borrar la copia y dejar el pin registrado. Usar cuando el repo tenga una copia de algo que ya vive en deno-utils, cuando haya que subir el pin, o cuando el typecheck estricto no resuelva el modulo.
 - [preparar-nucleo-para-plugins](base/is-webcomponents/agents/runbooks/preparar-nucleo-para-plugins.md) — Preparar iswc-base para repartirse en plugins (protocolo 17): que el núcleo deje de importar los dominios que se van, que los pida por tag (static deps) y que el loader sepa de qué plugin sale cada tag (registro del kit).
-- [README](base/is-webcomponents/agents/scripts/README.md) — Las herramientas de los agentes del kit (build, gate, sondas y pins), con --ayuda, salida JSON y códigos 0/1/2. La carpeta de scripts vive dentro de agents/.
+- [sembrar-salud-api](base/is-webcomponents/agents/runbooks/sembrar-salud-api.md) — Runbook para dar de alta los chequeos de salud (contexto consistencia) de una API que ya esta en funcionamiento: sembrar la carpeta agents/salud/ con su suite, migrar los cooldowns del JSON legacy al SQLite de logs, correr el runner de consistencia y comprobar el estado. Pasos numerados, un comando por accion, verificacion y que hacer si falla.
+- [README](base/is-webcomponents/agents/scripts/README.md) — Las herramientas de los agentes del kit: escaneos, verificadores y pins, con --ayuda, salida JSON y códigos 0/1/2.
+- [mapa-herramientas](base/is-webcomponents/agents/scripts/mapa-herramientas.md) — scripts — las herramientas del repo
 - [README](base/is-webcomponents/agents/skills/README.md) — skills — las skills del kit
 - [SKILL](base/is-webcomponents/agents/skills/build-component/SKILL.md) — Cómo construir un componente nuevo del kit iswc-* desde cero: anatomía obligatoria de su .md, molde reactivo (IswcReactive / IswcFormControl con @prop, @state, @watch y render() con html), textos por t(), eventos tipados, CSS custom states con this.estado(), CSS parts y slots semánticos, overlays por la pila de capas, uso exclusivo de tokens --iswc-*, accesibilidad (aria + teclado + foco), tests y los cuatro archivos obligatorios: .ts, .scss, .md y .json iswc-preview/v1. Usar cuando se vaya a crear un iswc-* nuevo, refactorizar uno existente para que cumpla el contrato, o revisar un PR que añade/renombra un componente del kit.
 - [accessibility](base/is-webcomponents/agents/skills/build-component/references/accessibility.md) — Accesibilidad
@@ -418,10 +316,10 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/references/README.md) — Referencias de iswc-foundation
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
-- [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/labs/README.md) — Los labs son experimentos que no forman parte del kit: miden, comprueban o enseñan algo puntual.
 - [30-galeria-y-estilos](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/specs/foundation/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates/AGENTS.md) — Punto de entrada para cualquier agente. App de web components sobre el kit **iswc-base**, creada con
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/README.md) — App de web components (vanilla, sin framework) sobre el kit
+- [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/agents/salud/README.md) — Esta carpeta es el **semillero** de los chequeos de salud de una API. Cada API que ya está en
 - [FOUNDATION](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/README.md) — Normativo**: `FOUNDATION.md`, `W2H.md` y `foundation/`.
 - [W2H](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/W2H.md) — Pasos que sigue el agente que cambia __TITULO__ para dejar `specs/foundation/` al día, con foco en
@@ -434,18 +332,19 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/iswc/README.md) — Copias sembradas por `create-iswc-app` desde el kit (`iswc-base/agents/skills/iswc-foundation`). Son el
 - [actualizar-pin](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/iswc/actualizar-pin.md) — Subir el kit iswc-base a otro SHA en una app ISWC (pin congelado + vendor + gate). Úsala para alinear la app con la última versión del kit, periódicamente.
 - [demo-componente](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/iswc/demo-componente.md) — Escribir el playground .json (iswc-preview/v1) y registrar un componente en la galería de la app. Úsala al crear un componente o al cambiar su API pública.
-- [nueva-vista](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app ISWC (shell, página aislada en demo/, componentes en src/js/components/ y registro). Úsala cuando nace un dominio nuevo de la app.
+- [nueva-vista](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app ISWC (shell, página aislada, demo, utils y registro). Úsala cuando nace un dominio nuevo de la app.
 - [nuevo-componente](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/iswc/nuevo-componente.md) — Crear un componente __PREFIJO__-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
 - [__PREFIJO__-app](base/is-webcomponents/agents/skills/iswc-foundation/templates/src/js/components/__PREFIJO__/__PREFIJO__-app.md) — Shell de __TITULO__. Úsalo una sola vez, en index.html; monta la barra y el shell de la vista activa.
-- [__PREFIJO__-hola-mundo](base/is-webcomponents/agents/skills/iswc-foundation/templates/src/js/components/__PREFIJO__/hola/__PREFIJO__-hola-mundo.md) — Título «Hola mundo». Referencia mínima de un componente del estándar iswc-foundation; úsalo como molde.
-- [__PREFIJO__-hola](base/is-webcomponents/agents/skills/iswc-foundation/templates/src/js/components/__PREFIJO__/hola/__PREFIJO__-hola.md) — Pantalla de bienvenida de __TITULO__ (shell de la vista `hola`). Úsala como referencia de un shell de vista hecho con piezas del kit, con un modal.
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/view/hola/README.md) — Vista autocontenida del estándar iswc-foundation. Reemplázala por la primera vista real de
+- [__PREFIJO__-hola-mundo](base/is-webcomponents/agents/skills/iswc-foundation/templates/view/hola/components/__PREFIJO__-hola-mundo.md) — Título «Hola mundo». Referencia mínima de un componente del estándar iswc-foundation; úsalo como molde.
+- [__PREFIJO__-hola](base/is-webcomponents/agents/skills/iswc-foundation/templates/view/hola/components/__PREFIJO__-hola.md) — Pantalla de bienvenida de __TITULO__ (shell de la vista `hola`). Úsala como referencia de un shell de vista hecho con piezas del kit, con un modal.
 - [SKILL](base/is-webcomponents/agents/skills/iswc-migrar-plugin/SKILL.md) — Separar un grupo de componentes de iswc-base a su propio repo-plugin y volver a consumirlo por el loader, siguiendo el protocolo 17 al pie de la letra. Usar en cualquier encargo que diga «plugin», «separar», «mover componentes a», «iswc-datos» o «iswc-medios». Pasos fijos, sin decisiones de diseño.
 - [SKILL](base/is-webcomponents/agents/skills/iswc-server-api-docs/SKILL.md) — Alias. Esta skill se absorbió en `iswc-server` (sección «La página de la API»): no se mantiene aquí. Usar `iswc-server` para el perfil `server` y su página `GET /api/docs`.
 - [SKILL](base/is-webcomponents/agents/skills/iswc-server/SKILL.md) — Estándar transversal para proyectos SERVER que consumen el kit (ISS): vendor y pines, pruebas con cooldown, jueces, sync al entregable, Zod y la guía de herramientas de test. Nada de componentes, estilos, íconos ni build de front. Usar al alinear o mantener una API/backend que trae piezas del kit por vendor (perfil `server`).
 - [README](base/is-webcomponents/agents/specs/README.md) — Specs ISWC (SDD)
 - [adr](base/is-webcomponents/agents/specs/adr.md) — ADR — decisiones cerradas
 - [spec](base/is-webcomponents/agents/specs/app-shell/spec.md) — Spec — Armazón de aplicación (app-shell)
+- [catalogo-variants](base/is-webcomponents/agents/specs/catalogo-variants.md) — Todo componente con **superficie propia** (fondo o borde que el consumidor ubica en su diseño) acepta
 - [cdn](base/is-webcomponents/agents/specs/cdn.md) — Spec — CDN y build
 - [README](base/is-webcomponents/agents/specs/commons/auditoria/README.md) — Auditoría recíproca — sistema feedback
 - [plantilla-feedback](base/is-webcomponents/agents/specs/commons/auditoria/plantilla-feedback.md) — Feedback — corrida <runid> (<proyecto>)
@@ -475,7 +374,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [file-locks-editors](base/is-webcomponents/agents/specs/health/wip-history/file-locks-editors.md) — File locks — iswc-editors
 - [file-locks](base/is-webcomponents/agents/specs/health/wip-history/file-locks.md) — File locks — types-strong-2026
 - [plan-activo](base/is-webcomponents/agents/specs/health/wip-history/plan-activo.md) — Plan activo — types-strong-2026
-- [tipado-iswc-kit-fase1](base/is-webcomponents/agents/specs/health/wip-history/tipado-iswc-kit-fase1.md) — Checkpoint — tipado-iswc-kit fase 1 (pausa del autor 9-dic-2026)
 - [tour-deploy-spec](base/is-webcomponents/agents/specs/health/wip-history/tour-deploy-spec.md) — tour-deploy — Spec del tour pre-push + post-push
 - [spec](base/is-webcomponents/agents/specs/herramientas/spec.md) — Spec — herramientas online y pines
 - [iconos](base/is-webcomponents/agents/specs/iconos.md) — Spec — Iconos
@@ -483,6 +381,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [iswc-refactor-plan](base/is-webcomponents/agents/specs/iswc-refactor-plan.md) — Plan de refactor ISWC — iswc-base (2026-09-08)
 - [lessons](base/is-webcomponents/agents/specs/lessons.md) — Lessons — catálogo de errores
 - [paridad-webawesome](base/is-webcomponents/agents/specs/paridad-webawesome.md) — Paridad con Web Awesome — F8 «nada que envidiarle» (2026-11-06)
+- [plan-ecosistema-plugins](base/is-webcomponents/agents/specs/plan-ecosistema-plugins.md) — Auditoría de componentes, layouts y vistas de todo el ecosistema, los grupos de redundancia con su decisión, el diseño del gateway (catálogo aglomerado + enrutado por ruta) y la primera ola: el catálogo publicado y una app piloto registrada como plugin.
 - [spec.template](base/is-webcomponents/agents/specs/plantillas/spec.template.md) — Copiar a `agents/specs/<dominio>/spec.md`. Plantilla canónica de este repo.
 - [tasks.template](base/is-webcomponents/agents/specs/plantillas/tasks.template.md) — Vive en `docs/superpowers/plans/AAAA-MM-DD-<tema>.md` mientras la feature está abierta.
 - [spec](base/is-webcomponents/agents/specs/public-controllers/spec.md) — Spec — Public-controllers (los controllers de cliente los sirve el API)
@@ -493,7 +392,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [spec](base/is-webcomponents/agents/specs/urls-cortas/spec.md) — Spec — Enlaces cortos (#u-<código>)
 - [README](base/is-webcomponents/agents/tests/.audit/motor/README.md) — Plugin auditor disciplinado, especializado en testear y probar las
 - [README](base/is-webcomponents/agents/tests/README.md) — Pruebas del kit
-- [README](base/is-webcomponents/agents/tests/_shared/README.md) — agents/tests/shared — los ayudantes de las pruebas
+- [README](base/is-webcomponents/agents/tests/_shared/README.md) — tests/shared — los ayudantes de las pruebas
 - [README](base/is-webcomponents/agents/tests/auditoria/README.md) — agents/tests/auditoria — la auditoria del repo
 - [README](base/is-webcomponents/agents/tests/componentes/README.md) — agents/tests/componentes — los componentes, uno a uno
 - [README](base/is-webcomponents/agents/tests/core/README.md) — README
@@ -506,22 +405,12 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/tests/server/README.md) — agents/tests/server — el servidor y el componente de API
 - [README](base/is-webcomponents/assets/README.md) — assets — los recursos que se descargan
 - [README](base/is-webcomponents/demos/README.md) — demos — las demos
+- [README](base/is-webcomponents/demos/diagramas/estilos-de-riel/README.md) — estilos-de-riel — la demo de los estilos de riel
 - [010-Que-es](base/is-webcomponents/docs/010-General/010-Que-es.md) — Qué es el kit iswc-base, las tareas de Deno que lo construyen y lo prueban, y qué reglas mandan.
 - [README](base/is-webcomponents/docs/README.md) — El índice de la documentación del kit: qué hay en cada sección de docs/ y para qué sirve cada documento.
 - [APLICAR](base/is-webcomponents/entregables/apps/APLICAR.md) — La sesión no pudo escribir fuera de `iswc-base` (el sandbox solo concede escritura en la carpeta de trabajo), así
 - [README](base/is-webcomponents/entregables/apps/cuestralo-v2/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [README](base/is-webcomponents/entregables/apps/front-crm/README.md) — App de web components (vanilla, sin framework) sobre el kit
-- [README](base/is-webcomponents/labs/README.md) — labs — las pruebas de campo
-- [NOTES](base/is-webcomponents/labs/icon-cdn-bench/NOTES.md) — Mide cuánto tarda en llegar un **lote** de íconos SVG desde cada raíz candidata, con varias peticiones
-- [2026-10-09-19-02-c24-semilla-repetida](base/is-webcomponents/labs/icon-cdn-bench/resultados/2026-10-09-19-02-c24-semilla-repetida.md) — Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13 · set `mdi` · 24 en vuelo · Deno 2.9.0
-- [2026-10-09-19-08-16-c6](base/is-webcomponents/labs/icon-cdn-bench/resultados/2026-10-09-19-08-16-c6.md) — Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13 · set `mdi` · 6 en vuelo · Deno 2.9.0
-- [2026-10-09-19-08-23-c6](base/is-webcomponents/labs/icon-cdn-bench/resultados/2026-10-09-19-08-23-c6.md) — Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13 · set `mdi` · 6 en vuelo · Deno 2.9.0
-- [NOTES](base/is-webcomponents/labs/iss-ayudascpia-clases/NOTES.md) — Inicio:** 2026-10-07
-- [NOTES](base/is-webcomponents/labs/iss-ayudascpia-componentes/NOTES.md) — Inicio:** 2026-10-05
-- [NOTES](base/is-webcomponents/labs/iss-ayudascpia-der/NOTES.md) — Inicio:** 2026-10-06
-- [NOTES](base/is-webcomponents/labs/iss-ayudascpia-flujos/NOTES.md) — Inicio:** 2026-10-09
-- [NOTES](base/is-webcomponents/labs/iss-ayudascpia-secuencias/NOTES.md) — Inicio:** 2026-10-07
-- [NOTES](base/is-webcomponents/labs/rieles-curvos/NOTES.md) — Matriz de estilos de riel sobre diagramas reales del ISS (flujo con carriles, secuencia, clases,
 - [README](base/is-webcomponents/src/README.md) — src — el codigo del kit
 - [README](base/is-webcomponents/src/ai/README.md) — src/ai — las herramientas de IA del kit
 - [ai](base/is-webcomponents/src/ai/ai.md) — Utilidades del kit para correr modelos con `runonweb@0.1.0` sin servidor. No dependen de ninguna UI: cualquier componente las usa directo, y `<iswc-ai-tool>` es
@@ -538,7 +427,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [format](base/is-webcomponents/src/components/helpers/format.md) — tag: iswc-format
 - [intersection-observer](base/is-webcomponents/src/components/helpers/intersection-observer.md) — tag: iswc-intersection-observer
 - [lightbox](base/is-webcomponents/src/components/helpers/lightbox.md) — tag: iswc-lightbox
-- [md-editor](base/is-webcomponents/src/components/helpers/md-editor.md) — tag: iswc-md-editor
 - [md-render](base/is-webcomponents/src/components/helpers/md-render.md) — tag: iswc-md-render
 - [mutation-observer](base/is-webcomponents/src/components/helpers/mutation-observer.md) — tag: iswc-mutation-observer
 - [observer](base/is-webcomponents/src/components/helpers/observer.md) — tag: iswc-observer
@@ -573,7 +461,9 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [AGENTS](base/iswc-data-kit/AGENTS.md) — Consolida iswc-datos + iswc-diagrams (los AGENTS/README originales: `docs/absorbidos/`).
 - [README](base/iswc-data-kit/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [README](base/iswc-data-kit/agents/runbooks/README.md) — Los runbooks (el CÓMO)
+- [comanda-kanban-qa](base/iswc-data-kit/agents/runbooks/comanda-kanban-qa.md) — Mejorar un componente del kit de datos (iswc-*) con su página de QA en view/<tag>/index.html y su e2e en Chromium/Edge headless, sirviendo el kit, el plugin de UI y el motor de DER desde sus clones locales cuando no hay red hacia el CDN.
 - [gate-verde-iswc](base/iswc-data-kit/agents/runbooks/gate-verde-iswc.md) — Dejar el gate de una app ISWC en verde cuando el typecheck ve el kit sin tipos (import map) y cuando las cajas negras de navegador fallan por no haber Edge.
+- [plugin-vistas-rutas](base/iswc-data-kit/agents/runbooks/plugin-vistas-rutas.md) — Publicar en el plugin.json de una app ISWC sus vistas, su layout y sus rutas (el gateway del kit las enruta), y dejar el SHA del plugin pineado en el registro del kit.
 - [README](base/iswc-data-kit/agents/scripts/README.md) — Los scripts (las herramientas)
 - [FOUNDATION](base/iswc-data-kit/agents/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
 - [README](base/iswc-data-kit/agents/specs/README.md) — agents/specs/ — Datos ISWC
@@ -604,13 +494,14 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-data-kit/agents/tests/diagramas/README.md) — agents/tests/diagramas — los diagramas
 - [README](base/iswc-data-kit/agents/tests/fixtures/ayudas-ejemplo/README.md) — Fixture Kit (mínimo, versionado)
 - [010-Que-es](base/iswc-data-kit/docs/010-Que-es.md) — Qué es iswc-data-kit
-- [010-Vistas-y-estudio](base/iswc-data-kit/docs/010-Vistas-y-estudio.md) — Las tres vistas de ISWC Diagrams
+- [010-Vistas-y-estudio](base/iswc-data-kit/docs/010-Vistas-y-estudio.md) — Las vistas del kit de datos
 - [README](base/iswc-data-kit/docs/README.md) — iswc-data-kit · Documentación
 - [AGENTS](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/AGENTS.md) — AGENTS.md — ISWC Diagrams
 - [README](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/README.md) — ISWC Diagrams (iswd-)
 - [010-Que-es](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/docs/010-General/010-Que-es.md) — Qué es iswc-diagrams
 - [README](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/docs/README.md) — iswc-diagrams · Documentación
 - [auditoria-ui](base/iswc-data-kit/docs/auditoria-ui.md) — Fecha:** 2025-11-29
+- [informe](base/iswc-data-kit/docs/capturas/ajuste-2026-12-13/informe.md) — - permission-matrix-390-dark.png: pagina 390/390 · matriz 823/356
 - [informe](base/iswc-data-kit/docs/capturas/auditoria-2026-11-29/antes/informe.md) — - **tactilesPequenos**: a Jeff-Aporta/iswc-diagrams 108x30 · iswc-check-icon-button#btn[Cambiar a tema claro] 19x19 · button 19x21 · a Abrir visor 78x20 · a A
 - [informe](base/iswc-data-kit/docs/capturas/auditoria-2026-11-29/despues/informe.md) — - **tactilesPequenos**: iswc-check-icon-button#btn[Cambiar a tema claro] 29x29 · button 29x29 · a Abrir visor 78x20 · a Abrir editor 85x20
 - [README](base/iswc-data-kit/src/js/components/iswd/charts/README.md) — Graficos de canvas: series, ejes y tooltips dibujados a mano.
@@ -655,42 +546,76 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-data-kit/src/js/components/iswdt/data/README.md) — Datos: tablas, rejillas, tableros y hojas de calculo.
 - [ag-grid](base/iswc-data-kit/src/js/components/iswdt/data/ag-grid.md) — tag: iswc-ag-grid
 - [ag-grid.paridad](base/iswc-data-kit/src/js/components/iswdt/data/ag-grid.paridad.md) — Spec de paridad, escrita con palabras propias a partir del comportamiento
+- [audit-trail](base/iswc-data-kit/src/js/components/iswdt/data/audit-trail.md) — tag: iswc-audit-trail
+- [bulk-clone-progress](base/iswc-data-kit/src/js/components/iswdt/data/bulk-clone-progress.md) — tag: iswc-bulk-clone-progress
 - [data-grid](base/iswc-data-kit/src/js/components/iswdt/data/data-grid.md) — tag: iswc-data-grid
+- [export-bar](base/iswc-data-kit/src/js/components/iswdt/data/export-bar.md) — tag: iswc-export-bar
 - [gauge](base/iswc-data-kit/src/js/components/iswdt/data/gauge.md) — tag: iswc-gauge
 - [kanban-card](base/iswc-data-kit/src/js/components/iswdt/data/kanban-card.md) — tag: iswc-kanban-card
 - [kanban-column](base/iswc-data-kit/src/js/components/iswdt/data/kanban-column.md) — tag: iswc-kanban-column
 - [kanban](base/iswc-data-kit/src/js/components/iswdt/data/kanban.md) — tag: iswc-kanban
+- [kpi-dashboard](base/iswc-data-kit/src/js/components/iswdt/data/kpi-dashboard.md) — tag: iswc-kpi-dashboard
 - [meta-list](base/iswc-data-kit/src/js/components/iswdt/data/meta-list.md) — tag: iswc-meta-list
+- [permission-matrix](base/iswc-data-kit/src/js/components/iswdt/data/permission-matrix.md) — tag: iswc-permission-matrix
 - [pivot-table](base/iswc-data-kit/src/js/components/iswdt/data/pivot-table.md) — tag: iswc-pivot-table
+- [purchase-order](base/iswc-data-kit/src/js/components/iswdt/data/purchase-order.md) — tag: iswc-purchase-order
+- [receiving-sheet](base/iswc-data-kit/src/js/components/iswdt/data/receiving-sheet.md) — tag: iswc-receiving-sheet
+- [recipe-editor](base/iswc-data-kit/src/js/components/iswdt/data/recipe-editor.md) — tag: iswc-recipe-editor
+- [report-filters](base/iswc-data-kit/src/js/components/iswdt/data/report-filters.md) — tag: iswc-report-filters
 - [spreadsheet](base/iswc-data-kit/src/js/components/iswdt/data/spreadsheet.md) — tag: iswc-spreadsheet
 - [stat-group](base/iswc-data-kit/src/js/components/iswdt/data/stat-group.md) — tag: iswc-stat-group
 - [stat](base/iswc-data-kit/src/js/components/iswdt/data/stat.md) — tag: iswc-stat
+- [stock-count](base/iswc-data-kit/src/js/components/iswdt/data/stock-count.md) — tag: iswc-stock-count
+- [stock-level](base/iswc-data-kit/src/js/components/iswdt/data/stock-level.md) — tag: iswc-stock-level
 - [trace-log](base/iswc-data-kit/src/js/components/iswdt/data/trace-log.md) — tag: iswc-trace-log
 - [transfer-item](base/iswc-data-kit/src/js/components/iswdt/data/transfer-item.md) — tag: iswc-transfer-item
 - [transfer](base/iswc-data-kit/src/js/components/iswdt/data/transfer.md) — tag: iswc-transfer
+- [unit-converter](base/iswc-data-kit/src/js/components/iswdt/data/unit-converter.md) — tag: iswc-unit-converter
+- [warehouse-tree](base/iswc-data-kit/src/js/components/iswdt/data/warehouse-tree.md) — tag: iswc-warehouse-tree
 - [iswdt-panel](base/iswc-data-kit/src/js/components/iswdt/panel/iswdt-panel.md) — Shell de la vista `panel`: indicadores, tabla y metadatos con los componentes de la LIB.
 - [README](base/iswc-data-kit/src/js/demo/README.md) — demo · lo que la galería añade al shell del kit
 - [README](base/iswc-data-kit/src/js/diagrams/README.md) — Diagramas: flujo, clases, estados, ER, Gantt y demas, en SVG.
 - [diagram-flow](base/iswc-data-kit/src/js/diagrams/utils/diagram-flow.md) — Estándar de **todos** los diagramas del kit: cada riel muestra hacia dónde va lo que transporta.
 - [diagram-studio](base/iswc-data-kit/src/js/diagrams/utils/diagram-studio.md) — tag: iswc-diagram-studio
 - [vector-flow](base/iswc-data-kit/src/js/diagrams/utils/vector-flow.md) — Un **vector de diagramas**: cada columna es un sub-diagrama restringido a los tipos de entidad que
+- [README](base/iswc-data-kit/view/README.md) — Cada carpeta de `view/` es una página aislada de la LIB `iswc-data-kit`: mismo kit, mismo pin y mismo bootstrap
+- [README](base/iswc-data-kit/view/audit-trail/README.md) — Vista aislada (QA) de la **trazabilidad de los movimientos** (fase 3 del plan de crafting, ola 12, componente `iswc-audit-trail`).
+- [README](base/iswc-data-kit/view/bulk-clone-progress/README.md) — - El panel de la clonación en curso: la ruta (del local de origen al de destino), el tipo de datos que se
 - [README](base/iswc-data-kit/view/editores/README.md) — view/editores — los componentes que dibujan y dejan editar
 - [README](base/iswc-data-kit/view/estudio/README.md) — view/estudio — el visor y el editor de diagramas
+- [README](base/iswc-data-kit/view/export-bar/README.md) — Vista aislada (QA) de la **barra que exporta el conjunto filtrado a CSV y a Excel** (fase 3 del plan de crafting, ola 9, componente `iswc-export-bar`).
+- [README](base/iswc-data-kit/view/kanban/README.md) — Vista aislada (QA) de la **variante de comanda** del tablero: los ítems de la tarjeta con su nota de
+- [README](base/iswc-data-kit/view/kpi-dashboard/README.md) — Página de prueba de `<iswc-kpi-dashboard>`: la fila de indicadores con la variación contra el periodo anterior y el gráfico de cada uno.
 - [README](base/iswc-data-kit/view/panel/README.md) — Vista propia de la LIB `iswc-datos`: los componentes de datos (indicadores, tabla y metadatos)
+- [README](base/iswc-data-kit/view/permission-matrix/README.md) — Página de prueba de `<iswc-permission-matrix>`: la matriz de roles por permiso, la celda editable y el cambio guardado y auditado.
+- [README](base/iswc-data-kit/view/receiving-sheet/README.md) — Vista aislada (QA) del **ingreso de factura o de mercadería**: el reparto de las líneas entre bodegas y la
+- [README](base/iswc-data-kit/view/recipe-editor/README.md) — Página aislada (QA) del **editor de recetas** (fase 3 del plan de crafting, ola 6, componente
+- [README](base/iswc-data-kit/view/report-filters/README.md) — Vista aislada (QA) de la **barra de filtros de los reportes**: el rango, el local, el canal, el usuario y el turno
+- [README](base/iswc-data-kit/view/stock-count/README.md) — Vista aislada (QA) de la **toma de inventario**: el conteo por insumo, la diferencia y el ajuste
+- [README](base/iswc-data-kit/view/stock-level/README.md) — Vista aislada (QA) del **nivel de stock de un insumo**: la cantidad, el mínimo, el aviso y la unidad de medida
+- [README](base/iswc-data-kit/view/trace-log/README.md) — Vista aislada (QA) de la **bitácora de webhooks**: la carga útil que se envió y el resultado que volvió
+- [README](base/iswc-data-kit/view/transfer/README.md) — Pagina de prueba del componente `<iswc-transfer>`: el traspaso con sus filtros (por turno y por tipo
+- [README](base/iswc-data-kit/view/unit-converter/README.md) — Página aislada (QA) del **convertidor de unidades** (fase 3 del plan de crafting, ola 6, componente
 - [README](base/iswc-data-kit/view/vistas/README.md) — view/vistas — los componentes que dibujan diagramas
+- [AGENTS](base/iswc-docs-kit/AGENTS.md) — Visor de APIs de InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
 - [LLM-CDN](base/iswc-docs-kit/LLM-CDN.md) — Visor de APIs InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
-- [LLM](base/iswc-docs-kit/LLM.md) — Contrato del proyecto. **Léelo antes de tocar código.** Lo que rompe esto se revierte.
-- [PLAN-refactor](base/iswc-docs-kit/PLAN-refactor.md) — Fecha: 2026-10-08. Estado: **plan, sin código tocado**. Referencias: `ISW-TestPatyIA` (estructura objetivo),
-- [README](base/iswc-docs-kit/README.md) — Repo `Jeff-Aporta/iswc-docs-kit` (antes `Jeff-Aporta/iswc-docs`, consolidación de dic-2026). Prefijo de tags `docs-*`; los tags no cambiaron de nombre.
-- [LLM](base/iswc-docs-kit/docs/LLM.md) — Es **documentación**, no una galería de la app. Vive fuera de `src/` porque no
-- [video](base/iswc-docs-kit/docs/video.md) — El hero ya no hospeda MP4 aquí. La presentación vive como vídeo **unlisted** en
-- [LLM](base/iswc-docs-kit/src/LLM.md) — Índice de las fuentes del visor. **Punto de entrada para cualquier agente que
-- [LLM](base/iswc-docs-kit/src/js/LLM.md) — Dominio del visor. **Sin DOM.** Es lo que se prueba sin navegador y lo que
-- [LLM](base/iswc-docs-kit/src/js/components/LLM.md) — La capa de pintado. Traduce los datos que produce
-- [LLM](base/iswc-docs-kit/src/js/components/docs/LLM.md) — Los componentes del visor. Cada uno traduce **un concepto del documento** a
+- [LLM](base/iswc-docs-kit/LLM.md) — Contrato del repo: las leyes y la historia de errores que hay que leer antes de tocar código.
+- [PLAN-refactor](base/iswc-docs-kit/PLAN-refactor.md) — Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
+- [README](base/iswc-docs-kit/README.md) — Qué es el visor de APIs de InSoft en web components, cómo se instala, cómo se usa y cómo se prueba.
+- [LLM](base/iswc-docs-kit/docs/LLM.md) — Contexto del sitio documental en docs/: qué páginas hay y cómo se relacionan con el visor y con el CDN.
+- [video](base/iswc-docs-kit/docs/video.md) — Dónde vive el vídeo de presentación del visor y cómo se embebe en el hero y en la portada.
+- [LLM](base/iswc-docs-kit/src/LLM.md) — Índice de las fuentes del visor: qué hay en src/ y qué reglas rigen cada capa.
+- [LLM](base/iswc-docs-kit/src/js/LLM.md) — Contexto del dominio del visor: qué se prueba sin navegador y qué decide el qué se ve.
+- [LLM](base/iswc-docs-kit/src/js/components/LLM.md) — Contexto de la capa de pintado: cómo se pinta lo que produce el dominio.
+- [LLM](base/iswc-docs-kit/src/js/components/docs/LLM.md) — Catálogo de los componentes docs-*: qué concepto del documento traduce cada uno.
+- [docs-layout](base/iswc-docs-kit/src/js/components/docs/docs-layout.md) — tag: docs-layout
+- [docs-nav](base/iswc-docs-kit/src/js/components/docs/docs-nav.md) — tag: docs-nav
+- [docs-viewer](base/iswc-docs-kit/src/js/components/docs/docs-viewer.md) — tag: docs-viewer
 - [AGENTS](base/iswc-ui-kit/AGENTS.md) — Consolida iswc-ui + iswc-medios + iswc-views (los AGENTS/README originales: `docs/absorbidos/`).
 - [README](base/iswc-ui-kit/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [README](base/iswc-ui-kit/agents/runbooks/README.md) — Los runbooks (el CÓMO)
+- [componente-nuevo-en-la-lib](base/iswc-ui-kit/agents/runbooks/componente-nuevo-en-la-lib.md) — Crear un componente NUEVO en una LIB del kit ISWC (iswc-ui-kit): los cuatro archivos, el registro en la LIB, la pagina de prueba con el motor de DER, la e2e y el dist. Usar cuando el plan de crafting pida un componente que aun no existe (Ola 1 del plan de crafting, inventario de administerlo-eats) o cuando haya que añadir un componente a la LIB sin duplicar lo que ya hay.
+- [consolidar-componentes](base/iswc-ui-kit/agents/runbooks/consolidar-componentes.md) — Consolidar un grupo de componentes redundantes de una LIB ISWC en UNA entrada publica (una sola implementacion) y dejar los nombres viejos como alias (puente). Usar cuando el plan del ecosistema pida "una entrada" para una funcion (elegir fecha, elegir hora, una tabla, un boton), o cuando haya tags duplicados que comparten motor.
 - [README](base/iswc-ui-kit/agents/scripts/README.md) — Los scripts (las herramientas)
 - [FOUNDATION](base/iswc-ui-kit/agents/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
 - [README](base/iswc-ui-kit/agents/specs/README.md) — Normativo**: `FOUNDATION.md`, `W2H.md` y `foundation/`.
@@ -708,7 +633,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [demo-componente](base/iswc-ui-kit/agents/specs/iswc/demo-componente.md) — Escribir el playground .json (iswc-preview/v1) y registrar un componente en la galería de la app. Úsala al crear un componente o al cambiar su API pública.
 - [PROMPT](base/iswc-ui-kit/agents/specs/iswc/kit/PROMPT.md) — ISWC (Instrucciones para LLM)
 - [SKILL](base/iswc-ui-kit/agents/specs/iswc/kit/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
-- [catalog](base/iswc-ui-kit/agents/specs/iswc/kit/catalog.md) — Fuente viva: regenerar con `node scripts/sondas/sync-skill-catalog.mjs`.
+- [catalog](base/iswc-ui-kit/agents/specs/iswc/kit/catalog.md) — Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
 - [reference](base/iswc-ui-kit/agents/specs/iswc/kit/reference.md) — Intención → componente is-
 - [build](base/iswc-ui-kit/agents/specs/iswc/kit/tools/build.md) — /iswc-base:build
 - [local](base/iswc-ui-kit/agents/specs/iswc/kit/tools/local.md) — /iswc-base:local
@@ -716,6 +641,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [runtime](base/iswc-ui-kit/agents/specs/iswc/kit/tools/runtime.md) — /iswc-base:runtime — APIs sin custom element
 - [nueva-vista](base/iswc-ui-kit/agents/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app ISWC (página aislada en view/, componentes en src/js/components/, playground en demo/). Úsala cuando nace un dominio nuevo de la app.
 - [nuevo-componente](base/iswc-ui-kit/agents/specs/iswc/nuevo-componente.md) — Crear un componente iswu-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
+- [auditoria-optimizacion](base/iswc-ui-kit/agents/specs/optimizacion/auditoria-optimizacion.md) — Inventario de los mecanismos de carga y de render que define el kit iswc-base, auditoría plugin por plugin (iswc-ui-kit, iswc-data-kit, iswc-docs-kit), lo aplicado en el ui-kit, las propuestas al kit y las mediciones.
 - [010-Que-es](base/iswc-ui-kit/docs/010-Que-es.md) — Qué es iswc-ui-kit
 - [README](base/iswc-ui-kit/docs/README.md) — iswc-ui-kit · Documentación
 - [AGENTS](base/iswc-ui-kit/docs/absorbidos/iswc-medios/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
@@ -725,7 +651,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [AGENTS](base/iswc-ui-kit/docs/absorbidos/iswc-views/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
 - [README](base/iswc-ui-kit/docs/absorbidos/iswc-views/README.md) — Repo de **vistas** (paneles front) construidas SOLO con componentes ISWC y servidas por CDN con SHA pineado.
 - [iswm-estudio-medios](base/iswc-ui-kit/src/js/components/iswm/estudio/iswm-estudio-medios.md) — El shell de la vista «estudio»: los componentes de medios del plugin, juntos en una página.
-- [README](base/iswc-ui-kit/src/js/components/iswm/files/README.md) — Archivos: visores y editores de texto, CSV, DOCX, PPTX y PDF.
+- [README](base/iswc-ui-kit/src/js/components/iswm/files/README.md) — Archivos: ver y editar ficheros de texto, CSV, DOCX, PPTX y PDF.
 - [csv-edit](base/iswc-ui-kit/src/js/components/iswm/files/csv-edit.md) — tag: iswc-csv-edit
 - [csv-view](base/iswc-ui-kit/src/js/components/iswm/files/csv-view.md) — tag: iswc-csv-view
 - [docx-view](base/iswc-ui-kit/src/js/components/iswm/files/docx-view.md) — tag: iswc-docx-view
@@ -735,12 +661,14 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [txt-edit](base/iswc-ui-kit/src/js/components/iswm/files/txt-edit.md) — tag: iswc-txt-edit
 - [txt-view](base/iswc-ui-kit/src/js/components/iswm/files/txt-view.md) — tag: iswc-txt-view
 - [README](base/iswc-ui-kit/src/js/components/iswm/media/README.md) — Multimedia: iconos, imagenes, video, audio y codigos.
+- [ai-chat-panel](base/iswc-ui-kit/src/js/components/iswm/media/ai-chat-panel.md) — tag: iswc-ai-chat-panel
 - [ai-tool](base/iswc-ui-kit/src/js/components/iswm/media/ai-tool.md) — tag: iswc-ai-tool
 - [avatar](base/iswc-ui-kit/src/js/components/iswm/media/avatar.md) — tag: iswc-avatar
 - [barcode-scanner](base/iswc-ui-kit/src/js/components/iswm/media/barcode-scanner.md) — tag: iswc-barcode-scanner
 - [barcode](base/iswc-ui-kit/src/js/components/iswm/media/barcode.md) — tag: iswc-barcode
 - [figure](base/iswc-ui-kit/src/js/components/iswm/media/figure.md) — tag: iswc-figure
 - [image-editor](base/iswc-ui-kit/src/js/components/iswm/media/image-editor.md) — tag: iswc-image-editor
+- [media-assign](base/iswc-ui-kit/src/js/components/iswm/media/media-assign.md) — tag: iswc-media-assign
 - [media-recorder](base/iswc-ui-kit/src/js/components/iswm/media/media-recorder.md) — tag: iswc-media-recorder
 - [parallax-collage](base/iswc-ui-kit/src/js/components/iswm/media/parallax-collage.md) — tag: iswc-parallax-collage
 - [person](base/iswc-ui-kit/src/js/components/iswm/media/person.md) — tag: iswc-person
@@ -765,8 +693,29 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [share-button](base/iswc-ui-kit/src/js/components/iswu/actions/share-button.md) — tag: iswc-share-button
 - [speed-dial-action](base/iswc-ui-kit/src/js/components/iswu/actions/speed-dial-action.md) — tag: iswc-speed-dial-action
 - [speed-dial](base/iswc-ui-kit/src/js/components/iswu/actions/speed-dial.md) — tag: iswc-speed-dial
+- [README](base/iswc-ui-kit/src/js/components/iswu/cart/README.md) — Carrito: las lineas del pedido, sus cantidades, la nota por item y los totales (subtotal, descuento y total).
+- [cart](base/iswc-ui-kit/src/js/components/iswu/cart/cart.md) — tag: iswc-cart
+- [README](base/iswc-ui-kit/src/js/components/iswu/cash/README.md) — Caja y turnos: el turno y la caja (apertura, arqueo, cierre X y cierre Z), el conteo de efectivo por denominación (la diferencia con lo esperado y el cierre con
+- [cash-count](base/iswc-ui-kit/src/js/components/iswu/cash/cash-count.md) — tag: iswc-cash-count
+- [cash-session](base/iswc-ui-kit/src/js/components/iswu/cash/cash-session.md) — tag: iswc-cash-session
+- [shift-prices](base/iswc-ui-kit/src/js/components/iswu/cash/shift-prices.md) — tag: iswc-shift-prices
+- [README](base/iswc-ui-kit/src/js/components/iswu/catalog/README.md) — Catalogo: la grilla de productos (precio, disponibilidad, filtro por texto y la marca del agotado).
+- [catalog-grid](base/iswc-ui-kit/src/js/components/iswu/catalog/catalog-grid.md) — tag: iswc-catalog-grid
+- [README](base/iswc-ui-kit/src/js/components/iswu/checkout/README.md) — Cobro: la hoja de cobro (la forma de pago, el descuento, la propina y el resumen) y la división de la cuenta.
+- [checkout-sheet](base/iswc-ui-kit/src/js/components/iswu/checkout/checkout-sheet.md) — tag: iswc-checkout-sheet
+- [split-bill](base/iswc-ui-kit/src/js/components/iswu/checkout/split-bill.md) — tag: iswc-split-bill
 - [README](base/iswc-ui-kit/src/js/components/iswu/code/README.md) — Codigo: resaltado de sintaxis y vista de un archivo de codigo.
 - [code](base/iswc-ui-kit/src/js/components/iswu/code/code.md) — tag: iswc-code
+- [README](base/iswc-ui-kit/src/js/components/iswu/crm/README.md) — Clientes y fidelización: la ficha del cliente (sus datos, el historial de compra, los canjes y el valor acumulado), el selector de audiencia (grupo, segmento o
+- [coupon-list](base/iswc-ui-kit/src/js/components/iswu/crm/coupon-list.md) — tag: iswc-coupon-list
+- [customer-profile](base/iswc-ui-kit/src/js/components/iswu/crm/customer-profile.md) — tag: iswc-customer-profile
+- [promotion-builder](base/iswc-ui-kit/src/js/components/iswu/crm/promotion-builder.md) — tag: iswc-promotion-builder
+- [segment-picker](base/iswc-ui-kit/src/js/components/iswu/crm/segment-picker.md) — tag: iswc-segment-picker
+- [README](base/iswc-ui-kit/src/js/components/iswu/delivery/README.md) — Delivery: la bandeja de pedidos por estado (recibido, en preparación, en camino y entregado), con el canal de cada pedido y la aceptación automática.
+- [courier-list](base/iswc-ui-kit/src/js/components/iswu/delivery/courier-list.md) — tag: iswc-courier-list
+- [delivery-board](base/iswc-ui-kit/src/js/components/iswu/delivery/delivery-board.md) — tag: iswc-delivery-board
+- [delivery-zone-map](base/iswc-ui-kit/src/js/components/iswu/delivery/delivery-zone-map.md) — tag: iswc-delivery-zone-map
+- [proof-of-delivery](base/iswc-ui-kit/src/js/components/iswu/delivery/proof-of-delivery.md) — tag: iswc-proof-of-delivery
 - [README](base/iswc-ui-kit/src/js/components/iswu/feedback/README.md) — Respuesta: avisos, estados vacios, progreso y confirmaciones.
 - [badge](base/iswc-ui-kit/src/js/components/iswu/feedback/badge.md) — tag: iswc-badge
 - [cdn-snippet](base/iswc-ui-kit/src/js/components/iswu/feedback/cdn-snippet.md) — tag: iswc-cdn-snippet
@@ -787,7 +736,12 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [toast-item](base/iswc-ui-kit/src/js/components/iswu/feedback/toast-item.md) — tag: iswc-toast-item
 - [toast](base/iswc-ui-kit/src/js/components/iswu/feedback/toast.md) — tag: iswc-toast
 - [tooltip](base/iswc-ui-kit/src/js/components/iswu/feedback/tooltip.md) — tag: iswc-tooltip
+- [README](base/iswc-ui-kit/src/js/components/iswu/fiscal/README.md) — Facturacion electronica: el documento fiscal (el QR, el folio, el CUFE y los datos del emisor) y su historial.
+- [fiscal-document-list](base/iswc-ui-kit/src/js/components/iswu/fiscal/fiscal-document-list.md) — tag: iswc-fiscal-document-list
+- [fiscal-document-view](base/iswc-ui-kit/src/js/components/iswu/fiscal/fiscal-document-view.md) — tag: iswc-fiscal-document-view
 - [README](base/iswc-ui-kit/src/js/components/iswu/forms/README.md) — Formularios: campos, selectores, fechas, mascaras y subida de archivos.
+- [api-credentials](base/iswc-ui-kit/src/js/components/iswu/forms/api-credentials.md) — tag: iswc-api-credentials
+- [btn-ref](base/iswc-ui-kit/src/js/components/iswu/forms/btn-ref.md) — tag: iswc-btn-ref
 - [checkbox](base/iswc-ui-kit/src/js/components/iswu/forms/checkbox.md) — tag: iswc-checkbox
 - [color-picker](base/iswc-ui-kit/src/js/components/iswu/forms/color-picker.md) — tag: iswc-color-picker
 - [combobox](base/iswc-ui-kit/src/js/components/iswu/forms/combobox.md) — tag: iswc-combobox
@@ -799,6 +753,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [date-time-field](base/iswc-ui-kit/src/js/components/iswu/forms/date-time-field.md) — tag: iswc-date-time-field
 - [date-time-input](base/iswc-ui-kit/src/js/components/iswu/forms/date-time-input.md) — tag: iswc-date-time-input
 - [digital-clock](base/iswc-ui-kit/src/js/components/iswu/forms/digital-clock.md) — tag: iswc-digital-clock
+- [discount-control](base/iswc-ui-kit/src/js/components/iswu/forms/discount-control.md) — tag: iswc-discount-control
 - [doc-editor](base/iswc-ui-kit/src/js/components/iswu/forms/doc-editor.md) — tag: iswc-doc-editor
 - [dropzone](base/iswc-ui-kit/src/js/components/iswu/forms/dropzone.md) — tag: iswc-dropzone
 - [duration-picker](base/iswc-ui-kit/src/js/components/iswu/forms/duration-picker.md) — tag: iswc-duration-picker
@@ -807,7 +762,10 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [inline-edit](base/iswc-ui-kit/src/js/components/iswu/forms/inline-edit.md) — tag: iswc-inline-edit
 - [input](base/iswc-ui-kit/src/js/components/iswu/forms/input.md) — tag: iswc-input
 - [masked-input](base/iswc-ui-kit/src/js/components/iswu/forms/masked-input.md) — tag: iswc-masked-input
+- [md-editor](base/iswc-ui-kit/src/js/components/iswu/forms/md-editor.md) — tag: iswc-md-editor
 - [mention](base/iswc-ui-kit/src/js/components/iswu/forms/mention.md) — tag: iswc-mention
+- [modifier-picker](base/iswc-ui-kit/src/js/components/iswu/forms/modifier-picker.md) — tag: iswc-modifier-picker
+- [money-input](base/iswc-ui-kit/src/js/components/iswu/forms/money-input.md) — tag: iswc-money-input
 - [month-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/month-calendar.md) — tag: iswc-month-calendar
 - [option](base/iswc-ui-kit/src/js/components/iswu/forms/option.md) — tag: iswc-option
 - [pin-input](base/iswc-ui-kit/src/js/components/iswu/forms/pin-input.md) — tag: iswc-pin-input
@@ -825,26 +783,17 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [time-field](base/iswc-ui-kit/src/js/components/iswu/forms/time-field.md) — tag: iswc-time-field
 - [time-input](base/iswc-ui-kit/src/js/components/iswu/forms/time-input.md) — tag: iswc-time-input
 - [time-range-dial](base/iswc-ui-kit/src/js/components/iswu/forms/time-range-dial.md) — Selector de una FRANJA (inicio → fin) sobre un disco de 0 a 24 h: 0 arriba, sentido horario, coordenadas polares.
+- [tips-input](base/iswc-ui-kit/src/js/components/iswu/forms/tips-input.md) — tag: iswc-tips-input
 - [year-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/year-calendar.md) — tag: iswc-year-calendar
-- [README](base/iswc-ui-kit/src/js/components/iswu/isp/README.md) — ISP: los componentes de la aplicacion interna que los proyectos consumen.
-- [accordion-group](base/iswc-ui-kit/src/js/components/iswu/isp/accordion-group.md) — tag: iswc-accordion-group
-- [block-layout](base/iswc-ui-kit/src/js/components/iswu/isp/block-layout.md) — tag: iswc-block-layout
-- [btn-ref](base/iswc-ui-kit/src/js/components/iswu/isp/btn-ref.md) — tag: iswc-btn-ref
-- [catalogo-gen](base/iswc-ui-kit/src/js/components/iswu/isp/catalogo-gen.md) — tag: iswc-catalogo-gen
-- [confirm-delete](base/iswc-ui-kit/src/js/components/iswu/isp/confirm-delete.md) — tag: iswc-confirm-delete
-- [flex-layout](base/iswc-ui-kit/src/js/components/iswu/isp/flex-layout.md) — tag: iswc-flex-layout
-- [flex-options](base/iswc-ui-kit/src/js/components/iswu/isp/flex-options.md) — tag: iswc-flex-options
-- [float-card](base/iswc-ui-kit/src/js/components/iswu/isp/float-card.md) — tag: iswc-float-card
-- [form](base/iswc-ui-kit/src/js/components/iswu/isp/form.md) — tag: iswc-form
-- [grid-layout](base/iswc-ui-kit/src/js/components/iswu/isp/grid-layout.md) — tag: iswc-grid-layout
-- [heading](base/iswc-ui-kit/src/js/components/iswu/isp/heading.md) — tag: iswc-heading
-- [loading-overlay](base/iswc-ui-kit/src/js/components/iswu/isp/loading-overlay.md) — tag: iswc-loading-overlay
-- [modal-verificacion](base/iswc-ui-kit/src/js/components/iswu/isp/modal-verificacion.md) — tag: iswc-modal-verificacion
-- [text](base/iswc-ui-kit/src/js/components/iswu/isp/text.md) — tag: iswc-text
-- [tree-view](base/iswc-ui-kit/src/js/components/iswu/isp/tree-view.md) — tag: iswc-tree-view
-- [tree-view-roles](base/iswc-ui-kit/src/js/components/iswu/isp/utils/tree-view-roles.md) — tag: iswc-tree-view
+- [README](base/iswc-ui-kit/src/js/components/iswu/integraciones/README.md) — Integraciones: el catálogo de las plataformas con las que el negocio conversa (el filtro por país, por categoría y por estado, y la ficha de cada una).
+- [integration-catalog](base/iswc-ui-kit/src/js/components/iswu/integraciones/integration-catalog.md) — tag: iswc-integration-catalog
+- [README](base/iswc-ui-kit/src/js/components/iswu/kds/README.md) — Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de retraso, el timbre y el «listo»).
+- [kds-board](base/iswc-ui-kit/src/js/components/iswu/kds/kds-board.md) — tag: iswc-kds-board
+- [prep-checklist](base/iswc-ui-kit/src/js/components/iswu/kds/prep-checklist.md) — tag: iswc-prep-checklist
+- [ticket-item-row](base/iswc-ui-kit/src/js/components/iswu/kds/ticket-item-row.md) — tag: iswc-ticket-item-row
 - [README](base/iswc-ui-kit/src/js/components/iswu/layout/README.md) — Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
 - [app-shell](base/iswc-ui-kit/src/js/components/iswu/layout/app-shell.md) — tag: iswc-app-shell
+- [block-layout](base/iswc-ui-kit/src/js/components/iswu/layout/block-layout.md) — tag: iswc-block-layout
 - [callout](base/iswc-ui-kit/src/js/components/iswu/layout/callout.md) — tag: iswc-callout
 - [card](base/iswc-ui-kit/src/js/components/iswu/layout/card.md) — tag: iswc-card
 - [demo](base/iswc-ui-kit/src/js/components/iswu/layout/demo.md) — tag: iswc-demo
@@ -852,30 +801,33 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [dialog](base/iswc-ui-kit/src/js/components/iswu/layout/dialog.md) — tag: iswc-dialog
 - [divider](base/iswc-ui-kit/src/js/components/iswu/layout/divider.md) — tag: iswc-divider
 - [doc-demo](base/iswc-ui-kit/src/js/components/iswu/layout/doc-demo.md) — tag: iswc-doc-demo
-- [doc-layout](base/iswc-ui-kit/src/js/components/iswu/layout/doc-layout.md) — tag: iswc-doc-layout
 - [dock-item](base/iswc-ui-kit/src/js/components/iswu/layout/dock-item.md) — tag: iswc-dock-item
 - [dock](base/iswc-ui-kit/src/js/components/iswu/layout/dock.md) — tag: iswc-dock
 - [drawer](base/iswc-ui-kit/src/js/components/iswu/layout/drawer.md) — tag: iswc-drawer
+- [flex-layout](base/iswc-ui-kit/src/js/components/iswu/layout/flex-layout.md) — tag: iswc-flex-layout
+- [floor-plan](base/iswc-ui-kit/src/js/components/iswu/layout/floor-plan.md) — tag: iswc-floor-plan
+- [grid-layout](base/iswc-ui-kit/src/js/components/iswu/layout/grid-layout.md) — tag: iswc-grid-layout
+- [heading](base/iswc-ui-kit/src/js/components/iswu/layout/heading.md) — tag: iswc-heading
 - [login-dropdown](base/iswc-ui-kit/src/js/components/iswu/layout/login-dropdown.md) — tag: iswc-login-dropdown
 - [login-gate](base/iswc-ui-kit/src/js/components/iswu/layout/login-gate.md) — tag: iswc-login-gate
 - [login](base/iswc-ui-kit/src/js/components/iswu/layout/login.md) — tag: iswc-login
 - [main](base/iswc-ui-kit/src/js/components/iswu/layout/main.md) — tag: iswc-main
-- [md-docs-vault](base/iswc-ui-kit/src/js/components/iswu/layout/md-docs-vault.md) — tag: iswc-md-docs-vault
 - [page-header](base/iswc-ui-kit/src/js/components/iswu/layout/page-header.md) — tag: iswc-page-header
 - [preview-component](base/iswc-ui-kit/src/js/components/iswu/layout/preview-component.md) — tag: iswc-preview-component
 - [preview-controls](base/iswc-ui-kit/src/js/components/iswu/layout/preview-controls.md) — tag: iswc-preview-controls
 - [scrollspy](base/iswc-ui-kit/src/js/components/iswu/layout/scrollspy.md) — tag: iswc-scrollspy
-- [server-api-docs](base/iswc-ui-kit/src/js/components/iswu/layout/server-api-docs.md) — tag: iswc-server-api-docs
+- [seat-panel](base/iswc-ui-kit/src/js/components/iswu/layout/seat-panel.md) — tag: iswc-seat-panel
 - [session-menu](base/iswc-ui-kit/src/js/components/iswu/layout/session-menu.md) — tag: iswc-session-menu
 - [split-panel](base/iswc-ui-kit/src/js/components/iswu/layout/split-panel.md) — tag: iswc-split-panel
-- [server-api-docs-md](base/iswc-ui-kit/src/js/components/iswu/layout/utils/server-api-docs-md.md) — tag: iswc-server-api-docs-md
+- [table-chip](base/iswc-ui-kit/src/js/components/iswu/layout/table-chip.md) — tag: iswc-table-chip
+- [README](base/iswc-ui-kit/src/js/components/iswu/locales/README.md) — Multi-local: la cadena, sus zonas y sus locales (el selector de local con su jerarquía y el aviso del alcance de los datos).
+- [branch-selector](base/iswc-ui-kit/src/js/components/iswu/locales/branch-selector.md) — tag: iswc-branch-selector
 - [README](base/iswc-ui-kit/src/js/components/iswu/navigation/README.md) — Navegacion: menus, migas, pestañas, paginacion y arboles.
 - [app-nav](base/iswc-ui-kit/src/js/components/iswu/navigation/app-nav.md) — tag: iswc-app-nav
 - [breadcrumb-item](base/iswc-ui-kit/src/js/components/iswu/navigation/breadcrumb-item.md) — tag: iswc-breadcrumb-item
 - [breadcrumb](base/iswc-ui-kit/src/js/components/iswu/navigation/breadcrumb.md) — tag: iswc-breadcrumb
 - [carousel-item](base/iswc-ui-kit/src/js/components/iswu/navigation/carousel-item.md) — tag: iswc-carousel-item
 - [carousel](base/iswc-ui-kit/src/js/components/iswu/navigation/carousel.md) — tag: iswc-carousel
-- [doc-index](base/iswc-ui-kit/src/js/components/iswu/navigation/doc-index.md) — tag: iswc-doc-index
 - [mega-menu](base/iswc-ui-kit/src/js/components/iswu/navigation/mega-menu.md) — tag: iswc-mega-menu
 - [pager](base/iswc-ui-kit/src/js/components/iswu/navigation/pager.md) — tag: iswc-pager
 - [pagination](base/iswc-ui-kit/src/js/components/iswu/navigation/pagination.md) — tag: iswc-pagination
@@ -886,12 +838,24 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [tab-panel](base/iswc-ui-kit/src/js/components/iswu/navigation/tab-panel.md) — tag: iswc-tab-panel
 - [tab](base/iswc-ui-kit/src/js/components/iswu/navigation/tab.md) — tag: iswc-tab
 - [tree-item](base/iswc-ui-kit/src/js/components/iswu/navigation/tree-item.md) — tag: iswc-tree-item
+- [tree-view](base/iswc-ui-kit/src/js/components/iswu/navigation/tree-view.md) — tag: iswc-tree-view
 - [tree](base/iswc-ui-kit/src/js/components/iswu/navigation/tree.md) — tag: iswc-tree
+- [README](base/iswc-ui-kit/src/js/components/iswu/offline/README.md) — Conexión: el estado de la red de la app y el aviso del riesgo de perder información.
+- [offline-indicator](base/iswc-ui-kit/src/js/components/iswu/offline/offline-indicator.md) — tag: iswc-offline-indicator
 - [README](base/iswc-ui-kit/src/js/components/iswu/overlays/README.md) — Superposiciones: ventanas, paleta de comandos, visor JSON y busqueda.
 - [command-palette](base/iswc-ui-kit/src/js/components/iswu/overlays/command-palette.md) — tag: iswc-command-palette
 - [json-dialog](base/iswc-ui-kit/src/js/components/iswu/overlays/json-dialog.md) — tag: iswc-json-dialog
 - [semantic-search](base/iswc-ui-kit/src/js/components/iswu/overlays/semantic-search.md) — tag: iswc-semantic-search
 - [window](base/iswc-ui-kit/src/js/components/iswu/overlays/window.md) — tag: iswc-window
+- [README](base/iswc-ui-kit/src/js/components/iswu/reservas/README.md) — Reservas: la agenda del día (las reservas, su estado, el filtro y la ficha de la elegida) y el formulario del alta y la edición.
+- [reservation-board](base/iswc-ui-kit/src/js/components/iswu/reservas/reservation-board.md) — tag: iswc-reservation-board
+- [reservation-form](base/iswc-ui-kit/src/js/components/iswu/reservas/reservation-form.md) — tag: iswc-reservation-form
+- [README](base/iswc-ui-kit/src/js/components/iswu/sincronizacion/README.md) — Sincronizacion: la cola de lo pendiente de enviar (el orden de salida y el reintento de lo que fallo).
+- [sync-queue](base/iswc-ui-kit/src/js/components/iswu/sincronizacion/sync-queue.md) — tag: iswc-sync-queue
+- [README](base/iswc-ui-kit/src/js/components/iswu/ticket/README.md) — Ticket: la vista imprimible de la comanda o de la precuenta (los ítems, las notas y los totales).
+- [ticket-preview](base/iswc-ui-kit/src/js/components/iswu/ticket/ticket-preview.md) — tag: iswc-ticket-preview
+- [README](base/iswc-ui-kit/src/js/components/iswu/ventas/README.md) — La venta: las órdenes, sus pagos y lo que se puede hacer con una orden ya cobrada.
+- [order-void](base/iswc-ui-kit/src/js/components/iswu/ventas/order-void.md) — tag: iswc-order-void
 - [README](base/iswc-ui-kit/view/estudio/README.md) — Vista autocontenida de la LIB: la página que junta los componentes de medios del plugin para
 - [REFACTOR-PLUGINS](planes/REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
 - [README](registro/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.

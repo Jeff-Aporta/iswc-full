@@ -1,12 +1,53 @@
-// @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/src/js/consts/schemas/demo.schemas.ts
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/iswc-foundation/templates/src/js/consts/README.md
 /**
- * demo.schemas.ts — playground `iswc-preview/v1` de cada componente (`<tag>.json`) y el índice de la
+ * schemas.ts — los tipos y los schemas de `agents/skills/iswc-foundation/templates/src/js/consts`
+ *
+ * Un solo fichero por carpeta: aquí viven los tipos y los schemas de los módulos de al lado.
+ */
+
+import { z } from '../base/zod.js';
+
+// @vendor 2026-10-14T16:13:19.844Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/src/js/consts/schemas.ts
+
+/**
+ * Componentes — forma de las `props` de cada componente y tipos auxiliares de la base.
+ *
+ * Regla: los tipos salen de `z.infer<>`; no hay `type`/`interface` sueltos fuera de `schemas.ts`.
+ * Datos que vienen de fuera (API, URL, almacenamiento) se PARSEAN con su schema (`safeParse`),
+ * nunca se castean con `as`.
+ */
+
+/** `<__PREFIJO__-app>`: el shell. Recibe la vista activa. */
+export const __CLASE__AppPropsSchema = z.object({
+  vista: z.string().default('hola'),
+});
+export type __CLASE__AppProps = z.infer<typeof __CLASE__AppPropsSchema>;
+
+/** `<__PREFIJO__-hola>`: pantalla de bienvenida. `modal` abre/cierra el modal. */
+export const __CLASE__HolaPropsSchema = z.object({
+  modal: z.boolean().default(false),
+});
+export type __CLASE__HolaProps = z.infer<typeof __CLASE__HolaPropsSchema>;
+
+/** Tarjeta de la portada (dominio de la vista `hola`). */
+export const CaracteristicaSchema = z.object({ icono: z.string(), titulo: z.string().min(1), texto: z.string().min(1) });
+export type Caracteristica = z.infer<typeof CaracteristicaSchema>;
+
+/** Comando para empezar, con su propósito. */
+export const PasoInicioSchema = z.object({ comando: z.string().min(1), para: z.string().min(1) });
+export type PasoInicio = z.infer<typeof PasoInicioSchema>;
+
+/** Base (`componente.ts`): atributos e hijos del helper `el()`. */
+export type Atributos = Record<string, unknown>;
+export type Hijos = Array<Node | string | null | undefined> | Node | string | null | undefined;
+
+
+/**
+ * Demo — playground `iswc-preview/v1` de cada componente (`<tag>.json`) y el índice de la
  * galería (`view/demo/manifest.json`). La forma canónica completa vive en el kit
  * (`@iswc/component-schemas`, pineado en deno.json; los guardianes validan contra ella); aquí va lo
  * que la galería usa en runtime, con `.passthrough()` para no romper campos extra.
  */
-import { z } from '../../../base/zod.js';
 
 /** `attr:x` escribe el atributo · `prop:x` la propiedad JS · `props:x` mezcla `{ x }` en `.props`. */
 export const ControlDemoSchema = z.object({
@@ -62,3 +103,18 @@ export type ManifestDemo = z.infer<typeof ManifestDemoSchema>;
 /** Lo que la galería usa del loader del kit. */
 export type LoaderGaleria = { load: (...t: string[]) => Promise<unknown>; selfBase: string };
 export type ConProps = HTMLElement & { props?: Record<string, unknown> };
+
+
+/**
+ * Loader — lo que la app usa del loader del kit (`globalThis.iswcLoader`).
+ * La forma canónica completa vive en el kit (`@iswc/loader-schemas`, pineado en deno.json);
+ * aquí solo el subconjunto que la app llama, validado en runtime.
+ */
+
+const fn = <T>() => z.custom<T>((v) => typeof v === 'function');
+
+export const LoaderAppSchema = z.object({
+  registerApp: fn<(mapa: Record<string, string | { href: string; type?: 'module' | 'classic' }>, opts?: { installSheets?: boolean }) => unknown>(),
+  load: fn<(...tags: string[]) => Promise<unknown>>(),
+}).passthrough();
+export type LoaderApp = z.infer<typeof LoaderAppSchema>;

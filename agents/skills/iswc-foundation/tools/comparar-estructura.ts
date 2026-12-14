@@ -52,7 +52,7 @@ for (const d of [REFERENCIA, CANDIDATO]) {
  */
 const DOMINIO_POR_DEFECTO = [
   'src/js/components', // los componentes propios (el dominio)
-  'src/js/consts/schemas', // los schemas (los del dominio)
+  'src/js/consts/schemas.ts', // los schemas (los del dominio)
   'src/palettes', // las paletas (contenido)
   'view', // las vistas (salvo view/demo): se filtra por regla de segundo nivel
   'tests', // las pruebas del dominio (salvo iconos/ y vistas/): se filtra por regla de segundo nivel

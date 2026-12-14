@@ -43,7 +43,7 @@ aliases: [tipado-iswc-kit-fase1]
 - `src/ai/runonweb/*.d.ts` (14): los tipos de la frontera con `runonweb@0.1.0`.
 - `src/types/deno.d.ts`: `import.meta.main` (Deno) para el typecheck del navegador.
 - `src/vendor-distributions/shared/tools/pin-update.d.mts`: tipos del CLI de pines (`.mjs`).
-- `agents/tests/exhaustivo/schemas/template.schemas.ts`, `agents/tests/e2e/schemas/*.ts`,
+- `agents/tests/exhaustivo/schemas.ts`, `agents/tests/e2e/schemas/*.ts`,
   `agents/tests/_shared/schemas/*.ts`, `agents/scripts/*.schemas.ts`: contratos de las pruebas y scripts.
 - `agents/scripts/tipado.mjs`: el guardián.
 
@@ -55,12 +55,12 @@ aliases: [tipado-iswc-kit-fase1]
 |---|---|---|
 | `agents/tests/e2e/06-modales.test.ts` | 10 | `page.evaluate` devuelve `unknown`: Narrowing con `instanceof` o esquema Zod del resultado. |
 | `src/core/iswc-reactive.ts` | 6 | `Symbol.metadata`, `JSON.parse` y `this`indexado: guardas de tipo (`v is Record<string, unknown>`) en vez del cast doble. |
-| `src/core/iswc-element.ts` | 6 | `this.constructor` (estáticas) y `window[name]`: un `interface` propio en `src/core/schemas/iswc-element.schemas.ts` + narrowing. |
+| `src/core/iswc-element.ts` | 6 | `this.constructor` (estáticas) y `window[name]`: un `interface` propio en `src/core/schemas.ts` + narrowing. |
 | `agents/tests/core/url-corta.test.ts` | 6 | JSON de la respuesta: esquema Zod. |
 | `agents/tests/core/f8b.test.ts` | 5 | idem. |
 | `agents/tests/.audit/e2e/harness.ts` | 5 | idem. |
 | `src/utils/system/controles.ts` | 5 | `el as unknown as Record<string, unknown>`: guardar `esRegistro(el)`. |
-| `src/components/preview/playground.ts` | 4 | `.spec` del host: interfaz en `src/components/preview/schemas/playground.schemas.ts`. |
+| `src/components/preview/playground.ts` | 4 | `.spec` del host: interfaz en `src/components/preview/schemas.ts`. |
 | `src/components/helpers/floating.ts` | 4 | `el.shadowRoot`: `el instanceof Element ? el.shadowRoot : null`. |
 | `agents/skills/iswc-foundation/tools/migrar-a-plugin.ts` | 4 | idem. |
 | `agents/tests/e2e/04-controles.test.ts` | 3 | idem. |
@@ -73,7 +73,7 @@ aliases: [tipado-iswc-kit-fase1]
 
 | Fichero | Nº | Qué hacer |
 |---|---|---|
-| `src/components/media/utils/icon-explorer.preview.ts` | 19 | mover a `src/components/media/utils/schemas/icon-explorer.preview.schemas.ts`. |
+| `src/components/media/utils/icon-explorer.preview.ts` | 19 | mover a `src/components/media/utils/schemas.ts`. |
 | `agents/tests/e2e/04-controles.test.ts` | 4 | mover a `agents/tests/e2e/schemas/`. |
 | `agents/skills/iswc-foundation/templates/agents/scripts/gate/plantilla-tests-dsh.ts` | 4 | mover a `.../gate/schemas/`. |
 | `agents/tests/core/url-corta.test.ts` | 3 | mover a `agents/tests/core/schemas/`. |

@@ -161,7 +161,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 3. Colores solo por tokens `--iswc-*`; estilos en `.scss` hermano del componente.
 4. Cada componente: `.ts` + `.scss` + `.md` + `.json`, registrado UNA vez en `base/iswc-diagrams/src/js/kit-tags.ts` y en
    `base/iswc-diagrams/view/demo/manifest.json`.
-5. Tipos con Zod en `src/js/consts/schemas/*.schemas.ts`; datos externos se parsean, nunca `as`.
+5. Tipos con Zod en `src/js/consts/schemas.ts`; datos externos se parsean, nunca `as`.
 6. Pines fijos: un SHA de 40 hex del kit en toda la app; tools vendorizadas al mismo SHA. Nunca `@main`.
 6.bis. El bloque `imports` de `deno.json` mapea el kit a sus fuentes `.ts` (con tipos): lo genera
    `agents/scripts/gen-import-map.mjs`; si se toca el pin o se usa un módulo nuevo del kit, se regenera.
@@ -188,7 +188,7 @@ iswc-diagrams/
 │   │   ├── kit-tags.ts         ← REGISTRO ÚNICO de tags (kit, app, vistas)
 │   │   ├── boot.ts             ← tema antes del primer pintado (script plano)
 │   │   ├── base/               ← componente.ts, zod.ts, props-registro.ts
-│   │   ├── consts/schemas/     ← *.schemas.ts (Zod; los tipos salen de aquí)
+│   │   ├── consts/schemas.ts    ← Zod (los tipos salen de aquí)
 │   │   ├── core/ · dominio/    ← lógica compartida sin DOM
 │   │   ├── demo/               ← lo que la app añade al shell de la galería (?s= e interruptor de estilo)
 │   │   └── components/iswd/    ← componentes transversales + all.ts

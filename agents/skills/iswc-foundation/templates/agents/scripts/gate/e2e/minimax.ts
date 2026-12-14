@@ -9,16 +9,8 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { z } from 'zod';
-import type { CredencialesMiniMax, Bloque } from "./schemas.ts";
-
-export const DevTokenSchema = z.object({
-  minimax: z.object({
-    apiKey: z.string().min(10),
-    model: z.string().default('MiniMax-M3'),
-    baseUrl: z.string().url().default('https://api.minimax.io/v1'),
-  }),
-}).passthrough();
+import { DevTokenSchema } from './schemas.ts';
+import type { CredencialesMiniMax, Bloque } from './schemas.ts';
 
 /** Credenciales de `dev-token.json`, o `null` si no hay (la prueba se salta con motivo). */
 export function credencialesMiniMax(raiz = Deno.cwd()): CredencialesMiniMax | null {
@@ -58,7 +50,7 @@ function normalizarJson(texto: string): unknown {
 
 
 function aPartes(bloques: unknown): Array<Record<string, unknown>> {
-  return (Array.isArray(bloques) ? bloques : [bloques]).flatMap((b: Bloque | string) => {
+  return (Array.isArray(bloques) ? bloques : [bloques]).flatMap((b: Bloque | string): Array<Record<string, unknown>> => {
     if (typeof b === 'string') return [{ type: 'text', text: b }];
     if (!b || typeof b !== 'object') return [];
     if (b.type === 'text') return [{ type: 'text', text: b.text }];

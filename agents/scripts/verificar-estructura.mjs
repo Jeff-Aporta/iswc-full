@@ -9,6 +9,8 @@
 //      y el CDN sirve el registrador de cada plugin registrado en el pin del registro del kit.
 //   3. El CDN sigue sirviendo el kit en cada SHA pineado (200). Si esto falla, el kit
 //      se ha borrado o el pin no existe: hay que actuar, no avisar.
+//   4. Los tipos del meta repo viven en UN solo `schemas.ts` por categoría: ni una carpeta
+//      `schemas/` ni un `*.schemas.ts` suelto (la regla del autor, 11-dic-2026).
 //
 // Uso: node agents/scripts/verificar-estructura.mjs [--json] [--sin-red]
 // Códigos: 0 ok · 1 fallo (algo no cumple) · 2 datos inválidos (no se puede ni comprobar).
@@ -201,6 +203,27 @@ for (const [nombre, p] of Object.entries(pines.plugins ?? {})) {
     resultados.push({ comprobacion: `cdn-plugin:${nombre}:${p.pinRegistro.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
     if (!ok) fallos.push(`el CDN no sirve el plugin ${nombre} en ${p.pinRegistro.slice(0, 12)} (HTTP ${code || 'sin respuesta'}): su repo NO se borra`);
   }
+}
+
+// 6. Los tipos viven en UN solo `schemas.ts` por categoría: ni carpetas `schemas/` ni `*.schemas.ts`.
+const versionados = git(RAIZ, 'ls-files').salida.split('\n').filter(Boolean);
+const carpetasSchemas = new Set();
+const sueltosSchemas = [];
+for (const fichero of versionados) {
+  if (fichero.startsWith('base/')) continue;
+  const partes = fichero.split('/');
+  const pos = partes.indexOf('schemas');
+  if (pos >= 0) carpetasSchemas.add(partes.slice(0, pos + 1).join('/'));
+  if (partes[partes.length - 1].endsWith('.schemas.ts')) sueltosSchemas.push(fichero);
+}
+const okSchemas = carpetasSchemas.size === 0 && sueltosSchemas.length === 0;
+resultados.push({
+  comprobacion: 'schemas',
+  ok: okSchemas,
+  detalle: okSchemas ? 'un solo schemas.ts por categoría' : `${carpetasSchemas.size} carpeta(s) schemas/ y ${sueltosSchemas.length} fichero(s) *.schemas.ts`,
+});
+if (!okSchemas) {
+  fallos.push(`hay carpetas schemas/ (${[...carpetasSchemas].join(', ')}) o ficheros *.schemas.ts (${sueltosSchemas.join(', ')}): los tipos van en un solo schemas.ts por categoría`);
 }
 
 const ok = fallos.length === 0;
