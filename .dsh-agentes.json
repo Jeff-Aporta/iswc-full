@@ -1,7 +1,8 @@
 {
   "gate": [
     "node /root/.dsh/repos/dsh-agentes/herramientas/migrar-agents.mjs . --verificar-indice",
-    "node agents/scripts/verificar-estructura.mjs"
+    "node agents/scripts/verificar-estructura.mjs",
+    "node --test agents/scripts/formato/formato.test.mjs"
   ],
-  "nota": "Gate del meta repo ISWC: (1) el índice maestro AGENTS.md no deja ningún .md huérfano; (2) los submódulos base/ están en el SHA declarado en base/PINES.json y el CDN sigue sirviendo el kit en los pines (el repo Jeff-Aporta/is-webcomponents NO se borra: ver agents/specs/iswc-full-estructura.md). En el PC la ruta de la herramienta es D:/VPS/transversales/dsh-agentes/herramientas/migrar-agents.mjs."
+  "nota": "Gate del meta repo ISWC: (1) el índice maestro AGENTS.md no deja ningún .md huérfano; (2) los submódulos base/ están en el SHA declarado en base/PINES.json y el CDN sigue sirviendo el kit en los pines (el repo Jeff-Aporta/is-webcomponents NO se borra: ver agents/specs/iswc-full-estructura.md); (3) las tres reglas de formato del autor (una sentencia por línea, un type por línea y type en vez de interface) se comprueban solas con la prueba de formato. En el PC la ruta de la herramienta es D:/VPS/transversales/dsh-agentes/herramientas/migrar-agents.mjs."
 }

@@ -136,7 +136,9 @@ if (!sinRed && pines.kit?.cdn) {
     try {
       const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25', url], { encoding: 'utf8' });
       code = Number((r.stdout ?? '').trim());
-    } catch { code = 0; }
+    } catch {
+      code = 0;
+    }
     const ok = code === 200;
     resultados.push({ comprobacion: `cdn:${sha.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
     if (!ok) fallos.push(`el CDN no sirve el kit en ${sha.slice(0, 12)} (HTTP ${code || 'sin respuesta'}): el repo Jeff-Aporta/is-webcomponents NO se borra`);
@@ -153,7 +155,9 @@ if (!sinRed && pines.diagramas?.cdn) {
     try {
       const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25', url], { encoding: 'utf8' });
       code = Number((r.stdout ?? '').trim());
-    } catch { code = 0; }
+    } catch {
+      code = 0;
+    }
     const ok = code === 200;
     resultados.push({ comprobacion: `cdn-diagramas:${sha.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
     if (!ok) fallos.push(`el CDN no sirve la app de diagramas en ${sha.slice(0, 12)} (HTTP ${code || 'sin respuesta'})`);
@@ -200,7 +204,9 @@ for (const [nombre, p] of Object.entries(pines.plugins ?? {})) {
     try {
       const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25', url], { encoding: 'utf8' });
       code = Number((r.stdout ?? '').trim());
-    } catch { code = 0; }
+    } catch {
+      code = 0;
+    }
     const ok = code === 200;
     resultados.push({ comprobacion: `cdn-plugin:${nombre}:${p.sha.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
     if (!ok) fallos.push(`el CDN no sirve el plugin ${nombre} en ${p.sha.slice(0, 12)} (HTTP ${code || 'sin respuesta'}): su repo NO se borra`);

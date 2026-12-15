@@ -59,7 +59,8 @@ const CARPETAS_AGENTE = new Set(['specs', 'skills', 'runbooks', 'herramientas'])
 const listar = (d, o = []) => {
   for (const e of readdirSync(d, { withFileTypes: true })) {
     const p = join(d, e.name);
-    if (e.isDirectory()) listar(p, o); else o.push(p);
+    if (e.isDirectory()) listar(p, o);
+    else o.push(p);
   }
   return o;
 };

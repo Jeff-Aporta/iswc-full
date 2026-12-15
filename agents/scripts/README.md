@@ -30,6 +30,10 @@ Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayu
 | [`agents/scripts/reencaminar-enlaces.mjs`](reencaminar-enlaces.mjs) | Re-ancla los enlaces de la capa de agentes consolidada a las rutas del repo maestro (`agents/...` o `base/<repo>/...`). Es lo que mantiene los enlaces vivos al copiar la capa de un repo a otro. |
 | [`agents/scripts/auditar-kits.mjs`](auditar-kits.mjs) | Audita un kit (ui, data, docs) en Chromium headless: recorre cada componente de la galería en los estados abierto, angosto y oscuro, y lista los defectos (consola, desbordes, demos vacías y violaciones de axe). Escribe JSON con `--json` y sale con código 1 si hay defectos. |
 | [`agents/scripts/verificar-estructura.mjs`](verificar-estructura.mjs) | Verifica el QUÉ del meta repo: los dos submódulos están clonados y en el SHA declarado, y el CDN del kit responde en el SHA pineado. |
+| [`agents/scripts/formato/check-formato.mjs`](formato/check-formato.mjs) | Detector de las tres reglas de formato del autor (11-dic-2026): una sentencia por línea, un type por línea y `type` en vez de `interface`. Informa `archivo:línea` y sale con código 1. |
+| [`agents/scripts/formato/codemod-formato.mjs`](formato/codemod-formato.mjs) | Parte las líneas con dos sentencias (no toca la lógica). `--aplicar` para escribir. |
+| [`agents/scripts/formato/tipos-formato.mjs`](formato/tipos-formato.mjs) | Deja cada tipo en una línea y convierte `interface` en `type`. `--aplicar` para escribir. |
+| [`agents/scripts/formato/formato.test.mjs`](formato/formato.test.mjs) | La prueba que hace **fallar sola** la regla de formato: analiza el repo entero y sale en ROJO si hay una sola violación (`node --test agents/scripts/formato/formato.test.mjs`). |
 
 ## Los scripts de los repos base
 

@@ -11,11 +11,7 @@ import { z } from 'zod';
  * Harness — los tipos de `harness.ts` (Zod + `z.infer`).
  */
 
-export type Pagina = {
-  goto(url: string, o?: { waitUntil?: string }): Promise<unknown>;
-  evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>;
-  on(evento: string, fn: (m: { type(): string; text(): string }) => void): void;
-};
+export type Pagina = { goto(url: string, o?: { waitUntil?: string }): Promise<unknown>; evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>; on(evento: string, fn: (m: { type(): string; text(): string }) => void): void; };
 
 /**
  * ¿El evento de consola es un error?
