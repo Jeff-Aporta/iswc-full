@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "26eb6fa063ca24151a93d99369d08bbd3faa7ecd",
+    "sha": "0a3c1f571a667130c4cb0f2684e01b2393c47cd3",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -33,7 +33,8 @@
       "8613c7f1ddd51b421b602d59562ce6dc506d26c0",
       "987048cb23025ee8e61b2c852949daa6c956494c",
       "c3179c2fb72116cab8779ab84d4465221dcb2508",
-      "26eb6fa063ca24151a93d99369d08bbd3faa7ecd"
+      "26eb6fa063ca24151a93d99369d08bbd3faa7ecd",
+      "0a3c1f571a667130c4cb0f2684e01b2393c47cd3"
     ],
     "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
@@ -48,7 +49,7 @@
       "sha": "5f89f71e2933c6b1130f7f44a7ebf0ef9480664e",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "26eb6fa063ca24151a93d99369d08bbd3faa7ecd",
+      "pinRegistro": "0a3c1f571a667130c4cb0f2684e01b2393c47cd3",
       "vistas": {
         "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@357fe0ef0875a7abe897ae426c24b16cabde23ed/views/admin-agentes.template.html"
       },
@@ -68,7 +69,7 @@
       "sha": "a70339d581b5cb2171a1adb46b0bfd6f65dcbe48",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "26eb6fa063ca24151a93d99369d08bbd3faa7ecd",
+      "pinRegistro": "0a3c1f571a667130c4cb0f2684e01b2393c47cd3",
       "absorbe": [
         "iswc-datos",
         "iswc-diagrams"
@@ -87,7 +88,7 @@
         "iswc-docs"
       ],
       "nota": "Renombre de iswc-docs (dic-2026). Ya esta en el registro de plugins del kit y publica iswc-plugin/v1. Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground; la raiz del repo sigue siendo la portada del visor.",
-      "pinRegistro": "26eb6fa063ca24151a93d99369d08bbd3faa7ecd"
+      "pinRegistro": "0a3c1f571a667130c4cb0f2684e01b2393c47cd3"
     }
   },
   "consolidacion": {
