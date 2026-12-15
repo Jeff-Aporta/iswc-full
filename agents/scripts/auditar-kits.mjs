@@ -97,7 +97,14 @@ for (let i = 0; i < TRABAJADORES; i += 1) {
   paginas.push(pg);
 }
 if (!aAuditar.length) {
+  // El nav de la galeria se monta despues de `data-app-ready`: sin esperar, la lista sale vacia
+  // y la auditoria se reportaria en verde sin haber mirado nada.
+  await paginas[0].waitForFunction(() => document.querySelectorAll('.shell-nav__item[data-tag]').length > 0, { timeout: 30000 }).catch(() => {});
   aAuditar = await paginas[0].evaluate(() => [...document.querySelectorAll('.shell-nav__item[data-tag]')].map((b) => b.dataset.tag));
+  if (!aAuditar.length) {
+    console.error(`[auditar] la pagina ${PAGE} no montó el nav de la galeria: no hay nada que auditar`);
+    process.exit(2);
+  }
   if (LIMITE > 0) aAuditar = aAuditar.slice(0, LIMITE);
 }
 
