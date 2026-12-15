@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "af81a0a05476113a932b1c8c7e222eee450c055e",
+    "sha": "505a466f3e44bfe49e99d5a3e5b59fc140a4376e",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -18,7 +18,10 @@
       "ab2ebeef32d82bdcee2018676cb2511f91ec15e7",
       "870986ab8b4924f00d6c7e1dd2e4d5cc8f0336ba",
       "8d63e205784e6c17567a3303910d485eeaa43d93",
-      "af81a0a05476113a932b1c8c7e222eee450c055e"
+      "af81a0a05476113a932b1c8c7e222eee450c055e",
+      "d56a76e93a23eb5c467b321a053d2369ea933b1d",
+      "b29f5df31fce1056dc18a7e059399f1a72e347bc",
+      "505a466f3e44bfe49e99d5a3e5b59fc140a4376e"
     ],
     "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
@@ -30,10 +33,10 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "8f7205c5e9cd6456ac1a08c0c9896c2487815d7b",
+      "sha": "a3533caef1000bfdb74577fcf662ca2bd270895a",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "af81a0a05476113a932b1c8c7e222eee450c055e",
+      "pinRegistro": "505a466f3e44bfe49e99d5a3e5b59fc140a4376e",
       "vistas": {
         "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@357fe0ef0875a7abe897ae426c24b16cabde23ed/views/admin-agentes.template.html"
       },
@@ -50,10 +53,10 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "1654c02497d5f5c49dd3bd4038621aa598b2c1b8",
+      "sha": "4c985dbb690544599e57c19e2025a1f343d9ef6e",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "af81a0a05476113a932b1c8c7e222eee450c055e",
+      "pinRegistro": "505a466f3e44bfe49e99d5a3e5b59fc140a4376e",
       "absorbe": [
         "iswc-datos",
         "iswc-diagrams"
@@ -66,13 +69,13 @@
       "modo": "repo-hermano",
       "categoria": "documentacion (IS-Swagger, prefijo docs-)",
       "prefijo": "docs-",
-      "sha": "ea3e35ee4fa861d35b97713caa132c0ca29c7ef1",
+      "sha": "2b5bccb4c0be62d65061c1b2cc24a206de4cae87",
       "registrado": true,
       "absorbe": [
         "iswc-docs"
       ],
       "nota": "Renombre de iswc-docs (dic-2026). Ya esta en el registro de plugins del kit y publica iswc-plugin/v1. Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground; la raiz del repo sigue siendo la portada del visor.",
-      "pinRegistro": "af81a0a05476113a932b1c8c7e222eee450c055e"
+      "pinRegistro": "505a466f3e44bfe49e99d5a3e5b59fc140a4376e"
     }
   },
   "consolidacion": {
