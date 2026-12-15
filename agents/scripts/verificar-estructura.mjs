@@ -193,15 +193,17 @@ for (const [nombre, p] of Object.entries(pines.plugins ?? {})) {
     resultados.push({ comprobacion: `checkout-plugin:${nombre}`, ok: true, detalle: `${checkout.slice(0, 12)} contiene el pin ${p.sha.slice(0, 12)} (hay trabajo por publicar)` });
   }
   if (!sinRed && p.registrado && p.cdn && p.pinRegistro) {
-    const url = p.cdn.replace('{sha}', p.pinRegistro);
+    // El CDN del plugin se sirve en SU SHA (el que declara el meta repo); el
+    // `pinRegistro` es el commit del KIT que publica el registro con ese SHA.
+    const url = p.cdn.replace('{sha}', p.sha);
     let code = 0;
     try {
       const r = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25', url], { encoding: 'utf8' });
       code = Number((r.stdout ?? '').trim());
     } catch { code = 0; }
     const ok = code === 200;
-    resultados.push({ comprobacion: `cdn-plugin:${nombre}:${p.pinRegistro.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
-    if (!ok) fallos.push(`el CDN no sirve el plugin ${nombre} en ${p.pinRegistro.slice(0, 12)} (HTTP ${code || 'sin respuesta'}): su repo NO se borra`);
+    resultados.push({ comprobacion: `cdn-plugin:${nombre}:${p.sha.slice(0, 12)}`, ok, detalle: `HTTP ${code || 'sin respuesta'}` });
+    if (!ok) fallos.push(`el CDN no sirve el plugin ${nombre} en ${p.sha.slice(0, 12)} (HTTP ${code || 'sin respuesta'}): su repo NO se borra`);
   }
 }
 

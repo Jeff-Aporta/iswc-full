@@ -28,6 +28,7 @@ Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayu
 | Script | Qué hace |
 |---|---|
 | [`agents/scripts/reencaminar-enlaces.mjs`](reencaminar-enlaces.mjs) | Re-ancla los enlaces de la capa de agentes consolidada a las rutas del repo maestro (`agents/...` o `base/<repo>/...`). Es lo que mantiene los enlaces vivos al copiar la capa de un repo a otro. |
+| [`agents/scripts/auditar-kits.mjs`](auditar-kits.mjs) | Audita un kit (ui, data, docs) en Chromium headless: recorre cada componente de la galería en los estados abierto, angosto y oscuro, y lista los defectos (consola, desbordes, demos vacías y violaciones de axe). Escribe JSON con `--json` y sale con código 1 si hay defectos. |
 | [`agents/scripts/verificar-estructura.mjs`](verificar-estructura.mjs) | Verifica el QUÉ del meta repo: los dos submódulos están clonados y en el SHA declarado, y el CDN del kit responde en el SHA pineado. |
 
 ## Los scripts de los repos base
