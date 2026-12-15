@@ -142,8 +142,23 @@ const trabajos = paginas.map(async (pagina, i) => {
     await pagina.setViewportSize({ width: estado.ancho, height: estado.alto });
     await pagina.evaluate((tema) => {
       document.documentElement.dataset.theme = tema;
+      // Recalculo de estilos: la transicion de fondo arranca ya (sin esto se mide
+      // el instante en que el texto es del tema nuevo y el fondo del viejo).
+      void document.body.getBoundingClientRect();
     }, estado.tema);
     await pagina.waitForTimeout(180);
+    // Esperar a que terminen las transiciones: el contraste se mide sobre el
+    // estado estable, no a mitad del fundido del cambio de tema.
+    await pagina.evaluate(() => Promise.race([
+      Promise.all(document.getAnimations()
+        .filter((a) => {
+          const t = a.effect?.getComputedTiming?.();
+          if (!t) return false;
+          return Number.isFinite(t.duration) && t.duration > 0 && t.iterations !== Infinity;
+        })
+        .map((a) => a.finished.catch(() => {}))),
+      new Promise((r) => setTimeout(r, 800)),
+    ]));
     const medidas = await pagina.evaluate(() => {
       const raiz = document.documentElement;
       const desborde = Math.max(0, raiz.scrollWidth - window.innerWidth);
