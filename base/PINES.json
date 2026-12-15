@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "1c5a3da1af5a7ee6cdd018436b38c869f77f9374",
+    "sha": "605527ec9e9a929d51fc4f46afced3920683f047",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -23,7 +23,8 @@
       "b29f5df31fce1056dc18a7e059399f1a72e347bc",
       "505a466f3e44bfe49e99d5a3e5b59fc140a4376e",
       "424a158a346ffe1fc5057dfad7120b689b06e8f5",
-      "1c5a3da1af5a7ee6cdd018436b38c869f77f9374"
+      "1c5a3da1af5a7ee6cdd018436b38c869f77f9374",
+      "605527ec9e9a929d51fc4f46afced3920683f047"
     ],
     "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
@@ -35,10 +36,10 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "1850db5e5e953b13ce3a62610fe6f7d511630190",
+      "sha": "65bae7ce82320065e24d2c4e4102c145affed517",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "1c5a3da1af5a7ee6cdd018436b38c869f77f9374",
+      "pinRegistro": "605527ec9e9a929d51fc4f46afced3920683f047",
       "vistas": {
         "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@357fe0ef0875a7abe897ae426c24b16cabde23ed/views/admin-agentes.template.html"
       },
@@ -55,10 +56,10 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "0b29a156b6812eeb0e171338e43bec5c5a5c97f2",
+      "sha": "a37b9ec0d58d87ebdb55d5b6e719ab37e2ba6ac2",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
-      "pinRegistro": "1c5a3da1af5a7ee6cdd018436b38c869f77f9374",
+      "pinRegistro": "605527ec9e9a929d51fc4f46afced3920683f047",
       "absorbe": [
         "iswc-datos",
         "iswc-diagrams"
@@ -77,7 +78,7 @@
         "iswc-docs"
       ],
       "nota": "Renombre de iswc-docs (dic-2026). Ya esta en el registro de plugins del kit y publica iswc-plugin/v1. Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground; la raiz del repo sigue siendo la portada del visor.",
-      "pinRegistro": "1c5a3da1af5a7ee6cdd018436b38c869f77f9374"
+      "pinRegistro": "605527ec9e9a929d51fc4f46afced3920683f047"
     }
   },
   "consolidacion": {
