@@ -1,0 +1,35 @@
+﻿turno-pesado : ▶ turno pesado tomado
+En línea: 1 Carácter: 209
++ ... bcomponents-wt-paletas'; turno-pesado deno task test:all 2>&1 | Out-F ...
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (▶ turno pesado tomado:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Task test:all deno task gate:run
+Task gate:run deno run -A --no-check agents/scripts/triggers/test-all.mjs
+
+========================================================================
+[test:all] typecheck
+========================================================================
+    28 src/app/app.ts
+    22 src/pages/theming.ts
+     4 src/utils/section-schema.ts
+     3 src/cdn/sheet-cache.ts
+     3 src/utils/system
+     2 node_modules/.deno/runonweb@0.1.0
+     1 src/pages/ecosystem.ts
+     1 src/pages/ecosystem.ts
+     1 src/styles/palette-build.ts
+     1 src/vendor-distributions/client
+     1 src/vendor-distributions/shared
+typecheck: 67 errores (línea base 67)
+typecheck: PASS
+Task typecheck deno run -A agents/scripts/typecheck.mjs
+[test:all] typecheck OK (42394ms)
+
+========================================================================
+[test:all] test
+========================================================================
+✖ turno pesado: 20 min de techo (DSH_TURNO_MAX_MS) superados; se mata el árbol del comando. No es un fallo del código: 
+reintenta más tarde.
+turno-pesado: el comando no ha muerto tras el techo: se suelta la plaza igual (código 75).

@@ -1,0 +1,496 @@
+diff --git a/herramientas/monitor.mjs b/herramientas/monitor.mjs
+index f276e6e..e761a11 100644
+--- a/herramientas/monitor.mjs
++++ b/herramientas/monitor.mjs
+@@ -26,7 +26,7 @@ import { conteoPanel } from './conteo-panel.mjs';
+ // EL REGISTRO EN SQLITE (punto B7 del plan maestro): `/registro.json` sirve lo que hay en la base del nodo.
+ import { exportarJson } from './registro.mjs';
+ // EL EFFORT REAL DE UN PARCHE (C1): el más bajo de las dos líneas que lo deciden (modelo del agente y proveedor).
+-import { execFile } from 'node:child_process';
++import { execFile, spawn } from 'node:child_process';
+ import { effortDeParche, modeloValido, modeloBasico, encargoBasico, PERFILES_BASICOS } from './effort-dinamico.mjs';
+ // EL MODELO CON EL QUE CORRERA UN ENCARGO (autor, 8-dic-2026): la MISMA regla que el lanzador (effort-dinamico.mjs parche):
+ // «MODELO:» del brief manda; si no, M3 para EFFORT: low, perfil basico o nombre de encargo basico; si no, el de por defecto.
+@@ -73,6 +73,9 @@ import { latido } from './vivo.mjs';
+ // BITÁCORAS (punto B6 del plan maestro): el CORTE del lote es automático. El monitor es el único que ve los
+ // terminados de TODOS los nodos (PC y VPS), así que es el que dispara el corte cuando se acumulan 100.
+ import { cortarSiToca as cortarLoteSiToca } from './bitacora-lotes.mjs';
++// «REVELAR EN CARPETA» (autor, 11-dic-2026): el botón de cada bitácora abre el explorador del PC con el vídeo
++// seleccionado. La regla (solo rutas dentro de `bitacoras/`) vive en el módulo, para que se pueda probar sin abrir nada.
++import { rutaRevelable, comandoRevelar, HAY_EXPLORER } from './revelar.mjs';
+ // PANEL DEL ADMINISTRADOR POR APP (autor, 4-dic-2026): el registro (admins.json) dice qué admins hay; este módulo da
+ // los datos de CADA uno (su chat, sus lotes, el estado del vigilante y el suyo) y el endpoint /admin.json los sirve
+ // (solo de la app PROPIA del 4399; de una app nunca se listan los administradores de otra, autor 7-dic-2026).
+@@ -92,7 +95,7 @@ import { comandoPausaVps, comandoEstadoEInformeVps, parseEstadoEInforme, efectoP
+ // cotas vive en la carpeta de trabajo de CADA nodo y lo lee su gestor en cada ciclo.
+ import { leerCuotas, mezclarCuotas, quitarCuota, errorDeCota } from './cuotas-llaves.mjs';
+ import { LOW5H_POR_DEFECTO, LOW_SEM_POR_DEFECTO } from './umbrales-effort.mjs';
+-import { leerSuspensiones, suspenderLlave, reanudarLlave } from './suspension-llaves.mjs';
++import { leerSuspensiones, suspenderLlave, reanudarLlave, HISTERESIS_COTA } from './suspension-llaves.mjs';
+ // LA MISMA fuente de «vivos» que el gestor (marcas .corridas/*.trabajando con PID VIVO): antes el monitor miraba solo
+ // la existencia de la marca y contaba como «trabajando» a procesos ya muertos (hasta 20 min), así que su total no
+ // cuadraba con el del gestor (2-dic-2026).
+@@ -368,7 +371,9 @@ function previstoDe(x) {
+ // Un encargo REMOTO solo esta «corriendo» si su pid sigue vivo en el nodo (vivosDetalle) y no tiene `fin`.
+ // El estado del nodo arrastra entradas zombi (terminaron y se quedaron en «corriendo»): sin esto el panel pinta
+ // como «trabajando» muchas mas tarjetas de las que hay vivas y la cabecera no cuadra con las tarjetas.
+-const vivoRemoto = (r, x) => !x.fin && (Date.now() - (x.inicio ?? 0) < 180e3 || (r.vivosDetalle ?? []).some((v) => String(v.id).endsWith('-' + Math.floor((x.inicio ?? 0) / 1000))));
++const vivoRemoto = (r, x) => !x.fin && (Date.now() - (x.inicio ?? 0) < 180e3 || (r.vivosDetalle ?? []).some((v) => v.enc === x.nombre || String(v.id).endsWith('-' + Math.floor((x.inicio ?? 0) / 1000))));
++// 11-dic-2026: también por NOMBRE del encargo. El estado del VPS guardaba el `inicio`/pid del envoltorio muerto,
++// no el de la corrida viva: el id no coincidía y el panel decía «terminó» con el agente trabajando (2/2 y 1 tarjeta).
+ const estadoRemoto = (r, x) => (x.estado === 'corriendo' && !vivoRemoto(r, x) ? 'termino' : x.estado);
+ const encargosRemotos = () => [...remotos.values()].flatMap((r) => (r.encargos ?? []).map((x) => ({ ...x, estado: estadoRemoto(r, x), datosT: r.recibido ?? 0, previsto: previstoDe(x), ...(SIN_CORRER.has(estadoRemoto(r, x)) ? { modeloId: modeloPrevisto(x.nombre, x.brief ?? cabecerasRemotas.get(r.nodo + '/' + x.nombre), x.modeloId) } : {}), carpeta: x.canonica || x.carpeta, carpetaNodo: x.carpeta, nodo: r.nodo, marca: marcaDe(r.nodo),
+   // Sesiones del nodo remoto: la vigente, la de la corrida PREVIA y el historial (los trae el estado-json del nodo).
+@@ -583,6 +588,20 @@ function fallosTodos() {
+ }
+ // BITÁCORAS (autor, 3-dic-2026): cada 100 terminados forman un lote (bitacora.mjs); sus tarjetas van en un acordeón.
+ let bitCache = { t: 0, v: [] };
++/** Las CIFRAS de un lote (datos.json): las que salen en los chips de la fila (encargos, horas, tokens, resultados). */
++function cifrasDe(d) {
++  if (!d || typeof d !== 'object') return null;
++  const porRes = new Map((Array.isArray(d.porResultado) ? d.porResultado : []).map(([k, v]) => [String(k), Number(v) || 0]));
++  return {
++    n: Number(d.n) || null,
++    horas: Number.isFinite(d.trabajadoMs) ? Math.round((d.trabajadoMs / 36e5) * 10) / 10 : null,
++    horasCalendario: Number.isFinite(d.duracionMs) ? Math.round((d.duracionMs / 36e5) * 10) / 10 : null,
++    tokens: Number.isFinite(d.tokens) ? d.tokens : null,
++    ok: porRes.get('ok') ?? 0,
++    parcial: porRes.get('parcial') ?? 0,
++    fallido: porRes.get('fallido') ?? 0,
++  };
++}
+ function bitacoras() {
+   if (Date.now() - bitCache.t < 60000) return bitCache.v;
+   const base = join(DIR, 'bitacoras'); const v = [];
+@@ -590,7 +609,16 @@ function bitacoras() {
+     for (const d of readdirSync(base).filter((d) => /^\d{3}$/.test(d)).sort()) {
+       const l = leer(join(base, d, 'lote.json'), null); if (!l) continue;
+       const b = leer(join(base, d, 'bitacora.json'), {});
+-      v.push({ lote: d, n: l.encargos.length, desde: l.desde, hasta: l.hasta, claves: l.encargos.map((e) => e.clave), titulo: b.titulo ?? null, resumen: b.resumen ?? null, video: existsSync(join(base, d, 'video.mp4')) ? `/bitacoras/${d}/video.mp4` : null });
++      const vf = join(base, d, 'video.mp4'); const hayVideo = existsSync(vf);
++      v.push({
++        lote: d, n: l.encargos.length, desde: l.desde, hasta: l.hasta, claves: l.encargos.map((e) => e.clave),
++        titulo: b.titulo ?? null, resumen: b.resumen ?? null,
++        video: hayVideo ? `/bitacoras/${d}/video.mp4` : null,
++        videoMb: hayVideo ? Math.round((statSync(vf).size / 1048576) * 10) / 10 : null,   // el tamaño REAL del vídeo
++        rutaVideo: hayVideo ? normalize(vf) : null,                                   // dónde está (para abrirlo a mano)
++        puedeRevelar: HAY_EXPLORER,                                                     // en el VPS no hay explorador
++        cifras: cifrasDe(leer(join(base, d, 'datos.json'), null)),
++      });
+     }
+   } catch { /* sin bitácoras */ }
+   bitCache = { t: Date.now(), v }; return v;
+@@ -910,32 +938,34 @@ const HTML = String.raw`<!doctype html><html lang="es" data-theme="dark" data-pa
+ <title>Agentes dsh</title>
+ <!-- KIT ISWC (núcleo iswc-base @4567b90c, controles de iswc-ui @5fb7d227 y tabla de iswc-datos @404735c4): el modal del panel del administrador es el <iswc-dialog> del kit. Sus hojas solo
+      traen tokens :root y estilos de componentes: no tocan body/html/* de esta página. -->
+-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@71727885caceb0839ba1fd0cdaf91347874e0fff/dist/cdn/is-base.min.css">
+-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@71727885caceb0839ba1fd0cdaf91347874e0fff/dist/cdn/palettes.min.css">
+-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/feedback/progress-bar.css">
+-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/forms/time-input.css">
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@1e50a6253f767a782ed6fce933356ba2f585f485/dist/cdn/is-base.min.css">
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@1e50a6253f767a782ed6fce933356ba2f585f485/dist/cdn/palettes.min.css">
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/feedback/progress-bar.css">
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/forms/time-input.css">
+ <script type="module">
+ // <iswc-dialog> del kit, con sus dependencias (el botón y el icono del cierre del header).
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/layout/dialog.min.mjs';
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/actions/button.min.mjs';
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@71727885caceb0839ba1fd0cdaf91347874e0fff/dist/cdn/media/icon.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/layout/dialog.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/actions/button.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@1e50a6253f767a782ed6fce933356ba2f585f485/dist/cdn/media/icon.min.mjs';
+ // El SELECTOR de administrador es el <iswc-select> del kit (con <iswc-option>) y la TABLA de las últimas corridas es su
+ // <iswc-data-grid>: no queda ni un <select> ni una <table> artesanales en el panel.
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/forms/select.min.mjs';
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/forms/option.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/forms/select.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/forms/option.min.mjs';
+ // La FRANJA del VPS usa el reloj circular de 24 h del kit (<iswc-time-range-dial>): se arrastran las manijas o el arco.
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/forms/time-range-dial.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/forms/time-range-dial.min.mjs';
+ // La cota de cada llave: <iswc-slider> con nivel de fondo (consumo real) y mango (cota), con teclado y arrastre.
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/forms/slider.min.mjs';
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/actions/dropdown.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/forms/slider.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/actions/dropdown.min.mjs';
+ import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@96b321ee701c59ec193f3b6ce1af2a09014699a3/dist/cdn/js/components/iswdt/data/data-grid.min.mjs';
+ // La ETIQUETA de estado de un rol es el <iswc-tag> del kit (dormido gris · corriendo verde · espera ámbar · rotando azul).
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/feedback/tag.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/feedback/tag.min.mjs';
+ // La BARRA de la próxima pasada del vigilante es el <iswc-progress-bar> del kit (nada artesanal).
+-import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/feedback/progress-bar.min.mjs';
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/feedback/progress-bar.min.mjs';
++// Las CIFRAS de cada bitácora son los <iswc-badge> del kit (las «chips» de la fila): nada de etiquetas artesanales.
++import 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/feedback/badge.min.mjs';
+ </script>
+ <style>
+-:root{--bg:var(--iswc-bg,#0f1115);--sup:var(--iswc-bg-soft,#171a21);--sup2:var(--iswc-bg-elev,#161b22);--borde:var(--iswc-border,#262b36);--txt:var(--iswc-text,#e6e8ee);--sua:var(--iswc-text-soft,#9aa3b2);--ok:#3fb950;--run:#f0a818;--mal:#f85149;--vacio:var(--iswc-control-bg,#2a2d33)}
++:root{--bg:var(--iswc-bg);--sup:var(--iswc-bg-soft);--sup2:var(--iswc-bg-elev);--borde:var(--iswc-border);--txt:var(--iswc-text);--sua:var(--iswc-text-soft);--ok:var(--iswc-success);--run:var(--iswc-warning);--mal:var(--iswc-danger);--vacio:var(--iswc-control-bg)}
+ :root{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
+ /* Mangos de la cota (autor, 11-dic-2026): SIEMPRE el color de marca de la paleta activa (azul con delfín); los colores de nivel solo pintan la barra de consumo. */
+ iswc-slider.cota-sl{--iswc-slider-fill:var(--iswc-color-brand,var(--iswc-accent));--iswc-slider-thumb-bg:var(--iswc-color-brand,var(--iswc-accent))}
+@@ -953,28 +983,41 @@ h1{font-size:1.25em;margin:0 0 .2em}
+ .franjaPanel iswc-time-range-dial{--iswc-dial-size:min(16em,70vw)}.franjaAyuda{opacity:.6;text-align:center;line-height:1.3}
+ .grupoNum{width:2.6em;height:2.6em;box-sizing:border-box;text-align:center;font:inherit;font-weight:700;font-size:1.05em;border-radius:50%;border:1px solid var(--borde);background:transparent;color:inherit;-moz-appearance:textfield}
+ .grupoNum::-webkit-inner-spin-button,.grupoNum::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}h2{font-size:1em;margin:1.4em 0 .5em;color:var(--sua)}.sub{color:var(--sua);font-size:.85em;margin-bottom:1em}
+-.estadoBar{display:flex;align-items:center;flex-wrap:wrap;gap:.6em;margin:.3em 0 .8em}.estadoBar .sub{margin:0}.avisoPausa{display:inline-flex;align-items:center;gap:.4em;padding:.2em .8em;border-radius:999em;border:1px solid #d29922;color:#d29922;background:rgba(210,153,34,.12);font-size:.85em;font-weight:600;cursor:help}.avisoPausa[hidden]{display:none}.resumen{display:flex;flex-direction:column;gap:.7em;margin-bottom:.8em}.nodos{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:.7em}.nodo{background:var(--sup);border:1px solid var(--borde);border-radius:.7em;padding:.6em .9em;display:flex;flex-direction:column;gap:.3em}.nodo.caido{border-color:var(--mal)}.nodoCab{display:flex;align-items:baseline;justify-content:space-between;gap:.6em}.nodoNom{font-weight:600}.nodoVivos{font-size:1.5em;font-variant-numeric:tabular-nums}.nodoVivos b{font-size:1.2em}.nodoDet{display:flex;flex-wrap:wrap;gap:.2em 1em;font-size:.85em;color:var(--sua)}.nodoDet b{color:var(--txt)}.nodoEtqs{display:flex;flex-wrap:wrap;gap:.2em .8em;font-size:.8em;color:var(--sua)}.nodoEtqs:empty{display:none}.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:.7em}.kpGrupo{background:var(--sup);border:1px solid var(--borde);border-radius:.7em;padding:.5em .9em}.kpTit{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--sua);margin-bottom:.2em}.kpFila{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.5em,1fr));gap:.6em}.kp{display:flex;flex-direction:column}.kp b{font-size:1.5em;line-height:1.1;font-variant-numeric:tabular-nums}.kp span{font-size:.75em;color:var(--sua)}details.mas{margin:0 0 1em;font-size:.85em;color:var(--sua)}details.mas>summary{cursor:pointer;opacity:.8;width:max-content}.masCont{display:flex;flex-direction:column;gap:.3em;margin-top:.4em}.masCont .sub,.masCont .leyenda{margin:0}.chip{background:var(--sup);border:1px solid var(--borde);border-radius:999px;padding:.3em .9em;font-size:.9em}.chip b{font-variant-numeric:tabular-nums}.chip.caido{border-color:var(--mal);color:var(--mal)}
++.estadoBar{display:flex;align-items:center;flex-wrap:wrap;gap:.6em;margin:.3em 0 .8em}.estadoBar .sub{margin:0}.avisoPausa{display:inline-flex;align-items:center;gap:.4em;padding:.2em .8em;border-radius:999em;border:1px solid var(--run);color:var(--run);background:color-mix(in srgb,var(--run) 12%,var(--sup2));font-size:.85em;font-weight:600;cursor:help}.avisoPausa[hidden]{display:none}.resumen{display:flex;flex-direction:column;gap:.7em;margin-bottom:.8em}.nodos{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:.7em}.nodo{background:var(--sup);border:1px solid var(--borde);border-radius:.7em;padding:.6em .9em;display:flex;flex-direction:column;gap:.3em}.nodo.caido{border-color:var(--mal)}.nodoCab{display:flex;align-items:baseline;justify-content:space-between;gap:.6em}.nodoNom{font-weight:600}.nodoVivos{font-size:1.5em;font-variant-numeric:tabular-nums}.nodoVivos b{font-size:1.2em}.nodoDet{display:flex;flex-wrap:wrap;gap:.2em 1em;font-size:.85em;color:var(--sua)}.nodoDet b{color:var(--txt)}.nodoEtqs{display:flex;flex-wrap:wrap;gap:.2em .8em;font-size:.8em;color:var(--sua)}.nodoEtqs:empty{display:none}.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:.7em}.kpGrupo{background:var(--sup);border:1px solid var(--borde);border-radius:.7em;padding:.5em .9em}.kpTit{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--sua);margin-bottom:.2em}.kpFila{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.5em,1fr));gap:.6em}.kp{display:flex;flex-direction:column}.kp b{font-size:1.5em;line-height:1.1;font-variant-numeric:tabular-nums}.kp span{font-size:.75em;color:var(--sua)}details.mas{margin:0 0 1em;font-size:.85em;color:var(--sua)}details.mas>summary{cursor:pointer;opacity:.8;width:max-content}.masCont{display:flex;flex-direction:column;gap:.3em;margin-top:.4em}.masCont .sub,.masCont .leyenda{margin:0}.chip{background:var(--sup);border:1px solid var(--borde);border-radius:999px;padding:.3em .9em;font-size:.9em}.chip b{font-variant-numeric:tabular-nums}.chip.caido{border-color:var(--mal);color:var(--mal)}
+ .leyenda{display:flex;gap:.8em;flex-wrap:wrap;font-size:.82em;color:var(--sua);margin:0 0 1em}
+-.chat{min-height:80vh;max-height:80vh;overflow-y:auto;background:var(--sup2);border:1px solid #30363d;border-radius:10px;padding:1em;display:flex;flex-direction:column;gap:.5em}.ch-msg{max-width:75%;padding:.55em .8em;border-radius:12px;white-space:pre-wrap;line-height:1.35;font-size:.92em}.ch-msg.ent{align-self:flex-start;background:#2d1f0f;border:1px solid #6e4a1f;border-bottom-left-radius:3px}.ch-msg.sal{align-self:flex-end;background:#0f2a4a;border:1px solid #1f4f8a;border-bottom-right-radius:3px}.ch-de{font-weight:600;font-size:.8em;opacity:.8;margin-bottom:.2em}.ch-h{text-align:right;font-size:.72em;opacity:.6;margin-top:.25em}.ch-acc{align-self:center;max-width:90%;font-size:.78em;color:var(--sua);font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-acc span{opacity:.6}.ch-res{align-self:stretch;background:var(--sup2);border:1px dashed #3d444d;border-radius:10px;padding:.6em .9em;white-space:pre-wrap;font-size:.88em}.ch-mas{align-self:center;font-size:.78em;color:var(--sua);padding:.3em}
++.chat{min-height:80vh;max-height:80vh;overflow-y:auto;background:var(--sup2);border:1px solid var(--borde);border-radius:10px;padding:1em;display:flex;flex-direction:column;gap:.5em}.ch-msg{max-width:75%;padding:.55em .8em;border-radius:12px;white-space:pre-wrap;line-height:1.35;font-size:.92em}.ch-msg.ent{align-self:flex-start;background:color-mix(in srgb,var(--iswc-color-brand,var(--iswc-accent)) 16%,var(--sup2));border:1px solid color-mix(in srgb,var(--iswc-color-brand,var(--iswc-accent)) 45%,var(--borde));border-bottom-left-radius:3px}.ch-msg.sal{align-self:flex-end;background:color-mix(in srgb,var(--txt) 9%,var(--sup2));border:1px solid var(--borde);border-bottom-right-radius:3px}.ch-de{font-weight:600;font-size:.8em;opacity:.8;margin-bottom:.2em}.ch-h{text-align:right;font-size:.72em;opacity:.6;margin-top:.25em}.ch-acc{align-self:center;max-width:90%;font-size:.78em;color:var(--sua);font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-acc span{opacity:.6}.ch-res{align-self:stretch;background:var(--sup2);border:1px dashed var(--borde);border-radius:10px;padding:.6em .9em;white-space:pre-wrap;font-size:.88em}.ch-mas{align-self:center;font-size:.78em;color:var(--sua);padding:.3em}
+ .tempo{margin:0 0 1em;display:grid;grid-template-columns:minmax(24em,1fr) 2fr;gap:.8em;align-items:start}.tempo .tcol{display:flex;flex-direction:column;gap:.8em}@media(max-width:1100px){.tempo{grid-template-columns:minmax(0,1fr)}}.tempo>*,.tempo .tc,.tempo .tcol{min-width:0}.tempo .tc{overflow-x:auto}
+ /* La tarjeta de 24 h NO desplaza: el scroll (y los sticky: pie de suma/media y columnas congeladas) es del grid. */
+-.tc.tcGrid{overflow:hidden;min-width:0}.tcGrid{display:flex;flex-direction:column}.tcGridCuerpo{min-width:0;max-width:100%;margin-top:.4em;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.tcGridCuerpo>iswc-data-grid{flex:1 1 auto;min-height:0}.tempo .tc{background:var(--sup2);border:1px solid #30363d;border-radius:8px;padding:.7em .9em}.tempo .bb{display:flex;align-items:flex-end;gap:2px;height:70px;margin:.4em 0}.tempo .bb{height:150px}.tempo .bb .bg{flex:1;display:flex;align-items:flex-end;height:100%}.tempo .bb .pila{width:100%;display:flex;flex-direction:column;min-height:1px;border-radius:2px 2px 0 0;overflow:hidden}.tempo .bb .pila i{display:block;min-height:0}.tempo .reloj{display:flex;gap:2px;margin:.15em 0 .35em;min-height:1.4em}.tempo .reloj .bg{flex:1;position:relative;font-size:.78em;color:var(--txt);white-space:nowrap;overflow:visible}.reloj .bg small{position:absolute;left:0;transform:translateX(-30%)}.tempo table{width:100%;border-collapse:collapse;font-size:.85em}.tempo td,.tempo th{padding:.2em .4em;border-bottom:1px solid var(--vacio);text-align:left}.tempo td.n{text-align:right;font-variant-numeric:tabular-nums}
++.tc.tcGrid{overflow:hidden;min-width:0}.tcGrid{display:flex;flex-direction:column}.tcGridCuerpo{min-width:0;max-width:100%;margin-top:.4em;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.tcGridCuerpo>iswc-data-grid{flex:1 1 auto;min-height:0}.tempo .tc{background:var(--sup2);border:1px solid var(--borde);border-radius:8px;padding:.7em .9em}.tempo .bb{display:flex;align-items:flex-end;gap:2px;height:70px;margin:.4em 0}.tempo .bb{height:150px}.tempo .bb .bg{flex:1;display:flex;align-items:flex-end;height:100%}.tempo .bb .pila{width:100%;display:flex;flex-direction:column;min-height:1px;border-radius:2px 2px 0 0;overflow:hidden}.tempo .bb .pila i{display:block;min-height:0}.tempo .reloj{display:flex;gap:2px;margin:.15em 0 .35em;min-height:1.4em}.tempo .reloj .bg{flex:1;position:relative;font-size:.78em;color:var(--txt);white-space:nowrap;overflow:visible}.reloj .bg small{position:absolute;left:0;transform:translateX(-30%)}.tempo table{width:100%;border-collapse:collapse;font-size:.85em}.tempo td,.tempo th{padding:.2em .4em;border-bottom:1px solid var(--vacio);text-align:left}.tempo td.n{text-align:right;font-variant-numeric:tabular-nums}
+ .cupo{display:grid;grid-template-columns:repeat(auto-fit,minmax(30em,1fr));gap:.8em;margin:0 0 1em}.cupo{grid-template-columns:repeat(3,minmax(0,1fr))}.cupo .llave{grid-column:auto;min-width:0}.cupo .llave .dos{grid-template-columns:1fr}@media(max-width:80em){.cupo{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:48em){.cupo{grid-template-columns:1fr}}.llave{background:var(--sup2);border:1px solid var(--borde);border-radius:.6em;padding:.6em .9em}
+ .llave .dos{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}.fq{margin:.3em 0}.fqt{display:flex;justify-content:space-between;gap:.6em;align-items:baseline}.fqt small,.pct{color:var(--sua);font-size:.75em}
+-.barra{position:relative;height:.55em;background:var(--vacio);border-radius:1em;margin:.35em 0 .15em;overflow:visible}.lleno{height:100%;border-radius:1em}.hora{color:var(--sua);font-size:.8em}.marca{position:absolute;top:-.3em;bottom:-.3em;left:0;width:2px;background:var(--iswc-accent);border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}.marca::after{content:"";position:absolute;top:-.3em;left:-.2em;width:.4em;height:.4em;border-radius:50%;background:var(--iswc-accent)}.cota-sl{display:block;margin:.3em 0 .15em;--iswc-slider-length:100%;--iswc-slider-track-size:.55em;font-size:inherit}.cota-sl.guardando{opacity:.7}.barra.con-cota{margin:1.1em 0 .35em}.cm{all:unset;box-sizing:border-box;position:absolute;top:-1.05em;transform:translateX(-50%);width:1.1em;height:1.1em;border-radius:50%!important;display:grid;place-items:center;font-size:.85em;line-height:1;border-radius:.35em .35em .35em .35em;background:var(--sup2);border:1px solid var(--iswc-accent);cursor:ew-resize;touch-action:none;z-index:2}.cm .ic{font-size:.75em}.cm::before{content:'';position:absolute;left:50%;top:100%;width:2px;height:.95em;margin-left:-1px;background:var(--iswc-accent);pointer-events:none}.cm.abajo{top:auto;bottom:-1.15em}.cm.abajo::before{top:auto;bottom:100%}.cm.libre{opacity:.45;border-style:dashed}.cm:hover,.cm:focus-visible,.cm.activo{opacity:1;outline:2px solid var(--iswc-accent);outline-offset:1px}.cm.activo::after,.cm:hover::after,.cm:focus-visible::after{content:attr(data-val);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .35em);white-space:nowrap;font-size:.85em;padding:.1em .4em;border-radius:.3em;background:var(--iswc-accent);color:var(--sup2);font-weight:600}.cm.abajo.activo::after,.cm.abajo:hover::after,.cm.abajo:focus-visible::after{bottom:auto;top:calc(100% + .35em)}.cm.guardando{opacity:.6}.cm.error{border-color:#f85149}.cm.error::before{background:#f85149}.susp{display:flex;flex-wrap:wrap;gap:.35em .9em;margin-top:.5em;font-size:.78em;color:var(--sua)}.susp .sn{display:inline-flex;align-items:center;gap:.35em}.susp .sn.off{color:#f85149}.susp .sn.forz{color:#d29922}.susp .sb{all:unset;cursor:pointer;padding:.05em .5em;border:1px solid var(--borde);border-radius:1em;font-size:.95em}.susp .sb:hover{border-color:var(--iswc-accent);color:var(--iswc-accent)}.cuotas{display:grid;grid-template-columns:repeat(auto-fit,minmax(21em,1fr));gap:.6em;margin:0 0 1em}.cuotas .cota{background:var(--sup2);border:1px solid var(--borde);border-radius:.6em;padding:.5em .8em;display:grid;gap:.25em}.cuotas .cota label{display:grid;grid-template-columns:4.6em 1fr 5em;gap:.5em;align-items:center;font-size:.85em;color:var(--sua)}.cuotas .cota output{text-align:right;font-variant-numeric:tabular-nums}.cuotas .cota input[type=range]{width:100%;accent-color:var(--iswc-accent)}.cuotas .cota .estado{font-size:.78em;color:var(--sua)}
++.barra{position:relative;height:.55em;background:var(--vacio);border-radius:1em;margin:.35em 0 .15em;overflow:visible}.lleno{height:100%;border-radius:1em}.hora{color:var(--sua);font-size:.8em}.marca{position:absolute;top:-.3em;bottom:-.3em;left:0;width:2px;background:var(--iswc-accent);border-radius:1px;box-shadow:0 0 0 1px color-mix(in srgb,var(--txt) 45%,transparent)}.marca::after{content:"";position:absolute;top:-.3em;left:-.2em;width:.4em;height:.4em;border-radius:50%;background:var(--iswc-accent)}.cota-sl{display:block;margin:.3em 0 .15em;--iswc-slider-length:100%;--iswc-slider-track-size:.55em;font-size:inherit}.cota-sl.guardando{opacity:.7}.barra.con-cota{margin:1.1em 0 .35em}.cm{all:unset;box-sizing:border-box;position:absolute;top:-1.05em;transform:translateX(-50%);width:1.1em;height:1.1em;border-radius:50%!important;display:grid;place-items:center;font-size:.85em;line-height:1;border-radius:.35em .35em .35em .35em;background:var(--sup2);border:1px solid var(--iswc-accent);cursor:ew-resize;touch-action:none;z-index:2}.cm .ic{font-size:.75em}.cm::before{content:'';position:absolute;left:50%;top:100%;width:2px;height:.95em;margin-left:-1px;background:var(--iswc-accent);pointer-events:none}.cm.abajo{top:auto;bottom:-1.15em}.cm.abajo::before{top:auto;bottom:100%}.cm.libre{opacity:.45;border-style:dashed}.cm:hover,.cm:focus-visible,.cm.activo{opacity:1;outline:2px solid var(--iswc-accent);outline-offset:1px}.cm.activo::after,.cm:hover::after,.cm:focus-visible::after{content:attr(data-val);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .35em);white-space:nowrap;font-size:.85em;padding:.1em .4em;border-radius:.3em;background:var(--iswc-accent);color:var(--sup2);font-weight:600}.cm.abajo.activo::after,.cm.abajo:hover::after,.cm.abajo:focus-visible::after{bottom:auto;top:calc(100% + .35em)}.cm.guardando{opacity:.6}.cm.error{border-color:var(--mal)}.cm.error::before{background:var(--mal)}.susp{display:flex;flex-wrap:wrap;gap:.35em .9em;margin-top:.5em;font-size:.78em;color:var(--sua)}.susp .sn{display:inline-flex;align-items:center;gap:.35em}.susp .sn.off{color:var(--mal)}.susp .sn.forz{color:var(--run)}.susp .sb{all:unset;cursor:pointer;padding:.05em .5em;border:1px solid var(--borde);border-radius:1em;font-size:.95em}.susp .sb:hover{border-color:var(--iswc-accent);color:var(--iswc-accent)}.cuotas{display:grid;grid-template-columns:repeat(auto-fit,minmax(21em,1fr));gap:.6em;margin:0 0 1em}.cuotas .cota{background:var(--sup2);border:1px solid var(--borde);border-radius:.6em;padding:.5em .8em;display:grid;gap:.25em}.cuotas .cota label{display:grid;grid-template-columns:4.6em 1fr 5em;gap:.5em;align-items:center;font-size:.85em;color:var(--sua)}.cuotas .cota output{text-align:right;font-variant-numeric:tabular-nums}.cuotas .cota input[type=range]{width:100%;accent-color:var(--iswc-accent)}.cuotas .cota .estado{font-size:.78em;color:var(--sua)}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(22em,1fr));gap:.8em}
+ .card{background:var(--sup);border:1px solid var(--borde);border-radius:.7em;padding:.8em 1em;cursor:pointer;border-left:.3em solid var(--sua)}
+-.card.corriendo{border-left-color:var(--run)}.card.termino{border-left-color:var(--ok)}.card.fallo{border-left-color:var(--mal)}.card.cola{border-left-color:var(--iswc-accent)}.card.espera{border-left-color:var(--sua);opacity:.85}.card.consolidado{border-left-color:#a5b4fc;opacity:.7}
++.card.corriendo{border-left-color:var(--run)}.card.termino{border-left-color:var(--ok)}.card.fallo{border-left-color:var(--mal)}.card.cola{border-left-color:var(--iswc-accent)}.card.espera{border-left-color:var(--sua);opacity:.85}.card.consolidado{border-left-color:color-mix(in srgb,var(--iswc-color-brand,var(--iswc-accent)) 55%,var(--txt));opacity:.7}
+ .tfin{width:100%;border-collapse:collapse;font-size:.85em;font-variant-numeric:tabular-nums}.tfin th,.tfin td{text-align:right;padding:.2em .5em;border-bottom:1px solid var(--borde)}.tfin th:first-child,.tfin td:first-child{text-align:left}.tt{font-size:.88em;margin:.35em 0 .1em;padding:.25em .5em;border-radius:6px;background:var(--sup);border:1px solid var(--borde)}.tt b{font-variant-numeric:tabular-nums}.card{position:relative}.upd{position:absolute;right:.6em;bottom:.35em;font-size:.68em;color:var(--sua);opacity:.75;font-variant-numeric:tabular-nums;pointer-events:none}.rt{display:none;gap:.5em;align-items:center;font-size:.75em;color:var(--sua);margin:.2em 0}.rt.viva,.abierta .rt{display:flex}.fila{display:flex;justify-content:space-between;gap:.5em;align-items:baseline}.n{font-weight:600}.ico{margin-right:.2em}.t{color:var(--sua);font-size:.8em;font-variant-numeric:tabular-nums}.c{color:var(--sua);font-size:.8em;word-break:break-all;margin:.2em 0}.tk{font-size:.78em;color:var(--sua);margin-top:.25em}
+ .goal{margin:.4em 0 .25em;font-size:.86em;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .plan{display:inline-block;font-size:.78em;color:var(--iswc-accent);text-decoration:none;margin-bottom:.25em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plan:hover{text-decoration:underline}
+-.pnom{margin-left:.3em;font-weight:600;opacity:.7}.perf{display:inline-block;margin-left:.45em;padding:0 .45em;border-radius:999px;font-size:.72em;font-weight:600;vertical-align:middle;border:1px solid var(--borde,#3a4250);opacity:.85;white-space:nowrap}.est{font-size:.75em;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.corriendo .est{color:var(--run)}.termino .est{color:var(--ok)}.fallo .est{color:var(--mal)}.cola .est{color:var(--iswc-accent)}.espera .est{color:var(--sua)}.consolidado .est{color:#a5b4fc}
++.pnom{margin-left:.3em;font-weight:600;opacity:.7}.perf{display:inline-block;margin-left:.45em;padding:0 .45em;border-radius:999px;font-size:.72em;font-weight:600;vertical-align:middle;border:1px solid var(--borde);opacity:.85;white-space:nowrap}.est{font-size:.75em;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.corriendo .est{color:var(--run)}.termino .est{color:var(--ok)}.fallo .est{color:var(--mal)}.cola .est{color:var(--iswc-accent)}.espera .est{color:var(--sua)}.consolidado .est{color:var(--iswc-info)}
+ .punto{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--run);margin-right:.35em;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--borde);border-radius:.5em;padding:.7em;max-height:24em;overflow:auto;font-size:.8em;display:none;margin:.6em 0 0}.abierta pre{display:block}
+ .chat{display:none;margin-top:.6em;max-height:22em;overflow:auto;font-size:.82em;border-top:1px solid var(--borde);padding-top:.5em}.abierta .chat{display:block}.m{margin:.25em 0;white-space:pre-wrap;word-break:break-word}.m.piensa{color:var(--sua);font-style:italic}.m.usa{font-family:ui-monospace,monospace;color:var(--run)}
+ .log{font:12px ui-monospace,monospace;color:var(--sua)}
+-.secbit{margin:1em 0;border:1px solid var(--borde);border-left:4px solid deepskyblue;border-radius:8px;padding:.5em .8em}.secbit summary{cursor:pointer;font-weight:600}.secbit .grid{margin-top:.6em}.bres p{margin:.5em 0;max-width:80ch}.card.card.nemo,.card.card.termino{border-left-color:#3fb950;background:linear-gradient(90deg,rgba(63,185,80,.08),transparent 40%)}.card.pausa{border-left-color:#d29922}.pausa .est{color:#d29922}.card.movido,.card.archivado{border-left-color:var(--sua);opacity:.65}.movido .est,.archivado .est{color:var(--sua)}.m.pide{color:var(--iswc-accent)}.todos{background:var(--bg);border:1px solid var(--borde);border-radius:.4em;padding:.4em .6em;margin-bottom:.5em}.todos div{margin:.15em 0}
+-#tipc{position:fixed;pointer-events:none;background:var(--sup);border:1px solid var(--borde);border-radius:.5em;padding:.6em .8em;font-size:.82em;box-shadow:0 .3em 1em rgba(0,0,0,.35);display:none;z-index:10;box-sizing:border-box;width:min(30em,calc(100vw - 16px));min-width:min(30em,calc(100vw - 16px));max-height:min(36em,70vh);overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;word-break:break-word}#tipc .todos{margin:.4em 0 0}.av{font-size:.78em;color:var(--sua);margin:.25em 0 0;display:flex;align-items:center;gap:.4em}.av .barra{flex:0 0 5em;height:.4em;background:var(--borde);border-radius:.2em;overflow:hidden}.av .barra i{display:block;height:100%;background:#3fb950}
++.secbit{margin:1em 0;border:1px solid var(--borde);border-left:4px solid var(--iswc-accent);border-radius:8px;padding:.5em .8em}.secbit summary{cursor:pointer;font-weight:600}.secbit .grid{margin-top:.6em}.bres p{margin:.5em 0;max-width:80ch}
++/* LA BITÁCORA EN FILA (autor, 11-dic-2026): la portada (el vídeo) a la IZQUIERDA con el ancho acotado y las cifras +
++   el resumen a la DERECHA ocupando todo el resto (sin espacio horizontal perdido); las tarjetas del lote DEBAJO, a
++   todo el ancho. En pantalla angosta (menos de 60em) la fila pasa a columna. */
++.secbit .bitFila{display:flex;gap:1em;align-items:flex-start;margin-top:.7em}
++.secbit .bitPortada{flex:0 0 38%;min-width:14em;max-width:38em;display:flex;flex-direction:column;gap:.4em}
++.secbit .bitVideo{display:block;width:100%;aspect-ratio:16/9;border-radius:.6em;background:var(--sup2)}
++.secbit .bitMeta{display:flex;flex-wrap:wrap;align-items:center;gap:.4em}
++.secbit .bitRuta{font-size:.75em;color:var(--sua);overflow-wrap:anywhere}
++.secbit .bitInfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:.45em}
++.secbit .bitTitulo{margin:0;font-size:1.05em;font-weight:600;line-height:1.3}
++.secbit .bitChips{display:flex;flex-wrap:wrap;gap:.35em}
++.secbit .bitResumen{margin:0;white-space:pre-wrap;line-height:1.45}
++@media(max-width:60em){.secbit .bitFila{flex-direction:column}.secbit .bitPortada{flex:1 1 auto;width:100%;max-width:none;min-width:0}}.card.card.nemo,.card.card.termino{border-left-color:var(--ok);background:linear-gradient(90deg,var(--iswc-success-soft),transparent 40%)}.card.pausa{border-left-color:var(--run)}.pausa .est{color:var(--run)}.card.movido,.card.archivado{border-left-color:var(--sua);opacity:.65}.movido .est,.archivado .est{color:var(--sua)}.m.pide{color:var(--iswc-accent)}.todos{background:var(--bg);border:1px solid var(--borde);border-radius:.4em;padding:.4em .6em;margin-bottom:.5em}.todos div{margin:.15em 0}
++#tipc{position:fixed;pointer-events:none;background:var(--sup);border:1px solid var(--borde);border-radius:.5em;padding:.6em .8em;font-size:.82em;box-shadow:var(--iswc-shadow);display:none;z-index:10;box-sizing:border-box;width:min(30em,calc(100vw - 16px));min-width:min(30em,calc(100vw - 16px));max-height:min(36em,70vh);overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;word-break:break-word}#tipc .todos{margin:.4em 0 0}.av{font-size:.78em;color:var(--sua);margin:.25em 0 0;display:flex;align-items:center;gap:.4em}.av .barra{flex:0 0 5em;height:.4em;background:var(--borde);border-radius:.2em;overflow:hidden}.av .barra i{display:block;height:100%;background:var(--ok)}
+ .mm{background:var(--sup2);border:1px solid var(--borde);border-radius:.8em;padding:1em;margin:.6em 0}.mmh{display:flex;justify-content:space-between;gap:2em;flex-wrap:wrap;border-bottom:1px solid var(--borde);padding-bottom:.8em}
+ .big{font-size:1.8em;font-weight:700}.big small{font-size:.45em;font-weight:400;color:var(--sua)}.cachebox{min-width:16em}
+ .mmc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2em;margin-top:1em}@media (max-width:900px){.mmc{grid-template-columns:1fr}}
+@@ -985,12 +1028,12 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
+ .bpila{width:70%;height:100%;display:flex;flex-direction:column-reverse}.bcol small{font-size:.62em;color:var(--sua);margin-top:.2em;white-space:nowrap}
+ .hgrid{display:grid;width:100%;grid-template-rows:auto repeat(7,auto);gap:.18em;font-size:.75em;color:var(--sua);margin:.6em 0;overflow:hidden}.hgrid>span{white-space:nowrap;overflow:hidden;font-size:.9em}.hc{border-radius:.15em;aspect-ratio:1;width:100%}.hc.fuera{opacity:.18}
+ .hst{display:flex;gap:2em;flex-wrap:wrap}.hst div{display:flex;flex-direction:column}.hst b{font-size:1.2em}.hst small{color:var(--sua)}
+-#tip{position:fixed;pointer-events:none;background:var(--sup);border:1px solid var(--borde);border-radius:.5em;padding:.5em .7em;font-size:.82em;box-shadow:0 .3em 1em rgba(0,0,0,.35);display:none;z-index:9;box-sizing:border-box;min-width:16em;max-width:calc(100vw - 16px)}#tip b{display:block;margin-bottom:.2em}#tip .r{display:flex;justify-content:space-between;gap:1em}#tip .tot{border-top:1px solid var(--borde);margin-top:.3em;padding-top:.3em;font-weight:600}
++#tip{position:fixed;pointer-events:none;background:var(--sup);border:1px solid var(--borde);border-radius:.5em;padding:.5em .7em;font-size:.82em;box-shadow:var(--iswc-shadow);display:none;z-index:9;box-sizing:border-box;min-width:16em;max-width:calc(100vw - 16px)}#tip b{display:block;margin-bottom:.2em}#tip .r{display:flex;justify-content:space-between;gap:1em}#tip .tot{border-top:1px solid var(--borde);margin-top:.3em;padding-top:.3em;font-weight:600}
+ /* PANEL DEL ADMINISTRADOR (kit ISWC, 4-dic-2026): el modal es el <iswc-dialog> del kit (nada artesanal). El chat y los
+    resúmenes usan clases propias (.admChat/.admCol) porque la página ya tiene DOS reglas .chat y la segunda (la de las
+    tarjetas) gana; con la clase propia el admin queda SIEMPRE con altura. Los tokens --iswc-paper-* son para que el
+    diálogo salga con la paleta oscura del monitor. */
+-:root{--iswc-paper-scheme:dark;--iswc-paper-bg:#0f1115;--iswc-paper-bg-soft:#171a21;--iswc-paper-bg-elev:#1c2128;--iswc-paper-border:#262b36;--iswc-paper-border-soft:#1f242b;--iswc-paper-text:#e6e8ee;--iswc-paper-text-soft:#9aa3b2;--iswc-paper-text-dim:#7a8390;--iswc-paper-shadow:0 .5em 1.5em rgba(0,0,0,.55);--iswc-paper-control-bg:var(--vacio);--iswc-paper-control-text:#e6edf3;--iswc-paper-code-bg:var(--sup2)}
++:root{--iswc-paper-scheme:dark;--iswc-paper-bg:var(--bg);--iswc-paper-bg-soft:var(--sup);--iswc-paper-bg-elev:var(--sup2);--iswc-paper-border:var(--borde);--iswc-paper-border-soft:var(--iswc-border-soft);--iswc-paper-text:var(--txt);--iswc-paper-text-soft:var(--sua);--iswc-paper-text-dim:var(--iswc-text-dim);--iswc-paper-shadow:var(--iswc-shadow);--iswc-paper-control-bg:var(--vacio);--iswc-paper-control-text:var(--iswc-control-text);--iswc-paper-code-bg:var(--sup2)}
+ iswc-dialog.adm{--width:min(96vw,1700px);--spacing:.5em}
+ /* EL COMPONENTE DENTRO DEL MODAL (autor, 7-dic-2026): el MISMO <dsh-admin-agentes> de /vista/admin-agentes. El modal
+    es el contenedor: le da el alto y el tema; el componente se estira (display:flex, como en la vista). */
+@@ -1017,19 +1060,19 @@ iswc-dialog.adm::part(label),iswc-dialog.adm [slot=label]{overflow-wrap:anywhere
+ .admHandoff{padding:1em;overflow:auto;max-height:62vh;font-size:.92em;line-height:1.5}
+ .admHandoff .hSec{color:var(--sua);font-weight:600;margin:.7em 0 .25em}
+ .admHandoff .hItem{margin:.15em 0 .15em 1.1em}
+-.admHandoff pre{white-space:pre-wrap;word-break:break-word;background:var(--sup2);border:1px solid #30363d;border-radius:8px;padding:.7em;margin:.4em 0}
++.admHandoff pre{white-space:pre-wrap;word-break:break-word;background:var(--sup2);border:1px solid var(--borde);border-radius:8px;padding:.7em;margin:.4em 0}
+ .admVig{background:var(--sup2)}
+-.admVig .ch-res{border-left:3px solid #d29922}
++.admVig .ch-res{border-left:3px solid var(--run)}
+ /* LA BARRA DE LA PRÓXIMA PASADA (autor, 5-dic-2026): encima del chat del vigilante. Es el <iswc-progress-bar> del
+    kit ISWC (nada artesanal): solo se le dan los colores de la paleta oscura del panel para que se lea bien. */
+-.vigBarra{margin:0 0 .5em;padding:.45em .6em;background:var(--sup2);border:1px solid #30363d;border-radius:10px}
++.vigBarra{margin:0 0 .5em;padding:.45em .6em;background:var(--sup2);border:1px solid var(--borde);border-radius:10px}
+ .vigBarra iswc-progress-bar{display:block;--iswc-progress-bar-track-height:.6em;--iswc-progress-bar-track-color:var(--vacio);--iswc-progress-bar-color:var(--iswc-accent)}
+-.vigBarra iswc-progress-bar[color=warning]{--iswc-progress-bar-color:#d29922}
+-.vigBarra iswc-progress-bar[color=danger]{--iswc-progress-bar-color:#f85149}
++.vigBarra iswc-progress-bar[color=warning]{--iswc-progress-bar-color:var(--run)}
++.vigBarra iswc-progress-bar[color=danger]{--iswc-progress-bar-color:var(--mal)}
+ /* El texto visible va en el SLOT del kit (bajo la barra): se le da el color del panel para que se lea en el tema oscuro. */
+-.vigBarra iswc-progress-bar::part(label){color:#9aa3b2;line-height:1.35}
++.vigBarra iswc-progress-bar::part(label){color:var(--sua);line-height:1.35}
+ .admCab{font-weight:600;font-size:.9em;color:var(--sua);margin-bottom:.35em}
+-.admChat{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.5em;background:var(--sup2);border:1px solid #30363d;border-radius:10px;padding:1em}
++.admChat{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.5em;background:var(--sup2);border:1px solid var(--borde);border-radius:10px;padding:1em}
+ .admChat>*{flex:0 0 auto}   /* sin encogerse: si no, los mensajes se aplastan a altura 0 y el chat se ve vacío */
+ .admTablaBox{display:block;padding:.5em;overflow:auto;min-height:0}   /* la tabla de resúmenes no es una lista: display:block */
+ .admTabla{width:100%;border-collapse:collapse;font-size:.82em}
+@@ -1038,7 +1081,7 @@ iswc-dialog.adm::part(label),iswc-dialog.adm [slot=label]{overflow-wrap:anywhere
+ .admTabla td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .admTabla td.r{white-space:pre-wrap;word-break:break-word}
+ </style></head><body>
+-<div id="bannerError" role="alert" hidden style="background:#5a1d1d;color:#ffd7d7;border:1px solid #f85149;border-radius:8px;padding:.6em 1em;margin:.5em 0;font:13px/1.4 system-ui"></div>
++<div id="bannerError" role="alert" hidden style="background:color-mix(in srgb,var(--mal) 16%,var(--sup2));color:var(--txt);border:1px solid var(--mal);border-radius:8px;padding:.6em 1em;margin:.5em 0;font:13px/1.4 system-ui"></div>
+ <script>
+ // BANNER DE ERROR: si el JS del panel falla, se ve en pantalla (antes se quedaba en «conectando...» sin decir nada).
+ // OJO: sin comillas invertidas ni plantillas (va dentro de String.raw).
+@@ -1047,8 +1090,8 @@ window.addEventListener('error',function(ev){m((ev.message||'error')+(ev.lineno?
+ window.addEventListener('unhandledrejection',function(ev){m(String(ev.reason&&ev.reason.message||ev.reason))});
+ setTimeout(function(){var s=document.getElementById('sub');if(s&&/conectando/i.test(s.textContent))m('sigue en «conectando...» tras 20 s: el servidor no responde o el script no arrancó')},20000);})();
+ </script>
+-<header class="cabecera"><h1>Agentes dsh</h1><div class="cabBtns"><iswc-button id="admAbrir" variant="outlined" color="primary" title="Abre la vista del administrador de esta app (la cola 4399) a pantalla completa. Sin login: esta app no consume el sistema de login, y nunca se ve el administrador de otra app.">🛡️ Administrador</iswc-button><iswc-button id="pausaGlobal" variant="outlined" color="warning" title="Pausa la cola de ESTE PC: no se lanza ningún agente aquí y los que estaban trabajando se pausan conservando su sesión.">⏸ Pausar PC</iswc-button><iswc-button id="pausaVps" variant="outlined" color="warning" title="Pausa la cola del VPS: su gestor no lanza ningún agente y los que estaban trabajando allí se pausan conservando su sesión.">⏸ Pausar VPS</iswc-button><iswc-button id="pausaVpsAplicar" variant="outlined" color="danger" style="display:none" title="Vuelve a aplicar la pausa sobre los agentes que SIGUEN trabajando en el VPS: los para conservando su sesion.">Reaplicar pausa</iswc-button><iswc-dropdown hidden data-desactivada="franja: las cotas por llave ya cuidan el cupo (autor, 10-dic-2026); se conserva el código" id="franjaDd" placement="bottom-start"><button slot="trigger" class="grupoCab franjaBtn" title="Franja automática del VPS (hora de Colombia): en estas horas la cola del VPS trabaja aunque esté en pausa. Al terminar la franja, si la pausa sigue puesta, se vuelve a pausar (los agentes conservan su sesión)." aria-label="Franja automática del VPS"><svg viewBox="0 0 24 24" width="1.4em" height="1.4em" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="grupoTxt"><span class="grupoTit">Auto VPS</span><span id="franjaResumen" class="grupoSub">—</span></span></button><div class="franjaPanel"><label class="grupoTit"><input id="franjaActiva" type="checkbox"> Franja automática del VPS</label><iswc-time-range-dial id="franjaDial" step="5" label="Auto VPS" aria-label="Franja del VPS"></iswc-time-range-dial><span id="franjaEstado" class="grupoSub"></span><small class="franjaAyuda">Hora de Colombia. Arrastra las manijas o el arco. Dentro de la franja el VPS trabaja aunque esté en pausa; al salir, si la pausa sigue puesta, se vuelve a pausar.</small></div></iswc-dropdown><label id="topeCaja" title="Agentes de cola en paralelo EN CADA EQUIPO (el mismo número para el PC y el VPS). Al cambiarlo, los dos gestores lo aplican en caliente: si baja, pausan a los que sobran (conservan su sesión); si sube, lanzan más si hay encargos listos y cupo en las llaves." class="grupoCab"><input id="topeGlobal" type="number" min="0" max="20" step="1" class="grupoNum"><span class="grupoTxt"><span class="grupoTit">Agentes en paralelo</span><span id="topeEstado" class="grupoSub"></span></span></label><iswc-button id="apagar" variant="outlined" color="danger" title="Pausa todos los agentes de este PC (conservan su sesión) y cierra el servidor de la cola">⏹ Apagar cola</iswc-button></div></header><div class="estadoBar"><span class="sub" id="sub">conectando…</span><span class="avisoPausa" id="avisoPausa" hidden></span></div>
+-<div id="aviso-runtime" style="margin:0 0 1em;padding:.7em .9em;border:1px solid var(--borde);border-radius:10px;display:none;background:#5a1d1d;color:#fff"></div>
++<header class="cabecera"><h1>Agentes dsh</h1><iswc-tag id="chipInvariantes" color="danger" size="small" hidden title=""></iswc-tag><div class="cabBtns"><iswc-button id="admAbrir" variant="outlined" color="primary" title="Abre la vista del administrador de esta app (la cola 4399) a pantalla completa. Sin login: esta app no consume el sistema de login, y nunca se ve el administrador de otra app.">🛡️ Administrador</iswc-button><iswc-button id="pausaGlobal" variant="outlined" color="warning" title="Pausa la cola de ESTE PC: no se lanza ningún agente aquí y los que estaban trabajando se pausan conservando su sesión.">⏸ Pausar PC</iswc-button><iswc-button id="pausaVps" variant="outlined" color="warning" title="Pausa la cola del VPS: su gestor no lanza ningún agente y los que estaban trabajando allí se pausan conservando su sesión.">⏸ Pausar VPS</iswc-button><iswc-button id="pausaVpsAplicar" variant="outlined" color="danger" style="display:none" title="Vuelve a aplicar la pausa sobre los agentes que SIGUEN trabajando en el VPS: los para conservando su sesion.">Reaplicar pausa</iswc-button><iswc-dropdown hidden data-desactivada="franja: las cotas por llave ya cuidan el cupo (autor, 10-dic-2026); se conserva el código" id="franjaDd" placement="bottom-start"><button slot="trigger" class="grupoCab franjaBtn" title="Franja automática del VPS (hora de Colombia): en estas horas la cola del VPS trabaja aunque esté en pausa. Al terminar la franja, si la pausa sigue puesta, se vuelve a pausar (los agentes conservan su sesión)." aria-label="Franja automática del VPS"><svg viewBox="0 0 24 24" width="1.4em" height="1.4em" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="grupoTxt"><span class="grupoTit">Auto VPS</span><span id="franjaResumen" class="grupoSub">—</span></span></button><div class="franjaPanel"><label class="grupoTit"><input id="franjaActiva" type="checkbox"> Franja automática del VPS</label><iswc-time-range-dial id="franjaDial" step="5" label="Auto VPS" aria-label="Franja del VPS"></iswc-time-range-dial><span id="franjaEstado" class="grupoSub"></span><small class="franjaAyuda">Hora de Colombia. Arrastra las manijas o el arco. Dentro de la franja el VPS trabaja aunque esté en pausa; al salir, si la pausa sigue puesta, se vuelve a pausar.</small></div></iswc-dropdown><label id="topeCaja" title="Agentes de cola en paralelo EN CADA EQUIPO (el mismo número para el PC y el VPS). Al cambiarlo, los dos gestores lo aplican en caliente: si baja, pausan a los que sobran (conservan su sesión); si sube, lanzan más si hay encargos listos y cupo en las llaves." class="grupoCab"><input id="topeGlobal" type="number" min="0" max="20" step="1" class="grupoNum"><span class="grupoTxt"><span class="grupoTit">Agentes en paralelo</span><span id="topeEstado" class="grupoSub"></span></span></label><iswc-button id="apagar" variant="outlined" color="danger" title="Pausa todos los agentes de este PC (conservan su sesión) y cierra el servidor de la cola">⏹ Apagar cola</iswc-button></div></header><div class="estadoBar"><span class="sub" id="sub">conectando…</span><span class="avisoPausa" id="avisoPausa" hidden></span></div>
++<div id="aviso-runtime" style="margin:0 0 1em;padding:.7em .9em;border:1px solid var(--borde);border-radius:10px;display:none;background:color-mix(in srgb,var(--mal) 16%,var(--sup2));color:var(--txt)"></div>
+ <script>
+ document.getElementById('apagar').onclick=async()=>{const b=document.getElementById('apagar');b.setAttribute('disabled','');b.textContent='Apagando…';try{await fetch('/apagar',{method:'POST'})}catch{};document.getElementById('sub').textContent='Cola apagándose: se pausan los agentes y el servidor se cierra. Para volver: «Iniciar cola de agentes» en el escritorio.'};
+ // PAUSA GLOBAL (autor, 5-dic-2026): el boton de al lado del de apagar. Pausa TODO (este PC y el VPS): no se lanza
+@@ -1071,6 +1114,11 @@ pintarFranja();setInterval(pintarFranja,60000);
+ const pintarTope=async()=>{const i=document.getElementById('topeGlobal'),e=document.getElementById('topeEstado');if(!i||document.activeElement===i)return;try{const t=await (await fetch('/tope',{cache:'no-store'})).json();i.value=t.pc?.n??'';const v=t.vps?.n;e.textContent=t.vps?.error?'⚠ VPS sin respuesta':(v!==t.pc?.n?'VPS: '+v+' (distinto)':'PC y VPS');}catch{e.textContent='';}};
+ document.getElementById('topeGlobal').onchange=async(ev)=>{const i=ev.target,e=document.getElementById('topeEstado');const n=Number(i.value);if(!Number.isInteger(n)||n<0||n>20){e.textContent='0 a 20';return;}e.textContent='aplicando…';i.blur();try{const r=await (await fetch('/tope',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({n})})).json();e.textContent=r.error||(r.vps?.error?'PC ok · ⚠ VPS: '+r.vps.error:'PC y VPS = '+n);}catch{e.textContent='error';}setTimeout(pintarTope,4000);};
+ pintarTope();setInterval(pintarTope,60000);
++// LOS INVARIANTES DE LA COLA (autor, 11-dic-2026): el CHIP DE ALERTA del kit (<iswc-tag>) con las contradicciones
++// ABIERTAS que el gestor comprobó en su último ciclo (cada una se reportó al sistema de errores). El chip
++// solo aparece si hay alguna; su título las lista una a una.
++const pintarInvariantes=async()=>{const c=document.getElementById('chipInvariantes');if(!c)return;try{const r=await (await fetch('/invariantes.json',{cache:'no-store'})).json();const l=Array.isArray(r.abiertas)?r.abiertas:[];if(!l.length){c.hidden=true;c.textContent='';c.removeAttribute('title');return;}c.hidden=false;c.textContent='⚠ '+l.length+' contradicción(es)';c.setAttribute('title',l.map((x)=>'['+(x.regla||'?')+'] '+(x.detalle||'')).join('\n'));}catch{}};
++pintarInvariantes();setInterval(pintarInvariantes,15000);
+ document.getElementById('pausaGlobal').onclick=async()=>{const b=document.getElementById('pausaGlobal');b.setAttribute('disabled','');try{const p=await (await fetch('/pausa-global',{cache:'no-store'})).json();await fetch('/pausa-global',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pausado:!p.pausado,motivo:p.pausado?'':'pausa global desde el panel'})});}catch{};b.removeAttribute('disabled');pintarPausa();};
+ pintarPausa();setInterval(pintarPausa,15000);
+ const pintarTurnos=async()=>{try{const t=await (await fetch('/turnos.json')).json();const c=(t.corriendo||[]).map(x=>'▶ '+x.enc+' ('+x.cmd+')').join(' · ');const f=(t.fila||[]).map((x,i)=>'⏳ '+(i+1)+'. '+x.enc).join(' · ');document.getElementById('turnos').textContent='Turno pesado (PC, '+(t.plazas||1)+' plazas): '+(c||'libre')+(f?' — esperando: '+f:'')}catch{}};pintarTurnos();setInterval(pintarTurnos,10000);
+@@ -1092,6 +1140,13 @@ const desfase=(cola)=>{const a=cotaNodo('pc',cola),b=cotaNodo('vps1',cola);retur
+ const suspNodo=(nodo,cola)=>((nodo==='pc'?((CUOTAS.susp||{}).local):(((CUOTAS.susp||{}).nodos||{})[nodo]))||{})[cola]||null;
+ const suspDe=(nodo,cola)=>{if(nodo!=='todos')return suspNodo(nodo,cola);const a=suspNodo('pc',cola),b=suspNodo('vps1',cola);return (a&&a.estado==='suspendida')?a:(b&&b.estado==='suspendida')?Object.assign({},b,{motivo:'VPS: '+(b.motivo||'')}):(a||b);};
+ const textoCota=(c)=>{const p=[];if(c.max5h!=null)p.push('5 h ≤ '+c.max5h+' %');if(c.maxSem!=null)p.push('semana ≤ '+c.maxSem+' %');return p.join(' · ')||'sin tope';};
++// LA REANUDACIÓN AUTOMÁTICA (autor, 11-dic-2026): la llave suspendida POR SU COTA se levanta sola cuando su uso vuelve a
++// estar por debajo de (cota - histéresis): lo decide el gestor, sin tocar el panel. Por eso el botón «Reanudar» solo
++// hace falta para una suspensión MANUAL, y para la de cota queda el forzado (usarla aunque siga pasada de la cota).
++// LA HISTERESIS (2) es la MISMA que HISTERESIS_COTA del servidor (suspension-llaves.mjs). Aqui va en LITERAL: dentro de
++      // la plantilla String.raw una interpolacion la evalua el SERVIDOR (y rompe el script del cliente). El servidor avisa si divergen.
++      const HISTERESIS=2;
++      const textoReanuda=(c)=>{const p=[];if(c.max5h!=null)p.push(Math.max(0,c.max5h-HISTERESIS)+' % (5 h)');if(c.maxSem!=null)p.push(Math.max(0,c.maxSem-HISTERESIS)+' % (semana)');return p.length?'se reanuda sola al bajar de '+p.join(' y '):'se reanuda sola cuando su uso baje de la cota';};
+ const fmtCota=(v)=>v>=100?'sin tope':v+' %';
+ // El umbral de effort de cada ventana (el del mango izquierdo) y el valor por defecto (null = el del nodo).
+ // El valor por defecto lo manda el servidor en el estado (cuotas.def): asi el panel y el sistema no se contradicen.
+@@ -1115,11 +1170,19 @@ const pintarMarcas=()=>{
+       const d=desfase(cola);sl.removeAttribute('color');sl.toggleAttribute('data-desfase',!!d);   // los mangos siempre en color de marca: el desfase PC/VPS va en el título y la leyenda, nunca en rojo
+       sl.title='Mango ▼ (low): desde qué % USADO los agentes de esta llave van en effort low ('+low+' %). Mango ● (cota): la cota ('+(cota>=100?'sin tope':('hasta el '+cota+' %'))+'); al llegar, la llave se suspende.'+(d?'. ⚠ El VPS tiene otros valores: muévelos para igualarlos.':'')+'. Clic y flechas, o arrastra.';
+       const le=sl.parentElement.querySelector('[data-leyenda]');
+-      if(le){le.textContent='◀ low desde '+low+' % · '+(sl.dataset.usado||'0')+' % usado · cota '+(cota>=100?'sin tope':(cota+' %'))+' ▶';le.title='Mango izquierdo: desde ese % usado, los agentes de esta llave trabajan en effort low. Mango derecho: la cota (al llegar, la llave se suspende).';}
++      // Sin leyenda bajo el slider (autor, 11-dic-2026: «no aportan»): los valores salen en el tooltip del mango.
++      if(le){le.hidden=true;}
++      if(false){le.textContent='◀ low desde '+low+' % · '+(sl.dataset.usado||'0')+' % usado · cota '+(cota>=100?'sin tope':(cota+' %'))+' ▶';le.title='Mango izquierdo: desde ese % usado, los agentes de esta llave trabajan en effort low. Mango derecho: la cota (al llegar, la llave se suspende).';}
+     });
+     let st=card.querySelector('.susp');if(!st){st=document.createElement('div');st.className='susp';card.appendChild(st);}
+-    const h=NODOS_COTA.map((n)=>{const sp=suspDe(n.id,cola);const off=sp&&sp.estado==='suspendida';const forz=sp&&sp.estado==='forzada';
+-      return '<span class="sn'+(off?' off':'')+(forz?' forz':'')+'" title="'+esc(sp?(sp.motivo||''):'')+'"><b>Cola</b> '+esc(textoCota(cotaDe(n.id,cola)))+(off?' · ⏸ suspendida'+(sp.manual?' a mano':' por la cota'):forz?' · ▶ forzada':'')+' <button type="button" class="sb" data-nodo="'+n.id+'" data-cola="'+cola+'" data-acc="'+(off?'reanudar':'suspender')+'">'+(off?'Reanudar':'Suspender')+'</button></span>';}).join('');
++    const h=NODOS_COTA.map((n)=>{const sp=suspDe(n.id,cola);const off=sp&&sp.estado==='suspendida';const forz=sp&&sp.estado==='forzada';const cota=cotaDe(n.id,cola);
++      const texto=off?(sp.manual?' · ⏸ suspendida a mano':' · ⏸ suspendida por la cota · '+textoReanuda(cota)):(forz?' · ▶ forzada':'');
++      const acc=off?(sp.manual?'reanudar':'forzar'):'suspender';
++      const etiqueta=off?(sp.manual?'Reanudar':'Forzar'):'Suspender';
++      const ayuda=acc==='forzar'?'Usar la llave aunque siga pasada de su cota (manda el autor hasta que la ventana se reinicie)':acc==='reanudar'?'Levantar la suspensión manual (solo la quita el autor)':'Apagar la llave a mano (no se levanta sola)';
++      return '<span class="sn'+(off?' off':'')+(forz?' forz':'')+'" title="'+esc(sp?(sp.motivo||''):'')+'"><b>Cola</b> '+esc(textoCota(cota))+texto+' <button type="button" class="sb" data-nodo="'+n.id+'" data-cola="'+cola+'" data-acc="'+acc+'" title="'+esc(ayuda)+'">'+etiqueta+'</button></span>';}).join('');
++    // La fila «Cola 5 h ≤ 50 % · Suspender» solo aparece cuando la llave está suspendida o forzada (autor, 11-dic-2026).
++    st.hidden=!NODOS_COTA.some((n)=>{const sp=suspDe(n.id,cola);return sp&&(sp.estado==='suspendida'||sp.estado==='forzada');});
+     if(st._h!==h){st.innerHTML=h;st._h=h;}
+   });
+ };
+@@ -1153,7 +1216,7 @@ const cupoEl=document;
+   cupoEl.addEventListener('iswc-change',(ev)=>{const sl=ev.target.closest&&ev.target.closest('.cota-sl');if(!sl)return;
+     clearTimeout(esperas.get(sl));esperas.set(sl,setTimeout(()=>{ARRASTRE=false;guardarRango(sl);},700));});
+   cupoEl.addEventListener('click',async(ev)=>{const b=ev.target.closest('.sb');if(!b)return;b.disabled=true;b.textContent='…';
+-    try{const pedir=(nodo)=>fetch('/llaves-suspension',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cola:b.dataset.cola,nodo,accion:b.dataset.acc})}).then((x)=>x.json());
++    try{const pedir=(nodo)=>fetch('/llaves-suspension',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cola:b.dataset.cola,nodo,accion:b.dataset.acc==='forzar'?'reanudar':b.dataset.acc,forzar:b.dataset.acc==='forzar'})}).then((x)=>x.json());
+       const [rp,rv]=await Promise.all([pedir('pc'),pedir('vps1')]);
+       if(rp.error||rv.error){b.textContent='⚠';b.title=rp.error||('VPS: '+rv.error);}
+       CUOTAS.susp=CUOTAS.susp||{local:{},nodos:{}};if(!rp.error)CUOTAS.susp.local=(rp.estado&&rp.estado.llaves)||{};if(!rv.error)CUOTAS.susp.nodos=Object.assign({},CUOTAS.susp.nodos,{vps1:(rv.estado&&rv.estado.llaves)||{}});
+@@ -1236,7 +1299,7 @@ const fmtReinicio=(ms)=>{if(!ms)return '';const r=Math.max(0,ms-Date.now());cons
+ let CUOTAS={local:{},nodos:{}};
+ // LA MARCA DE LA COTA (autor, 10-dic-2026): la linea vertical sobre la barra que dice CUANTO puede gastar esa llave
+ // como maximo (la cota que el autor le puso). Sin cota, no hay marca (la llave va hasta su limite real).
+-const barra=(u,t,ms,txt,cota)=>'<div class="fq"><div class="fqt"><b>'+t+'</b><small>'+fmtReinicio(ms)+'</small></div><div class="barra"><div class="lleno" style="width:'+u+'%;background:'+(u>=90?'#f85149':u>=60?'#d29922':'#3fb950')+'"></div>'+(cota!=null&&cota!==''?'<i class="marca" style="left:'+Math.max(0,Math.min(100,Number(cota)||0))+'%" title="Cota maxima del autor: '+cota+' % de uso"></i>':'')+'</div><span class="pct">'+(txt||('Cupo total 100% · '+u+'% usado'))+'</span></div>';
++const barra=(u,t,ms,txt,cota)=>'<div class="fq"><div class="fqt"><b>'+t+'</b><small>'+fmtReinicio(ms)+'</small></div><div class="barra"><div class="lleno" style="width:'+u+'%;background:'+(u>=90?'var(--mal)':u>=60?'var(--run)':'var(--ok)')+'"></div>'+(cota!=null&&cota!==''?'<i class="marca" style="left:'+Math.max(0,Math.min(100,Number(cota)||0))+'%" title="Cota maxima del autor: '+cota+' % de uso"></i>':'')+'</div><span class="pct">'+(txt||('Cupo total 100% · '+u+'% usado'))+'</span></div>';
+ // Nemotron (OpenRouter) no tiene ventana de 5 h ni semanal: una barra con las peticiones gratis del día.
+ const usd=(n)=>n==null?'—':'$'+Number(n).toFixed(n<1?4:2);
+ const saldoOR=(k)=>'<div class="saldo"><b>Saldo OpenRouter: '+(k.saldo!=null?usd(k.saldo)+' de '+usd(k.creditos):k.quedaLlave!=null?usd(k.quedaLlave)+' (tope de la llave '+usd(k.topeLlave)+')':'sin saldo visible (llave sin créditos de cuenta)')+'</b><br><small class="hora">Gastado hoy '+usd(k.gastoDia)+' · este mes '+usd(k.gastoMes)+'</small></div>';
+@@ -1257,7 +1320,7 @@ function finHtml(m){
+   const f=(m.f30||[]).slice(-rango);if(!f.length)return '';
+   const max=Math.max(1,...f.map(x=>x.prom));const n=f.reduce((a,x)=>a+x.n,0);const tr=f.reduce((a,x)=>a+x.trabajo,0);const tk=f.reduce((a,x)=>a+x.tokens,0);
+   const ticks=[1,.5,0].map(q=>'<div class="tick" style="bottom:'+(q*100)+'%"><span>'+dur(max*q)+'</span></div>').join('');
+-  const barras=f.map((x,i)=>'<div class="bcol" title="'+x.dia+': '+x.n+' terminado(s) · promedio '+dur(x.prom)+' · total '+dur(x.trabajo)+' · '+kt(x.tokens)+' tokens"><div class="bpila">'+(x.n?'<div style="height:'+(x.prom/max*100)+'%;background:#3fb950"></div>':'')+'</div><small>'+(rango===30&&i%3?'':x.dia.slice(5))+'</small></div>').join('');
++  const barras=f.map((x,i)=>'<div class="bcol" title="'+x.dia+': '+x.n+' terminado(s) · promedio '+dur(x.prom)+' · total '+dur(x.trabajo)+' · '+kt(x.tokens)+' tokens"><div class="bpila">'+(x.n?'<div style="height:'+(x.prom/max*100)+'%;background:var(--iswc-chart-2)"></div>':'')+'</div><small>'+(rango===30&&i%3?'':x.dia.slice(5))+'</small></div>').join('');
+   // La tabla del detalle por día es el <iswc-data-grid> del kit (columnas y filas en sus propiedades).
+   const filas=f.filter(x=>x.n).reverse().map(x=>({dia:x.dia,n:x.n,prom:dur(x.prom),trabajo:dur(x.trabajo),tokens:kt(x.tokens),porEncargo:kt(x.tokens/x.n)}));
+   const colsDia=[{field:'dia',headerName:'Día',width:110,sortable:false},{field:'n',headerName:'Terminados',width:110,type:'number',align:'right',sortable:false},{field:'prom',headerName:'Promedio',width:120,sortable:false},{field:'trabajo',headerName:'Total trabajado',width:140,sortable:false},{field:'tokens',headerName:'Tokens',width:110,align:'right',sortable:false},{field:'porEncargo',headerName:'Tokens/encargo',width:130,align:'right',sortable:false}];
+@@ -1275,7 +1338,7 @@ function pintarMet(m){
+   const desfase=(new Date(h[0].dia+'T00:00:00').getDay()+6)%7;const cel=[...Array(desfase).fill(null),...h.map((c,i)=>({...c,i}))];const semanas=[];
+   for(let i=0;i<cel.length;i+=7)semanas.push(cel.slice(i,i+7));
+   const hmax=Math.max(1,...h.map(x=>x.total));
+-  const nivel=(v)=>!v?'var(--vacio)':v<hmax*.25?'#5c2a35':v<hmax*.5?'#8c2f45':v<hmax*.75?'#c43a5a':'#ff4d6d';
++  const nivel=(v)=>!v?'var(--vacio)':v<hmax*.25?'color-mix(in srgb,var(--mal) 35%,var(--sup2))':v<hmax*.5?'color-mix(in srgb,var(--mal) 60%,var(--sup2))':v<hmax*.75?'color-mix(in srgb,var(--mal) 80%,var(--sup2))':'var(--mal)';
+   const meses=semanas.map((w,i)=>{const p=w.find(Boolean);return p&&+p.dia.slice(8)<=7?'<span style="grid-column:'+(i+2)+'/span 4;grid-row:1">'+new Date(p.dia+'T00:00:00').toLocaleString('es-CO',{month:'short'})+'</span>':''}).join('');
+   const grid=semanas.map((w,i)=>w.map((c,j)=>'<div class="hc'+(c&&c.i<desde?' fuera':'')+'"'+(c?' data-h="'+c.i+'"':'')+' style="grid-column:'+(i+2)+';grid-row:'+(j+2)+';background:'+(c?nivel(c.total):'transparent')+'"></div>').join('')).join('');
+   const dias=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map((n,j)=>'<span style="grid-column:1;grid-row:'+(j+2)+'">'+n+'</span>').join('');
+@@ -1336,7 +1399,7 @@ function pintarTempo(e){const el=document.getElementById('tempo');if(!el||!e.tem
+   const nom=(n)=>n===e.local.nodo?'🖥️ Local (PC)':'☁️ '+n.toUpperCase();
+   // UNA gráfica para los dos equipos (autor, 4-dic-2026): por tramo de 5 min, una barra por nodo con su color y la
+   // MISMA escala, para comparar de un vistazo.
+-  const COL={}; const pal=['var(--iswc-accent)','#f0883e','#3fb950','#d2a8ff'];
++  const COL={}; const pal=['var(--iswc-chart-1)','var(--iswc-chart-2)','var(--iswc-chart-3)','var(--iswc-chart-4)'];
+   const ent=Object.entries(e.tempo.barras||{}).sort((a)=>(a[0]===e.local.nodo?-1:1)); ent.forEach(([n],i)=>COL[n]=pal[i%pal.length]);
+   const N=ent[0]?.[1].length||24; const sum=(k)=>ent.reduce((a,[,b])=>a+(b[k]||0),0);const mx=Math.max(1,...Array.from({length:N},(_,k)=>sum(k)));
+   const ley=ent.map(([n,b])=>'<span style="margin-right:1.2em"><i style="display:inline-block;width:.8em;height:.8em;border-radius:2px;background:'+COL[n]+';margin-right:.35em;vertical-align:-1px"></i>'+nom(n)+': <b>'+kt(b.reduce((a,c)=>a+c,0))+'</b></span>').join('');
+@@ -1398,7 +1461,7 @@ function ritmoHtml(x){const r=x.tokens&&x.tokens.ritmo;if(!r||!r.some(v=>v>0))re
+   const et=x.tokens.etiquetas||[];const n=r.length,mx=Math.max(...r),W=144,H=26,bw=W/n,gap=Math.min(1,bw*.2);
+   // Cada barra es una VENTANA de 5 min anclada a un múltiplo de 5:00 de la hora de reloj: el tooltip pone su hora exacta.
+   const barras=r.map((v,i)=>{const h=v?Math.max(1.5,v/mx*H):0;const e=et[i];const cuando=e?e+'–'+etVent(e):(i===n-1?'ventana en curso':'ventana');
+-    return '<rect x="'+(i*bw+gap/2).toFixed(2)+'" y="'+(H-h).toFixed(1)+'" width="'+(bw-gap).toFixed(2)+'" height="'+h.toFixed(1)+'" rx="1" fill="'+(i===n-1?'var(--iswc-accent)':'#3fb950')+'"><title>'+cuando+': '+kt(v)+' tokens</title></rect>';}).join('');
++    return '<rect x="'+(i*bw+gap/2).toFixed(2)+'" y="'+(H-h).toFixed(1)+'" width="'+(bw-gap).toFixed(2)+'" height="'+h.toFixed(1)+'" rx="1" fill="'+(i===n-1?'var(--iswc-accent)':'var(--iswc-chart-2)')+'"><title>'+cuando+': '+kt(v)+' tokens</title></rect>';}).join('');
+   const ult=x.tokens.ultimo?fmt(Date.now()-x.tokens.ultimo)+' atrás':'—';const act=r[n-1]||r[n-2]||0;const desde=et[0]?et[0]+'–'+etVent(et[n-1]??et[0]):'';
+   return '<div class="rt'+(x.estado==='corriendo'?' viva':'')+'" title="Tokens gastados en cada ventana de 5 min (delta, no acumulado), ancladas a los múltiplos de 5:00 de la hora de reloj. Las ventanas ya cerradas no cambian. Azul: la ventana en curso."><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ritmo de tokens">'+barras+'</svg><span>📈 <b>'+kt(act)+'</b>/5 min · '+(n*5)+' min'+(desde?' ('+desde+')':'')+': '+kt(r.reduce((a,v)=>a+v,0))+'<br>⟳ actualizado '+ult+'</span></div>';}
+ function tarjeta(id){
+@@ -1407,14 +1470,46 @@ function tarjeta(id){
+   t={id,el,cab:el.children[0],av:el.children[1],chat:el.children[2],pre:el.children[3],upd:el.children[4],tEl:null,preTxt:null,chatHtml:null};tarjetas.set(id,t);return t;
+ }
+ let EST_ENC=new Map();
++// LA FILA DE LA BITÁCORA (autor, 11-dic-2026): la portada (el vídeo, su tamaño en MB y el botón «Revelar en carpeta»)
++// a la IZQUIERDA con el ancho acotado, y a la DERECHA las cifras (los <iswc-badge> del kit) y el resumen, que ocupa
++// todo el resto. Las tarjetas del lote van DEBAJO, a todo el ancho (las pinta pintarGrid).
++function filaBitacora(b){
++  const dec=(n)=>String(n).replace('.',',');
++  const chip=(txt,color,titulo)=>'<iswc-badge color="'+color+'" variant="filled" pill'+(titulo?' title="'+esc(titulo)+'"':'')+'>'+txt+'</iswc-badge>';
++  const c=b.cifras||{};
++  const chips=[];
++  chips.push(chip('📋 '+(c.n??b.n)+' encargos','neutral','Cuántos encargos forman este lote'));
++  if(c.horas!=null)chips.push(chip('⏱ '+dec(c.horas)+' h de trabajo','neutral',(c.horasCalendario!=null?'El lote abarca '+dec(c.horasCalendario)+' h de calendario (del primero al último). ':'')+'Suma de los huecos de trabajo de los agentes del lote.'));
++  if(c.tokens!=null)chips.push(chip('🪙 '+kt(c.tokens)+' tokens','neutral','Tokens gastados por los encargos del lote'));
++  chips.push(chip('✅ '+c.ok+' completos','success','Encargos que cerraron completos'));
++  chips.push(chip('◐ '+c.parcial+' parciales','warning','Encargos que quedaron parciales'));
++  chips.push(chip('❌ '+c.fallido+' fallidos','danger','Encargos que fallaron'));
++  const meta=(b.video?'<iswc-badge color="info" variant="filled" pill title="Tamaño real del video.mp4">🎬 '+(b.videoMb!=null?dec(b.videoMb)+' MB':'—')+'</iswc-badge>':'')
++    +(b.puedeRevelar&&b.video?'<iswc-button size="small" variant="outlined" color="primary" data-revelar="'+esc(b.lote+'/video.mp4')+'" title="Abre el explorador de archivos del PC con este vídeo seleccionado">📂 Revelar en carpeta</iswc-button>':'')
++    +(b.rutaVideo&&!(b.puedeRevelar&&b.video)?'<span class="bitRuta" title="Este nodo no abre el explorador de archivos: el vídeo está en esta ruta">'+esc(b.rutaVideo)+'</span>':'');
++  const portada=(b.video?'<video class="bitVideo" controls preload="metadata" src="'+b.video+'#t=0.5"></video>':'<p class="bitSinVideo"><small>🎬 Vídeo de la bitácora en preparación…</small></p>')+'<div class="bitMeta">'+meta+'</div>';
++  const info=(b.titulo?'<h3 class="bitTitulo">'+esc(b.titulo)+'</h3>':'')+'<div class="bitChips">'+chips.join('')+'</div>'+(b.resumen?'<p class="bitResumen">'+esc(b.resumen)+'</p>':'<p class="bitResumen"><small>Resumen en preparación…</small></p>');
++  return '<div class="bitPortada">'+portada+'</div><div class="bitInfo">'+info+'</div>';
++}
++// «REVELAR EN CARPETA» (autor, 11-dic-2026): el botón abre el explorador del PC con el vídeo seleccionado. El
++// endpoint deja abrir SOLO rutas dentro de la carpeta de bitácoras (eso lo valida herramientas/revelar.mjs).
++document.getElementById('bits').addEventListener('click',async(ev)=>{
++  const bot=ev.target&&ev.target.closest?ev.target.closest('iswc-button[data-revelar]'):null;if(!bot)return;
++  ev.preventDefault();ev.stopPropagation();
++  const normal='📂 Revelar en carpeta';bot.textContent='⏳ Abriendo…';
++  try{const r=await fetch('/revelar?ruta='+encodeURIComponent(bot.getAttribute('data-revelar')),{cache:'no-store'});const j=await r.json();
++    bot.textContent=j.ok?'📂 Abierto':('⚠️ '+String(j.error||j.aviso||'no se pudo'));
++  }catch(e){bot.textContent='⚠️ sin respuesta';}
++  setTimeout(()=>{bot.textContent=normal;},4000);
++});
+ function pintarGrid(e){
+   EST_ENC=new Map(e.encargos.map(y=>[y.nombre,y.estado]));
+   if(e.raizPlan)RAIZ_PLAN=e.raizPlan;   // la raíz real del repo: el enlace del plan tiene que abrir el fichero
+   const g1=document.getElementById('grid'),g2=document.getElementById('grid2');const vistos=new Set();const previos=new Map();let n2=0;
+   const ARCH=['consolidado','archivado','movido'];const archs=e.encargos.filter(y=>ARCH.includes(y.estado));const ver50=new Set(archs.slice().sort((a,b)=>(b.fin??b.hora??0)-(a.fin??a.hora??0)).slice(0,50));
+-  const cb=document.getElementById('bits');for(const b of (e.bitacoras||[])){let d=document.getElementById('bit-'+b.lote);if(!d){d=document.createElement('details');d.id='bit-'+b.lote;d.className='secbit';d.innerHTML='<summary></summary><div class="bres"></div><div class="grid"></div>';cb.appendChild(d);}
++  const cb=document.getElementById('bits');for(const b of (e.bitacoras||[])){let d=document.getElementById('bit-'+b.lote);if(!d){d=document.createElement('details');d.id='bit-'+b.lote;d.className='secbit';d.innerHTML='<summary></summary><div class="bitFila"></div><div class="grid"></div>';cb.appendChild(d);}
+     const f=(t)=>new Date(t).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});const sm='📒 Bitácora '+b.lote+' · '+b.n+' agentes · '+f(b.desde)+' → '+f(b.hasta)+(b.titulo?' · '+b.titulo:'');if(d.children[0].textContent!==sm)d.children[0].textContent=sm;
+-    const rh=(b.video?'<video controls preload="metadata" src="'+b.video+'#t=0.5" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:10px;background:var(--sup2);margin:.6em 0"></video>':'<p><small>🎬 Vídeo de la bitácora en preparación…</small></p>')+(b.resumen?'<p>'+esc(b.resumen)+'</p>':'<p><small>Resumen en preparación…</small></p>');if(d.children[1]._h!==rh){d.children[1].innerHTML=rh;d.children[1]._h=rh;}}
++    const rh=filaBitacora(b);if(d.children[1]._h!==rh){d.children[1].innerHTML=rh;d.children[1]._h=rh;}}
+   for(const x of e.encargos){const grid=ARCH.includes(x.estado)?g2:x.bitacora?document.querySelector('#bit-'+x.bitacora+' .grid'):g1;if(grid===g2){n2++;if(!ver50.has(x))continue;}let previo=previos.get(grid)||null;
+     const id=x.nodo+':'+x.nombre;vistos.add(id);const t=tarjeta(id);t.x=x;
+     const clase='card '+x.estado+(/^(nemotron|openrouter)/.test(x.llave?.nombre||'')||x.modelo==='nemotron'?' nemo':'')+(abiertas.has(id)?' abierta':'');if(t.el.className!==clase)t.el.className=clase;
+@@ -1463,9 +1558,9 @@ function pintar(e){
+   pintarMet(e.met);
+   pintarTempo(e);
+   (function(){const r=document.getElementById('aviso-runtime');if(!r)return;const a=e.autosync;const hh=(t)=>new Date(t).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+-    if(e.runtime&&a&&a.estado==='fallo'){r.style.display='block';r.style.background='#5a1d1d';r.textContent='ALERTA: la auto-sincronizacion del runtime FALLO a las '+hh(a.hora)+' ('+(a.motivo||'sin motivo')+'). Desincronizados: '+(e.runtime.distintos||[]).concat(e.runtime.faltan||[]).join(', ')+'. Se reintenta cuando cambie el repo; si persiste hace falta revisar el commit.';}
+-    else if(e.runtime){r.style.display='block';r.style.background='#3a3a1d';r.textContent='Runtime del PC distinto del repo ('+(e.runtime.distintos||[]).concat(e.runtime.faltan||[]).join(', ')+'): la vigia lo sincroniza sola en unos minutos (si el repo esta limpio y publicado).';}
+-    else if(a&&a.estado==='ok'&&a.copiados&&a.copiados.length&&Date.now()-a.hora<864e5){r.style.display='block';r.style.background='#1d3a2a';r.textContent='Runtime sincronizado automaticamente a las '+hh(a.hora)+' ('+a.copiados.length+' ficheros'+((a.reiniciados||[]).length?'; reiniciado: '+a.reiniciados.join(', '):'')+').';}
++    if(e.runtime&&a&&a.estado==='fallo'){r.style.display='block';r.style.background='color-mix(in srgb,var(--mal) 16%,var(--sup2))';r.textContent='ALERTA: la auto-sincronizacion del runtime FALLO a las '+hh(a.hora)+' ('+(a.motivo||'sin motivo')+'). Desincronizados: '+(e.runtime.distintos||[]).concat(e.runtime.faltan||[]).join(', ')+'. Se reintenta cuando cambie el repo; si persiste hace falta revisar el commit.';}
++    else if(e.runtime){r.style.display='block';r.style.background='color-mix(in srgb,var(--run) 16%,var(--sup2))';r.textContent='Runtime del PC distinto del repo ('+(e.runtime.distintos||[]).concat(e.runtime.faltan||[]).join(', ')+'): la vigia lo sincroniza sola en unos minutos (si el repo esta limpio y publicado).';}
++    else if(a&&a.estado==='ok'&&a.copiados&&a.copiados.length&&Date.now()-a.hora<864e5){r.style.display='block';r.style.background='color-mix(in srgb,var(--ok) 16%,var(--sup2))';r.textContent='Runtime sincronizado automaticamente a las '+hh(a.hora)+' ('+a.copiados.length+' ficheros'+((a.reiniciados||[]).length?'; reiniciado: '+a.reiniciados.join(', '):'')+').';}
+     else r.style.display='none';})();
+   if(!ARRASTRE)setHTML(document.getElementById('cupo'),(e.cupo?.hora?'<div class="t" style="grid-column:1/-1;margin:0" title="Cuándo se leyó por última vez el cupo de las llaves (se refresca cada 4 min)">⟳ cupo de llaves actualizado hace '+fmt(Date.now()-e.cupo.hora)+'</div>':'')+(e.cupo?.llaves||[]).map((k)=>'<div class="llave'+(k.tipo==='nemotron'||k.tipo==='openrouter'?' nemo':'')+'" data-cola="'+k.cola+'"><b>'+k.emoji+' '+esc(nomLargo(k))+'</b><div class="dos">'+barrasLlave(k)+'</div></div>').join('')||'<small class="hora">Leyendo cupo oficial de MiniMax…</small>');
+   pintarMarcas();
+@@ -1481,17 +1576,17 @@ function pintar(e){
+   const chipRoles='<span class="chip" title="Los administradores (roles) despiertos AHORA MISMO. Gastan llave MiniMax igual que un agente: SÍ cuentan en el Σ de cupos (ya están dentro del numerador), pero no son encargos de la cola.">🛌 <b>'+(e.rolesVivos??0)+'</b> roles</span>';
+   // EL MANTENIMIENTO DEL VPS, EN SU PROPIA SECCIÓN (autor, 7-dic-2026): no es un encargo de la cola (corre aparte, con
+   // su candado y su plazo), así que NO tiene tarjeta ni cuenta en el Σ: se dice aparte, con su próximo plazo.
+-  const mantItems=(e.mantenimiento||[]).map((m)=>'<span style="color:#d29922" title="'+esc('El mantenimiento del VPS NO es un encargo de la cola: corre aparte (systemd, flock y plazo desde el fin del anterior). '+(m.informe?'Último informe: '+m.informe:''))+'">🧰 <b>'+esc(m.nodo)+'</b> '+(m.enMarcha?'en marcha':(m.faltanMin!=null?'en '+m.faltanMin+' min':'pendiente'))+'</span>');const NODOS_ID=[e.local.nodo,...(e.nodos||[]).map(n=>n.nodo)].map(String);const mantDe=(nd)=>'';const _mantDe=(nd)=>(e.mantenimiento||[]).map((m,i)=>String(m.nodo)===String(nd)?mantItems[i]:'').join('');const chipMant='';const _chipMant=(e.mantenimiento||[]).map((m,i)=>NODOS_ID.includes(String(m.nodo))?'':mantItems[i]).join('');
++  const mantItems=(e.mantenimiento||[]).map((m)=>'<span style="color:var(--run)" title="'+esc('El mantenimiento del VPS NO es un encargo de la cola: corre aparte (systemd, flock y plazo desde el fin del anterior). '+(m.informe?'Último informe: '+m.informe:''))+'">🧰 <b>'+esc(m.nodo)+'</b> '+(m.enMarcha?'en marcha':(m.faltanMin!=null?'en '+m.faltanMin+' min':'pendiente'))+'</span>');const NODOS_ID=[e.local.nodo,...(e.nodos||[]).map(n=>n.nodo)].map(String);const mantDe=(nd)=>'';const _mantDe=(nd)=>(e.mantenimiento||[]).map((m,i)=>String(m.nodo)===String(nd)?mantItems[i]:'').join('');const chipMant='';const _chipMant=(e.mantenimiento||[]).map((m,i)=>NODOS_ID.includes(String(m.nodo))?'':mantItems[i]).join('');
+   const OC=(e.ocioso||{}); const ocNodos=[{nodo:(e.local||{}).nodo,m:OC.local?.minutosHoy??0,causa:OC.local?.causa,dias:OC.local?.porDia||{}},...(OC.nodos||[]).map((n)=>Object.assign({},n,{m:Number(n.m??n.minutosHoy??0)||0,dias:n.dias||n.porDia||{}}))].filter(x=>x.m>0);
+   const ocTitulo='Minutos ociosos con cupo (el nodo tenia encargos listos y cupo de MiniMax, pero no arrancaba nada). Lo mide el detector vps-ocioso. Por dia: '+ocNodos.map(x=>esc(String(x.nodo))+' '+Object.entries(x.dias||{}).map(([d,m])=>d+'='+Math.round(m)+' min').join(', ')).join(' | ');
+-  const ocioDe=(nd)=>'';const _ocioDe=(nd)=>ocNodos.filter(x=>String(x.nodo)===String(nd)).map(x=>'<span style="color:#f85149" title="'+esc(ocTitulo)+'">ociosos hoy: '+Math.round(x.m)+' min</span>').join('');const ocRest=ocNodos.filter(x=>!NODOS_ID.includes(String(x.nodo)));const chipOcioso='';const _chipOcioso=ocRest.length?'<span style="color:#f85149" title="'+esc(ocTitulo)+'">ociosos hoy: '+ocRest.map(x=>esc(String(x.nodo))+' '+Math.round(x.m)+' min').join(' · ')+'</span>':'';
++  const ocioDe=(nd)=>'';const _ocioDe=(nd)=>ocNodos.filter(x=>String(x.nodo)===String(nd)).map(x=>'<span style="color:var(--mal)" title="'+esc(ocTitulo)+'">ociosos hoy: '+Math.round(x.m)+' min</span>').join('');const ocRest=ocNodos.filter(x=>!NODOS_ID.includes(String(x.nodo)));const chipOcioso='';const _chipOcioso=ocRest.length?'<span style="color:var(--mal)" title="'+esc(ocTitulo)+'">ociosos hoy: '+ocRest.map(x=>esc(String(x.nodo))+' '+Math.round(x.m)+' min').join(' · ')+'</span>':'';
+   // EL PORQUE DE QUE EL NODO NO ARRANQUE (8-dic-2026): con 0 vivos y cola lista, la cabecera dice la CAUSA:
+   // guardia de carga (la maquina esta saturada), sin cupo (las llaves se acabaron) o pausa global (mantenimiento).
+   const extraRemoto=(n)=>{let s='';if(n.cupo===false)s+=' · sin cupo'+(n.reintentoMs!=null?' · reintento en '+fmt(n.reintentoMs):'');const g=n.guardia;if(g&&g.bloquea)s+=' · guardia de carga: '+esc(String(g.motivo||'maquina saturada').slice(0,90));if(n.pausaGlobal)s+=' · pausa global: '+esc(String(n.pausaGlobal.motivo||'mantenimiento').slice(0,60));return s;};
+   const kp=(n,l,t,c)=>'<div class="kp" title="'+esc(t||'')+'"><b'+(c?' style="color:'+c+'"':'')+'>'+n+'</b><span>'+l+'</span></div>';const kg=(t,b)=>'<div class="kpGrupo"><div class="kpTit">'+t+'</div><div class="kpFila">'+b+'</div></div>';
+   const hechos=e.encargos.filter(x=>HCH.has(x.estado)).length;const totEnc=cuenta(e.encargos).length;
+   setHTML(document.getElementById('resumen'),'<div class="nodos">'+nodoCard(e.local.nodo,e.local.marca,CN.local.enNodo,cuenta(loc).length,'',null,loc.filter(x=>HCH.has(x.estado)).length,CN.local.tope,undefined,loc.filter(x=>x.estado==='cola'||x.estado==='espera').length,e.rescates?e.rescates[e.local.nodo]:null)+(e.nodos||[]).map(n=>nodoCard(n.nodo,n.marca,cnNodo(n).enNodo,deMarca(n).length,extraRemoto(n),n.error,deMarca(n).filter(x=>HCH.has(x.estado)).length,cnNodo(n).tope,n.recibido,e.encargos.filter(x=>x.nodo===n.nodo&&(x.estado==='cola'||x.estado==='espera')).length,e.rescates?e.rescates[n.nodo]:null)).join('')+'</div>'+
+-    '<div class="kps">'+kg('Cola',kp(cnt.cola,'en cola','Encargos esperando turno','var(--iswc-accent)')+kp(cnt.pausa,'en pausa','Encargos pausados (conservan su sesión)','#d29922')+kp(cnt.espera,'esperando cuota','Encargos esperando cupo de llave','var(--sua)'))+kg('Resultados',kp(cnt.termino,'terminados')+kp(cnt.fallo,'fallidos')+kp(cnt.consolidado,'consolidados','','#a5b4fc')+((cnt.movido||cnt.archivado)?kp(cnt.movido+cnt.archivado,'movidos/archivados','','var(--sua)'):''))+
++    '<div class="kps">'+kg('Cola',kp(cnt.cola,'en cola','Encargos esperando turno','var(--iswc-accent)')+kp(cnt.pausa,'en pausa','Encargos pausados (conservan su sesión)','var(--run)')+kp(cnt.espera,'esperando cuota','Encargos esperando cupo de llave','var(--sua)'))+kg('Resultados',kp(cnt.termino,'terminados')+kp(cnt.fallo,'fallidos')+kp(cnt.consolidado,'consolidados','','var(--iswc-info)')+((cnt.movido||cnt.archivado)?kp(cnt.movido+cnt.archivado,'movidos/archivados','','var(--sua)'):''))+
+     kg('Totales',kp(vivosTot+'/'+topesTot,'Σ MiniMax','Solo refleja: suma de los nodos. Cada nodo abre un cupo por cada llave MiniMax con cupo semanal, sin comunicarse')+kp(e.rolesVivos??0,'roles','Los administradores (roles) despiertos AHORA MISMO. Gastan llave MiniMax igual que un agente: SÍ cuentan en el Σ de cupos (ya están dentro del numerador), pero no son encargos de la cola.')+kp(hechos+'/'+totEnc,'Σ realizados','realizados / total')+'')+'</div>'+((chipMant||chipOcioso)?'<div class="nodoEtqs">'+chipMant+chipOcioso+'</div>':''));
+   setHTML(document.getElementById('leyenda'),'Nodos: '+[e.local,...(e.nodos||[])].map(n=>'<span title="'+esc(n.marca.titulo)+'">'+n.marca.icono+' '+esc(n.marca.titulo)+'</span>').join('')+' · Llaves: '+(e.cupo?.llaves||[]).map(k=>'<span>'+k.emoji+' '+esc(nomLargo(k))+'</span>').join('')+'<span>⚪ sin registrar</span>');
+   pintarGrid(e);
+@@ -1569,7 +1664,7 @@ new EventSource('/eventos').onmessage=(m)=>pintar(JSON.parse(m.data));
+ </iswc-dialog>
+ <script type="module">
+ // Pie: cada componente se carga APARTE y con su catch: si uno falla por CDN, el resto del panel (sliders, tablas) sigue vivo.
+-for (const f of ['palette-selector', 'theme-toggle']) import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@12b4162a7829dcefcc3f2165758c507078f6f2b8/dist/cdn/js/components/iswu/feedback/' + f + '.min.mjs').catch((e) => console.warn('pie 4399: no cargó ' + f, e));
++for (const f of ['palette-selector', 'theme-toggle']) import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@c49e5e7c0507b958c2f62106f2d9b8c89a185483/dist/cdn/js/components/iswu/feedback/' + f + '.min.mjs').catch((e) => console.warn('pie 4399: no cargó ' + f, e));
+ </script>
+ <footer class="pie4399" aria-label="Apariencia del panel">
+   <label>Paleta <iswc-palette-selector scope="root"></iswc-palette-selector></label>
+@@ -1582,6 +1677,9 @@ document.getElementById("pieR").addEventListener("click",()=>{try{const k="iswc:
+ </script>
+ </body></html>`;
+ const VERSION_HTML = String(HTML.length) + '-' + Date.now();
++// LA HISTERESIS DEL CLIENTE (literal dentro de la plantilla) tiene que ser la MISMA que la del servidor:
++// si divergen, el texto de «se reanuda sola» miente. Se avisa al arrancar (el valor lo trae suspension-llaves.mjs).
++if (!HTML.includes('const HISTERESIS=' + HISTERESIS_COTA + ';')) console.warn('monitor: la histéresis del cliente (' + HISTERESIS_COTA + ') no coincide con HISTERESIS_COTA (suspension-llaves.mjs)');
+ 
+ await rearmar(true);
+ setInterval(() => { rearmar(); }, Number(process.env.DSH_MONITOR_MS ?? 90000));   // autor 3-dic-2026: cada 90 s (antes 3 s)
+@@ -1665,6 +1763,27 @@ function manejar(req, res) {
+     else { res.writeHead(200, { 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'content-length': tam }); createReadStream(f).pipe(res); }
+     return;
+   }
++  // «REVELAR EN CARPETA» (autor, 11-dic-2026): abre el explorador del PC con el vídeo de la bitácora SELECCIONADO.
++  // SOLO dentro de la carpeta de bitácoras: una ruta que se salga de ahí se rechaza (400) y no se ejecuta NADA.
++  // `?ruta=001/video.mp4` (relativa a `bitacoras/`) o `?lote=001` (atajo al vídeo de ese lote).
++  // DSH_MONITOR_EXPLORER: el ejecutable (para probar el comando sin abrir el explorador de verdad).
++  if (req.url.startsWith('/revelar')) {
++    const u = new URL(req.url, 'http://x');
++    const entrada = u.searchParams.get('ruta') ?? (/^\d{3}$/.test(u.searchParams.get('lote') ?? '') ? u.searchParams.get('lote') + '/video.mp4' : '');
++    const responder = (codigo, cuerpo) => { res.writeHead(codigo, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(cuerpo)); };
++    const r = rutaRevelable(DIR, entrada);
++    if (!r.ok) { responder(400, { ok: false, error: r.error }); return; }
++    const cmd = comandoRevelar(r.ruta, process.env.DSH_MONITOR_EXPLORER || null);
++    if (!cmd) { responder(200, { ok: false, aviso: 'este nodo no tiene explorador de archivos', ruta: r.ruta }); return; }
++    try {
++      const p = spawn(cmd.exe, cmd.args, { detached: true, stdio: 'ignore', windowsHide: true });
++      p.unref();
++      responder(200, { ok: true, ruta: r.ruta, comando: cmd.exe + ' ' + cmd.args.join(' ') });
++    } catch (e) {
++      responder(500, { ok: false, error: 'no se pudo abrir el explorador: ' + String(e?.message ?? e), ruta: r.ruta });
++    }
++    return;
++  }
+   if (req.url.startsWith('/v2/')) {
+     const raizApp = process.env.DSM_APP ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'monitor-app');
+     let rel = decodeURIComponent(req.url.slice(4).split('?')[0]);
+@@ -1942,6 +2061,18 @@ function manejar(req, res) {
+     }
+     return;
+   }
++  if (req.url === '/invariantes.json' || req.url.startsWith('/invariantes.json?')) {
++    // LAS CONTRADICCIONES ABIERTAS DE LOS INVARIANTES DE LA COLA (autor, 11-dic-2026): las escribe el gestor en
++    // <DIR>/invariantes.json (una por contradicción y con su evidencia). El panel las pinta como un chip de alerta.
++    let cuerpo = { nodo: NODO.id, t: 0, abiertas: [] };
++    try {
++      const j = JSON.parse(readFileSync(join(DIR, 'invariantes.json'), 'utf8'));
++      cuerpo = { nodo: j.nodo ?? NODO.id, t: j.t ?? 0, abiertas: Array.isArray(j.abiertas) ? j.abiertas : [] };
++    } catch { /* sin estado: no hay contradicciones */ }
++    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
++    res.end(JSON.stringify(cuerpo));
++    return;
++  }
+   if (req.url === '/estado.json' || req.url.startsWith('/estado.json?')) {
+     const conHist = new URL(req.url, 'http://x').searchParams.get('historial') === '1';
+     let cuerpo = ultimo;

@@ -1,0 +1,17 @@
+﻿fix(imports): los componentes de la LIB de interfaz se piden a su CDN
+
+El nucleo (is-webcomponents) ya no publica estos componentes: son de la LIB de
+interfaz (iswc-ui-kit). El import pedia al nucleo una ruta que no existe (404
+en el navegador) y el editor de DER y el estudio de diagramas se quedaban sin
+menu de contexto, sin panel dividido, sin pestanas, sin codigo, sin boton, sin
+compartir y sin el interruptor de tema.
+
+- El alias `@jeff-aporta/iswc-ui-kit/` (deno.json + el build) apunta a su CDN
+  con el pin por SHA; el build lo deja como URL externa (una sola instancia).
+- El pin del nucleo sube a 6973a7c6f048958a37ceabf1d66f5ec584834efc.
+
+Y la coherencia de paleta y modo del <iswc-data-grid>:
+- El texto del badge va con `--iswc-on-brand` (blanco o negro segun lo claro que
+  sea el color de la marca) en vez de blanco fijo: se leia a 3.9:1 en claro.
+- El conteo del pie usa `--iswc-brand-text` (el que se oscurece en claro y se
+  aclara en oscuro) en vez del color de la marca: 3.7:1 antes.

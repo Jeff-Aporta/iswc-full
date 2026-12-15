@@ -1,0 +1,12 @@
+﻿fix(imports): los imports del kit apuntan a rutas publicadas y el pin sube
+
+- styles/palette-build.min.mjs y styles/palette-registry.min.mjs: el nucleo ya
+  los publica (antes el import pedia un .js que no existia: 404 y el
+  <iswc-palette-selector> no cargaba).
+- previews/_kit/render.min.mjs, previews/_kit/anatomia.min.mjs y
+  cdn/collect-iswc-tags.min.mjs: igual (los pide la galeria del kit).
+- Los componentes que publica ESTA LIB (progress-bar, dropzone, input, option,
+  select, textarea, empty-state, check-icon-button) se piden por su ruta
+  RELATIVA: el nucleo ya no los publica.
+- El pin del kit sube a 6973a7c6f048958a37ceabf1d66f5ec584834efc (el que
+  publica esos modulos y el popup sin bloqueo de scroll).

@@ -1,0 +1,4 @@
+﻿docs(indice): el indice maestro incluye el runbook de coherencia de paleta
+
+migrar-agents.mjs --aplicar sobre el worktree: el bloque «Indice maestro» de
+AGENTS.md ya enlaza el runbook nuevo (y el resto de md que faltaban).

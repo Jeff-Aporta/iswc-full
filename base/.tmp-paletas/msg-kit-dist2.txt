@@ -1,0 +1,6 @@
+﻿build(dist): el dist al dia con el guardian de rutas y el popup sin bloqueo
+
+- El popup no bloquea la pagina por defecto (lockScroll) y su bloqueo del
+  documento es un contador: se suelta al cerrar el ultimo.
+- El guardian de rutas publicadas viaja en dist/cdn/build/.
+- demos/ y package.json: el sello del build.

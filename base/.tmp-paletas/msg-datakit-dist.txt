@@ -1,0 +1,3 @@
+﻿build(dist): el dist al dia (imports de la LIB de interfaz y el pin del nucleo)
+
+Las 32 URLs del CDN que pide el dist responden 200 (antes 7 rotas).

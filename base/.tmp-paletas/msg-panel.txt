@@ -1,0 +1,16 @@
+﻿fix(panel): el panel 4399 sigue la paleta y el modo (sin colores fijos)
+
+Los paneles y superficies del monitor traian su propio juego de colores
+escritos a mano (#3fb950, #d29922, #f85149, #a5b4fc, #f0a818, #9aa3b2…): con
+una paleta clara o en modo claro se quedaban con el color del tema oscuro
+(«Gasto de tokens, ultimos 240 min» y «Terminados en las ultimas 24 h» con
+fondo fijo, la grafica y el data-grid incluidos).
+
+- Los estados (ok, run, mal) salen de los tokens semanticos del kit
+  (--iswc-color-success / warning / danger) en vez de un hex a mano.
+- Los bordes, las barras de consumo, la grafica (--iswc-chart-N) y los textos
+  usan los tokens del tema.
+- Los pines suben: el kit a 5a8b2b73 (los modulos que piden los consumidores
+  y el popup sin bloqueo de scroll), el ui-kit a f8ff1ba (imports arreglados y
+  el globo del dial con tokens) y el data-kit a c7a9c39a (imports de la LIB
+  de interfaz y el badge y el pie del grid con contraste AA).

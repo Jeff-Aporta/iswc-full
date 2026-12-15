@@ -1,0 +1,15 @@
+feat(cdn): el kit publica los modulos que piden sus consumidores
+
+Los plugins importan el kit por alias y su build lo reescribe a la URL del
+pin: si el kit no publica esa ruta, el CDN responde 404 y el modulo que lo
+importaba no carga (asi se rompio el iswc-palette-selector: styles/palette-build.js
+y styles/palette-registry.js no existian en el pin).
+
+- entradasKit publica styles/palette-build, styles/palette-registry,
+  previews/_kit/render, previews/_kit/anatomia y cdn/collect-iswc-tags.
+- construirApp admite `aliases`: el alias de otro plugin queda EXTERNO (una
+  sola instancia en la pagina) y lo declara el import map de cada pagina.
+- verificar-imports-publicados.ts: guardian reutilizable (para el kit y para
+  cualquier app) que comprueba que toda ruta del kit que pide un consumidor
+  existe en el dist del pin.
+- Guardian: agents/tests/gobernanza/imports-publicados.test.ts.

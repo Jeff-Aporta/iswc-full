@@ -1,0 +1,6 @@
+﻿fix(time-range-dial): el globo del dial usa los tokens del tema
+
+El globo (la «tip») tenia el fondo fijo #1f2328 y el texto #fff: en modo claro
+se quedaba un recuadro oscuro ajeno al tema. Ahora usa el patron del
+<iswc-tooltip> (el fondo es el texto del tema y el texto, el fondo elevado),
+que se lee igual en oscuro y en claro.

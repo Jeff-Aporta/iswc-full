@@ -1,0 +1,19 @@
+fix(position): el popup no deja la pagina sin scroll al cerrarse
+
+Abrir el desplegable de un iswc-select (o del iswc-palette-selector) y
+cerrarlo dejaba la pagina sin scroll: el bloqueo de scroll del popup no se
+soltaba.
+
+- lockScroll (la rueda, el dedo y las teclas) pasa a ser OPCIONAL y por
+  defecto NO: lo dice la spec de componentes («No bloquear scroll por
+  defecto») y los popups que son un <dialog showModal()> ya bloquean la
+  pagina por si mismos.
+- el scrollLock del documento (overflow: hidden) es un CONTADOR, no una
+  bandera: con dos popups bloqueados a la vez, el primero en abrirse lo
+  soltaba y el segundo lo dejaba puesto para siempre (la pagina sin scroll
+  sin nadie que lo bloquee).
+- un popup que muere con su componente (lo quita su padre) suelta el
+  bloqueo: el primer evento lo detecta y lo libera.
+- Guardian: agents/tests/navegador/scroll-popup.test.ts (Edge headless,
+  cuatro casos: por defecto no bloquea, al cerrar sigue el scroll, dos
+  bloqueados sueltan al cerrar el ultimo, y el popup muerto lo suelta).

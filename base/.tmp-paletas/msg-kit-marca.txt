@@ -1,0 +1,7 @@
+﻿fix(tokens): el texto de la marca sobre el papel claro llega a AA en las 25 paletas
+
+Con «la marca al 72 % de su luz» (--iswc-color-brand-stronger) las paletas
+claras (ambar, citrino, iguana, peridoto) dejaban el texto de la marca en
+3.4:1-3.9:1 sobre el papel blanco: por debajo de AA (4.5:1). Ahora el papel
+claro usa la misma mezcla que la paleta en claro (45 % de la marca + negro) y
+todas las paletas llegan a 4.5:1 o mas.

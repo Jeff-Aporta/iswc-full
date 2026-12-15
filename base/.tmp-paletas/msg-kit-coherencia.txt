@@ -1,0 +1,21 @@
+﻿feat(tools): coherencia de paleta y modo (25 paletas x dark/light)
+
+Herramienta reutilizable para cualquier app ISWC (y para el panel 4399):
+recorre las 25 paletas del kit x (dark, light) en Edge headless y comprueba
+que ningun panel, tarjeta, tabla o grafica queda con un color fijo ajeno al
+tema.
+
+- agents/scripts/coherencia-paleta.mjs: la herramienta. Mide las superficies
+  (con sus shadow roots), compone el fondo efectivo sobre el del padre y
+  avisa de: (a) el fondo que no cambia entre modos, (b) el fondo fijo oscuro
+  en modo claro (o claro en oscuro), (c) el texto con menos de 4.5:1 de
+  contraste, (d) la marca que no sigue a la paleta y (e) la app que no
+  aplica data-theme. Informe por fallo (selector, color, paleta y modo) y
+  capturas.
+- Se entiende el color que devuelve el navegador (color(srgb ...)): sin eso,
+  los tokens del kit (color-mix/oklch) no se median y el panel parecia verde.
+- agents/tests/gobernanza/coherencia-paleta.test.ts: el guardian (logica pura,
+  sin red ni navegador).
+- agents/runbooks/coherencia-paleta-y-modo.md: el runbook (pasos, verificacion
+  y que hacer si falla).
+- deno.json: la tarea `coherencia` (no empieza por test: el cooldown lo exige).

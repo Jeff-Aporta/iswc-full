@@ -1,0 +1,12 @@
+﻿fix(tools): la coherencia de paleta mide el color que devuelve el navegador
+
+- coherencia-paleta.mjs: se entiende `color(srgb r g b)` (lo que el navegador
+  devuelve para los color-mix/oklch de los tokens del kit). Sin eso, las
+  superficies con token no se median: el panel 4399 parecia verde y hacia
+  falta el arreglo de sus colores fijos.
+- coherencia-paleta.test.ts: el caso del color del navegador.
+- verificar-imports-publicados.ts: el guardián no se confunde con una URL de
+  jsDelivr acabada en acent grave.
+- deno.json, agents/scripts/README.md y agents/runbooks/README.md: la tarea
+  `coherencia` y su tabla.
+- AGENTS.md: el indice maestro con el runbook nuevo.

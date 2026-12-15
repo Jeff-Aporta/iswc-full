@@ -1,0 +1,9 @@
+﻿build(dist): el dist al dia (modulos que piden los consumidores, scroll del popup y guardianes)
+
+- dist/cdn/styles/palette-build.min.mjs y styles/palette-registry.min.mjs: los
+  que pedia el iswc-palette-selector (antes: 404).
+- dist/cdn/previews/_kit/{render,anatomia}.min.mjs y dist/cdn/cdn/collect-iswc-tags.min.mjs.
+- dist/cdn/build/verificar-imports-publicados.ts: el guardian reutilizable.
+- El popup ya no bloquea la pagina por defecto (lockScroll) y su bloqueo del
+  documento es un contador.
+- demos/ y package.json: el sello del build.

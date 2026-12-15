@@ -1,0 +1,4 @@
+﻿build(dist): el dist al dia con el kit nuevo y los imports arreglados
+
+Los 30 modulos del kit que pide el dist responden 200 en jsDelivr (antes
+habia 20 rotas).

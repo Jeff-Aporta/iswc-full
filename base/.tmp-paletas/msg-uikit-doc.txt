@@ -1,0 +1,5 @@
+﻿docs(time-range-dial): el globo y el tema
+
+Se explica que el globo va invertido respecto al tema (como el del
+<iswc-tooltip>) y que el consumidor lo cambia con los tokens, no con un color
+fijo.

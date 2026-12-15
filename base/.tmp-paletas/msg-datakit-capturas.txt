@@ -1,0 +1,10 @@
+﻿chore(docs): las capturas de la auditoria se archivan (el repo no cabia en jsDelivr)
+
+El arbol del repo habia pasado de los 50 MB (42,8 MB eran las capturas antes/
+despues de la auditoria del 29-nov-2026) y jsDelivr ya no publicaba ninguna
+version nueva: «Package size exceeded the configured limit of 50 MB». El panel
+4399 se quedaba sin el <iswc-data-grid>.
+
+- Las capturas quedan en la rama `capturas` del repo (no se borran: siguen en
+  la historia y en esa rama) y docs/capturas/README.md dice donde estan.
+- El arbol baja a 13,4 MB y el repo vuelve a publicarse por CDN.

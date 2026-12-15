@@ -1,0 +1,7 @@
+﻿fix(tools): la coherencia de paleta distingue el color del tema del color fijo
+
+Un color que sale de un token del tema (--iswc-*) no es un color fijo ajeno:
+el verde de «terminado» es verde en oscuro y en claro a proposito. La
+herramienta resuelve ahora los tokens de la pagina (en ese modo y esa
+paleta) y se salta (a) y (b) los que coinciden con ellos; lo que busca es lo
+escrito a mano en el CSS de la app.

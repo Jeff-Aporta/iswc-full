@@ -1,0 +1,13 @@
+﻿chore(panel): los pines del panel 4399 suben a las versiones con los arreglos
+
+- is-webcomponents a 5a8b2b73: el kit publica los modulos que piden sus
+  consumidores (styles/palette-build, styles/palette-registry,
+  previews/_kit/*, cdn/collect-iswc-tags) y el popup ya no bloquea la pagina.
+- iswc-ui-kit a f8ff1ba: los imports apuntan a rutas publicadas y el globo del
+  dial usa los tokens del tema.
+- iswc-data-kit a c7a9c39a: los imports de la LIB de interfaz van a su CDN y el
+  badge y el pie del grid llegan a AA (ademas el repo vuelve a caber en el
+  limite de jsDelivr).
+
+Con esto el panel 4399 pasa la prueba de coherencia de paleta y modo: 25
+paletas x (dark, light) = 50 combinaciones, 0 fallos.

@@ -1,0 +1,17 @@
+<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@692a88bd57aa8f83d3beccb83c7b74157e6f6cc3/dist/cdn/is-base.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@692a88bd57aa8f83d3beccb83c7b74157e6f6cc3/dist/cdn/palettes.min.css">
+<style>html{color-scheme:dark}body{margin:0;padding:1em;background:var(--iswc-bg,#0b1420);color:var(--iswc-text,#e6edf3);font-family:system-ui}iswc-data-grid{height:26em;display:block}iswc-data-grid::part(fila-meta){font-style:italic;color:#8cc8ff}h3{font-size:.85em;color:var(--iswc-text-soft);margin:.3em 0}</style></head><body>
+<h3>plain (default)</h3><iswc-data-grid id="g" quick-filter toolbar-tools="columns filters" pagination page-size="10" page-size-options="10,25,50"></iswc-data-grid>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-top:1em"><div><h3>outlined</h3><iswc-data-grid class="g2" variant="outlined" pagination page-size="10" style="height:20em"></iswc-data-grid></div><div style="background:var(--iswc-bg-soft);padding:1em;border-radius:.75em"><h3>filled (sobre tarjeta)</h3><iswc-data-grid class="g2" variant="filled" pagination page-size="10" style="height:20em"></iswc-data-grid></div></div>
+<script type="module">
+import "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@692a88bd57aa8f83d3beccb83c7b74157e6f6cc3/dist/cdn/media/icon.min.mjs";
+for (const c of ['actions/button','forms/select','forms/option','forms/input','forms/checkbox','navigation/pagination','actions/dropdown','actions/dropdown-item']) await import('./iswc-ui-kit/dist/cdn/js/components/iswu/'+c+'.min.mjs?v=1796927461');
+await import('./iswc-data-kit/dist/cdn/js/components/iswdt/data/data-grid.min.mjs?v=1796927461');
+const g=document.getElementById('g');
+g.columns=[{field:'n',headerName:'#',width:60},{field:'agente',headerName:'Agente',width:160},{field:'ms',headerName:'Duración (ms)',width:140,type:'number'},{field:'tk',headerName:'Tokens',width:120,type:'number'}];
+g.rows=Array.from({length:106},(_,i)=>({id:i+1,n:i+1,agente:'agente-'+(i%7),ms:1000+i*37,tk:500+i*11}));
+g.pinnedRows={top:[{id:'meta',n:'—',agente:'Meta del día',ms:5000,tk:2000}]};
+g.summaryModel={ms:['sum','avg'],tk:['sum','avg']};
+for(const x of document.querySelectorAll('.g2')){x.columns=g.columns.slice(0,3);x.rows=g.rows;x.summaryModel={ms:['sum']};}
+g.getStickyRowProps=({zone,fn})=>zone==='summary'&&fn==='avg'?{sticky:false}:zone==='top'?{className:'fila-meta'}:null;
+</script></body></html>

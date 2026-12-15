@@ -1,0 +1,5 @@
+﻿docs(data-grid): los colores de la tabla y de la insignia
+
+Que token va donde (fondo, bordes, acento, el texto de la insignia sobre la
+marca con --iswc-on-brand y el conteo del pie con --iswc-brand-text) y por que:
+asi el texto llega a 4.5:1 en las 25 paletas y en los dos modos.
