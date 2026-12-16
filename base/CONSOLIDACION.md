@@ -55,3 +55,9 @@ Ver [`agents/specs/APARTADOS.md`](../agents/specs/APARTADOS.md) para el detalle.
 - Consumidores: el consumo vivo se migro a los plugins nuevos antes de poner los repos privados (la plantilla `admin-agentes` al `iswc-ui-kit`, los diagramas `iswd-*` al `iswc-data-kit`).
 - El registro del kit (`iswc-base/agents/scripts/plugins.json`) ya no lista estos repos como consumidores.
 - El checkout duplicado del CRM (el `muestralo-crm` de `muestralo-full/base/`) se aparto tambien: el checkout vivo es `projs/crm`.
+
+## Rescate del 15-dic-2026 (encargo rescate-iswc, PROFUNDA.md §3 y §7)
+
+- `iswc-ui-kit`: las consolidaciones huerfanas vuelven a main por cherry-pick del codigo (sin el dist viejo): `iswc-progress-bar` es alias de `iswc-progress-ring` (`shape="bar"`), `iswc-pager` es alias de `iswc-pagination` (`mode="prev-next"`) e `iswc-person` se monta sobre `iswc-avatar`. El e2e `agents/tests/e2e/consolidaciones.test.ts` (pagina `view/consolidaciones/`) las prueba en Chromium.
+- `iswc-data-kit` y `iswc-docs-kit`: un salto es ROJO. `deno-test.ts` (datos) solo deja saltar con la lista blanca de entorno `MOTIVOS_DE_ENTORNO`; docs prueba las piezas con una fixture hermetica y `sin-saltos.test.ts` vigila que no vuelvan los `skip`. El e2e del visor de docs es Playwright (fuera Stagehand).
+- Ramas descartadas (respaldo en `/root/auditoria/respaldos/*.bundle` del VPS): `is-webcomponents` `dsh/carpetas-de-uno` y `feat/iswc-ui` (de 5 a 11-dic, superadas: `agents/` ya es el estandar y `iswc-ui` se absorbio en `iswc-ui-kit`); `iswc-ui-kit` `feat/consolidar-schemas*` (rehecha en main como 084a96d) y `backup/stale-rebase` (solo config de serena y un sello del dist).
