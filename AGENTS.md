@@ -88,6 +88,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [e2e](agents/specs/galeria/e2e.md) — E2E de la galería (Stagehand + MiniMax) — spec consolidada
 - [preview-cdn](agents/specs/galeria/preview-cdn.md) — Preview por CDN — contrato de consumo externo (apps ISWC)
 - [spec](agents/specs/galeria/spec.md) — Spec — Galería y previews
+- [README](agents/specs/health/wip-history/README.md) — El archivo canonico del historial de checkpoints de la campaña types-strong-2026 del kit (tandas cerradas, locks, handoff y plan): historia, no documentacion viva. El kit ya no lleva su copia en el indice.
 - [checkpoint-actual](agents/specs/health/wip-history/checkpoint-actual.md) — Checkpoint actual — types-strong-2026
 - [checkpoint-tanda01](agents/specs/health/wip-history/checkpoint-tanda01.md) — Checkpoint Tanda 1 — In-progress surgical
 - [checkpoint-tanda02](agents/specs/health/wip-history/checkpoint-tanda02.md) — Checkpoint Tanda 2 — diagrams/spec/
@@ -258,6 +259,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [modulo-compartido-deno-utils](base/is-webcomponents/agents/runbooks/modulo-compartido-deno-utils.md) — Usar el MODULO COMPARTIDO del repo publico Jeff-Aporta/deno-utils en vez de una copia propia (el reintento con espera creciente y Retry-After, la escritura atomica): consumirlo por CDN con PIN por SHA (import por URL, tipos declarados aparte, sin carpeta vendor), subir el pin y dejar el pin registrado. Usar cuando el repo tenga una copia de algo que ya vive en deno-utils, cuando haya que subir el pin, o cuando el typecheck estricto no resuelva el modulo.
 - [preparar-nucleo-para-plugins](base/is-webcomponents/agents/runbooks/preparar-nucleo-para-plugins.md) — Preparar iswc-base para repartirse en plugins (protocolo 17): que el núcleo deje de importar los dominios que se van, que los pida por tag (static deps) y que el loader sepa de qué plugin sale cada tag (registro del kit).
 - [sembrar-salud-api](base/is-webcomponents/agents/runbooks/sembrar-salud-api.md) — Runbook para dar de alta los chequeos de salud (contexto consistencia) de una API que ya esta en funcionamiento: sembrar la carpeta agents/salud/ con su suite, migrar los cooldowns del JSON legacy al SQLite de logs, correr el runner de consistencia y comprobar el estado. Pasos numerados, un comando por accion, verificacion y que hacer si falla.
+- [tour-deploy](base/is-webcomponents/agents/runbooks/tour-deploy.md) — El tour que se corre antes y despues de cada push a main: que comprueba (bundles criticos, catalogo de demos y consola del navegador), que se hace cuando sale en rojo y los antipatrones que lo rompen.
 - [README](base/is-webcomponents/agents/scripts/README.md) — Las herramientas de los agentes del kit: escaneos, verificadores y pins, con --ayuda, salida JSON y códigos 0/1/2.
 - [mapa-herramientas](base/is-webcomponents/agents/scripts/mapa-herramientas.md) — scripts — las herramientas del repo
 - [README](base/is-webcomponents/agents/skills/README.md) — skills — las skills del kit
@@ -300,12 +302,11 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [04-estilos](base/is-webcomponents/agents/skills/iswc-foundation/references/04-estilos.md) — 04 — Estilos SCSS
 - [05-zod-y-tipos](base/is-webcomponents/agents/skills/iswc-foundation/references/05-zod-y-tipos.md) — 05 — Zod y tipos
 - [06-pines-y-vendor](base/is-webcomponents/agents/skills/iswc-foundation/references/06-pines-y-vendor.md) — 06 — Pines y vendor del kit
-- [07-pruebas-y-gate](base/is-webcomponents/agents/skills/iswc-foundation/references/07-pruebas-y-gate.md) — 07 — Pruebas, Stagehand y gate
+- [07-pruebas-y-gate](base/is-webcomponents/agents/skills/iswc-foundation/references/07-pruebas-y-gate.md) — 07 — Pruebas y gate
 - [08-sync-entregable](base/is-webcomponents/agents/skills/iswc-foundation/references/08-sync-entregable.md) — 08 — Sync a entregable (mirror → entregable)
 - [09-alinear-app](base/is-webcomponents/agents/skills/iswc-foundation/references/09-alinear-app.md) — 09 — Alinear una app existente al estándar
 - [10-iconos](base/is-webcomponents/agents/skills/iswc-foundation/references/10-iconos.md) — "10 — Íconos: localStorage, web publicada o API (sin mapa)"
-- [11-stagehand](base/is-webcomponents/agents/skills/iswc-foundation/references/11-stagehand.md) — "11 — Stagehand compartido: proveedores LLM, generador con fallback y destino por protocolo"
-- [12-jueces](base/is-webcomponents/agents/skills/iswc-foundation/references/12-jueces.md) — "Jueces de calidad: JEV y LLM (estándar entre apps)"
+- [12-jueces](base/is-webcomponents/agents/skills/iswc-foundation/references/12-jueces.md) — "Juez semántico local (determinista, sin IA de pago)"
 - [13-crear-app](base/is-webcomponents/agents/skills/iswc-foundation/references/13-crear-app.md) — 13 — create-iswc-app en detalle
 - [14-herramientas-de-test](base/is-webcomponents/agents/skills/iswc-foundation/references/14-herramientas-de-test.md) — "14 — Herramientas de test: qué usar y cuándo (guía para agentes)"
 - [15-spa-y-paginas-sueltas](base/is-webcomponents/agents/skills/iswc-foundation/references/15-spa-y-paginas-sueltas.md) — SPA, páginas sueltas, loader/plugin y deberes transversales de una app SaaS
@@ -341,7 +342,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [__PREFIJO__-hola](base/is-webcomponents/agents/skills/iswc-foundation/templates/view/hola/components/__PREFIJO__-hola.md) — Pantalla de bienvenida de __TITULO__ (shell de la vista `hola`). Úsala como referencia de un shell de vista hecho con piezas del kit, con un modal.
 - [SKILL](base/is-webcomponents/agents/skills/iswc-migrar-plugin/SKILL.md) — Separar un grupo de componentes de iswc-base a su propio repo-plugin y volver a consumirlo por el loader, siguiendo el protocolo 17 al pie de la letra. Usar en cualquier encargo que diga «plugin», «separar», «mover componentes a», «iswc-datos» o «iswc-medios». Pasos fijos, sin decisiones de diseño.
 - [SKILL](base/is-webcomponents/agents/skills/iswc-server-api-docs/SKILL.md) — Alias. Esta skill se absorbió en `iswc-server` (sección «La página de la API»): no se mantiene aquí. Usar `iswc-server` para el perfil `server` y su página `GET /api/docs`.
-- [SKILL](base/is-webcomponents/agents/skills/iswc-server/SKILL.md) — Estándar transversal para proyectos SERVER que consumen el kit (ISS): vendor y pines, pruebas con cooldown, jueces, sync al entregable, Zod y la guía de herramientas de test. Nada de componentes, estilos, íconos ni build de front. Usar al alinear o mantener una API/backend que trae piezas del kit por vendor (perfil `server`).
+- [SKILL](base/is-webcomponents/agents/skills/iswc-server/SKILL.md) — Estándar transversal para proyectos SERVER que consumen el kit (ISS): vendor y pines, pruebas con cooldown, juez semántico local, sync al entregable, Zod y la guía de herramientas de test. Nada de componentes, estilos, íconos ni build de front. Usar al alinear o mantener una API/backend que trae piezas del kit por vendor (perfil `server`).
 - [README](base/is-webcomponents/agents/specs/README.md) — Specs ISWC (SDD)
 - [adr](base/is-webcomponents/agents/specs/adr.md) — ADR — decisiones cerradas
 - [spec](base/is-webcomponents/agents/specs/app-shell/spec.md) — Spec — Armazón de aplicación (app-shell)
@@ -356,26 +357,9 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [documentacion](base/is-webcomponents/agents/specs/documentacion.md) — Spec — Documentación para agentes
 - [spec](base/is-webcomponents/agents/specs/ecosistema/spec.md) — Spec — el ecosistema ISWC
 - [flujo-sdd](base/is-webcomponents/agents/specs/flujo-sdd.md) — Flujo SDD — ISWC
-- [e2e](base/is-webcomponents/agents/specs/galeria/e2e.md) — E2E de la galería (Stagehand + MiniMax) — spec consolidada
+- [e2e](base/is-webcomponents/agents/specs/galeria/e2e.md) — E2E de la galería (Playwright determinista) — spec consolidada
 - [preview-cdn](base/is-webcomponents/agents/specs/galeria/preview-cdn.md) — Preview por CDN — contrato de consumo externo (apps ISWC)
 - [spec](base/is-webcomponents/agents/specs/galeria/spec.md) — Spec — Galería y previews
-- [checkpoint-actual](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-actual.md) — Checkpoint actual — types-strong-2026
-- [checkpoint-tanda01](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda01.md) — Checkpoint Tanda 1 — In-progress surgical
-- [checkpoint-tanda02](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda02.md) — Checkpoint Tanda 2 — diagrams/spec/
-- [checkpoint-tanda03](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda03.md) — Checkpoint Tanda 3 — diagrams/impl/ + lightbox
-- [checkpoint-tanda04](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda04.md) — Checkpoint Tanda 4 — data-grid family
-- [checkpoint-tanda05](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda05.md) — Checkpoint Tanda 5 — tree-view + helpers
-- [checkpoint-tanda06](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda06.md) — Checkpoint Tanda 6 — layout + catalog + code
-- [checkpoint-tanda07](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda07.md) — Checkpoint Tanda 7 — forms
-- [checkpoint-tanda08](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda08.md) — Checkpoint Tanda 8 — navigation + media
-- [checkpoint-tanda09](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda09.md) — Checkpoint Tanda 9 — pages + utils + shared
-- [checkpoint-tanda10](base/is-webcomponents/agents/specs/health/wip-history/checkpoint-tanda10.md) — Checkpoint Tanda 10 — Sweep final + cierre residual
-- [continuacion-types-strong-2026](base/is-webcomponents/agents/specs/health/wip-history/continuacion-types-strong-2026.md) — 🔄 HANDOFF — Continuación de types-strong-2026 + Lab de testing
-- [editors-handoff-summary](base/is-webcomponents/agents/specs/health/wip-history/editors-handoff-summary.md) — iswc-editors handoff — Resumen ejecutivo
-- [file-locks-editors](base/is-webcomponents/agents/specs/health/wip-history/file-locks-editors.md) — File locks — iswc-editors
-- [file-locks](base/is-webcomponents/agents/specs/health/wip-history/file-locks.md) — File locks — types-strong-2026
-- [plan-activo](base/is-webcomponents/agents/specs/health/wip-history/plan-activo.md) — Plan activo — types-strong-2026
-- [tour-deploy-spec](base/is-webcomponents/agents/specs/health/wip-history/tour-deploy-spec.md) — tour-deploy — Spec del tour pre-push + post-push
 - [spec](base/is-webcomponents/agents/specs/herramientas/spec.md) — Spec — herramientas online y pines
 - [iconos](base/is-webcomponents/agents/specs/iconos.md) — Spec — Iconos
 - [iswc-refactor-f6](base/is-webcomponents/agents/specs/iswc-refactor-f6.md) — Reporte F6 — Refactor ISWC iswc-base (2026-09-08)
@@ -383,6 +367,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [lessons](base/is-webcomponents/agents/specs/lessons.md) — Lessons — catálogo de errores
 - [paridad-webawesome](base/is-webcomponents/agents/specs/paridad-webawesome.md) — Paridad con Web Awesome — F8 «nada que envidiarle» (2026-11-06)
 - [plan-ecosistema-plugins](base/is-webcomponents/agents/specs/plan-ecosistema-plugins.md) — Auditoría de componentes, layouts y vistas de todo el ecosistema, los grupos de redundancia con su decisión, el diseño del gateway (catálogo aglomerado + enrutado por ruta) y la primera ola: el catálogo publicado y una app piloto registrada como plugin.
+- [plan-editors](base/is-webcomponents/agents/specs/plan-editors.md) — El plan ya cerrado de los 16 editores de diagramas (las 13 decisiones tomadas, el contrato canonico, los gates por nivel y el reparto de ficheros por worktree): sigue pendiente de la luz verde del autor y ahora vive en la LIB de datos.
 - [spec.template](base/is-webcomponents/agents/specs/plantillas/spec.template.md) — Copiar a `agents/specs/<dominio>/spec.md`. Plantilla canónica de este repo.
 - [tasks.template](base/is-webcomponents/agents/specs/plantillas/tasks.template.md) — Vive en `docs/superpowers/plans/AAAA-MM-DD-<tema>.md` mientras la feature está abierta.
 - [spec](base/is-webcomponents/agents/specs/posicion-flotante/spec.md) — Spec — Posicionamiento de los paneles flotantes
