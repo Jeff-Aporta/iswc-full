@@ -1,9 +1,9 @@
 {
-  "nucleo": "7ff6601e3368d25865d4d5e8173731fba60ecf0c",
+  "nucleo": "a5819970d89bffeec2694e47ac760e5cfeec591c",
   "kits": {
     "iswc-ui-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "719c626932c95d3781b1758ef747bd4e5d223e2a",
+      "sha": "dc361a07da9ad03fa31256f58548339ce7be7b56",
       "etiqueta": "ui-kit",
       "manifiestos": [
         "D:/VPS/transversales/iswc-full/base/iswc-ui-kit/dist/cdn/plugin.json",
@@ -12,7 +12,7 @@
     },
     "iswc-data-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "2ef9affee3a0d8c52859fde7378a249907261ebd",
+      "sha": "7c5c892dd0b819d5799f3312eda1cd0aca3aee0c",
       "etiqueta": "data-kit",
       "manifiestos": [
         "D:/VPS/transversales/iswc-full/base/iswc-data-kit/dist/cdn/plugin.json"
@@ -20,7 +20,7 @@
     },
     "iswc-docs-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "54f9b44aa8c077f5e3e728a9d7406666088f7b0e",
+      "sha": "63e6c48454e9cb758167ec887b75c1bdc5a28dfc",
       "etiqueta": "docs-kit",
       "manifiestos": [
         "D:/VPS/transversales/iswc-full/base/iswc-docs-kit/dist/cdn/plugin.json",

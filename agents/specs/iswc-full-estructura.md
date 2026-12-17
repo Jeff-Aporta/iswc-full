@@ -70,7 +70,7 @@ Para actualizar el kit se sube el commit al repo (push) y se sube el SHA donde l
 **Comprobación rápida** (si el kit no carga, o antes de tocar los pines):
 
 ```bash
-curl -sI https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7ebfd622f11afbd0a8708517493d13c0aa8bb117/dist/cdn/core/is-base.min.css | head -1
+curl -sI https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@a5819970d89bffeec2694e47ac760e5cfeec591c/dist/cdn/core/is-base.min.css | head -1
 # esperado: HTTP/2 200
 ```
 
