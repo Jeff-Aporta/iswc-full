@@ -45,6 +45,11 @@ a las hojas base y no hay `L.load('iswc-x')` sueltos. El loader decide lo que ha
    viven dentro de un shadow): `L.observar()` no cruza shadow roots.
 7. Todo pineado por SHA publicado (`git ls-remote origin refs/heads/main`).
 8. El watchdog `data-app-ready` (6 s) se conserva: los e2e lo esperan.
+9. Si el arranque de la app vive en su bundle (`dist/app.js`), la página no lo
+   repite: el auditor mira dentro del bundle en lugar de dar la página por rota.
+10. Los plugins que la app usa se **declaran** en el bloque `data-iswc-plugin` con la
+    lista COMPLETA de tags, y el núcleo los resuelve con su registro de plugins
+    (`agents/scripts/plugins.json`): nadie pide tags ajenos a mano.
 
 ## Qué significa cada piece
 
@@ -76,12 +81,16 @@ node agents/scripts/repinnar.mjs --raiz D:/VPS/transversales --aplicar # escribe
 ```
 
 Lee los pines de `agents/scripts/arranque-pins.json` (núcleo y plugins) y sustituye
-los SHA viejos en el código y en las páginas. Reconoce las tres formas en que vive un
+los SHA viejos en el código y en las páginas. Reconoce las CUATRO formas en que vive un
 pin: la **URL** (`repo@<sha>`), la **declarativa** (`{"repo":"…","sha":"<sha>"}`, el bloque
-`data-iswc-plugin`) y la **constante** (`ISWC_UI_SHA = '<sha>'`). No toca los historiales
+`data-iswc-plugin`), la **constante** (`ISWC_UI_SHA = '<sha>'`) y el **pin de una app**
+(`const PIN_KIT = '<sha>'`). No toca los historiales
 (`versionados/`, `briefs/`), los artefactos de medición (`medir-*.json`) ni los `dist/`
 publicados. Después de re-pinear hay que **reconstruir** (el bloque de precarga lo
 escribe el build) y **volver a pasar el gate** del repo antes de publicar.
+
+Ojo al publicar: el build genera chunks **nuevos** y `git add -u` no los mete. Hay que
+añadirlos a mano (`git add dist/cdn/_chunks`) o el `dist` publicado se queda sin chunks.
 
 Cuando se publica el núcleo, el orden es:
 
@@ -116,3 +125,7 @@ Dos reglas acortan el círculo:
 - Las apps con e2e Playwright: el gate del repo (`deno task test`) en verde, sin tocar
   las pruebas.
 - El visor de docs: `?s=` en base64url, índice, panel derecho y scroll spy.
+- El CDN: los kits (núcleo y plugins) se sirven por jsDelivr con su SHA publicado
+  (`dist/cdn/core/loader.min.mjs`, `dist/cdn/docsLoader.min.mjs`…). Las apps que se
+  sirven con su propio servidor llevan sus chunks en rutas relativas (`./dist/cdn/…`),
+  así que un 404 del CDN de una app no significa que la app esté rota.
