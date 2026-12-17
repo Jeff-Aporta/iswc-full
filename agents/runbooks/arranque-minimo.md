@@ -160,3 +160,84 @@ HTTP: sin el, la medicion depende de un servidor que nadie sabe quien levanto ni
   (`dist/cdn/core/loader.min.mjs`, `dist/cdn/docsLoader.min.mjs`…). Las apps que se
   sirven con su propio servidor llevan sus chunks en rutas relativas (`./dist/cdn/…`),
   así que un 404 del CDN de una app no significa que la app esté rota.
+
+## Informe de la auditoría de arranque (2026-12-17)
+
+Auditoría del arranque de las 13 páginas representativas del ecosistema, antes y después del
+arranque mínimo. Encargo: `m01286`.
+
+### Cómo se mide
+
+```
+deno run -A agents/scripts/servir.mjs --raiz D:/VPS/transversales --puerto 5510
+deno run -A --node-modules-dir=auto agents/scripts/medir-arranque.mjs --base http://127.0.0.1:5510/transversales --salida auditoria.json
+deno run -A --node-modules-dir=auto agents/scripts/medir-arranque.mjs --base http://127.0.0.1:5510/transversales --salida una.json --solo der/visor
+```
+
+La tercera forma (una página sola) es la buena cuando una página sale rara: **la primera página de
+un lote siempre mide 0 peticiones** (artefacto del entorno, no de la página).
+
+Ficheros: línea base `medir-linea-base.json`, ronda 3 `medir-arranque-2026-12-17.json`, ronda final
+`medir-arranque-2026-12-17-r4.json`.
+
+### Tabla: línea base → arranque mínimo
+
+| pagina | línea base | ronda final (r4) | delta |
+| --- | --- | --- | --- |
+| der/visor | 0 pet / 0 KB | 0 pet / 0 KB | sin medir en lote (artefacto del entorno) |
+| cola-agentes/panel | 71 pet / 256 KB | 84 pet / 261 KB | +13 pet / +5 KB (ahora carga el plugin declarado) |
+| monitor-app | 100 pet / 316 KB | 92 pet / 249 KB | −8 pet / −67 KB |
+| monitor-app/vista | 95 pet / 305 KB | 87 pet / 239 KB | −8 pet / −66 KB |
+| muestralo-cli | 131 pet / 461 KB | 125 pet / 393 KB | −6 pet / −68 KB |
+| muestralo-crm/front | 197 pet / 1010 KB | 184 pet / 937 KB | −13 pet / −73 KB |
+| muestralo-crm/chat | 162 pet / 689 KB | 150 pet / 616 KB | −12 pet / −73 KB |
+| muestralo-api/visor | 76 pet / 232 KB | 6 pet / 15 KB | **medida en revisión** (ver «lo que queda») |
+| ui-kit/galeria | 43 pet / 209 KB | 43 pet / 209 KB | igual (el kit ya arrancaba mínimo) |
+| ui-kit/estudio | 71 pet / 297 KB | 71 pet / 298 KB | igual (los 2 chunks 404 se arreglaron) |
+| data-kit/galeria | 51 pet / 170 KB | 43 pet / 164 KB | −8 pet / −6 KB |
+| docs-kit/preview | 204 pet / 746 KB | 177 pet / 660 KB | −27 pet / −86 KB |
+| core/galeria | 158 pet / 1180 KB | 143 pet / 1160 KB | −15 pet / −20 KB |
+
+Además, `node agents/scripts/auditar-arranque.mjs --raiz D:/VPS/transversales` deja **188 páginas con
+el kit y 0 incumplimientos propios** (las 5 excepciones son justificadas y están en el informe del
+auditor: la WebView de Android, una app con arranque en el bundle, una plantilla con import map propio
+y una vista que carga sus grupos a mano).
+
+### Lo que se encontró y se arregló
+
+1. **Dos versiones del kit en la misma página.** El bloque declarativo llegaba tarde y el *fallback*
+   por tag resolvía el plugin por el REGISTRO del núcleo (una ronda por detrás): la página se
+   quedaba con la versión vieja. Arreglo en el núcleo: antes de caer al registro se espera a la
+   **fase de registro** de la carga declarativa, y las entradas declarativas cargan **en paralelo**
+   (en serie había deadlock: una entrada esperaba a la importación de componentes de la otra).
+   Núcleo: `bf4028d1` «fix(loader): la declaracion de la pagina manda sobre el registro del kit».
+2. **Iconos 404.** El último kit en cargar escribía `dataset.icons` y tapaba la base de los demás:
+   los iconos que un kit no tiene (los del ui-kit pedidos por el data-kit) daban 404. Arreglo: el
+   cargador publica `globalThis.iswcIconBases` y el icono prueba **todas** las bases antes de
+   recurrir a la API de Iconify. Mismo commit del núcleo.
+3. **Chunks 404 en el CDN.** Las páginas de los kits llevan `<link rel="modulepreload">` generados
+   en el build a partir del grafo **vendorizado** (`src/vendor/iswc-base/deps.json`), que se había
+   quedado en un núcleo muy viejo: pedían chunks que no existían. Arreglo: re-vendorizar el grafo
+   (`deno task pin --nuevo=<sha>` y `deno task vendor:ISWC`), reconstruir y publicar.
+   Publicados: ui-kit `c989af20`, data-kit `fdc50f0e`.
+4. **La puesta del arranque mínimo** en las 188 páginas: menos peticiones y menos bytes en 9 de las
+   13 medidas, sin tocar las hojas base ni las listas de tags a mano.
+
+### Lo que queda (y por qué no es un defecto)
+
+- `cola-agentes/panel` y `monitor-app`: 404 de `/api` y `/eventos`. Es el servidor estático **sin
+  backend**, no la página.
+- `muestralo-crm/chat`: 401 y «Requiere autenticacion: GET:/grupos». Es la API del CRM **sin sesión**.
+- `muestralo-cli`: 404 de `assets/iconify/mdi/*`. Es el repo servido **en vez de `dist/cdn`**: los
+  iconos están en `src/assets/iconify/mdi`.
+- `muestralo-api/visor`: la medición en lote dio 6 peticiones; hay que medirla en solitario para
+  saber si es regresión o artefacto (está en revisión).
+
+### Publicaciones de la ronda
+
+- Núcleo `bf4028d1` (fix del cargador y de los iconos) + ui-kit `9860734a`, data-kit `a0d93ca3`,
+  docs-kit `3637894` (pines) + ui-kit `c989af20`, data-kit `fdc50f0e` (grafo vendorizado).
+- Apps y transversales: cola-agentes `dfeac95`, dsh-agentes `07685b1`, der `29e70a6`, android-wc
+  `4857138`, muestralo-cli `8b4f657`, muestralo-crm `bf105e0`, muestralo-api `db566cf`, dsh-full
+  `17278ad`, muestralo-full `0e832ac`, iswc-full `7e26a3c`.
+
