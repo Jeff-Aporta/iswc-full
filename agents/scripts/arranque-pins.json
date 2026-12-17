@@ -1,0 +1,54 @@
+{
+  "nucleo": "83d71c30a77790a1f4f156088c0b4268dbbbf0d6",
+  "kits": {
+    "iswc-ui-kit": {
+      "usuario": "Jeff-Aporta",
+      "sha": "3043d69e7350873260f38ff62c693bb7b3ec051e",
+      "etiqueta": "ui-kit",
+      "manifiestos": [
+        "D:/VPS/transversales/iswc-full/base/iswc-ui-kit/dist/cdn/plugin.json",
+        "D:/VPS/transversales/iswc-full/base/iswc-ui-kit-wt-docs/dist/cdn/plugin.json"
+      ]
+    },
+    "iswc-data-kit": {
+      "usuario": "Jeff-Aporta",
+      "sha": "a18ebe692683fd4b67aa3c94faf1a21a556a1cd5",
+      "etiqueta": "data-kit",
+      "manifiestos": [
+        "D:/VPS/transversales/iswc-full/base/iswc-data-kit/dist/cdn/plugin.json"
+      ]
+    },
+    "iswc-docs-kit": {
+      "usuario": "Jeff-Aporta",
+      "sha": "54ef53ac84fe8371da47301822b973e557b2e491",
+      "etiqueta": "docs-kit",
+      "manifiestos": [
+        "D:/VPS/transversales/iswc-full/base/iswc-docs-kit/dist/cdn/plugin.json",
+        "D:/VPS/transversales/iswc-full/base/iswc-docs-kit-wt-docs/dist/cdn/plugin.json"
+      ]
+    }
+  },
+  "nucleoTags": [
+    "iswc-demo-section",
+    "iswc-examples-carousel",
+    "iswc-floating",
+    "iswc-format",
+    "iswc-format-bytes",
+    "iswc-format-date",
+    "iswc-format-number",
+    "iswc-icon",
+    "iswc-intersection-observer",
+    "iswc-lightbox",
+    "iswc-md-render",
+    "iswc-mutation-observer",
+    "iswc-observer",
+    "iswc-offscreen-canvas",
+    "iswc-playground",
+    "iswc-popover",
+    "iswc-relative-time",
+    "iswc-resize-observer",
+    "iswc-slots-pg",
+    "iswc-ui",
+    "iswc-wake-lock"
+  ]
+}

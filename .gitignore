@@ -2,7 +2,11 @@
 .DS_Store
 .serena/
 .tmp/
+_tmp/
 .cache/
 node_modules/
 
 # Nada de esto lleva en el meta repo: el código vive en los submódulos (base/).
+
+# Los worktrees de los submódulos (base/<repo>-wt-<rama>/) son de trabajo, no de producto.
+base/*-wt-*/

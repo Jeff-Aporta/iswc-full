@@ -34,6 +34,8 @@ Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayu
 | [`agents/scripts/formato/codemod-formato.mjs`](formato/codemod-formato.mjs) | Parte las líneas con dos sentencias (no toca la lógica). `--aplicar` para escribir. |
 | [`agents/scripts/formato/tipos-formato.mjs`](formato/tipos-formato.mjs) | Deja cada tipo en una línea y convierte `interface` en `type`. `--aplicar` para escribir. |
 | [`agents/scripts/formato/formato.test.mjs`](formato/formato.test.mjs) | La prueba que hace **fallar sola** la regla de formato: analiza el repo entero y sale en ROJO si hay una sola violación (`node --test agents/scripts/formato/formato.test.mjs`). |
+| [`agents/scripts/auditar-arranque.mjs`](auditar-arranque.mjs) | Audita el **arranque mínimo** de todas las páginas del ecosistema: clasifica cada HTML que usa el kit (declarativa, CDN manual, vendor local o sin loader), detecta los tags que usa y lista los incumplimientos (carga manual, estilos sueltos, sin observador, sin bloque declarativo, kit entero, pin viejo). Informe por repo en stderr, detalle crudo con `--json`, código 1 si queda algo fuera del estándar. |
+| [`agents/scripts/migrar-arranque.mjs`](migrar-arranque.mjs) | Aplica el arranque mínimo: quita los `<link>` sueltos a las hojas base, quita la carga manual de tags sueltos, asegura `loadPageStyles` + `cargarDeclarativos()` + `observar()` y, en las páginas CDN, declara los plugins en vez de importarlos a mano. Con `--aplicar` escribe; sin él muestra el diff. |
 
 ## Los scripts de los repos base
 
