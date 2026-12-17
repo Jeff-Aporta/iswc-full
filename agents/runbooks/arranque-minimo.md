@@ -230,8 +230,16 @@ y una vista que carga sus grupos a mano).
 - `muestralo-crm/chat`: 401 y «Requiere autenticacion: GET:/grupos». Es la API del CRM **sin sesión**.
 - `muestralo-cli`: 404 de `assets/iconify/mdi/*`. Es el repo servido **en vez de `dist/cdn`**: los
   iconos están en `src/assets/iconify/mdi`.
-- `muestralo-api/visor`: la medición en lote dio 6 peticiones; hay que medirla en solitario para
-  saber si es regresión o artefacto (está en revisión).
+- `muestralo-api/visor`: **resuelto, no era regresión**. En la medición en lote de la ronda 4 dio 6
+  peticiones porque la página se quedó estancada (dcl = load = 27 ms, fcp = 0, 0 componentes definidos);
+  medida en solitario da 103-106 peticiones, 277-280 KB y 0 errores. El mismo sello apareció en otra
+  página del mismo lote: es el entorno, no la página.
+- **404 de iconos al resolver en varias bases.** El núcleo prueba todas las bases publicadas
+  (`globalThis.iswcIconBases`) antes de recurrir a la API de Iconify: el icono **se ve**, pero cada base
+  probada y fallida deja un 404 en la consola (en `der/visor` son 8: `broom`, `dock-left`, `dock-right` y
+  `database-cog` contra el data-kit y el docs-kit, que no los tienen; el ui-kit sí los tiene). Arreglos
+  posibles: que la página declare `data-icons` con la base del kit que tiene sus iconos, o que el kit que
+  pide el icono lo tenga en su carpeta. Ahora mismo es ruido de red, no un icono roto.
 
 ### Publicaciones de la ronda
 
@@ -240,4 +248,18 @@ y una vista que carga sus grupos a mano).
 - Apps y transversales: cola-agentes `dfeac95`, dsh-agentes `07685b1`, der `29e70a6`, android-wc
   `4857138`, muestralo-cli `8b4f657`, muestralo-crm `bf105e0`, muestralo-api `db566cf`, dsh-full
   `17278ad`, muestralo-full `0e832ac`, iswc-full `7e26a3c`.
+- Catálogo del color del núcleo en las apps (el tipo sale de `core/attrs.ts`, el valor de
+  `core/attrs.min.mjs`): mostralo-cli `648a205`, dsh-agentes `0cd20ea` (monitor) y `c0259ee` (plantillas),
+  dsh-perfiles `432282cd`, mostralo-crm `c5796dc` + `797e942` + `866dff1`, der `ba485bb`, y los punteros
+  en dsh-full `0b2dd01` y muestralo-full `ba0c500`.
+- La plantilla de la skill del propio núcleo (`agents/skills/iswc-foundation/templates`): `9c605372`.
+
+### La auditoría final (después de la ronda)
+
+`node agents/scripts/auditar-arranque.mjs --raiz D:/VPS/transversales` recorre **630 páginas** con el
+kit: **455 dentro del estándar** y 175 fuera. Las 175 están **todas en los worktrees de otros nodos**
+(`iswc-ui-kit-wt-docs`, `iswc-data-kit-wt-arranque`, `iswc-data-kit-wt-pulido`, `iswc-data-kit-wt-paletas`,
+`is-webcomponents-wt-*`, `iswc-core-wt-color`, `dsh-agentes-wt-paletas`, `dsh-agentes-wt-reuso`), que
+trabajan con su propio grafo vendorizado y sus pines viejos. Del trabajo de esta auditoría: **cero
+páginas fuera del estándar**.
 
