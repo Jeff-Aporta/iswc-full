@@ -11,7 +11,7 @@
     },
     "iswc-data-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "92b98ea277a4f903caa505168a096f38891e3139",
+      "sha": "6d4c83234bc7a3305f23456fa4e847e916772fdf",
       "etiqueta": "kit de datos y diagramas",
       "manifiestos": [
         "dist/cdn/plugin.json"
@@ -25,28 +25,5 @@
         "dist/cdn/plugin.json"
       ]
     }
-  },
-  "nucleoTags": [
-    "iswc-demo-section",
-    "iswc-examples-carousel",
-    "iswc-floating",
-    "iswc-format",
-    "iswc-format-bytes",
-    "iswc-format-date",
-    "iswc-format-number",
-    "iswc-icon",
-    "iswc-intersection-observer",
-    "iswc-lightbox",
-    "iswc-md-render",
-    "iswc-mutation-observer",
-    "iswc-observer",
-    "iswc-offscreen-canvas",
-    "iswc-playground",
-    "iswc-popover",
-    "iswc-relative-time",
-    "iswc-resize-observer",
-    "iswc-slots-pg",
-    "iswc-ui",
-    "iswc-wake-lock"
-  ]
+  }
 }
