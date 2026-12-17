@@ -29,6 +29,10 @@ const IGNORAR = new Set(['node_modules', 'dist', 'build', '.git', 'vendor', '.de
 const EXT = /\.(ts|js|mjs|html|json|md|scss|css)$/;
 const SALTAR = /(^|\/)(versionados|briefs)\//;
 const NO_PINES = new Set(['aaaaaaaa']);
+/** La base del vendor del nucleo: el registro de plugins y sus imports de dev son lo que el nucleo vendoriza. Cambian al re-vendorizar el nucleo, no con un re-pin. */
+const BASE_VENDOR = ['base/is-webcomponents/agents/scripts/plugins.json', 'base/is-webcomponents/deno.json'];
+/** El repo dueno de un fichero: un kit que se apunta a si mismo por CDN no se re-pinea (seria un bucle). */
+const duenoDe = (rel) => (rel.match(/(is-webcomponents|iswc-ui-kit|iswc-data-kit|iswc-docs-kit)\//) ?? [])[1] ?? '';
 /** La constante que guarda el pin de cada repo (forma "ISWC_UI_SHA = '...'"). */
 const CONST_POR_REPO = {
   'is-webcomponents': 'ISWC_SHA',
@@ -62,40 +66,55 @@ export function recorrer(dir, acc = []) {
 }
 
 /** Sustituye los pines viejos de un texto. Devuelve { texto, cambios }. */
-export function repinnar(texto) {
+export function repinnar(texto, dueno = '') {
   const cambios = [];
   // Las lineas que apuntan a historiales (resultados de una medicion, snapshots) NO se re-pinean:
   // Alli el SHA es el que se midio, no el que hay que usar hoy.
   const lineas = texto.split(/\r?\n/);
   const protegido = (l) => /(resultados|versionados|briefs|historia)\//i.test(l);
-  let t = lineas.map((l) => (protegido(l) ? l : pinearLinea(l, cambios))).join("\n");
+  const esProtegida = lineas.map(protegido);
+  // 1) La linea suelta: la forma de URL y la forma constante.
+  let t = lineas.map((l, i) => (esProtegida[i] ? l : pinearLinea(l, cambios, dueno))).join('\n');
+  // 2) El bloque declarativo: la forma {"repo":"...","sha":"..."} puede ocupar varias lineas.
+  t = pinearDeclarativo(t, cambios, dueno, esProtegida);
   return { texto: t, cambios };
 }
 
-/** Re-pinea una linea suelta. Devuelve la linea ya pineada. */
-function pinearLinea(linea, cambios) {
-  let t = linea;
+/** Re-pinea la forma declarativa, que puede ocupar varias lineas. */
+function pinearDeclarativo(texto, cambios, dueno, esProtegida) {
+  let t = texto;
   for (const [repo, sha] of pinesPublicados()) {
-    // 1) la forma de URL: repo@<sha40>
-    const re = new RegExp(repo + '@([0-9a-f]{40})', 'g');
-    t = t.replace(re, (todo, viejo) => {
-      if (viejo === sha || NO_PINES.has(viejo) || [...NO_PINES].some((d) => viejo.startsWith(d))) return todo;
-      cambios.push(repo + '@' + viejo.slice(0, 8) + ' -> ' + sha.slice(0, 8));
-      return repo + '@' + sha;
-    });
-    // 2) la forma declarativa: {"repo":"<repo>","sha":"<sha40>"}
-    const reDecl = new RegExp('("repo"\\s*:\\s*"' + repo + '"\\s*,\\s*"sha"\\s*:\\s*")([0-9a-f]{40})(")', 'g');
-    t = t.replace(reDecl, (todo, a, v, c) => {
-      if (v === sha || NO_PINES.has(v) || [...NO_PINES].some((d) => v.startsWith(d))) return todo;
+    if (repo === dueno) continue;
+    const re = new RegExp('("repo"\\s*:\\s*"(?:[^"\\n]*\\/)?' + repo + '"\\s*,\\s*"sha"\\s*:\\s*")([0-9a-f]{40})(")', 'g');
+    t = t.replace(re, (todo, a, v, c, pos) => {
+      if (v === sha || [...NO_PINES].some((d) => v.startsWith(d))) return todo;
+      const linea = t.slice(0, pos).split(/\r?\n/).length - 1;
+      if (esProtegida[linea]) return todo;
       cambios.push(repo + '@' + v.slice(0, 8) + ' -> ' + sha.slice(0, 8) + ' (declarativo)');
       return a + sha + c;
     });
-    // 3) la forma constante: ISWC_SHA = '<sha40>' (el nombre del repo en mayusculas)
+  }
+  return t;
+}
+
+/** Re-pinea una linea suelta. Devuelve la linea ya pineada. */
+function pinearLinea(linea, cambios, dueno = '') {
+  let t = linea;
+  for (const [repo, sha] of pinesPublicados()) {
+    if (repo === dueno) continue;
+    // 1) la forma de URL: repo@<sha40>
+    const re = new RegExp(repo + '@([0-9a-f]{40})', 'g');
+    t = t.replace(re, (todo, viejo) => {
+      if (viejo === sha || [...NO_PINES].some((d) => viejo.startsWith(d))) return todo;
+      cambios.push(repo + '@' + viejo.slice(0, 8) + ' -> ' + sha.slice(0, 8));
+      return repo + '@' + sha;
+    });
+    // 2) la forma constante: ISWC_SHA = '<sha40>' (el nombre del repo en mayusculas)
     const nombre = CONST_POR_REPO[repo];
     if (nombre) {
       const reConst = new RegExp('(' + nombre + '\\s*=\\s*["\'`])([0-9a-f]{40})(["\'`])', 'g');
       t = t.replace(reConst, (todo, a, v, c) => {
-        if (v === sha || NO_PINES.has(v) || [...NO_PINES].some((d) => v.startsWith(d))) return todo;
+        if (v === sha || [...NO_PINES].some((d) => v.startsWith(d))) return todo;
         cambios.push(repo + '@' + v.slice(0, 8) + ' -> ' + sha.slice(0, 8) + ' (constante)');
         return a + sha + c;
       });
@@ -107,8 +126,10 @@ function pinearLinea(linea, cambios) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const pineados = [];
   for (const f of recorrer(RAIZ)) {
+    const rel = relative(RAIZ, f).replaceAll('\\', '/');
+    if (BASE_VENDOR.some((b) => rel.endsWith(b))) continue;
     const texto = readFileSync(f, 'utf8');
-    const { texto: nuevo, cambios } = repinnar(texto);
+    const { texto: nuevo, cambios } = repinnar(texto, duenoDe(rel));
     if (!cambios.length) continue;
     pineados.push({ fichero: relative(RAIZ, f).replaceAll('\\', '/'), cambios: [...new Set(cambios)] });
     if (APLICAR) writeFileSync(f, nuevo, 'utf8');
