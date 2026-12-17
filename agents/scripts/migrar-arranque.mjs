@@ -59,28 +59,71 @@ function primerAwaitL(cuerpo) {
   return i;
 }
 
-const LINEA_ESTILOS = "    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);\n";
-const LINEA_DECLARATIVOS = '    await L.cargarDeclarativos();\n';
-const LINEA_OBSERVAR = '    await L.observar();\n';
+const LINEA_ESTILOS = "await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);";
+const LINEA_DECLARATIVOS = 'await L.cargarDeclarativos();';
+const LINEA_OBSERVAR = 'await L.observar();';
 
-/** Asegura en cada arranque: estilos+declarativos, y el observador. */
+/** La sangria de la linea donde empieza la coincidencia. */
+function sangriaDe(cuerpo, indice) {
+  const ini = cuerpo.lastIndexOf('\n', indice) + 1;
+  const m = cuerpo.slice(ini, indice).match(/^[ \t]*/);
+  return m ? m[0] : '';
+}
+
+/** La sangria de la ultima linea con contenido del bloque. */
+function sangriaDeUltimaLinea(cuerpo) {
+  const lineas = cuerpo.split('\n');
+  for (let i = lineas.length - 1; i >= 0; i--) {
+    if (lineas[i].trim()) {
+      const m = lineas[i].match(/^[ \t]*/);
+      return m ? m[0] : '';
+    }
+  }
+  return '';
+}
+
+/** Inserta una sentencia justo ANTES de la primera coincidencia, heredando su sangria. */
+function insertarAntes(cuerpo, re, sentencia) {
+  const m = cuerpo.match(re);
+  if (!m) return cuerpo;
+  const ini = cuerpo.lastIndexOf('\n', m.index) + 1;
+  const sangria = sangriaDe(cuerpo, m.index);
+  return cuerpo.slice(0, ini) + sangria + sentencia + '\n' + cuerpo.slice(ini);
+}
+
+/** El indice justo despues de la sentencia que empieza en la coincidencia (fin de linea con ';'). */
+function finDeSentencia(cuerpo, re) {
+  const m = cuerpo.match(re);
+  if (!m) return -1;
+  const p = cuerpo.indexOf(';', m.index);
+  if (p === -1) return -1;
+  const fin = cuerpo.indexOf('\n', p);
+  return fin === -1 ? cuerpo.length : fin + 1;
+}
+
+/** Asegura en cada arranque: estilos+declarativos, y el observador DESPUES de la carga. */
 export function arrancarCanonico(texto) {
   return texto.replace(/<script type="module">([\s\S]*?)<\/script>/g, (m, cuerpo) => {
     if (!/iswcLoader|globalThis\.iswcLoader/.test(cuerpo)) return m;
     let c = cuerpo;
     const lineaEstilos = /palettes\.min\.css/.test(texto) ? LINEA_DECLARATIVOS : LINEA_ESTILOS;
     if (!/loadPageStyles/.test(c) && !/cargarDeclarativos/.test(c)) {
-      const i = primerAwaitL(c);
-      c = i === -1 ? c + '\n' + lineaEstilos : c.slice(0, i) + lineaEstilos + c.slice(i);
+      c = insertarAntes(c, /await\s+(?:L|iswcLoader|loader)\./, lineaEstilos);
     } else if (!/loadPageStyles/.test(c)) {
-      const i = primerAwaitL(c);
-      c = i === -1 ? c + '\n' + LINEA_ESTILOS : c.slice(0, i) + LINEA_ESTILOS + c.slice(i);
+      c = insertarAntes(c, /await\s+(?:L|iswcLoader|loader)\./, LINEA_ESTILOS);
     } else if (!/cargarDeclarativos/.test(c)) {
       c = c.replace(/loadPageStyles\(\s*(\[[^\]]*\])\s*\)/, (mm, arr) => 'loadPageStyles(' + arr + '), L.cargarDeclarativos()');
     }
     if (!/\.observar\s*\(/.test(c)) {
-      const i = primerAwaitL(c);
-      c = i === -1 ? c + '\n' + LINEA_OBSERVAR : c.slice(0, i) + LINEA_OBSERVAR + c.slice(i);
+      const carga = /await\s+(?:L|iswcLoader|loader)\.(?:load|ensure)\s*\(/;
+      const fin = finDeSentencia(c, carga);
+      if (fin === -1) {
+        const sangria = sangriaDeUltimaLinea(c);
+        c = c.replace(/\s*$/, '\n') + sangria + LINEA_OBSERVAR + '\n';
+      } else {
+        const sangria = sangriaDe(c, c.search(carga));
+        c = c.slice(0, fin) + sangria + LINEA_OBSERVAR + '\n' + c.slice(fin);
+      }
     }
     return '<script type="module">' + c + '</script>';
   });

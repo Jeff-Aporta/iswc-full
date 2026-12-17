@@ -117,15 +117,18 @@ function clasificar(texto) {
     observador: /\.observar\s*\(\s*\)/.test(texto),
     declarativos: /cargarDeclarativos\s*\(/.test(texto),
     estilosPagina: /loadPageStyles\s*\(/.test(texto),
-    cargaManual: /\b(?:L|iswcLoader|loader)\.load\s*\(|\b(?:L|iswcLoader)\.ensure\s*\(/.test(texto),
-    kitEntero: /KIT_TAGS/.test(texto),
+    // Carga manual = un tag pedido a mano (L.load('iswc-x')); cargar una lista de tags del kit no lo es.
+    cargaManual: /\b(?:L|iswcLoader|loader)\.(?:load|ensure)\s*\(\s*['"\x60]/.test(texto),
+    // Kit entero = cargar TODAS las vistas; una vista concreta no lo es.
+    kitEntero: /Object\.values\s*\(\s*VIEW_TAGS\s*\)/.test(texto),
     importsComponentes: /^[ \t]*import\s+['"][^'"\n]*\.min\.mjs['"]/m.test(texto),
     linkBase: tieneLinkEstilo(texto, 'is-base.min.css'),
     linkPalettes: tieneLinkEstilo(texto, 'palettes.min.css'),
     importmap: /type\s*=\s*["']importmap["']/.test(texto),
     preloads: (texto.match(/rel\s*=\s*["']modulepreload["']/g) ?? []).length,
     sha: /is-webcomponents@([0-9a-f]{40})\/dist\/cdn\/core\/loader\.min\.mjs/.exec(texto)?.[1] ?? null,
-    loaderLocal: /dist\/cdn\/core\/loader\.min\.mjs/.test(texto),
+    // El loader local es el dist del repo; el de CDN no cuenta.
+    loaderLocal: [...texto.matchAll(/['"]([^'"\n]*dist\/cdn\/core\/loader\.min\.mjs)['"]/g)].some((m) => !/^https?:/.test(m[1])),
     precarga: /iswc:precarga/.test(texto),
     boot: /dist\/cdn\/boot\.js/.test(texto),
   };

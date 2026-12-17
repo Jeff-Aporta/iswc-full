@@ -1,9 +1,9 @@
 {
-  "nucleo": "83d71c30a77790a1f4f156088c0b4268dbbbf0d6",
+  "nucleo": "67caa2039e04bdcb5b516b84e0d3bc608d84112d",
   "kits": {
     "iswc-ui-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "3043d69e7350873260f38ff62c693bb7b3ec051e",
+      "sha": "db1b645fb44cb69ca7875d6f710550adf493d8e7",
       "etiqueta": "ui-kit",
       "manifiestos": [
         "D:/VPS/transversales/iswc-full/base/iswc-ui-kit/dist/cdn/plugin.json",
