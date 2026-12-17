@@ -180,7 +180,8 @@ function diff(antes, despues, ruta) {
   const a = antes.split('\n');
   const b = despues.split('\n');
   const out = [];
-  let i = 0; let j = 0;
+  let i = 0;
+  let j = 0;
   while (i < a.length || j < b.length) {
     if (a[i] === b[j]) { i++; j++; continue; }
     if (a[i] !== undefined && !b.slice(j).includes(a[i])) { out.push('- ' + a[i]); i++; continue; }

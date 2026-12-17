@@ -48,6 +48,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](agents/runbooks/README.md) — runbooks — tareas aprendidas de este repo
 - [arranque-minimo](agents/runbooks/arranque-minimo.md) — Objetivo: que CUALQUIER página que use el kit tenga el arranque más simple posible:
 - [crear-lib-iswc](agents/runbooks/crear-lib-iswc.md) — Runbook para crear una LIB (plugin) ISWC con create-iswc-lib, moverle dominios del núcleo con migrar-a-plugin y calibrar con comparar-estructura. A prueba de Nemotron: pasos numerados, un comando por acción, verificación y qué hacer si falla.
+- [entorno-pruebas](agents/runbooks/entorno-pruebas.md) — Dejar el ENTORNO listo para que la prueba semantica del kit ISWC (embeddings e5 locales) pueda correr en esta maquina: bajar el modelo a la cache de HuggingFace, instalar sharp con su binario nativo y crear la junction @img. Sin maquillar rojos: si el modelo no esta, se arregla el entorno o se reporta el rojo.
 - [gate-verde-build-staging](agents/runbooks/gate-verde-build-staging.md) — Dejar el gate de iswc-base en verde cuando el build se cae con «Could not resolve .tmp-scss/src/<hoja>.css» (el staging de SCSS a medias), cuando «build-scss: FAIL» aparece sin motivo, o cuando las pruebas salen en rojo con «attempt to write a readonly database» (el DENO_DIR no es escribible).
 - [gate-verde-fixtures-aislados](agents/runbooks/gate-verde-fixtures-aislados.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando las pruebas de fixture se pisan entre sí (ENOTEMPTY, ENOENT, Unexpected end of JSON input), cuando el localStorage falso no sustituye el real en Deno (fallos intermitentes de lectura) o cuando npm pack falla con EACCES en la caché.
 - [gate-verde-iswc-base](agents/runbooks/gate-verde-iswc-base.md) — Dejar el gate de iswc-base en verde cuando W54 marca type/interface top-level en src/, cuando la plantilla del kit no arma la demo compartida (W-DEMO-01/02), cuando W-HERM-01 encuentra una ruta local en lo versionado y cuando el cooldown esconde un rojo.
@@ -246,7 +247,6 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [CONSOLIDACION](base/CONSOLIDACION.md) — Fecha: 2026-12-10. Repos nuevos (públicos, Jeff-Aporta): `iswc-ui-kit`, `iswc-data-kit`, `iswc-docs-kit`.
 - [README](base/README.md) — Las bases del ecosistema ISWC viven aquí de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron) y,
 - [AGENTS](base/is-webcomponents/AGENTS.md) — AGENTS.md — Cerebro de agentes para ISWC
-- [INDICE](base/is-webcomponents/INDICE.md) — El indice de todo lo que hay que leer. La jerarquia para un agente es:
 - [README](base/is-webcomponents/README.md) — ISWC
 - [README](base/is-webcomponents/agents/runbooks/README.md) — runbooks — tareas aprendidas de este repo
 - [crear-lib-iswc](base/is-webcomponents/agents/runbooks/crear-lib-iswc.md) — Runbook para crear una LIB (plugin) ISWC con create-iswc-lib, moverle dominios del núcleo con migrar-a-plugin y calibrar con comparar-estructura. A prueba de Nemotron: pasos numerados, un comando por acción, verificación y qué hacer si falla.
@@ -470,7 +470,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [demo-componente](base/iswc-data-kit/agents/specs/iswc/demo-componente.md) — Escribir el playground .json (iswc-preview/v1) y registrar un componente en la galería de la app. Úsala al crear un componente o al cambiar su API pública.
 - [PROMPT](base/iswc-data-kit/agents/specs/iswc/kit/PROMPT.md) — ISWC (Instrucciones para LLM)
 - [SKILL](base/iswc-data-kit/agents/specs/iswc/kit/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
-- [catalog](base/iswc-data-kit/agents/specs/iswc/kit/catalog.md) — Catálogo iswc- (inventario completo)
+- [catalog](base/iswc-data-kit/agents/specs/iswc/kit/catalog.md) — Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
 - [reference](base/iswc-data-kit/agents/specs/iswc/kit/reference.md) — Intención → componente is-
 - [build](base/iswc-data-kit/agents/specs/iswc/kit/tools/build.md) — /iswc-base:build
 - [local](base/iswc-data-kit/agents/specs/iswc/kit/tools/local.md) — /iswc-base:local
@@ -489,7 +489,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [010-Que-es](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/docs/010-General/010-Que-es.md) — Qué es iswc-diagrams
 - [README](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/docs/README.md) — iswc-diagrams · Documentación
 - [auditoria-ui](base/iswc-data-kit/docs/auditoria-ui.md) — Fecha:** 2025-11-29
-- [informe](base/iswc-data-kit/docs/capturas/ajuste-2026-12-13/informe.md) — - permission-matrix-390-dark.png: pagina 390/390 · matriz 823/356
+- [informe](base/iswc-data-kit/docs/capturas/ajuste-2026-12-13/informe.md) — - permission-matrix-390-dark.webp: pagina 390/390 · matriz 823/356
 - [informe](base/iswc-data-kit/docs/capturas/auditoria-2026-11-29/antes/informe.md) — - **tactilesPequenos**: a Jeff-Aporta/iswc-diagrams 108x30 · iswc-check-icon-button#btn[Cambiar a tema claro] 19x19 · button 19x21 · a Abrir visor 78x20 · a A
 - [informe](base/iswc-data-kit/docs/capturas/auditoria-2026-11-29/despues/informe.md) — - **tactilesPequenos**: iswc-check-icon-button#btn[Cambiar a tema claro] 29x29 · button 29x29 · a Abrir visor 78x20 · a Abrir editor 85x20
 - [README](base/iswc-data-kit/src/js/components/iswd/charts/README.md) — Graficos de canvas: series, ejes y tooltips dibujados a mano.
@@ -597,8 +597,31 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [src](base/iswc-docs-kit/agents/skills/llm-docs/references/src.md) — Índice de las fuentes del visor: qué hay en src/ y qué reglas rigen cada capa.
 - [plan](base/iswc-docs-kit/agents/specs/plan.md) — Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
 - [video](base/iswc-docs-kit/docs/video.md) — Dónde vive el vídeo de presentación del visor y cómo se embebe en el hero y en la portada.
+- [docs-app](base/iswc-docs-kit/src/js/components/docs/docs-app.md) — tag: docs-app
+- [docs-auth](base/iswc-docs-kit/src/js/components/docs/docs-auth.md) — tag: docs-auth
+- [docs-body](base/iswc-docs-kit/src/js/components/docs/docs-body.md) — tag: docs-body
+- [docs-book](base/iswc-docs-kit/src/js/components/docs/docs-book.md) — tag: docs-book
+- [docs-doc-actions](base/iswc-docs-kit/src/js/components/docs/docs-doc-actions.md) — tag: docs-doc-actions
+- [docs-doc-reload](base/iswc-docs-kit/src/js/components/docs/docs-doc-reload.md) — tag: docs-doc-reload
+- [docs-doc](base/iswc-docs-kit/src/js/components/docs/docs-doc.md) — tag: docs-doc
+- [docs-driver-switch](base/iswc-docs-kit/src/js/components/docs/docs-driver-switch.md) — tag: docs-driver-switch
+- [docs-export](base/iswc-docs-kit/src/js/components/docs/docs-export.md) — tag: docs-export
+- [docs-home](base/iswc-docs-kit/src/js/components/docs/docs-home.md) — tag: docs-home
+- [docs-info](base/iswc-docs-kit/src/js/components/docs/docs-info.md) — tag: docs-info
+- [docs-json](base/iswc-docs-kit/src/js/components/docs/docs-json.md) — tag: docs-json
 - [docs-layout](base/iswc-docs-kit/src/js/components/docs/docs-layout.md) — tag: docs-layout
+- [docs-method](base/iswc-docs-kit/src/js/components/docs/docs-method.md) — tag: docs-method
+- [docs-minidoc-code](base/iswc-docs-kit/src/js/components/docs/docs-minidoc-code.md) — tag: docs-minidoc-code
+- [docs-minidoc-view](base/iswc-docs-kit/src/js/components/docs/docs-minidoc-view.md) — tag: docs-minidoc-view
+- [docs-minidoc](base/iswc-docs-kit/src/js/components/docs/docs-minidoc.md) — tag: docs-minidoc
 - [docs-nav](base/iswc-docs-kit/src/js/components/docs/docs-nav.md) — tag: docs-nav
+- [docs-operation](base/iswc-docs-kit/src/js/components/docs/docs-operation.md) — tag: docs-operation
+- [docs-params](base/iswc-docs-kit/src/js/components/docs/docs-params.md) — tag: docs-params
+- [docs-path](base/iswc-docs-kit/src/js/components/docs/docs-path.md) — tag: docs-path
+- [docs-responses](base/iswc-docs-kit/src/js/components/docs/docs-responses.md) — tag: docs-responses
+- [docs-server](base/iswc-docs-kit/src/js/components/docs/docs-server.md) — tag: docs-server
+- [docs-tag-group](base/iswc-docs-kit/src/js/components/docs/docs-tag-group.md) — tag: docs-tag-group
+- [docs-try](base/iswc-docs-kit/src/js/components/docs/docs-try.md) — tag: docs-try
 - [docs-viewer](base/iswc-docs-kit/src/js/components/docs/docs-viewer.md) — tag: docs-viewer
 - [AGENTS](base/iswc-ui-kit/AGENTS.md) — Consolida iswc-ui + iswc-medios + iswc-views (los AGENTS/README originales: `docs/absorbidos/`).
 - [README](base/iswc-ui-kit/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
