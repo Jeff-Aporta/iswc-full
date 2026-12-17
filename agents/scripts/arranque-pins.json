@@ -11,7 +11,7 @@
     },
     "iswc-data-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "f32e1931547d8a5ae7e6b49bd809d37f223ebfd6",
+      "sha": "92b98ea277a4f903caa505168a096f38891e3139",
       "etiqueta": "kit de datos y diagramas",
       "manifiestos": [
         "dist/cdn/plugin.json"
