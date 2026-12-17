@@ -55,7 +55,7 @@
       "registrado": true,
       "pinRegistro": "998d2d2156b98d7163cf864b76227e3f2278fbb9",
       "vistas": {
-        "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@da910632bc62f97b111fa4e35b8b107caaa01319/views/admin-agentes.template.html"
+        "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@2257d8787621ae52d32013181e65a3b1368a90a4/views/admin-agentes.template.html"
       },
       "absorbe": [
         "iswc-ui",
@@ -151,7 +151,7 @@
         "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/views/{vista}.template.html",
         "registrado": false,
         "vistas": {
-          "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@da910632bc62f97b111fa4e35b8b107caaa01319/views/admin-agentes.template.html"
+          "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@2257d8787621ae52d32013181e65a3b1368a90a4/views/admin-agentes.template.html"
         },
         "nota": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md. El repo iswc-views se apartó el 11-dic-2026: su contenido vive en el iswc-ui-kit."
       }
