@@ -51,7 +51,7 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "d5c10371e730f831416adb906115c6461f158eff",
+      "sha": "9860734aff882e2115202881c97d96f6e0fbae78",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "998d2d2156b98d7163cf864b76227e3f2278fbb9",
@@ -71,7 +71,7 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "a9d14fe74cacc27df303ae8e17b73883958910c9",
+      "sha": "a0d93ca3faa13fb4deb7d01b72cd42a40552c2a6",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "998d2d2156b98d7163cf864b76227e3f2278fbb9",
@@ -87,7 +87,7 @@
       "modo": "repo-hermano",
       "categoria": "documentacion (IS-Swagger, prefijo docs-)",
       "prefijo": "docs-",
-      "sha": "0caa19ecdc911781d085408a2888b3dd59497775",
+      "sha": "36378945bc2551ae4b85c471a979f697c6975244",
       "registrado": true,
       "absorbe": [
         "iswc-docs"
