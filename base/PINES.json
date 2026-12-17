@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "5616b96850ab2664499ad158374187745a572c6a",
+    "sha": "586fbe2a4e7bf58f7942e6e4cebbc91ba29f6057",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -38,7 +38,8 @@
       "542986b57b15004d59c626156d993ced2f9ad75b",
       "998d2d2156b98d7163cf864b76227e3f2278fbb9",
       "9d749de30d39d242880259bc8e2d540f91ac90d3",
-      "5616b96850ab2664499ad158374187745a572c6a"
+      "5616b96850ab2664499ad158374187745a572c6a",
+      "586fbe2a4e7bf58f7942e6e4cebbc91ba29f6057"
     ],
     "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
