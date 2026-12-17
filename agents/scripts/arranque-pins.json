@@ -1,9 +1,9 @@
 {
-  "nucleo": "a5819970d89bffeec2694e47ac760e5cfeec591c",
+  "nucleo": "cdada0caa90addd486967538e29685e0fb2ac17f",
   "kits": {
     "iswc-ui-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "dc361a07da9ad03fa31256f58548339ce7be7b56",
+      "sha": "603d9a1406fbf22a6df970cb9dad21fe4a222a33",
       "etiqueta": "kit de interfaz",
       "manifiestos": [
         "dist/cdn/plugin.json"
@@ -19,7 +19,7 @@
     },
     "iswc-docs-kit": {
       "usuario": "Jeff-Aporta",
-      "sha": "63e6c48454e9cb758167ec887b75c1bdc5a28dfc",
+      "sha": "ce606ba20b4643c4588d975eb1a897d9be8aec9b",
       "etiqueta": "kit del visor documental",
       "manifiestos": [
         "dist/cdn/plugin.json"

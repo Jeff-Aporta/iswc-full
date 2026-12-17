@@ -133,6 +133,8 @@ function clasificar(texto) {
     // La pagina que carga su propio dist es de forma LOCAL aunque el loader venga del CDN.
     distLocal: [...texto.matchAll(/['"]([^'"\n]*dist\/cdn\/[^'"\n]*)['"]/g)].some((m) => !/^https?:/.test(m[1])),
     precarga: /iswc:precarga/.test(texto),
+    // Usa el loader de verdad: nombra el identificador `iswcLoader` (no basta con un <script src=...loader.min.mjs>).
+    usaLoader: /\biswcLoader\b/.test(texto),
     boot: /dist\/cdn\/boot\.js/.test(texto),
   };
   if (info.declarativo && info.observador) info.forma = 'declarativa';
@@ -155,7 +157,7 @@ function incumplimientos(info, tags, ruta = '') {
   const plugins = pluginsDe(tags);
   // Una página que NO usa el loader (un demo suelto, una redirección) no tiene por qué observar ni
   // dejar los estilos al loader: enlazar el CSS base a mano es lo correcto ahí.
-  const usaLoader = info.forma !== 'sin-loader' && info.forma !== 'no-kit';
+  const usaLoader = info.usaLoader === true;
   // Pedir a mano los tags de TU propio kit es normal (una vista carga su componente); pedir los de
   // OTRO plugin a mano es rehacer a mano lo que hace el bloque declarativo.
   const dueno = duenoDe(ruta);
