@@ -136,6 +136,9 @@ function clasificar(texto) {
     // Usa el loader de verdad: nombra el identificador `iswcLoader` (no basta con un <script src=...loader.min.mjs>).
     usaLoader: /\biswcLoader\b/.test(texto),
     boot: /dist\/cdn\/boot\.js/.test(texto),
+    // El arranque puede vivir en el bundle de la app (dist/app.js): entonces la pagina no lo repite
+    // y hay que mirar dentro del bundle para juzgarla.
+    srcBundle: (texto.match(/<script[^>]*type\s*=\s*["']module["'][^>]*src\s*=\s*["'](?!https?:)([^"']*dist\/[^"']*)["']/) ?? [])[1] ?? null,
   };
   if (info.declarativo && info.observador) info.forma = 'declarativa';
   else if (info.loaderLocal || info.precarga || info.boot || info.distLocal) info.forma = 'local-vendor';
@@ -152,8 +155,10 @@ function duenoDe(ruta) {
 }
 
 /** Incumplimientos del estándar. */
-function incumplimientos(info, tags, ruta = '') {
+function incumplimientos(info, tags, ruta = '', rutaAbs = '') {
   const fallos = [];
+  // El arranque puede vivir en el bundle de la app (dist/app.js): se lee ese bundle y se cuenta.
+  const bundle = bundleDe(info, rutaAbs);
   const plugins = pluginsDe(tags);
   // Una página que NO usa el loader (un demo suelto, una redirección) no tiene por qué observar ni
   // dejar los estilos al loader: enlazar el CSS base a mano es lo correcto ahí.
@@ -168,9 +173,12 @@ function incumplimientos(info, tags, ruta = '') {
   if (externos.length) fallos.push('carga-manual');
   if (info.importsComponentes) fallos.push('imports-componentes');
   if (usaLoader && (info.linkBase || info.linkPalettes)) fallos.push('estilos-sueltos');
-  if (usaLoader && !info.observador) fallos.push('sin-observador');
-  if (info.forma === 'cdn-manual' && plugins.size && !info.declarativo) fallos.push('sin-declarativo');
-  if (info.forma === 'cdn-manual' && !info.declarativos) fallos.push('sin-cargar-declarativos');
+  const conDeclarativos = info.declarativos || /cargarDeclarativos\s*\(/.test(bundle);
+  const conObservador = info.observador || /\.observar\s*\(/.test(bundle);
+  const arranqueEnBundle = info.srcBundle !== null && bundle !== '';
+  if (info.forma === 'cdn-manual' && plugins.size && !info.declarativo && !arranqueEnBundle) fallos.push('sin-declarativo');
+  if (info.forma === 'cdn-manual' && !conDeclarativos && !arranqueEnBundle) fallos.push('sin-cargar-declarativos');
+  if (usaLoader && !conObservador) fallos.push('sin-observador');
   if (info.kitEntero) fallos.push('kit-entero');
   if (info.sha && info.sha !== PINS.nucleo) fallos.push('pin-viejo');
   return [...new Set(fallos)];
@@ -204,6 +212,16 @@ export function recorrer(dir, acc = []) {
   return acc;
 }
 
+/** El bundle local que puede llevar el arranque (dist/app.js). '' si no hay o no se puede leer. */
+function bundleDe(info, rutaAbs) {
+  if (!info.srcBundle || !rutaAbs) return '';
+  try {
+    return readFileSync(resolve(dirname(rutaAbs), info.srcBundle), 'utf8');
+  } catch {
+    return '';
+  }
+}
+
 /** Detalle por página. */
 export function auditar(raiz = RAIZ) {
   const base = resolve(raiz);
@@ -220,7 +238,7 @@ export function auditar(raiz = RAIZ) {
       ambito: /(^|\/)base\/(iswc-|is-webcomponents)/.test(relative(base, ruta).replaceAll('\\', '/')) ? 'kit' : 'app',
       tags,
       plugins: [...pluginsDe(tags).entries()].map(([repo, ts]) => ({ repo, tags: ts })),
-      fallos: incumplimientos(info, tags, rel),
+      fallos: incumplimientos(info, tags, rel, ruta),
       sha: info.sha,
       preloads: info.preloads,
       importmap: info.importmap,

@@ -113,7 +113,7 @@ function pinearLinea(linea, cambios, dueno = '', usaNucleo = false) {
     // 2b) la forma del pin de una app: const PIN_KIT = '<sha40>' (el repo lo dice el propio fichero)
     if (usaNucleo) {
       const rePin = new RegExp('((?:PIN_KIT|PIN_ISWC|PIN_CORE|ISWC_PIN)\\s*=\\s*)(["\'`])([0-9a-f]{40})\\2', 'g');
-      t = t.replace(rePin, (todo, a, v, c) => {
+      t = t.replace(rePin, (todo, sep, q, v) => {
         const sha = pinesPublicados().get('is-webcomponents');
         if (v === sha || [...NO_PINES].some((d) => v.startsWith(d))) return todo;
         cambios.push('is-webcomponents@' + v.slice(0, 8) + ' -> ' + sha.slice(0, 8) + ' (pin de la app)');
