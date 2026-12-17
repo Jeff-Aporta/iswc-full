@@ -119,6 +119,37 @@ Dos reglas acortan el círculo:
   al día, los plugins se re-pinean al núcleo nuevo, y el registro queda una ronda por
   detrás sin que eso rompa nada (los SHA viejos siguen sirviéndose).
 
+## Declarar los plugins que usa la pagina
+
+`declarar-plugins.mjs` deduce, pagina a pagina, que plugins de OTRO kit usa (los tags que
+aparecen como elemento, los que pide a `L.load(...)` y los de la lista que la pagina importa)
+y escribe el bloque `data-iswc-plugin` con la lista COMPLETA de tags y el pin ACTUAL de cada kit:
+
+```
+node agents/scripts/declarar-plugins.mjs --raiz D:/VPS/transversales/base/iswc-docs-kit          # informa
+node agents/scripts/declarar-plugins.mjs --raiz D:/VPS/transversales/base/iswc-docs-kit --aplicar # escribe
+```
+
+El bloque va justo antes del primer `<script type="module">`. Sin el, la pagina resuelve sus
+tags por el REGISTRO del nucleo, que va una ronda por detras: se queda con la version VIEJA del
+kit (y los iconos nuevos dan 404). Con el, la DECLARACION de la pagina manda sobre el registro.
+
+## Medir el arranque
+
+```
+deno run -A agents/scripts/servir.mjs --raiz D:/VPS/transversales --puerto 5510   # servidor estatico
+deno run -A --node-modules-dir=auto agents/scripts/medir-arranque.mjs --base http://127.0.0.1:5510/transversales --salida auditoria.json
+```
+
+`medir-arranque.mjs` mide por pagina: peticiones, bytes, reparto por origen, DCL/load, FCP,
+long tasks, el instante en que se define cada custom element (los componentes lentos), los
+errores de consola y las respuestas >= 400. Las paginas se miden en FRIO (contexto nuevo por
+pagina): la cache del navegador no falsea el reparto. La linea base se guarda en
+`medir-linea-base.json`.
+
+El servidor propio (`servir.mjs`) hace falta porque medir en frio necesita servir el repo por
+HTTP: sin el, la medicion depende de un servidor que nadie sabe quien levanto ni con que raiz.
+
 ## Verificación
 - La página debe quedar sin errores de consola y con sus componentes definidos
   (`customElements.get('iswc-x')` es `function`).
