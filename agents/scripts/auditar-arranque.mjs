@@ -117,8 +117,9 @@ function clasificar(texto) {
     observador: /\.observar\s*\(\s*\)/.test(texto),
     declarativos: /cargarDeclarativos\s*\(/.test(texto),
     estilosPagina: /loadPageStyles\s*\(/.test(texto),
-    // Carga manual = un tag pedido a mano (L.load('iswc-x')); cargar una lista de tags del kit no lo es.
-    cargaManual: /\b(?:L|iswcLoader|loader)\.(?:load|ensure)\s*\(\s*['"\x60]/.test(texto),
+    // Carga manual = pedir tags a mano (L.load('iswc-x')). Una lista de tags del kit NO lo es.
+    cargaManualTags: [...texto.matchAll(/\b(?:L|iswcLoader|loader)\.(?:load|ensure)\s*\(([^)]*)\)/g)]
+      .flatMap((m) => [...m[1].matchAll(/['"\x60]([a-z][a-z0-9-]+)['"\x60]/g)].map((x) => x[1])),
     // Kit entero = cargar TODAS las vistas; una vista concreta no lo es.
     kitEntero: /Object\.values\s*\(\s*VIEW_TAGS\s*\)/.test(texto),
     importsComponentes: /^[ \t]*import\s+['"][^'"\n]*\.min\.mjs['"]/m.test(texto),
@@ -129,25 +130,43 @@ function clasificar(texto) {
     sha: /is-webcomponents@([0-9a-f]{40})\/dist\/cdn\/core\/loader\.min\.mjs/.exec(texto)?.[1] ?? null,
     // El loader local es el dist del repo; el de CDN no cuenta.
     loaderLocal: [...texto.matchAll(/['"]([^'"\n]*dist\/cdn\/core\/loader\.min\.mjs)['"]/g)].some((m) => !/^https?:/.test(m[1])),
+    // La pagina que carga su propio dist es de forma LOCAL aunque el loader venga del CDN.
+    distLocal: [...texto.matchAll(/['"]([^'"\n]*dist\/cdn\/[^'"\n]*)['"]/g)].some((m) => !/^https?:/.test(m[1])),
     precarga: /iswc:precarga/.test(texto),
     boot: /dist\/cdn\/boot\.js/.test(texto),
   };
   if (info.declarativo && info.observador) info.forma = 'declarativa';
-  else if (info.loaderLocal || info.precarga || info.boot) info.forma = 'local-vendor';
+  else if (info.loaderLocal || info.precarga || info.boot || info.distLocal) info.forma = 'local-vendor';
   else if (info.sha) info.forma = 'cdn-manual';
   else if (info.declarativo) info.forma = 'declarativa-incompleta';
   else info.forma = 'sin-loader';
   return info;
 }
 
+/** El kit dueño de la página (por su ruta). */
+function duenoDe(ruta) {
+  const m = /(iswc-ui-kit|iswc-data-kit|iswc-docs-kit|is-webcomponents)\//.exec(ruta);
+  return m ? m[1] : null;
+}
+
 /** Incumplimientos del estándar. */
-function incumplimientos(info, tags) {
+function incumplimientos(info, tags, ruta = '') {
   const fallos = [];
   const plugins = pluginsDe(tags);
-  if (info.cargaManual) fallos.push('carga-manual');
+  // Una página que NO usa el loader (un demo suelto, una redirección) no tiene por qué observar ni
+  // dejar los estilos al loader: enlazar el CSS base a mano es lo correcto ahí.
+  const usaLoader = info.forma !== 'sin-loader' && info.forma !== 'no-kit';
+  // Pedir a mano los tags de TU propio kit es normal (una vista carga su componente); pedir los de
+  // OTRO plugin a mano es rehacer a mano lo que hace el bloque declarativo.
+  const dueno = duenoDe(ruta);
+  const externos = (info.cargaManualTags ?? []).filter((t) => {
+    const o = CATALOGO.get(t);
+    return o && o !== 'nucleo' && o !== dueno;
+  });
+  if (externos.length) fallos.push('carga-manual');
   if (info.importsComponentes) fallos.push('imports-componentes');
-  if (info.linkBase || info.linkPalettes) fallos.push('estilos-sueltos');
-  if (!info.observador) fallos.push('sin-observador');
+  if (usaLoader && (info.linkBase || info.linkPalettes)) fallos.push('estilos-sueltos');
+  if (usaLoader && !info.observador) fallos.push('sin-observador');
   if (info.forma === 'cdn-manual' && plugins.size && !info.declarativo) fallos.push('sin-declarativo');
   if (info.forma === 'cdn-manual' && !info.declarativos) fallos.push('sin-cargar-declarativos');
   if (info.kitEntero) fallos.push('kit-entero');
@@ -192,13 +211,14 @@ export function auditar(raiz = RAIZ) {
     if (!info.sha && !info.loaderLocal && !info.precarga && !info.boot && !info.declarativo && !tags.length) {
       info.forma = 'no-kit';
     }
+   const rel = relative(base, ruta).replaceAll('\\', '/');
    return {
-     ruta: relative(base, ruta).replaceAll('\\', '/'),
+     ruta: rel,
      forma: info.forma,
       ambito: /(^|\/)base\/(iswc-|is-webcomponents)/.test(relative(base, ruta).replaceAll('\\', '/')) ? 'kit' : 'app',
       tags,
       plugins: [...pluginsDe(tags).entries()].map(([repo, ts]) => ({ repo, tags: ts })),
-      fallos: incumplimientos(info, tags),
+      fallos: incumplimientos(info, tags, rel),
       sha: info.sha,
       preloads: info.preloads,
       importmap: info.importmap,
