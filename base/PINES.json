@@ -73,7 +73,7 @@
       "modo": "repo-hermano",
       "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefijo": "iswdt-",
-      "sha": "376b1d8ab11aaf6284379e6be8be117921e3f2a3",
+      "sha": "ec9eaf82e50d7305e3408535be2db95957e07dfc",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "cdada0caa90addd486967538e29685e0fb2ac17f",

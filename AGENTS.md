@@ -447,6 +447,145 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/src/vendor-distributions/README.md) — vendor-distributions/ — todo lo que un consumidor trae del kit por vendor, separado por perfil
 - [README](base/is-webcomponents/src/vendor-distributions/server/README.md) — server/ — perfil server (APIs Deno)
 - [obj](base/is-webcomponents/src/vendor-distributions/shared/lib/obj.md) — Biblioteca común de ISWC (sin dependencias de DOM), en dos objetos separados:
+- [AGENTS](base/iswc-data-kit-wt-idioma/AGENTS.md) — Consolida iswc-datos + iswc-diagrams (los AGENTS/README originales: `docs/absorbidos/`).
+- [README](base/iswc-data-kit-wt-idioma/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
+- [README](base/iswc-data-kit-wt-idioma/agents/runbooks/README.md) — Los runbooks (el CÓMO)
+- [comanda-kanban-qa](base/iswc-data-kit-wt-idioma/agents/runbooks/comanda-kanban-qa.md) — Mejorar un componente del kit de datos (iswc-*) con su página de QA en view/<tag>/index.html y su e2e en Chromium/Edge headless, sirviendo el kit, el plugin de UI y el motor de DER desde sus clones locales cuando no hay red hacia el CDN.
+- [gate-verde-iswc](base/iswc-data-kit-wt-idioma/agents/runbooks/gate-verde-iswc.md) — Dejar el gate de una app ISWC en verde cuando el typecheck ve el kit sin tipos (import map) y cuando las cajas negras de navegador fallan por no haber Edge.
+- [plugin-vistas-rutas](base/iswc-data-kit-wt-idioma/agents/runbooks/plugin-vistas-rutas.md) — Publicar en el plugin.json de una app ISWC sus vistas, su layout y sus rutas (el gateway del kit las enruta), y dejar el SHA del plugin pineado en el registro del kit.
+- [README](base/iswc-data-kit-wt-idioma/agents/scripts/README.md) — Los scripts (las herramientas)
+- [FOUNDATION](base/iswc-data-kit-wt-idioma/agents/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
+- [README](base/iswc-data-kit-wt-idioma/agents/specs/README.md) — agents/specs/ — Datos ISWC
+- [W2H](base/iswc-data-kit-wt-idioma/agents/specs/W2H.md) — Pasos que sigue el agente que cambia Datos ISWC para dejar `agents/specs/foundation/` al día, con foco en
+- [especificar-what](base/iswc-data-kit-wt-idioma/agents/specs/especificar-what.md) — Cómo se escriben specs y pruebas en una app ISWC (estándar común). Úsala antes de escribir o cambiar una spec, una prueba o un comportamiento observable.
+- [estandar-homogenizacion](base/iswc-data-kit-wt-idioma/agents/specs/estandar-homogenizacion.md) — El estándar de estructura de los repos del estudio
+- [10-plataforma](base/iswc-data-kit-wt-idioma/agents/specs/foundation/10-plataforma.md) — Alcance: qué es Datos ISWC, cómo arranca la página, las tareas de Deno, el build a `dist/cdn/` y los
+- [20-componentes-y-vistas](base/iswc-data-kit-wt-idioma/agents/specs/foundation/20-componentes-y-vistas.md) — Alcance: cómo se define un componente `iswdt-*`, cómo se registra, cómo se define una vista
+- [30-galeria-y-estilos](base/iswc-data-kit-wt-idioma/agents/specs/foundation/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
+- [70-pruebas-gate-y-sync](base/iswc-data-kit-wt-idioma/agents/specs/foundation/70-pruebas-gate-y-sync.md) — Alcance: el sistema común de pruebas del kit, la batería `test:all` y el sync al entregable.
+- [80-vista-panel](base/iswc-data-kit-wt-idioma/agents/specs/foundation/80-vista-panel.md) — Alcance: la vista propia de la LIB `iswc-datos`: qué se ve en ella, qué datos acepta y qué no
+- [README](base/iswc-data-kit-wt-idioma/agents/specs/foundation/README.md) — Desde estas specs se reconstruye la app (`../FOUNDATION.md`); se mantienen con
+- [_BRIEF](base/iswc-data-kit-wt-idioma/agents/specs/foundation/_BRIEF.md) — Objetivo: specs AUTOSUFICIENTES. Si `src/` y `view/` se borran, agentes HOW «ciegos» deben poder
+- [README](base/iswc-data-kit-wt-idioma/agents/specs/iswc/README.md) — Copias sembradas por `create-iswc-app` desde el kit (`iswc-base/skills/iswc-foundation`). Son el
+- [actualizar-pin](base/iswc-data-kit-wt-idioma/agents/specs/iswc/actualizar-pin.md) — Subir el kit iswc-base a otro SHA en una app ISWC (pin congelado + vendor + gate). Úsala para alinear la app con la última versión del kit, periódicamente.
+- [demo-componente](base/iswc-data-kit-wt-idioma/agents/specs/iswc/demo-componente.md) — Escribir el playground .json (iswc-preview/v1) y registrar un componente en la galería de la app. Úsala al crear un componente o al cambiar su API pública.
+- [PROMPT](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/PROMPT.md) — ISWC (Instrucciones para LLM)
+- [SKILL](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
+- [catalog](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/catalog.md) — Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
+- [reference](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/reference.md) — Intención → componente is-
+- [build](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/tools/build.md) — /iswc-base:build
+- [local](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/tools/local.md) — /iswc-base:local
+- [migrate](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/tools/migrate.md) — /iswc-base:migrate
+- [runtime](base/iswc-data-kit-wt-idioma/agents/specs/iswc/kit/tools/runtime.md) — /iswc-base:runtime — APIs sin custom element
+- [nueva-vista](base/iswc-data-kit-wt-idioma/agents/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app ISWC (shell, página aislada, demo, utils y registro). Úsala cuando nace un dominio nuevo de la app.
+- [nuevo-componente](base/iswc-data-kit-wt-idioma/agents/specs/iswc/nuevo-componente.md) — Crear un componente iswdt-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
+- [tablero-pedidos](base/iswc-data-kit-wt-idioma/agents/specs/tablero-pedidos.md) — Alcance: lo que el tablero transversal ofrece para flujos con etapas, tiempos, notas, rechazos,
+- [README](base/iswc-data-kit-wt-idioma/agents/tests/diagrams/README.md) — agents/tests/diagrams — los diagramas
+- [README](base/iswc-data-kit-wt-idioma/agents/tests/fixtures/sample-helpers/README.md) — Fixture Kit (mínimo, versionado)
+- [010-Que-es](base/iswc-data-kit-wt-idioma/docs/010-Que-es.md) — Qué es iswc-data-kit
+- [010-Vistas-y-estudio](base/iswc-data-kit-wt-idioma/docs/010-Vistas-y-estudio.md) — Las vistas del kit de datos
+- [README](base/iswc-data-kit-wt-idioma/docs/README.md) — iswc-data-kit · Documentación
+- [AGENTS](base/iswc-data-kit-wt-idioma/docs/absorbidos/iswc-diagrams/AGENTS.md) — AGENTS.md — ISWC Diagrams
+- [README](base/iswc-data-kit-wt-idioma/docs/absorbidos/iswc-diagrams/README.md) — ISWC Diagrams (iswd-)
+- [010-Que-es](base/iswc-data-kit-wt-idioma/docs/absorbidos/iswc-diagrams/docs/010-General/010-Que-es.md) — Qué es iswc-diagrams
+- [README](base/iswc-data-kit-wt-idioma/docs/absorbidos/iswc-diagrams/docs/README.md) — iswc-diagrams · Documentación
+- [auditoria-ui](base/iswc-data-kit-wt-idioma/docs/auditoria-ui.md) — Fecha:** 2025-11-29
+- [informe](base/iswc-data-kit-wt-idioma/docs/capturas/ajuste-2026-12-13/informe.md) — - permission-matrix-390-dark.webp: pagina 390/390 · matriz 823/356
+- [informe](base/iswc-data-kit-wt-idioma/docs/capturas/auditoria-2026-11-29/antes/informe.md) — - **tactilesPequenos**: a Jeff-Aporta/iswc-diagrams 108x30 · iswc-check-icon-button#btn[Cambiar a tema claro] 19x19 · button 19x21 · a Abrir visor 78x20 · a A
+- [informe](base/iswc-data-kit-wt-idioma/docs/capturas/auditoria-2026-11-29/despues/informe.md) — - **tactilesPequenos**: iswc-check-icon-button#btn[Cambiar a tema claro] 29x29 · button 29x29 · a Abrir visor 78x20 · a Abrir editor 85x20
+- [README](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/README.md) — Graficos de canvas: series, ejes y tooltips dibujados a mano.
+- [bar-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/bar-chart.md) — tag: iswc-bar-chart
+- [bubble-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/bubble-chart.md) — tag: iswc-bubble-chart
+- [chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/chart.md) — tag: iswc-chart
+- [doughnut-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/doughnut-chart.md) — tag: iswc-doughnut-chart
+- [funnel-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/funnel-chart.md) — tag: iswc-funnel-chart
+- [line-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/line-chart.md) — tag: iswc-line-chart
+- [pie-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/pie-chart.md) — tag: iswc-pie-chart
+- [polar-area-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/polar-area-chart.md) — tag: iswc-polar-area-chart
+- [radar-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/radar-chart.md) — tag: iswc-radar-chart
+- [scatter-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/scatter-chart.md) — tag: iswc-scatter-chart
+- [sparkline](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/sparkline.md) — tag: iswc-sparkline
+- [treemap](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/treemap.md) — tag: iswc-treemap
+- [waterfall-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/charts/waterfall-chart.md) — tag: iswc-waterfall-chart
+- [README](base/iswc-data-kit-wt-idioma/src/js/components/iswd/data-viz/README.md) — Visualizacion: mapas, mapas de calor y graficos de series.
+- [heatmap](base/iswc-data-kit-wt-idioma/src/js/components/iswd/data-viz/heatmap.md) — tag: iswc-heatmap
+- [map-marker](base/iswc-data-kit-wt-idioma/src/js/components/iswd/data-viz/map-marker.md) — tag: iswc-map-marker
+- [maps](base/iswc-data-kit-wt-idioma/src/js/components/iswd/data-viz/maps.md) — tag: iswc-maps
+- [iswd-er-editor](base/iswc-data-kit-wt-idioma/src/js/components/iswd/editores/iswd-er-editor.md) — Editor visual del diagrama entidad-relación.
+- [iswd-diagram-edit-app](base/iswc-data-kit-wt-idioma/src/js/components/iswd/studio/iswd-diagram-edit-app.md) — tag: iswd-diagram-edit-app
+- [iswd-diagram-view-app](base/iswc-data-kit-wt-idioma/src/js/components/iswd/studio/iswd-diagram-view-app.md) — tag: iswd-diagram-view-app
+- [iswd-block-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-block-diagram.md) — Diagrama de bloques en SVG, sin Mermaid.
+- [iswd-class-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-class-diagram.md) — Diagrama de clases UML en SVG, sin Mermaid.
+- [iswd-component-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-component-diagram.md) — Diagrama de **componentes UML** en SVG, sin Mermaid.
+- [iswd-diagram-lightbox](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-diagram-lightbox.md) — Visor a pantalla completa pensado para diagramas: hereda del <iswc-lightbox> genérico el zoom anclado al cursor, el pan y el dialog top-layer, y le suma la barra de la animación tortuga (play / pause / prev / next), el anillo de auto-replay, el panel de código JSON y el enlace compartible con el payload en ?d=.
+- [iswd-er-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-er-diagram.md) — Diagrama entidad-relación en SVG, sin Mermaid.
+- [iswd-flowchart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-flowchart.md) — Diagrama de flujo en SVG, sin Mermaid.
+- [iswd-gantt](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-gantt.md) — Diagrama de Gantt en SVG, sin Mermaid.
+- [iswd-journey-map](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-journey-map.md) — Mapa de **recorrido de usuario** en SVG, sin Mermaid: fases arriba, pasos en orden y la curva de satisfacción que los atraviesa.
+- [iswd-mindmap](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-mindmap.md) — Mapa mental en SVG, sin Mermaid.
+- [iswd-org-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-org-chart.md) — Organigrama jerárquico dibujado en SVG a partir de una lista plana de nodos con `parent`.
+- [iswd-quadrant-chart](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-quadrant-chart.md) — Matriz **2×2** en SVG, sin Mermaid.
+- [iswd-sankey-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-sankey-diagram.md) — Diagrama de **Sankey** en SVG, sin Mermaid.
+- [iswd-sequence-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-sequence-diagram.md) — Diagrama de secuencia en SVG, sin Mermaid.
+- [iswd-state-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-state-diagram.md) — Diagrama de estados en SVG, sin Mermaid.
+- [iswd-swimlane-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-swimlane-diagram.md) — Diagrama de **carriles** (cross-functional flowchart) en SVG, sin Mermaid: cada fila es un responsable y cada columna un momento del proceso.
+- [iswd-timeline](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-timeline.md) — Línea de tiempo de hitos en SVG, sin Mermaid.
+- [iswd-use-case-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-use-case-diagram.md) — Diagrama de **casos de uso UML** en SVG, sin Mermaid: actores fuera del límite del sistema, casos en elipses dentro, y relaciones con su estereotipo (`«include»`, `«extend»`) o su punta hueca de generalización.
+- [iswd-venn-diagram](base/iswc-data-kit-wt-idioma/src/js/components/iswd/vistas/iswd-venn-diagram.md) — Diagrama de **Venn** de dos o tres conjuntos en SVG, sin Mermaid, con las posiciones canónicas y las regiones etiquetadas.
+- [README](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/README.md) — Datos: tablas, rejillas, tableros y hojas de calculo.
+- [ag-grid](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/ag-grid.md) — tag: iswc-ag-grid
+- [ag-grid.paridad](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/ag-grid.paridad.md) — Spec de paridad, escrita con palabras propias a partir del comportamiento
+- [audit-trail](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/audit-trail.md) — tag: iswc-audit-trail
+- [bulk-clone-progress](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/bulk-clone-progress.md) — tag: iswc-bulk-clone-progress
+- [data-grid](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/data-grid.md) — tag: iswc-data-grid
+- [export-bar](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/export-bar.md) — tag: iswc-export-bar
+- [gauge](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/gauge.md) — tag: iswc-gauge
+- [kanban-card](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/kanban-card.md) — tag: iswc-kanban-card
+- [kanban-column](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/kanban-column.md) — tag: iswc-kanban-column
+- [kanban](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/kanban.md) — tag: iswc-kanban
+- [kpi-dashboard](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/kpi-dashboard.md) — tag: iswc-kpi-dashboard
+- [meta-list](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/meta-list.md) — tag: iswc-meta-list
+- [permission-matrix](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/permission-matrix.md) — tag: iswc-permission-matrix
+- [pivot-table](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/pivot-table.md) — tag: iswc-pivot-table
+- [purchase-order](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/purchase-order.md) — tag: iswc-purchase-order
+- [receiving-sheet](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/receiving-sheet.md) — tag: iswc-receiving-sheet
+- [recipe-editor](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/recipe-editor.md) — tag: iswc-recipe-editor
+- [report-filters](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/report-filters.md) — tag: iswc-report-filters
+- [spreadsheet](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/spreadsheet.md) — tag: iswc-spreadsheet
+- [stat-group](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/stat-group.md) — tag: iswc-stat-group
+- [stat](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/stat.md) — tag: iswc-stat
+- [stock-count](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/stock-count.md) — tag: iswc-stock-count
+- [stock-level](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/stock-level.md) — tag: iswc-stock-level
+- [trace-log](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/trace-log.md) — tag: iswc-trace-log
+- [transfer-item](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/transfer-item.md) — tag: iswc-transfer-item
+- [transfer](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/transfer.md) — tag: iswc-transfer
+- [unit-converter](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/unit-converter.md) — tag: iswc-unit-converter
+- [warehouse-tree](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/data/warehouse-tree.md) — tag: iswc-warehouse-tree
+- [iswdt-panel](base/iswc-data-kit-wt-idioma/src/js/components/iswdt/panel/iswdt-panel.md) — Shell de la vista `panel`: indicadores, tabla y metadatos con los componentes de la LIB.
+- [README](base/iswc-data-kit-wt-idioma/src/js/demo/README.md) — demo · lo que la galería añade al shell del kit
+- [README](base/iswc-data-kit-wt-idioma/src/js/diagrams/README.md) — Diagramas: flujo, clases, estados, ER, Gantt y demas, en SVG.
+- [diagram-flow](base/iswc-data-kit-wt-idioma/src/js/diagrams/utils/core/diagram-flow.md) — Estándar de **todos** los diagramas del kit: cada riel muestra hacia dónde va lo que transporta.
+- [diagram-studio](base/iswc-data-kit-wt-idioma/src/js/diagrams/utils/core/diagram-studio.md) — tag: iswc-diagram-studio
+- [vector-flow](base/iswc-data-kit-wt-idioma/src/js/diagrams/utils/core/vector-flow.md) — Un **vector de diagramas**: cada columna es un sub-diagrama restringido a los tipos de entidad que
+- [README](base/iswc-data-kit-wt-idioma/view/README.md) — Cada carpeta de `view/` es una página aislada de la LIB `iswc-data-kit`: mismo kit, mismo pin y mismo bootstrap
+- [README](base/iswc-data-kit-wt-idioma/view/audit-trail/README.md) — Vista aislada (QA) de la **trazabilidad de los movimientos** (fase 3 del plan de crafting, ola 12, componente `iswc-audit-trail`).
+- [README](base/iswc-data-kit-wt-idioma/view/bulk-clone-progress/README.md) — - El panel de la clonación en curso: la ruta (del local de origen al de destino), el tipo de datos que se
+- [README](base/iswc-data-kit-wt-idioma/view/editors/README.md) — view/editors — los componentes que dibujan y dejan editar
+- [README](base/iswc-data-kit-wt-idioma/view/export-bar/README.md) — Vista aislada (QA) de la **barra que exporta el conjunto filtrado a CSV y a Excel** (fase 3 del plan de crafting, ola 9, componente `iswc-export-bar`).
+- [README](base/iswc-data-kit-wt-idioma/view/kanban/README.md) — Vista aislada (QA) de la **variante de comanda** del tablero: los ítems de la tarjeta con su nota de
+- [README](base/iswc-data-kit-wt-idioma/view/kpi-dashboard/README.md) — Página de prueba de `<iswc-kpi-dashboard>`: la fila de indicadores con la variación contra el periodo anterior y el gráfico de cada uno.
+- [README](base/iswc-data-kit-wt-idioma/view/panel/README.md) — Vista propia de la LIB `iswc-datos`: los componentes de datos (indicadores, tabla y metadatos)
+- [README](base/iswc-data-kit-wt-idioma/view/permission-matrix/README.md) — Página de prueba de `<iswc-permission-matrix>`: la matriz de roles por permiso, la celda editable y el cambio guardado y auditado.
+- [README](base/iswc-data-kit-wt-idioma/view/receiving-sheet/README.md) — Vista aislada (QA) del **ingreso de factura o de mercadería**: el reparto de las líneas entre bodegas y la
+- [README](base/iswc-data-kit-wt-idioma/view/recipe-editor/README.md) — Página aislada (QA) del **editor de recetas** (fase 3 del plan de crafting, ola 6, componente
+- [README](base/iswc-data-kit-wt-idioma/view/report-filters/README.md) — Vista aislada (QA) de la **barra de filtros de los reportes**: el rango, el local, el canal, el usuario y el turno
+- [README](base/iswc-data-kit-wt-idioma/view/stock-count/README.md) — Vista aislada (QA) de la **toma de inventario**: el conteo por insumo, la diferencia y el ajuste
+- [README](base/iswc-data-kit-wt-idioma/view/stock-level/README.md) — Vista aislada (QA) del **nivel de stock de un insumo**: la cantidad, el mínimo, el aviso y la unidad de medida
+- [README](base/iswc-data-kit-wt-idioma/view/studio/README.md) — view/studio — el visor y el editor de diagramas
+- [README](base/iswc-data-kit-wt-idioma/view/trace-log/README.md) — Vista aislada (QA) de la **bitácora de webhooks**: la carga útil que se envió y el resultado que volvió
+- [README](base/iswc-data-kit-wt-idioma/view/transfer/README.md) — Pagina de prueba del componente `<iswc-transfer>`: el traspaso con sus filtros (por turno y por tipo
+- [README](base/iswc-data-kit-wt-idioma/view/unit-converter/README.md) — Página aislada (QA) del **convertidor de unidades** (fase 3 del plan de crafting, ola 6, componente
+- [README](base/iswc-data-kit-wt-idioma/view/views/README.md) — view/views — los componentes que dibujan diagramas
 - [AGENTS](base/iswc-data-kit/AGENTS.md) — Consolida iswc-datos + iswc-diagrams (los AGENTS/README originales: `docs/absorbidos/`).
 - [README](base/iswc-data-kit/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [README](base/iswc-data-kit/agents/runbooks/README.md) — Los runbooks (el CÓMO)
@@ -480,8 +619,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [nueva-vista](base/iswc-data-kit/agents/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app ISWC (shell, página aislada, demo, utils y registro). Úsala cuando nace un dominio nuevo de la app.
 - [nuevo-componente](base/iswc-data-kit/agents/specs/iswc/nuevo-componente.md) — Crear un componente iswdt-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
 - [tablero-pedidos](base/iswc-data-kit/agents/specs/tablero-pedidos.md) — Alcance: lo que el tablero transversal ofrece para flujos con etapas, tiempos, notas, rechazos,
-- [README](base/iswc-data-kit/agents/tests/diagramas/README.md) — agents/tests/diagramas — los diagramas
-- [README](base/iswc-data-kit/agents/tests/fixtures/ayudas-ejemplo/README.md) — Fixture Kit (mínimo, versionado)
+- [README](base/iswc-data-kit/agents/tests/diagrams/README.md) — agents/tests/diagrams — los diagramas
+- [README](base/iswc-data-kit/agents/tests/fixtures/sample-helpers/README.md) — Fixture Kit (mínimo, versionado)
 - [010-Que-es](base/iswc-data-kit/docs/010-Que-es.md) — Qué es iswc-data-kit
 - [010-Vistas-y-estudio](base/iswc-data-kit/docs/010-Vistas-y-estudio.md) — Las vistas del kit de datos
 - [README](base/iswc-data-kit/docs/README.md) — iswc-data-kit · Documentación
@@ -512,8 +651,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [map-marker](base/iswc-data-kit/src/js/components/iswd/data-viz/map-marker.md) — tag: iswc-map-marker
 - [maps](base/iswc-data-kit/src/js/components/iswd/data-viz/maps.md) — tag: iswc-maps
 - [iswd-er-editor](base/iswc-data-kit/src/js/components/iswd/editores/iswd-er-editor.md) — Editor visual del diagrama entidad-relación.
-- [iswd-diagram-edit-app](base/iswc-data-kit/src/js/components/iswd/estudio/iswd-diagram-edit-app.md) — tag: iswd-diagram-edit-app
-- [iswd-diagram-view-app](base/iswc-data-kit/src/js/components/iswd/estudio/iswd-diagram-view-app.md) — tag: iswd-diagram-view-app
+- [iswd-diagram-edit-app](base/iswc-data-kit/src/js/components/iswd/studio/iswd-diagram-edit-app.md) — tag: iswd-diagram-edit-app
+- [iswd-diagram-view-app](base/iswc-data-kit/src/js/components/iswd/studio/iswd-diagram-view-app.md) — tag: iswd-diagram-view-app
 - [iswd-block-diagram](base/iswc-data-kit/src/js/components/iswd/vistas/iswd-block-diagram.md) — Diagrama de bloques en SVG, sin Mermaid.
 - [iswd-class-diagram](base/iswc-data-kit/src/js/components/iswd/vistas/iswd-class-diagram.md) — Diagrama de clases UML en SVG, sin Mermaid.
 - [iswd-component-diagram](base/iswc-data-kit/src/js/components/iswd/vistas/iswd-component-diagram.md) — Diagrama de **componentes UML** en SVG, sin Mermaid.
@@ -564,14 +703,13 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [iswdt-panel](base/iswc-data-kit/src/js/components/iswdt/panel/iswdt-panel.md) — Shell de la vista `panel`: indicadores, tabla y metadatos con los componentes de la LIB.
 - [README](base/iswc-data-kit/src/js/demo/README.md) — demo · lo que la galería añade al shell del kit
 - [README](base/iswc-data-kit/src/js/diagrams/README.md) — Diagramas: flujo, clases, estados, ER, Gantt y demas, en SVG.
-- [diagram-flow](base/iswc-data-kit/src/js/diagrams/utils/diagram-flow.md) — Estándar de **todos** los diagramas del kit: cada riel muestra hacia dónde va lo que transporta.
-- [diagram-studio](base/iswc-data-kit/src/js/diagrams/utils/diagram-studio.md) — tag: iswc-diagram-studio
-- [vector-flow](base/iswc-data-kit/src/js/diagrams/utils/vector-flow.md) — Un **vector de diagramas**: cada columna es un sub-diagrama restringido a los tipos de entidad que
+- [diagram-flow](base/iswc-data-kit/src/js/diagrams/utils/core/diagram-flow.md) — Estándar de **todos** los diagramas del kit: cada riel muestra hacia dónde va lo que transporta.
+- [diagram-studio](base/iswc-data-kit/src/js/diagrams/utils/core/diagram-studio.md) — tag: iswc-diagram-studio
+- [vector-flow](base/iswc-data-kit/src/js/diagrams/utils/core/vector-flow.md) — Un **vector de diagramas**: cada columna es un sub-diagrama restringido a los tipos de entidad que
 - [README](base/iswc-data-kit/view/README.md) — Cada carpeta de `view/` es una página aislada de la LIB `iswc-data-kit`: mismo kit, mismo pin y mismo bootstrap
 - [README](base/iswc-data-kit/view/audit-trail/README.md) — Vista aislada (QA) de la **trazabilidad de los movimientos** (fase 3 del plan de crafting, ola 12, componente `iswc-audit-trail`).
 - [README](base/iswc-data-kit/view/bulk-clone-progress/README.md) — - El panel de la clonación en curso: la ruta (del local de origen al de destino), el tipo de datos que se
-- [README](base/iswc-data-kit/view/editores/README.md) — view/editores — los componentes que dibujan y dejan editar
-- [README](base/iswc-data-kit/view/estudio/README.md) — view/estudio — el visor y el editor de diagramas
+- [README](base/iswc-data-kit/view/editors/README.md) — view/editors — los componentes que dibujan y dejan editar
 - [README](base/iswc-data-kit/view/export-bar/README.md) — Vista aislada (QA) de la **barra que exporta el conjunto filtrado a CSV y a Excel** (fase 3 del plan de crafting, ola 9, componente `iswc-export-bar`).
 - [README](base/iswc-data-kit/view/kanban/README.md) — Vista aislada (QA) de la **variante de comanda** del tablero: los ítems de la tarjeta con su nota de
 - [README](base/iswc-data-kit/view/kpi-dashboard/README.md) — Página de prueba de `<iswc-kpi-dashboard>`: la fila de indicadores con la variación contra el periodo anterior y el gráfico de cada uno.
@@ -582,10 +720,11 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-data-kit/view/report-filters/README.md) — Vista aislada (QA) de la **barra de filtros de los reportes**: el rango, el local, el canal, el usuario y el turno
 - [README](base/iswc-data-kit/view/stock-count/README.md) — Vista aislada (QA) de la **toma de inventario**: el conteo por insumo, la diferencia y el ajuste
 - [README](base/iswc-data-kit/view/stock-level/README.md) — Vista aislada (QA) del **nivel de stock de un insumo**: la cantidad, el mínimo, el aviso y la unidad de medida
+- [README](base/iswc-data-kit/view/studio/README.md) — view/studio — el visor y el editor de diagramas
 - [README](base/iswc-data-kit/view/trace-log/README.md) — Vista aislada (QA) de la **bitácora de webhooks**: la carga útil que se envió y el resultado que volvió
 - [README](base/iswc-data-kit/view/transfer/README.md) — Pagina de prueba del componente `<iswc-transfer>`: el traspaso con sus filtros (por turno y por tipo
 - [README](base/iswc-data-kit/view/unit-converter/README.md) — Página aislada (QA) del **convertidor de unidades** (fase 3 del plan de crafting, ola 6, componente
-- [README](base/iswc-data-kit/view/vistas/README.md) — view/vistas — los componentes que dibujan diagramas
+- [README](base/iswc-data-kit/view/views/README.md) — view/views — los componentes que dibujan diagramas
 - [AGENTS](base/iswc-docs-kit/AGENTS.md) — Visor de APIs de InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
 - [README](base/iswc-docs-kit/README.md) — Qué es el visor de APIs de InSoft en web components, cómo se instala, cómo se usa y cómo se prueba.
 - [README](base/iswc-docs-kit/agents/skills/README.md) — Índice de las skills del repo: qué hay en cada una y cuándo se lee.
