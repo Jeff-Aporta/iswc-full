@@ -19,7 +19,7 @@
                                    },
                  "iswc-docs-kit":  {
                                        "usuario":  "Jeff-Aporta",
-                                       "sha":  "409ca78b9938f5212d3b8459153112b2d6872b70",
+                                       "sha":  "f00a2db796f3df913ae8ebdd3e5867450176f7e4",
                                        "etiqueta":  "kit del visor documental",
                                        "manifiestos":  [
                                                            "dist/cdn/plugin.json"

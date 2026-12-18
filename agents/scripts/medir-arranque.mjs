@@ -25,7 +25,7 @@ export const PAGINAS = [
   { nombre: 'ui-kit/galeria', ruta: '/iswc-full/base/iswc-ui-kit/view/index.html' },
   { nombre: 'ui-kit/estudio', ruta: '/iswc-full/base/iswc-ui-kit/view/estudio/index.html' },
   { nombre: 'data-kit/galeria', ruta: '/iswc-full/base/iswc-data-kit/view/index.html' },
-  { nombre: 'docs-kit/preview', ruta: '/iswc-full/base/iswc-docs-kit/docs/previews/docs-app.html' },
+  { nombre: 'docs-kit/preview', ruta: '/iswc-full/base/iswc-docs-kit/docs/previews/shell/docs-app.html' },
   { nombre: 'core/galeria', ruta: '/iswc-full/base/is-webcomponents/index.html' },
 ];
 

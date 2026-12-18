@@ -598,32 +598,32 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [src](base/iswc-docs-kit/agents/skills/llm-docs/references/src.md) — Índice de las fuentes del visor: qué hay en src/ y qué reglas rigen cada capa.
 - [plan](base/iswc-docs-kit/agents/specs/plan.md) — Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
 - [video](base/iswc-docs-kit/docs/video.md) — Dónde vive el vídeo de presentación del visor y cómo se embebe en el hero y en la portada.
-- [docs-app](base/iswc-docs-kit/src/js/components/docs/docs-app.md) — tag: docs-app
-- [docs-auth](base/iswc-docs-kit/src/js/components/docs/docs-auth.md) — tag: docs-auth
-- [docs-body](base/iswc-docs-kit/src/js/components/docs/docs-body.md) — tag: docs-body
-- [docs-book](base/iswc-docs-kit/src/js/components/docs/docs-book.md) — tag: docs-book
-- [docs-doc-actions](base/iswc-docs-kit/src/js/components/docs/docs-doc-actions.md) — tag: docs-doc-actions
-- [docs-doc-reload](base/iswc-docs-kit/src/js/components/docs/docs-doc-reload.md) — tag: docs-doc-reload
-- [docs-doc](base/iswc-docs-kit/src/js/components/docs/docs-doc.md) — tag: docs-doc
-- [docs-driver-switch](base/iswc-docs-kit/src/js/components/docs/docs-driver-switch.md) — tag: docs-driver-switch
-- [docs-export](base/iswc-docs-kit/src/js/components/docs/docs-export.md) — tag: docs-export
-- [docs-home](base/iswc-docs-kit/src/js/components/docs/docs-home.md) — tag: docs-home
-- [docs-info](base/iswc-docs-kit/src/js/components/docs/docs-info.md) — tag: docs-info
-- [docs-json](base/iswc-docs-kit/src/js/components/docs/docs-json.md) — tag: docs-json
-- [docs-layout](base/iswc-docs-kit/src/js/components/docs/docs-layout.md) — tag: docs-layout
-- [docs-method](base/iswc-docs-kit/src/js/components/docs/docs-method.md) — tag: docs-method
-- [docs-minidoc-code](base/iswc-docs-kit/src/js/components/docs/docs-minidoc-code.md) — tag: docs-minidoc-code
-- [docs-minidoc-view](base/iswc-docs-kit/src/js/components/docs/docs-minidoc-view.md) — tag: docs-minidoc-view
-- [docs-minidoc](base/iswc-docs-kit/src/js/components/docs/docs-minidoc.md) — tag: docs-minidoc
-- [docs-nav](base/iswc-docs-kit/src/js/components/docs/docs-nav.md) — tag: docs-nav
-- [docs-operation](base/iswc-docs-kit/src/js/components/docs/docs-operation.md) — tag: docs-operation
-- [docs-params](base/iswc-docs-kit/src/js/components/docs/docs-params.md) — tag: docs-params
-- [docs-path](base/iswc-docs-kit/src/js/components/docs/docs-path.md) — tag: docs-path
-- [docs-responses](base/iswc-docs-kit/src/js/components/docs/docs-responses.md) — tag: docs-responses
-- [docs-server](base/iswc-docs-kit/src/js/components/docs/docs-server.md) — tag: docs-server
-- [docs-tag-group](base/iswc-docs-kit/src/js/components/docs/docs-tag-group.md) — tag: docs-tag-group
-- [docs-try](base/iswc-docs-kit/src/js/components/docs/docs-try.md) — tag: docs-try
-- [docs-viewer](base/iswc-docs-kit/src/js/components/docs/docs-viewer.md) — tag: docs-viewer
+- [docs-book](base/iswc-docs-kit/src/js/components/docs/document/docs-book.md) — tag: docs-book
+- [docs-doc-actions](base/iswc-docs-kit/src/js/components/docs/document/docs-doc-actions.md) — tag: docs-doc-actions
+- [docs-doc-reload](base/iswc-docs-kit/src/js/components/docs/document/docs-doc-reload.md) — tag: docs-doc-reload
+- [docs-doc](base/iswc-docs-kit/src/js/components/docs/document/docs-doc.md) — tag: docs-doc
+- [docs-export](base/iswc-docs-kit/src/js/components/docs/document/docs-export.md) — tag: docs-export
+- [docs-json](base/iswc-docs-kit/src/js/components/docs/document/docs-json.md) — tag: docs-json
+- [docs-minidoc-code](base/iswc-docs-kit/src/js/components/docs/minidoc/docs-minidoc-code.md) — tag: docs-minidoc-code
+- [docs-minidoc-view](base/iswc-docs-kit/src/js/components/docs/minidoc/docs-minidoc-view.md) — tag: docs-minidoc-view
+- [docs-minidoc](base/iswc-docs-kit/src/js/components/docs/minidoc/docs-minidoc.md) — tag: docs-minidoc
+- [docs-body](base/iswc-docs-kit/src/js/components/docs/operation/docs-body.md) — tag: docs-body
+- [docs-method](base/iswc-docs-kit/src/js/components/docs/operation/docs-method.md) — tag: docs-method
+- [docs-operation](base/iswc-docs-kit/src/js/components/docs/operation/docs-operation.md) — tag: docs-operation
+- [docs-params](base/iswc-docs-kit/src/js/components/docs/operation/docs-params.md) — tag: docs-params
+- [docs-path](base/iswc-docs-kit/src/js/components/docs/operation/docs-path.md) — tag: docs-path
+- [docs-responses](base/iswc-docs-kit/src/js/components/docs/operation/docs-responses.md) — tag: docs-responses
+- [docs-try](base/iswc-docs-kit/src/js/components/docs/operation/docs-try.md) — tag: docs-try
+- [docs-auth](base/iswc-docs-kit/src/js/components/docs/session/docs-auth.md) — tag: docs-auth
+- [docs-server](base/iswc-docs-kit/src/js/components/docs/session/docs-server.md) — tag: docs-server
+- [docs-app](base/iswc-docs-kit/src/js/components/docs/shell/docs-app.md) — tag: docs-app
+- [docs-driver-switch](base/iswc-docs-kit/src/js/components/docs/shell/docs-driver-switch.md) — tag: docs-driver-switch
+- [docs-home](base/iswc-docs-kit/src/js/components/docs/shell/docs-home.md) — tag: docs-home
+- [docs-info](base/iswc-docs-kit/src/js/components/docs/shell/docs-info.md) — tag: docs-info
+- [docs-layout](base/iswc-docs-kit/src/js/components/docs/shell/docs-layout.md) — tag: docs-layout
+- [docs-nav](base/iswc-docs-kit/src/js/components/docs/shell/docs-nav.md) — tag: docs-nav
+- [docs-tag-group](base/iswc-docs-kit/src/js/components/docs/shell/docs-tag-group.md) — tag: docs-tag-group
+- [docs-viewer](base/iswc-docs-kit/src/js/components/docs/shell/docs-viewer.md) — tag: docs-viewer
 - [AGENTS](base/iswc-ui-kit/AGENTS.md) — Consolida iswc-ui + iswc-medios + iswc-views (los AGENTS/README originales: `docs/absorbidos/`).
 - [README](base/iswc-ui-kit/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [README](base/iswc-ui-kit/agents/runbooks/README.md) — Los runbooks (el CÓMO)
