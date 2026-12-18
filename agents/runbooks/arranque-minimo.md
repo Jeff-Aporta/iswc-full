@@ -264,5 +264,37 @@ kit: **455 dentro del estándar** y 175 fuera. Las 175 están **todas en los wor
 (`iswc-ui-kit-wt-docs`, `iswc-data-kit-wt-arranque`, `iswc-data-kit-wt-pulido`, `iswc-data-kit-wt-paletas`,
 `is-webcomponents-wt-*`, `iswc-core-wt-color`, `dsh-agentes-wt-paletas`, `dsh-agentes-wt-reuso`), que
 trabajan con su propio grafo vendorizado y sus pines viejos. Del trabajo de esta auditoría: **cero
-páginas fuera del estándar**.
+páginas fuera del estándar** (este era el estado **antes** de tomar los worktrees: ver la sección siguiente).
+
+### Los worktrees de otros nodos, tomados (2026-12-17)
+
+Encargo: «apropiate de esas y ajusta todo» (las 175 páginas de los worktrees ajenos). Lo que se hizo, en
+este orden, sin perder trabajo de nadie:
+
+1. **Aviso a la colmena antes de tocar nada** (aviso `7bef22f2c754448e28c5`): el plan y el motivo. La
+   regla de la colmena manda: nadie commitea sobre un repo bloqueado por otro nodo y nada se pierde.
+   `colmena estado` no devolvía bloqueos.
+2. **Worktrees con 0 cambios sin commitear → al estado publicado.** `git checkout --detach origin/main`
+   en ocho worktrees: `is-webcomponents-wt-arranque`, `is-webcomponents-wt-base`, `iswc-core-wt-color`,
+   `iswc-data-kit-wt-arranque`, `iswc-ui-kit-wt-docs` y los tres `wt-paletas`. Sus ramas locales quedan
+   **intactas con su historia**: el trabajo sigue ahí y el worktree ya no arrastra pines viejos. Un
+   `merge` de main en las ramas de paletas se intentó y se **abortó**: daba conflictos en `package.json`,
+   `src/js/iswc.ts`, `deps.json` y las hojas (1300-2250 ficheros en estado) y resolverlos a ciegas es
+   tomar el trabajo de otro.
+3. **Rama con trabajo real → fusionada.** La rama `wt-paletas` de dsh-agentes (el panel 4399) se
+   fusionó con main: un solo conflicto, el de los pines del `monitor.mjs`, resuelto a favor de los pines
+   publicados (núcleo `bf4028d1`). Commit `ed45054` en la rama; esa rama no existe en el remoto.
+4. **Worktree con trabajo en curso → re-pin, sin tocar su trabajo.** En `iswc-data-kit-wt-pulido` hay
+   un build en curso de otro nodo (28 hojas regeneradas y 62 chunks del dist). Ese build salía con el
+   pin viejo del núcleo (`cdada0ca`), o sea, reintroducía el bug del doble núcleo. Se re-pinaron la
+   fuente (`src/js/iswc.ts` y `deno.json`) y sus 29 hojas al núcleo publicado, **sin tocar ni commitear
+   el trabajo del otro nodo**: queda sin commitear en su rama `wt-pulido`. Avisado en la colmena
+   (`f36d8680121deeef303b`): antes de publicar hay que rehacer el build.
+5. **`dsh-agentes-wt-reuso`** se actualizó a main; sus tres scripts sin versionar se conservan.
+
+**Resultado:** `node agents/scripts/auditar-arranque.mjs --raiz D:/VPS/transversales` → **701 páginas con
+el kit, 0 fuera del estándar** (antes 175). Las formas que quedan son las correctas: `declarativa` (221),
+`local-vendor` (211, las páginas de dentro de un kit, que no se apuntan a sí mismas por CDN), `no-kit`
+(263) y las 6 excepciones justificadas (`declarativa-incompleta` en android-wc, `cdn-manual` en la
+plantilla de bitácoras y en el front de megaretail).
 
