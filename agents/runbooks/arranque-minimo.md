@@ -178,7 +178,10 @@ La tercera forma (una página sola) es la buena cuando una página sale rara: **
 un lote siempre mide 0 peticiones** (artefacto del entorno, no de la página).
 
 Ficheros: línea base `medir-linea-base.json`, ronda 3 `medir-arranque-2026-12-17.json`, ronda final
-`medir-arranque-2026-12-17-r4.json`.
+`medir-arranque-2026-12-17-r4.json`, ronda 5 `medir-arranque-2026-12-17-r5.json` (lote) y sus tres
+medidas en solitario (`medir-arranque-2026-12-17-r5-solo-der.json`,
+`medir-arranque-2026-12-17-r5-solo-visor.json`, `medir-arranque-2026-12-17-r5-solo-3paginas.json`),
+que son las que confirman lo que queda: el `muestralo-api/visor` no es una regresión.
 
 ### Tabla: línea base → arranque mínimo
 
