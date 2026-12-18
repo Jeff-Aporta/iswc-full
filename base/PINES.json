@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodulo": "base/is-webcomponents",
     "modo": "submodule",
-    "sha": "9c60537221ee77c69cea876345bb2d0516ddf8e5",
+    "sha": "960d1f6b3e94c6781d2840169d21a5f26705fee6",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "pinesCdn": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -40,7 +40,8 @@
       "9d749de30d39d242880259bc8e2d540f91ac90d3",
       "5616b96850ab2664499ad158374187745a572c6a",
       "586fbe2a4e7bf58f7942e6e4cebbc91ba29f6057",
-      "9c60537221ee77c69cea876345bb2d0516ddf8e5"
+      "9c60537221ee77c69cea876345bb2d0516ddf8e5",
+      "960d1f6b3e94c6781d2840169d21a5f26705fee6"
     ],
     "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
     "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
@@ -52,7 +53,7 @@
       "modo": "repo-hermano",
       "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefijo": "iswu-",
-      "sha": "02e87355959a202824f16fd5da5dc91f068f047d",
+      "sha": "ef7ec0b6576bb6451a80a83636a25cc0acd48816",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registrado": true,
       "pinRegistro": "cdada0caa90addd486967538e29685e0fb2ac17f",
