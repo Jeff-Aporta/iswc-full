@@ -1,4 +1,4 @@
-import type { Estado } from "./schemas.ts";
+import type { State } from "./schemas.ts";
 // @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/src/js/boot.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
@@ -23,15 +23,15 @@ import type { Estado } from "./schemas.ts";
       return null;
     }
   };
-  const json = (t: string | null): Estado => {
+  const json = (t: string | null): State => {
     try {
       const v: unknown = t ? JSON.parse(t) : null;
-      return v && typeof v === 'object' ? (v as Estado) : {};
+      return v && typeof v === 'object' ? (v as State) : {};
     } catch {
       return {};
     }
   };
-  const url = (): Estado => {
+  const url = (): State => {
     try {
       const s = new URLSearchParams(location.search).get('s');
       if (!s) return {};

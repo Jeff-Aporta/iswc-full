@@ -8,13 +8,13 @@
  */
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../base/componente.js';
+import { Component, html } from '../../base/component.js';
 import type { __CLASE__AppProps } from '../../consts/schemas.js';
 
 /** Vista → tag del shell de esa vista (cada vista tiene UN shell). */
 const SHELLS: Record<string, string> = { hola: '__PREFIJO__-hola' };
 
-class __CLASE__App extends Componente<__CLASE__AppProps> {
+class __CLASE__App extends Component<__CLASE__AppProps> {
   static tag = '__PREFIJO__-app';
   static css = css;
   static deps = ['iswc-theme-toggle'];

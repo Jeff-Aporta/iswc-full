@@ -1,6 +1,6 @@
 # Briefs del refactor a plugins
 
-Un brief por tarea del plan [`../../../planes/REFACTOR-PLUGINS.md`].
+Un brief por tarea del plan [`../../REFACTOR-PLUGINS.md`].
 Cada uno es **autonomo**: se puede dar a un sub-agente sin mas contexto.
 
 | Brief | Tarea | Nodo | Riesgo |

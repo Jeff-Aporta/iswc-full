@@ -27,7 +27,7 @@
  * tags que empiezan por el prefijo del plugin. Con `--renombrar-tags` se renombran al prefijo del plugin
  * (tag, `static tag`, ficha `.json` y `name:` del `.md`).
  */
-import type { InformeMigracion } from "./schemas.ts";
+import type { MigrationReport } from "./schemas.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
@@ -69,24 +69,28 @@ if (SHA_PLUGIN && !/^[0-9a-f]{40}$/.test(SHA_PLUGIN)) {
   Deno.exit(2);
 }
 
-/** Prefijo de tags del plugin (de su `kit-tags.ts`). */
+/**
+ * Prefijo de tags del plugin (de su `kit-tags.ts`).
+ * Acepta el nombre viejo y el nuevo (migracion de idioma, 11-dic-2026): `PREFIJO`
+ * sigue valiendo dos olas y `PREFIX` es el nombre nuevo de las apps nuevas.
+ */
 function prefijoDelPlugin(): string {
   const ruta = join(PLUGIN, 'src', 'js', 'kit-tags.ts');
-  const m = existsSync(ruta) ? readFileSync(ruta, 'utf8').match(/export const PREFIJO\s*=\s*'([^']+)'/)?.[1] : null;
-  if (!m) throw new Error('migrar-a-plugin: el plugin no declara PREFIJO en src/js/kit-tags.ts');
+  const m = existsSync(ruta) ? readFileSync(ruta, 'utf8').match(/export const (?:PREFIJO|PREFIX)\s*=\s*'([^']+)'/)?.[1] : null;
+  if (!m) throw new Error('migrar-a-plugin: el plugin no declara PREFIJO (ni PREFIX) en src/js/kit-tags.ts');
   return m;
 }
-const PREFIJO = prefijoDelPlugin();
+const PREFIX = prefijoDelPlugin();
 /** Nombre estable del plugin (`plugin.app`): el de la carpeta, en minúsculas y guiones. */
 const APP = basename(PLUGIN).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 
-const informe: InformeMigracion = {
+const informe: MigrationReport = {
   ok: true,
   simulado: SIMULAR,
   base: BASE,
   plugin: PLUGIN,
   app: APP,
-  prefijo: PREFIJO,
+  prefijo: PREFIX,
   dominios: [],
   componentes: [],
   tags: [],
@@ -182,7 +186,7 @@ const fichaSubPorDominio = new Map<string, Map<string, string>>();
 // ── (a) Copia de cada dominio ────────────────────────────────────────────────
 for (const dominio of DOMINIOS) {
   const origen = join(BASE, 'src', 'components', dominio);
-  const destino = join(PLUGIN, 'src', 'js', 'components', PREFIJO, dominio);
+  const destino = join(PLUGIN, 'src', 'js', 'components', PREFIX, dominio);
   // El dominio puede estar YA movido (la herramienta es idempotente: se puede volver a correr para
   // registrar el plugin). En ese caso los tags se leen de la copia que hay en el plugin.
   const yaMovido = !existsSync(origen);
@@ -232,12 +236,12 @@ for (const dominio of DOMINIOS) {
       try {
         const md = readFileSync(join(raizLectura, rel.replace(/\.json$/, '.md')), 'utf8');
         const src = md.match(/^source:\s*\.\/([^\s]+?)\.ts\s*$/m)?.[1];
-        if (src) rutaPorTag.set(t, `js/components/${PREFIJO}/${dominio}/${src}`);
+        if (src) rutaPorTag.set(t, `js/components/${PREFIX}/${dominio}/${src}`);
       } catch { /* sin .md: la ruta se deja a mano */ }
       continue;
     }
     tags.push(t);
-    rutaPorTag.set(t, `js/components/${PREFIJO}/${dominio}/${propio.replace(/\.ts$/, '')}`);
+    rutaPorTag.set(t, `js/components/${PREFIX}/${dominio}/${propio.replace(/\.ts$/, '')}`);
     if (!fichaPorDominio.has(dominio)) fichaPorDominio.set(dominio, new Map());
     fichaPorDominio.get(dominio)!.set(t, rel);
   }
@@ -253,7 +257,7 @@ for (const dominio of DOMINIOS) {
 
 // ── (c) Reescritura de imports DENTRO del plugin ────────────────────────────
 for (const [dominio, tags] of tagsPorDominio) {
-  const destino = join(PLUGIN, 'src', 'js', 'components', PREFIJO, dominio);
+  const destino = join(PLUGIN, 'src', 'js', 'components', PREFIX, dominio);
   for (const rel of listarDominio(destino)) {
     if (!/\.(ts|mjs|js)$/.test(rel)) continue;
     const ruta = join(destino, rel);
@@ -261,12 +265,12 @@ for (const [dominio, tags] of tagsPorDominio) {
     let texto = original;
     // `@jeff-aporta/iswc-base/components/<dominio movido>/x.js` → relativo al destino real.
     // La ruta RELATIVA se calcula desde la ruta completa del fichero dentro del plugin.
-    const desde = `src/js/components/${PREFIJO}/${dominio}/${rel}`;
+    const desde = `src/js/components/${PREFIX}/${dominio}/${rel}`;
     texto = texto.replace(/(['"])(@jeff-aporta\/iswc-base\/components\/)([^'"]+)\1/g, (todo, q, _pre, rutaKit) => {
       const partes = rutaKit.split('/');
       const dom = partes[0]!;
       if (!movidos.has(dom)) return todo;
-      const destinoRel = `js/components/${PREFIJO}/${rutaKit.replace(/\.js$/, '')}`;
+      const destinoRel = `js/components/${PREFIX}/${rutaKit.replace(/\.js$/, '')}`;
       // Si el fichero NO se movió (excluido: `media/icon`), su import sigue siendo al alias del kit.
       const enPlugin = join(PLUGIN, 'src', destinoRel);
       if (!existsSync(`${enPlugin}.ts`) && !existsSync(enPlugin)) return todo;
@@ -274,7 +278,7 @@ for (const [dominio, tags] of tagsPorDominio) {
     });
     // Imports RELATIVOS a un componente que NO se mueve (p. ej. `media/avatar.ts` → `./icon`: el ícono se
     // queda en el núcleo). Se piden al ALIAS del kit, que es lo que el loader puede resolver.
-    const raizPlugin = join(PLUGIN, 'src', 'js', 'components', PREFIJO);
+    const raizPlugin = join(PLUGIN, 'src', 'js', 'components', PREFIX);
     const raizNucleo = join(BASE, 'src', 'components');
     texto = texto.replace(/(from\s*|import\s*\(\s*|import\s*)(['"])(\.\.?\/[^'"]+)\2/g, (todo, pre, q, rel) => {
       const dirFichero = dirname(join(raizPlugin, dominio, rel));
@@ -299,7 +303,7 @@ for (const [dominio, tags] of tagsPorDominio) {
 // ── (c) SCSS: los parciales del NÚCLEO que usa un componente (`@use '../../core/diagram-kit'`)
 //     pasan a ser parciales VENDORIZADOS del kit (`@use 'diagram-kit'`; los baja `deno task vendor:scss`).
 for (const [dominio, copiados] of copiadosPorDominio) {
-  const destino = join(PLUGIN, 'src', 'js', 'components', PREFIJO, dominio);
+  const destino = join(PLUGIN, 'src', 'js', 'components', PREFIX, dominio);
   for (const rel of copiados) {
     if (!rel.endsWith('.scss')) continue;
     const ruta = join(destino, rel);
@@ -469,14 +473,14 @@ if (tagsPorDominio.size) {
   for (const [dominio, fichas] of fichaPorDominio) {
     for (const [t, ficha] of fichas) {
       if (!rutaPorTag.has(t)) continue;
-      entradas.push({ tag: t, file: `../../src/js/components/${PREFIJO}/${dominio}/${ficha}` });
+      entradas.push({ tag: t, file: `../../src/js/components/${PREFIX}/${dominio}/${ficha}` });
     }
   }
   // Los SUBCOMPONENTES (que comparten el módulo de su padre) también entran en la galería: tienen ficha y demo propias.
   for (const [dominio, fichas] of fichaSubPorDominio) {
     for (const [t, ficha] of fichas) {
       if (!rutaPorTag.has(t)) continue;
-      entradas.push({ tag: t, file: `../../src/js/components/${PREFIJO}/${dominio}/${ficha}` });
+      entradas.push({ tag: t, file: `../../src/js/components/${PREFIX}/${dominio}/${ficha}` });
     }
   }
   if (!SIMULAR) {
@@ -495,7 +499,7 @@ if (SHA_PLUGIN) {
     const textoReg = readFileSync(rutaReg, 'utf8');
     // La lista de tags es OBLIGATORIA: es lo que el enrutador del kit usa para saber a qué plugin pedir un
     // tag que no lleva el prefijo de la app (loadPlugin falla si el plugin no registra lo que el registro declara).
-    const entrada = `{ "app": "${APP}", "repo": "${repo}", "rama": "main", "prefijo": "${PREFIJO}-", "sha": "${SHA_PLUGIN}", "tags": ${JSON.stringify([...todosTags, ...subTags])} }`;
+    const entrada = `{ "app": "${APP}", "repo": "${repo}", "rama": "main", "prefijo": "${PREFIX}-", "sha": "${SHA_PLUGIN}", "tags": ${JSON.stringify([...todosTags, ...subTags])} }`;
     if (!textoReg.includes(`"app": "${APP}"`)) {
       const nuevo = insertarLinea(textoReg, /("plugins"\s*:\s*\[)/, `${entrada},`);
       if (nuevo) {
@@ -541,7 +545,7 @@ if (SHA_PLUGIN) {
 informe.ok = errores.length === 0;
 if (!args.json) {
   console.log(`migrar-a-plugin${SIMULAR ? ' (SIMULACIÓN: no se escribió nada)' : ''}: ${DOMINIOS.join(', ')} → ${PLUGIN}`);
-  console.log(`  app ${APP} · prefijo ${PREFIJO}- · componentes ${todosTags.length}`);
+  console.log(`  app ${APP} · prefijo ${PREFIX}- · componentes ${todosTags.length}`);
   for (const a of avisos) console.log(`  AVISO: ${a}`);
   for (const e of errores) console.log(`  ERROR: ${e}`);
 }

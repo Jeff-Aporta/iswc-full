@@ -16,10 +16,10 @@ const HTML_GLOBAL = new Set([
 ]);
 
 /** Claves declaradas en el shape de un `z.object`. */
-export const clavesDe = (esquema: { shape: object }): ReadonlySet<string> => new Set(Object.keys(esquema.shape));
+export const keysOf = (esquema: { shape: object }): ReadonlySet<string> => new Set(Object.keys(esquema.shape));
 
 /** Avisa por consola cada clave de `valor` fuera de `claves`. No lanza: la pieza no falla por ello. */
-export function avisarPropsNoIdentificadas(tag: string, claves: ReadonlySet<string>, valor: object): void {
+export function warnUnidentifiedProps(tag: string, claves: ReadonlySet<string>, valor: object): void {
   for (const k of Object.keys(valor)) if (!claves.has(k)) console.warn(`[${tag}] prop no identificada: "${k}"`);
 }
 
@@ -28,14 +28,14 @@ let vigilando = false;
  * Vigila (una vez por documento) atributos de los tags de la app que no están en `observedAttributes`,
  * ni son `data-*`/`aria-*`/globales: los avisa por consola.
  */
-export function instalarVigilanciaAtributos(prefijo: string): void {
+export function installAttributeWatcher(prefijo: string): void {
   if (vigilando || typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
   vigilando = true;
-  const revisar = (el: Element) => {
-    const tag = el.localName;
+  const revisar = (element: Element) => {
+    const tag = element.localName;
     if (!tag.startsWith(`${prefijo}-`)) return;
     const observados = (customElements.get(tag) as { observedAttributes?: string[] } | undefined)?.observedAttributes ?? [];
-    for (const a of el.getAttributeNames()) {
+    for (const a of element.getAttributeNames()) {
       if (HTML_GLOBAL.has(a) || a.startsWith('data-') || a.startsWith('aria-') || observados.includes(a)) continue;
       console.warn(`[${tag}] atributo no identificado: "${a}"`);
     }

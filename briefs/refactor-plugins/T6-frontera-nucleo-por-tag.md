@@ -5,7 +5,7 @@ tags: [iswc, iswc-base, brief, loader]
 
 GOAL: El nucleo no importa ni un solo componente de `iswc-ui`: los 8 imports de la frontera estan convertidos en `static deps` o `iswcLoader.ensure(<tag>)`, y el guardian `nucleo-fronteras` sale en verde.
 
-PLAN: planes/REFACTOR-PLUGINS.md#4.3
+PLAN: REFACTOR-PLUGINS.md#4.3
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 

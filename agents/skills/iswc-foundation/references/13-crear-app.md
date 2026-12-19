@@ -27,7 +27,7 @@ de la misma versión, así la app nace con vendor = pin.
 
 ## Qué deja
 
-- Shell `<p-app>`, vista `hola` con `<p-hola-mundo>` (un `<h1>`: el molde mínimo de componente) y
+- Shell `<p-app>`, vista `hola` con `<p-hello-world>` (un `<h1>`: el molde mínimo de componente) y
   `<p-hola>` (bienvenida tipo hero con piezas del kit y un modal: props Zod, repintado parcial,
   eventos, dominio en `utils/`).
 - Galería `view/demo/` — la **compartida del kit** (`<iswc-doc-demo>` + `montarDemoCompartida`), con el

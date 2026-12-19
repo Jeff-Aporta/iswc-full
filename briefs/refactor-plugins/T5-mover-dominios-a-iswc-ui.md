@@ -5,7 +5,7 @@ tags: [iswc, iswc-ui, plugin, brief]
 
 GOAL: Los 8 dominios de interfaz estan en `iswc-ui/src/js/components/iswu/` con sus 4 archivos por componente, han desaparecido del nucleo, y el verificador del protocolo 17 pasa los pasos 2 a 5.
 
-PLAN: planes/REFACTOR-PLUGINS.md#4
+PLAN: REFACTOR-PLUGINS.md#4
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 
@@ -56,10 +56,10 @@ Mover del nucleo a la LIB `iswc-ui` los 8 dominios de interfaz:
 4. **Verifica cada paso con el verificador** (el verificador manda; si sale con codigo 1, **no** sigas):
 
    ```bash
-   node <kit>/agents/skills/iswc-migrar-plugin/verificar-plugins.mjs --paso 2 --base <worktree> --plugin <lib> --repo Jeff-Aporta/iswc-ui --dominios actions,code,feedback,forms,isp,layout,navigation,overlays
-   node <kit>/agents/skills/iswc-migrar-plugin/verificar-plugins.mjs --paso 3 …
-   node <kit>/agents/skills/iswc-migrar-plugin/verificar-plugins.mjs --paso 4 …
-   node <kit>/agents/skills/iswc-migrar-plugin/verificar-plugins.mjs --paso 5 …
+   node <kit>/agents/skills/iswc-migrar-plugin/verify-plugins.mjs --paso 2 --base <worktree> --plugin <lib> --repo Jeff-Aporta/iswc-ui --dominios actions,code,feedback,forms,isp,layout,navigation,overlays
+   node <kit>/agents/skills/iswc-migrar-plugin/verify-plugins.mjs --paso 3 …
+   node <kit>/agents/skills/iswc-migrar-plugin/verify-plugins.mjs --paso 4 …
+   node <kit>/agents/skills/iswc-migrar-plugin/verify-plugins.mjs --paso 5 …
    ```
 
    Si el verificador no esta en el kit, bajalo del CDN
@@ -94,7 +94,7 @@ Mover del nucleo a la LIB `iswc-ui` los 8 dominios de interfaz:
 - [ ] En el nucleo **no** quedan `actions/`, `code/`, `feedback/`, `forms/`, `isp/`, `layout/`,
       `navigation/` ni `overlays/` (salvo lo excluido: `pdf-viewer`).
 - [ ] En el nucleo **si** quedan `media/icon*`, `helpers/` y `preview/`.
-- [ ] `verificar-plugins.mjs` sale con codigo 0 en los pasos 2, 3, 4 y 5.
+- [ ] `verify-plugins.mjs` sale con codigo 0 en los pasos 2, 3, 4 y 5.
 - [ ] `deno task typecheck` del nucleo: PASS. `deno task test:all` de la LIB: `peor exit = 0`.
 - [ ] `src/js/kit-tags.ts` de la LIB declara `APP_TAGS` con **todos** los tags movidos (los
       subcomponentes tambien) y `registra: [...APP_TAGS]` esta en `src/utils/build.ts`.

@@ -11,12 +11,12 @@ aliases: [registro-y-carga]
 
 ```ts
 export const KIT_TAGS = ['iswc-button', 'iswc-card', 'iswc-icon', …] as const;   // del kit, solo padres registrables
-export const PREFIJO = 'mia';
+export const PREFIX = 'mia';
 export const APP_TAGS = ['mia-app'] as const;                                     // transversales
 export const VIEW_TAGS = { hola: ['mia-hola'] } as const;                          // por vista (hijos antes que el shell)
 export function rutaComponente(tag): string | null;   // 'js/components/mia/' | 'view/<v>/components/'
-export function mapaRutas(): Record<string, string>;  // tag → ruta del .js (exige el prefijo)
-export const tagsArranque = () => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];
+export function routeMap(): Record<string, string>;  // tag → ruta del .js (exige el prefijo)
+export const startupTags = () => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];
 ```
 
 - Un componente se declara **una vez**, en la lista que le toca. Todo lo demás se deriva: el
@@ -39,7 +39,7 @@ es la referencia que copian las apps existentes al re-pinear (F5b).
 <meta name="iswc-precargado" content="<sha40>">                     <!-- el loader no pide deps de lo precargado -->
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/core/loader.min.mjs">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/_chunks/chunk-….mjs">
-<!-- … un modulepreload por ruta de deps.json → tags[tag] de cada tag de SHELL_CRITICO … -->
+<!-- … un modulepreload por ruta de deps.json → tags[tag] de cada tag de CRITICAL_SHELL … -->
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/is-base.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/is-base.min.css"></noscript>
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/palettes.min.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -52,8 +52,8 @@ es la referencia que copian las apps existentes al re-pinear (F5b).
   const listo = () => document.documentElement.setAttribute('data-app-ready', '');
   const watchdog = setTimeout(listo, 6000);
   try {
-    const { KIT_TAGS, tagsArranque } = await import('./dist/cdn/js/kit-tags.js');
-    await L.load(...KIT_TAGS, ...tagsArranque());       // vista aislada: ...VIEW_TAGS.<v>
+    const { KIT_TAGS, startupTags } = await import('./dist/cdn/js/kit-tags.js');
+    await L.load(...KIT_TAGS, ...startupTags());       // vista aislada: ...VIEW_TAGS.<v>
   } finally { clearTimeout(watchdog); listo(); }
 </script>
 ```
@@ -62,7 +62,7 @@ es la referencia que copian las apps existentes al re-pinear (F5b).
   (`import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs'`), que el build deja con el especificador
   tal cual. Es la misma entrada de `deno.json` (typecheck). `deno task pin` mueve las dos.
 - **Precarga**: `src/utils/build.ts` reescribe el bloque entre `<!-- iswc:precarga:inicio -->` y
-  `<!-- iswc:precarga:fin -->` de cada HTML con el loader, el cierre de `SHELL_CRITICO` (`src/js/kit-tags.ts`) sacado
+  `<!-- iswc:precarga:fin -->` de cada HTML con el loader, el cierre de `CRITICAL_SHELL` (`src/js/kit-tags.ts`) sacado
   de `src/vendor/iswc-base/deps.json` (lo vendorizan `deno task vendor:ISWC` y `deno task pin --nuevo=…`, unido desde
   el índice + `deps/<cat>.json` del kit), la marca `iswc-precargado` con el pin (el loader no pide `deps` para lo que
   ya está precargado) y las hojas base no bloqueantes (`preload as=style` → `stylesheet`; un `<link rel=stylesheet>`
@@ -107,14 +107,14 @@ initUrlCorta({ server: 'https://api.miapp.com/api' });   // o <html data-url-ser
 - Los textos del estado se cambian con `textos: { anulado: { titulo, texto } }`.
 - Spec: [[agents/specs/urls-cortas/spec|urls-cortas]] del kit.
 
-## Componentes: el molde del kit (`IswcElement`/`IswcReactive`) y la base `Componente`
+## Componentes: el molde del kit (`IswcElement`/`IswcReactive`) y la base `Component`
 
 Forma canónica (la misma que los componentes del kit):
 
 ```ts
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';                                  // .css compilado hermano: el build lo incrusta
-import { Componente, html } from '../../base/componente.js';
+import { Component, html } from '../../base/component.js';
 
 class MiaX extends Componente<MiaXProps> {
   static override tag = 'mia-x';                                      // = nombre del archivo
@@ -133,7 +133,7 @@ define(MiaX);
   del kit (forma canónica en `agents/specs/componentes.md` S-K2 del kit). Nunca un par get/set que refleja el atributo a mano.
   El build (`construirApp`, esbuild `es2022`) baja los decoradores.
 - Estático: `class X extends IswcElement` (mismo import que `define`), con `static template`.
-- `Componente` (`src/js/base/componente.ts`) pone `props` (mezcla, `revisarProps`, repintado), `parcial`, el rescate
-  de props tardías, `html`/`raw`/`el` y `avisar`. Eventos: `this.emit(nombre, detail)` del molde (bubbles + composed).
+- `Component` (`src/js/base/component.ts`) pone `props` (mezcla, `reviewProps`, repintado), `parcial`, el rescate
+  de props tardías, `html`/`raw`/`element` y `warn`. Eventos: `this.emit(nombre, detail)` del molde (bubbles + composed).
 - Nada de `adoptCss`, `<link>` a la hoja hermana ni `static get observedAttributes` a mano. Los estáticos van sin
   `override` (el molde llega como JS publicado). Detalle: [[agents/skills/iswc-foundation/templates/specs/iswc/nuevo-componente|nuevo-componente.md]].

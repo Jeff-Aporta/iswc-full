@@ -74,7 +74,7 @@ curl -sI https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538
 # esperado: HTTP/2 200
 ```
 
-Está automatizado en [`agents/scripts/verificar-estructura.mjs`](../agents/scripts/verificar-estructura.mjs), que
+Está automatizado en [`agents/scripts/ecosystem/verify-structure.mjs`](../scripts/ecosystem/verify-structure.mjs), que
 forma parte del gate de este repo.
 
 **El mismo criterio aplica a `iswc-diagrams`**: es un plugin que se carga desde su propio repo, así que
@@ -97,16 +97,41 @@ La capa de agentes de los dos repos base se copió aquí y se **unificó por cri
 | --- | --- |
 | **Un solo documento** | Si el mismo `.md` existía en los dos repos, aquí hay **uno** con las dos versiones (o la del kit, que es la canónica) y **enlaces** al otro, no dos copias. |
 | **El canónico es el del kit** | El kit es la fuente; las apps se apoyan en él. La copia fijada de una app vive en su repo (`base/iswc-diagrams/agents/specs/iswc/kit/`). |
-| **Los enlaces apuntan a las rutas nuevas** | `agents/...` para la capa de agentes, `base/<repo>/...` para el código de cada submódulo. Lo hace [`agents/scripts/reencaminar-enlaces.mjs`](../agents/scripts/reencaminar-enlaces.mjs). |
+| **Los enlaces apuntan a las rutas nuevas** | `agents/...` para la capa de agentes, `base/<repo>/...` para el código de cada submódulo. Lo hace [`agents/scripts/ecosystem/repath-links.mjs`](../scripts/ecosystem/repath-links.mjs). |
 | **El índice es el gate** | [`AGENTS.md`](../../AGENTS.md) enlaza **todos** los `.md` del repo (cero huérfanos). Lo comprueba `migrar-agents.mjs --verificar-indice`. |
 
 ### Cómo se mantiene al día
 
 1. Cambia el documento **en su repo de origen** (el submódulo).
 2. Se copia aquí y se unifica si ya existía (`cp` + criterio de unificación).
-3. Se re-anclan los enlaces: `node agents/scripts/reencaminar-enlaces.mjs --kit <ruta> --diagrams <ruta> --aplicar`.
+3. Se re-anclan los enlaces: `node agents/scripts/ecosystem/repath-links.mjs --kit <ruta> --diagrams <ruta> --aplicar`.
 4. Se regenera el índice: `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --aplicar`.
 5. Se verifica: `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --verificar-indice` → **0 huérfanos**.
+
+### El idioma de la capa (11-dic-2026)
+
+La capa de agentes vive en **inglés** (ficheros, carpetas, identificadores, claves y flags) y sus
+comentarios y documentos, en **español**:
+
+> **Aviso (11-dic-2026)**: la capa de aquí se **copia** de la del kit (`base/is-webcomponents/agents/`,
+> el canónico). Al copiar, el kit **trae los nombres en español** y se deshace el renombrado. Por eso
+> la ola de idioma tiene que tocar **los dos a la vez**: el kit renombra su capa y el meta repo la
+> vuelve a copiar con los nombres nuevos. Si el kit llega después, esta capa vuelve al español.
+
+| Qué | Idioma | Dónde |
+| --- | --- | --- |
+| Los scripts de la capa | inglés (ficheros, carpetas, identificadores, flags) | `agents/scripts/{startup,ecosystem,format,service}/` |
+| Las claves de `base/PINES.json` | inglés (`submodule`, `mode`, `cdnPins`, `registryPin`…) | [`base/PINES.json`](../../base/PINES.json) |
+| Las claves de `agents/scripts/startup/startup-pins.json` | inglés (`core`, `owner`, `label`, `manifests`) | [`startup-pins.json`](../scripts/startup/startup-pins.json) |
+| Los `.md` (specs, runbooks, skills) | **español** (se quedan con su nombre) | toda la capa |
+| El **registro de plugins** (`registry/plugins.json`) | **intacto**: es la copia del registro publicado del kit y sus claves son contrato con el loader | [`registry/plugins.json`](../../registry/plugins.json) |
+
+Lo que **no** se renombra, porque es **contrato**: el bloque `data-iswc-plugin` (`usuario`, `repo`, `sha`,
+`tipo`, `tags`) que escriben los scripts de arranque, y los flags de las herramientas **publicadas** del kit
+(`migrar-a-plugin`, `create-iswc-lib`, el runner de pruebas con `--solo`).
+
+Verificación: `node <dsh-perfiles>/perfiles/dsh-sync/runbooks/scripts/idioma-y-folderizacion-en-el-meta-repo-iswc-full/verificar-meta.mjs
+<este-repo>` → **META OK** (nombres, exports, carpetas de un solo archivo e índice).
 
 ## 4. Qué NO va en este repo
 

@@ -3,9 +3,9 @@ title: "T0 — Crear el master iswc-full"
 tags: [iswc, iswc-full, brief]
 ---
 
-GOAL: El repo `iswc-full` existe en GitHub, con su arbol (agents/, base/, registro/, planes/, briefs/), su README, su AGENTS.md y su .gitmodules, y el working tree esta limpio.
+GOAL: El repo `iswc-full` existe en GitHub, con su arbol (agents/, base/, registry/, briefs/), su README, su AGENTS.md y su .gitmodules, y el working tree esta limpio.
 
-PLAN: planes/REFACTOR-PLUGINS.md#5
+PLAN: REFACTOR-PLUGINS.md#5
 
 ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
@@ -16,7 +16,7 @@ ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léel
 Que `<raiz-local>/transversales/iswc-full` deje de estar vacia y pase a ser el **meta repo** del
 ecosistema ISWC: el lugar donde viven el nucleo y sus repos-plugin, el mapa del ecosistema y los
 encargos. Modelo: `<raiz-local>/transversales/muestralo-full` (que ya tiene `agents/`, `base/`,
-`plantillas/`, `registro/`, `apps/` y `.gitmodules`).
+`plantillas/`, `registry/`, `apps/` y `.gitmodules`).
 
 ## QUE HACER
 
@@ -48,17 +48,17 @@ encargos. Modelo: `<raiz-local>/transversales/muestralo-full` (que ya tiene `age
      agents/runbooks/README.md
      agents/scripts/README.md
      base/            (vacio: los sub-repos entran como submodulos en T2)
-     registro/README.md
-     registro/plugins.json
+     registry/README.md
+     registry/plugins.json
      plantillas/README.md
-     planes/          (ya existe: el plan)
+     REFACTOR-PLUGINS.md  (el plan, en la raiz)
      briefs/          (ya existe: estos briefs)
      briefs/refactor-plugins/README.md
    ```
 
 4. **Escribir `README.md`** (la portada): que es el master del kit ISWC, que el nucleo es
    `Jeff-Aporta/is-webcomponents`, que los plugins son `iswc-diagrams` / `iswc-datos` /
-   `iswc-medios` / `iswc-ui`, y que el plan manda: `planes/REFACTOR-PLUGINS.md`.
+   `iswc-medios` / `iswc-ui`, y que el plan manda: `REFACTOR-PLUGINS.md`.
 5. **Escribir `AGENTS.md`** (el indice maestro que leen los agentes): las reglas del equipo
    (commits sin co-autores; los repos se apartan, no se borran; nada de rutas de maquina en lo
    versionado: se usa `<raiz-local>`; no `git add -A`) y la tabla de repos con su papel.
@@ -66,7 +66,7 @@ encargos. Modelo: `<raiz-local>/transversales/muestralo-full` (que ya tiene `age
    carga (pagina -> kit -> registro -> plugin) y la regla de que el nucleo no importa plugins.
 7. **Escribir `agents/specs/PLUGIN-CATEGORIAS.md`**: las 3 categorias con su definicion, que
    dominios cubre cada una y que repos las sirven.
-8. **Escribir `registro/plugins.json`**: una **copia legible** del registro del kit, con la misma
+8. **Escribir `registry/plugins.json`**: una **copia legible** del registro del kit, con la misma
    forma (`app`, `repo`, `rama`, `prefijo`, `sha`, `tags`). La **fuente unica** es
    `scripts/plugins.json` del kit; este fichero se regenera (ver T10), no se edita a mano.
 9. **Escribir `.gitignore`** (base comun: `node_modules/`, `.tmp/`, `.env*`, `*.log`, `.DS_Store`,

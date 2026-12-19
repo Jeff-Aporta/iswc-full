@@ -87,7 +87,7 @@ cd <repo-de-la-app> && DENO_DIR=/tmp/deno-cache deno task test:health 2>&1 | gre
 ### Paso 3 — Import map: que Deno vea los tipos del kit
 
 ```bash
-node agents/runbooks/scripts/gate-verde-iswc/import-map.mjs --repo=<repo-de-la-app>
+node agents/runbooks/scripts/gate-green-iswc/import-map.mjs --repo=<repo-de-la-app>
 ```
 
 **Verificación**: el script imprime `{"ok": true, "entradas": N, "errores_check": 0}`.
@@ -112,7 +112,7 @@ mínimo **local al fichero** (interfaz), sin copiar el kit.
 ### Paso 5 — Cajas negras sin navegador: que se salten, no que fallen
 
 ```bash
-node agents/runbooks/scripts/gate-verde-iswc/navegador.mjs --repo=<repo-de-la-app>
+node agents/runbooks/scripts/gate-green-iswc/browser.mjs --repo=<repo-de-la-app>
 ```
 
 **Verificación**: el script dice si hay navegador (`navegador: true`) o si las cajas negras se van a saltar

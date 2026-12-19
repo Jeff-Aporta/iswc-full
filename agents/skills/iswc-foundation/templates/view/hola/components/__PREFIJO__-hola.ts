@@ -3,7 +3,7 @@
 /**
  * <__PREFIJO__-hola> — pantalla de bienvenida (shell de la vista `hola`).
  *
- * Portada hecha solo con piezas del kit (`iswc-*`) y el título `<__PREFIJO__-hola-mundo>`. El botón
+ * Portada hecha solo con piezas del kit (`iswc-*`) y el título `<__PREFIJO__-hello-world>`. El botón
  * «Ver cómo está hecha» abre un modal (`iswc-dialog`) con lo esencial del estándar.
  *
  * Patrones que muestra:
@@ -16,12 +16,12 @@
  */
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../src/js/base/componente.js';
+import { Component, html } from '../../../src/js/base/component.js';
 import type { __CLASE__HolaProps } from '../../../src/js/consts/schemas.js';
-import { caracteristicas, guionInicio } from '../utils/bienvenida.js';
-import './__PREFIJO__-hola-mundo.js';
+import { features, startScript } from '../utils/bienvenida.js';
+import './__PREFIJO__-hello-world.js';
 
-class __CLASE__Hola extends Componente<__CLASE__HolaProps> {
+class __CLASE__Hola extends Component<__CLASE__HolaProps> {
   static tag = '__PREFIJO__-hola';
   static css = css;
   static deps = ['iswc-button', 'iswc-icon', 'iswc-tag', 'iswc-card', 'iswc-dialog', 'iswc-callout', 'iswc-code'];
@@ -38,15 +38,15 @@ class __CLASE__Hola extends Componente<__CLASE__HolaProps> {
   }
 
   protected override pintar(root: ShadowRoot, props: __CLASE__HolaProps): void {
-    const abrir = () => this.#cambiar(true);
+    const open = () => this.#cambiar(true);
     const cerrar = () => this.#cambiar(false);
     root.append(html`
       <section class="hero" part="hero" aria-labelledby="titulo">
         <p class="kicker">__TITULO__ · iswc</p>
-        <__PREFIJO__-hola-mundo id="titulo"></__PREFIJO__-hola-mundo>
+        <__PREFIJO__-hello-world id="titulo"></__PREFIJO__-hello-world>
         <p class="lede">App de web components sobre el kit iswc-base: vanilla, Deno y un estándar común para todas las apps.</p>
         <div class="acciones">
-          <iswc-button id="abrir-modal" color="brand" variant="filled" oniswc-click=${abrir}>
+          <iswc-button id="abrir-modal" color="brand" variant="filled" oniswc-click=${open}>
             Ver cómo está hecha
             <iswc-icon slot="end" icon="mdi:arrow-right"></iswc-icon>
           </iswc-button>
@@ -59,7 +59,7 @@ class __CLASE__Hola extends Componente<__CLASE__HolaProps> {
         </div>
       </section>
       <div class="tarjetas" part="tarjetas">
-        ${caracteristicas().map((c) => html`
+        ${features().map((c) => html`
           <iswc-card variant="outlined">
             <strong slot="header"><iswc-icon icon=${c.icono}></iswc-icon> ${c.titulo}</strong>
             <p>${c.texto}</p>
@@ -71,7 +71,7 @@ class __CLASE__Hola extends Componente<__CLASE__HolaProps> {
           <strong slot="title">Un componente = 4 archivos</strong>
           <code>.ts</code> (lógica) · <code>.scss</code> (estilos) · <code>.md</code> (ficha) · <code>.json</code> (demo), registrados una vez en <code>kit-tags.ts</code>.
         </iswc-callout>
-        <iswc-code lang="bash" readonly value=${guionInicio()}></iswc-code>
+        <iswc-code lang="bash" readonly value=${startScript()}></iswc-code>
         <iswc-button slot="footer" color="brand" id="cerrar-modal" oniswc-click=${cerrar}>Entendido</iswc-button>
       </iswc-dialog>
     `);

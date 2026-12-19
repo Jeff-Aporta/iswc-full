@@ -75,7 +75,7 @@ aliases: [tipado-iswc-kit-fase1]
 |---|---|---|
 | `src/components/media/utils/icon-explorer.preview.ts` | 19 | mover a `src/components/media/utils/schemas.ts`. |
 | `agents/tests/e2e/04-controles.test.ts` | 4 | mover a `agents/tests/e2e/schemas/`. |
-| `agents/skills/iswc-foundation/templates/agents/scripts/gate/plantilla-tests-dsh.ts` | 4 | mover a `.../gate/schemas/`. |
+| `agents/skills/iswc-foundation/templates/agents/scripts/gate/tests-dsh-template.ts` | 4 | mover a `.../gate/schemas/`. |
 | `agents/tests/core/url-corta.test.ts` | 3 | mover a `agents/tests/core/schemas/`. |
 | `agents/tests/gobernanza/registro-consumidores.test.ts` | 3 | mover a `agents/tests/gobernanza/schemas/`. |
 | `src/components/helpers/relative-time.ts` | 2 | mover a `src/components/helpers/schemas/`. |

@@ -1,0 +1,218 @@
+// @contexto INDICE.md · agents/scripts/README.md
+/**
+ * migrate-startup.mjs — pasa una página al ARRANQUE MÍNIMO del kit ISWC.
+ *
+ * El estándar vive en agents/runbooks/arranque-minimo.md. Este script es el que lo aplica:
+ * quita los <link> sueltos a las hojas base, quita la carga manual de tags sueltos,
+ * asegura loadPageStyles + cargarDeclarativos + observar en el arranque, y (en las páginas
+ * CDN) declara los plugins en vez de importarlos a mano.
+ *
+ * Uso:
+ *   node agents/scripts/startup/migrate-startup.mjs --root <dir> [--apply] [--file <html>]
+ *
+ * Sin --apply (o con --file) muestra el diff por página y NO escribe nada.
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import process from 'node:process';
+
+import { classify, usedTags, pluginsOf, PINS, CATALOG, removeLooseStyles } from './audit-startup.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const arg = (n, d) => { const i = args.indexOf('--' + n); return i === -1 ? d : (args[i + 1] ?? d); };
+const flag = (n) => args.includes('--' + n);
+
+const RAIZ = resolve(arg('root', process.cwd()));
+const APLICAR = flag('apply');
+const FILE = arg('file', null);
+const AYUDA = [
+  'migrate-startup.mjs — pasa una página al ARRANQUE MÍNIMO del kit ISWC.',
+  '',
+  'Uso:',
+  '  node agents/scripts/startup/migrate-startup.mjs --root <dir> [--apply]',
+  '  node agents/scripts/startup/migrate-startup.mjs --file <html>',
+  '',
+  '  --root <dir>    raíz donde se buscan las páginas HTML (por defecto, el directorio actual).',
+  '  --file <html>  una sola página; muestra el diff y NO escribe.',
+  '  --apply       escribe los cambios en disco.',
+  '  --help         esta ayuda.',
+  '',
+  'Sin --apply (o con --file) muestra el diff por página y NO escribe nada.',
+  'Código de salida: 0 si terminó; 2 si los datos no son válidos.',
+].join('\n');
+if (flag('help')) { console.log(AYUDA); process.exit(0); }
+
+const CDN_CORE = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@' + PINS.core + '/dist/cdn/core/loader.min.mjs';
+
+/** Quita la carga manual de tags sueltos: L.load('iswc-x') y L.ensure('iswc-x'). */
+export function removeManualLoad(texto) {
+  return texto
+    .replace(/^[ \t]*await\s+(?:L|iswcLoader|loader)\.load\(\s*['"][^'"]+['"]\s*\);?\s*\n/gm, '')
+    .replace(/^[ \t]*await\s+(?:L|iswcLoader|loader)\.ensure\(\s*['"][^'"]+['"]\s*\);?\s*\n/gm, '');
+}
+
+/** Primer índice de un 'await L.' en el bloque; -1 si no hay. */
+function firstAwaitL(cuerpo) {
+  const i = cuerpo.search(/await\s+(?:L|iswcLoader|loader)\./);
+  return i;
+}
+
+const LINE_STYLES = "await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);";
+const LINE_DECLARATIVES = 'await L.cargarDeclarativos();';
+const LINE_OBSERVER = 'await L.observar();';
+
+/** La sangria de la linea donde empieza la coincidencia. */
+function indentOf(cuerpo, indice) {
+  const ini = cuerpo.lastIndexOf('\n', indice) + 1;
+  const m = cuerpo.slice(ini, indice).match(/^[ \t]*/);
+  return m ? m[0] : '';
+}
+
+/** La sangria de la ultima linea con contenido del bloque. */
+function indentOfLastLine(cuerpo) {
+  const lineas = cuerpo.split('\n');
+  for (let i = lineas.length - 1; i >= 0; i--) {
+    if (lineas[i].trim()) {
+      const m = lineas[i].match(/^[ \t]*/);
+      return m ? m[0] : '';
+    }
+  }
+  return '';
+}
+
+/** Inserta una sentencia justo ANTES de la primera coincidencia, heredando su sangria. */
+function insertBefore(cuerpo, re, sentencia) {
+  const m = cuerpo.match(re);
+  if (!m) return cuerpo;
+  const ini = cuerpo.lastIndexOf('\n', m.index) + 1;
+  const sangria = indentOf(cuerpo, m.index);
+  return cuerpo.slice(0, ini) + sangria + sentencia + '\n' + cuerpo.slice(ini);
+}
+
+/** El indice justo despues de la sentencia que empieza en la coincidencia (fin de linea con ';'). */
+function endOfStatement(cuerpo, re) {
+  const m = cuerpo.match(re);
+  if (!m) return -1;
+  const p = cuerpo.indexOf(';', m.index);
+  if (p === -1) return -1;
+  const fin = cuerpo.indexOf('\n', p);
+  return fin === -1 ? cuerpo.length : fin + 1;
+}
+
+/** Asegura en cada arranque: estilos+declarativos, y el observador DESPUES de la carga. */
+export function canonicalStart(texto) {
+  return texto.replace(/<script type="module">([\s\S]*?)<\/script>/g, (m, cuerpo) => {
+    if (!/iswcLoader|globalThis\.iswcLoader/.test(cuerpo)) return m;
+    let c = cuerpo;
+    const lineaEstilos = /palettes\.min\.css/.test(texto) ? LINE_DECLARATIVES : LINE_STYLES;
+    if (!/loadPageStyles/.test(c) && !/cargarDeclarativos/.test(c)) {
+      c = insertBefore(c, /await\s+(?:L|iswcLoader|loader)\./, lineaEstilos);
+    } else if (!/loadPageStyles/.test(c)) {
+      c = insertBefore(c, /await\s+(?:L|iswcLoader|loader)\./, LINE_STYLES);
+    } else if (!/cargarDeclarativos/.test(c)) {
+      c = c.replace(/loadPageStyles\(\s*(\[[^\]]*\])\s*\)/, (mm, arr) => 'loadPageStyles(' + arr + '), L.cargarDeclarativos()');
+    }
+    if (!/\.observar\s*\(/.test(c)) {
+      const carga = /await\s+(?:L|iswcLoader|loader)\.(?:load|ensure)\s*\(/;
+      const fin = endOfStatement(c, carga);
+      if (fin === -1) {
+        const sangria = indentOfLastLine(c);
+        c = c.replace(/\s*$/, '\n') + sangria + LINE_OBSERVER + '\n';
+      } else {
+        const sangria = indentOf(c, c.search(carga));
+        c = c.slice(0, fin) + sangria + LINE_OBSERVER + '\n' + c.slice(fin);
+      }
+    }
+    return '<script type="module">' + c + '</script>';
+  });
+}
+
+/** Bloque declarativo con los plugins que la página usa. */
+export function declarativeBlock(plugins) {
+  const entradas = [...plugins.entries()].map(([repo, ts]) => {
+    const info = PINS.kits[repo];
+    return { usuario: info.owner, repo, sha: info.sha, tipo: 'componentes', tags: ts };
+  });
+  if (!entradas.length) return '';
+  return '  <script type="application/json" data-iswc-plugin>\n    ' +
+    JSON.stringify(entradas, null, 2).split('\n').join('\n    ') + '\n  </script>\n\n';
+}
+
+/** El import estático del loader: lo sustituye el arranque canónico. */
+const RE_BLOQUE_LOADER = /(?:^[ \t]*\/\/[^\n]*\n)*[ \t]*import\s*\{[^}]*\}\s*from\s*['"][^'"]*loader\.min\.mjs['"];?[ \t]*\n/m;
+
+const ARRANQUE = [
+  '    // Arranque mínimo del kit: el loader (trae is-base.min.css y las paletas), los plugins declarados',
+  '    // arriba y el autoloader, que define cada tag del kit o de sus plugins en cuanto aparece en la',
+  '    // página. Sin listas de tags y sin cargas manuales: lo que se usa, se descarga; lo demás, no.',
+  "    const { iswcLoader: L } = await import('" + CDN_CORE + "');",
+  "    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);",
+  '    await L.observar();',
+].join('\n');
+
+/** Pasa una página al arranque mínimo. Devuelve el texto nuevo (o el mismo si no cambia). */
+export function migrate(texto, ruta = '') {
+  const info = classify(texto);
+  let t = texto;
+  t = removeLooseStyles(t);
+  if (info.forma === 'cdn-manual' && RE_BLOQUE_LOADER.test(t)) {
+    const tags = usedTags(t);
+    const plugins = pluginsOf(tags);
+    t = t.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn\/core\/loader\.min\.mjs/g, CDN_CORE);
+    t = t.replace(/^[ \t]*import\s+['"][^'"\n]*\.min\.mjs['"];?[ \t]*\n/gm, '');
+    t = removeManualLoad(t);
+    if (RE_BLOQUE_LOADER.test(t)) t = t.replace(RE_BLOQUE_LOADER, () => ARRANQUE + '\n');
+    const declarativo = declarativeBlock(plugins);
+    if (declarativo && !/data-iswc-plugin/.test(t)) {
+      t = t.replace(/([ \t]*<script type="module">)/, declarativo + '$1');
+    }
+  } else {
+    t = canonicalStart(t);
+  }
+  return t;
+}
+
+/* ─────────────────────────── CLI ─────────────────────────── */
+
+function diff(antes, despues, ruta) {
+  const a = antes.split('\n');
+  const b = despues.split('\n');
+  const out = [];
+  let i = 0;
+  let j = 0;
+  while (i < a.length || j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (a[i] !== undefined && !b.slice(j).includes(a[i])) { out.push('- ' + a[i]); i++; continue; }
+    if (b[j] !== undefined) { out.push('+ ' + b[j]); j++; continue; }
+    break;
+  }
+  return out.length ? ruta + '\n' + out.join('\n') : '';
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const rutas = [];
+  if (FILE) {
+    rutas.push(resolve(FILE));
+  } else {
+    const { walk } = await import('./audit-startup.mjs');
+    for (const { ruta } of walk(RAIZ)) rutas.push(ruta);
+  }
+  let cambios = 0;
+  for (const ruta of rutas) {
+    const antes = readFileSync(ruta, 'utf8');
+    if (!existsSync(ruta)) continue;
+    const despues = migrate(antes, ruta);
+    if (despues === antes) continue;
+    cambios++;
+    if (APLICAR) {
+      writeFileSync(ruta, despues, 'utf8');
+      console.error('migrada: ' + relative(RAIZ, ruta));
+    } else {
+      console.error(diff(antes, despues, relative(RAIZ, ruta)));
+    }
+  }
+  console.error('paginas a migrar: ' + cambios + (APLICAR ? ' (escritas)' : ' (simulado)'));
+  process.exit(0);
+}

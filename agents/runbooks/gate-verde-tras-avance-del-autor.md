@@ -61,7 +61,7 @@ rojos que te dieron **ya no describe el estado real**.
 ```bash
 cd <repo>
 git log --oneline -8
-node agents/runbooks/scripts/gate-verde-tras-avance-del-autor/estado.mjs --repo=.
+node agents/runbooks/scripts/gate-green-after-author-advance.mjs --repo=.
 ```
 
 **Qué dice**: `commits` (qué commiteó el autor), `rojos_actuales` (los del **último reporte**),
@@ -85,7 +85,7 @@ arreglados), `md_sin_indexar` (rojo de `indice-md` I1) y `md_con_ruta_local` (ro
 ### 3. Un md nuevo que nombra una carpeta local
 
 ```bash
-node agents/runbooks/scripts/gate-verde-tras-avance-del-autor/estado.mjs --repo=.   # → md_con_ruta_local
+node agents/runbooks/scripts/gate-green-after-author-advance.mjs --repo=.   # → md_con_ruta_local
 ```
 
 En lo versionado se escribe **sin la carpeta real**: `<raiz-local>\transversales\iswc-full\base\is-webcomponents`,
@@ -140,11 +140,11 @@ hay que rehacerlo contra su HEAD.
 ### 7. Forzar el cooldown (nunca `--sin-cooldown`)
 
 ```bash
-node agents/runbooks/scripts/gate-verde-iswc-base/cooldown.mjs --repo=. --todos
+node agents/runbooks/scripts/gate-green-iswc-base/cooldown.mjs --repo=. --all
 ```
 
 **Verificación**: `"forzadas": <N>` con N = total de pruebas.
-**Por qué `--todos`**: si solo se fuerzan los rojos, una prueba verde con el cooldown vivo **se salta**
+**Por qué `--all`**: si solo se fuerzan los rojos, una prueba verde con el cooldown vivo **se salta**
 sin ejecutarse y tapa un fallo real.
 
 ### 8. Correr el gate completo

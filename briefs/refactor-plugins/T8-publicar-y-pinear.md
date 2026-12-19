@@ -5,7 +5,7 @@ tags: [iswc, iswc-ui, brief, publish]
 
 GOAL: El repo `Jeff-Aporta/iswc-ui` existe en GitHub con Pages sirviendo su demo, su SHA publicado esta en el registro del kit, y los consumidores que lo necesitan ya lo pinean.
 
-PLAN: planes/REFACTOR-PLUGINS.md#6
+PLAN: REFACTOR-PLUGINS.md#6
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 
