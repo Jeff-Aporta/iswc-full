@@ -111,7 +111,7 @@ En el mismo checkout del kit (`D:/VPS/projs/avatar/_iswc/agents/runbooks/`):
 | `indices-ecosistema-iswc.md` | mantener `INDICE.md`, los bloques de las SKILL.md y el mapa `scripts/ecosistema.json` |
 | `gate-verde-iswc-base.md`, `gate-verde-build-staging.md`, `gate-verde-fixtures-aislados.md` | el gate en verde (build, SCSS, fixtures) |
 
-Ademas: `agents/skills/iswc-migrar-plugin/` (la skill con `verificar-plugins.mjs`, el verificador por paso)
+Ademas: `agents/skills/iswc-migrar-plugin/` (la skill con `verify-plugins.mjs`, el verificador por paso)
 y `agents/skills/iswc-foundation/TRIAJE-REFACTOR.md` (el paso 0 del agente que arregla tests rojos).
 
 ### A.3 El script `create-iswc-lib` — SI existe
@@ -323,7 +323,7 @@ prefijo no se publica a escondidas)"*).
 | `D:/VPS/projs/avatar/_iswc` | el mismo repo en `95ee962f`, **limpio** | **es el master real**: ya tiene `agents/`, el registro de plugins y el nucleo sin los 3 dominios |
 | `D:/VPS/transversales/iswc-diagrams` | en `43cfabb`, atrasado frente a `origin/main` (`2729f81`) | `origin/main` ya tiene `charts/` y `data-viz/` |
 | `iswc-datos`, `iswc-medios` | **NO existen en este PC** | solo en GitHub y en el VPS |
-| `D:/VPS/transversales/muestralo-full` | `muestralo-full` en `679665d` | es el **modelo** del master: `agents/`, `base/`, `plantillas/`, `registro/`, `apps/` |
+| `D:/VPS/transversales/muestralo-full` | `muestralo-full` en `679665d` | es el **modelo** del master: `agents/`, `base/`, `plantillas/`, `registry/`, `apps/` |
 | `D:/VPS/_wt-iswc-trigger` | worktree del kit en `552b78f5` (detached) | checkout de otro agente: no tocar |
 
 `git worktree list` del kit: `D:/VPS/transversales/iswc-base a9287d5d [main]` y `D:/VPS/_wt-iswc-trigger 552b78f5 (detached HEAD)`.
@@ -369,7 +369,7 @@ y `.gitmodules` para las bases.
 ## F. Conclusiones
 
 1. El trabajo de Claude **existe y esta a medio camino**: el plan es el protocolo 17, el script es
-   `create-iswc-lib` (+ `migrar-a-plugin`), el verificador es `verificar-plugins.mjs`, y 3 de los
+   `create-iswc-lib` (+ `migrar-a-plugin`), el verificador es `verify-plugins.mjs`, y 3 de los
    plugins ya estan publicados.
 2. Lo que falta es (a) el **master `iswc-full`**, (b) **sacar los 11 dominios restantes del nucleo**,
    (c) la **carpeta `agents/` en el checkout local** (ya existe en el master real), y (d) **traer

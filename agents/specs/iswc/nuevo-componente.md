@@ -31,13 +31,13 @@ Los exige `base/iswc-diagrams/tests/vistas/contrato-componentes.test.ts`: un tag
 ## 3. El `.ts`
 
 Forma canónica del molde del kit: estáticos `tag`/`css`/`deps`, el CSS por `iswc:css` y `define(Clase)`. Tres bases,
-según lo que tenga el componente: `Componente<P>` (objeto `props` con Zod, el caso de abajo), `IswcReactive` (atributos
+según lo que tenga el componente: `Component<P>` (objeto `props` con Zod, el caso de abajo), `IswcReactive` (atributos
 sueltos con `@prop`) o `IswcElement` (estático).
 
 ```ts
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../src/js/base/componente.js';
+import { Component, html } from '../../../src/js/base/component.js';
 import type { IswdXProps } from '../../../src/js/consts/schemas.js';
 
 class IswdX extends Componente<IswdXProps> {
@@ -80,7 +80,7 @@ define(IswdX);
 ## 4. Props con Zod
 
 1. Schema en `../../../base/iswc-diagrams/src/js/consts/schemas/componentes/schemas.ts`: `export const IswdXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
-2. Registro en `base/iswc-diagrams/src/js/base/props-registro.ts`: `registrarClaves('iswd-x', IswdXPropsSchema)`.
+2. Registro en `base/iswc-diagrams/src/js/base/props-registry.ts`: `registrarClaves('iswd-x', IswdXPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 
 ## 5. Registro (una vez)

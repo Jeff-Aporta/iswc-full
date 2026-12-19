@@ -34,7 +34,7 @@ Que resuelve, en una sola pasada:
 2. Que la cache exista de verdad: en esta maquina es una **UNION a otro disco** y el destino hay que crearlo.
 3. Que `sharp` tenga su **binario nativo** (Deno no corre los scripts de npm por su cuenta).
 4. Que la **junction `@img`** exista: sin ella, `transformers` no ve el binario de `sharp`.
-5. Que el juez **realmente corra**: `--probar` carga el modelo y saca un embedding de 768 dims.
+5. Que el juez **realmente corra**: `--test` carga el modelo y saca un embedding de 768 dims.
 
 ## Cuando se usa
 
@@ -42,7 +42,7 @@ Que resuelve, en una sola pasada:
 - Se va a preparar esta maquina (o una nueva) para correr el gate del kit.
 - El gate del kit sale rojo con `Cannot read properties of undefined (reading output)` en `sharp/lib/utility.js`.
 - Al bajar el modelo falla con `ENOTFOUND huggingface.co` (DNS flojo de esta maquina).
-- Antes de un gate largo o de una tanda larga de agentes: se comprueba el entorno con `--probar` (30 s).
+- Antes de un gate largo o de una tanda larga de agentes: se comprueba el entorno con `--test` (30 s).
 
 NO se usa para arreglar pruebas rotas de codigo ni para tocar las pruebas: aqui solo se arregla la maquina.
 
@@ -52,10 +52,10 @@ Desde la raiz del meta repo (`D:/VPS/transversales/iswc-full`):
 
 ```bash
 # 1. Que el modelo este en la maquina: lo baja si no esta (5 reintentos si el DNS flojea)
-deno run -A agents/scripts/preparar-e5.mjs --descargar
+deno run -A agents/scripts/service/prepare-e5.mjs --download
 
 # 2. Comprobar que el juez corre DE VERDAD: carga el modelo y saca un embedding
-deno run -A agents/scripts/preparar-e5.mjs --probar
+deno run -A agents/scripts/service/prepare-e5.mjs --test
 
 # 3. El gate del kit (aqui es donde se ve el rojo si el modelo no esta)
 cd base/is-webcomponents
@@ -75,16 +75,16 @@ Salida buena del paso 2 (la unica que prueba algo):
 · entorno listo
 ```
 
-Mas opciones del script (`--ayuda` las imprime todas):
+Mas opciones del script (`--help` las imprime todas):
 
 | Opcion | Que hace |
 |---|---|
-| `--descargar` | Baja el modelo a la cache si no esta. Sin ella, si el modelo falta, el script avisa y sale con codigo 1. |
-| `--probar` | Carga el modelo y saca un embedding (`dims=768`). |
+| `--download` | Baja el modelo a la cache si no esta. Sin ella, si el modelo falta, el script avisa y sale con codigo 1. |
+| `--test` | Carga el modelo y saca un embedding (`dims=768`). |
 | `--repo <ruta>` | Otro checkout del core. Por defecto `D:/VPS/transversales/iswc-full/base/is-webcomponents` (donde se instala `sharp` y se hace la junction). |
-| `--ayuda` | Imprime el uso y sale con codigo 0. |
+| `--help` | Imprime el uso y sale con codigo 0. |
 
-Nota: `--descargar` y `--probar` se pueden usar juntos; lo normal es `--descargar` una vez y `--probar` cada
+Nota: `--download` y `--test` se pueden usar juntos; lo normal es `--download` una vez y `--test` cada
 vez que se quiera comprobar el entorno. Codigo de salida: `0` si el entorno queda listo, `1` si algo falla.
 
 ## El gate del kit
@@ -176,7 +176,7 @@ verdad** (importa `npm:sharp` y lee `format.heif`), en vez de fiarse de lo que h
 Es el fallo mas frecuente de esta maquina: la red hacia huggingface.co se cae a ratos.
 
 - El script **ya reintenta** (5 intentos, esperando 3 s x intento). Si al final falla, **se reintenta a mano**:
-  `deno run -A agents/scripts/preparar-e5.mjs --descargar` otra vez.
+  `deno run -A agents/scripts/service/prepare-e5.mjs --download` otra vez.
 - Si sigue fallando: `ipconfig /flushdns` y se reintenta.
 - Si la red del equipo esta caída de verdad, no hay hack: el modelo **se reporta como falta de entorno** y el
   rojo se reporta como rojo (ver «La regla»). No se maquilla.
@@ -190,7 +190,7 @@ Falta el binario nativo de `sharp` o falta la junction `@img` (o las dos). En es
 1. `deno install --allow-scripts=npm:sharp --node-modules-dir=auto` **en `base/is-webcomponents`**.
 2. Comprobar que el paquete de plataforma esta: `node_modules/.deno/@img+sharp-win32-x64@0.34.5`.
 3. Crear la junction `@img` (el comando de arriba) si falta.
-4. Re-probar: `deno run -A agents/scripts/preparar-e5.mjs --probar` (el script vuelve a probar `sharp` de verdad).
+4. Re-probar: `deno run -A agents/scripts/service/prepare-e5.mjs --test` (el script vuelve a probar `sharp` de verdad).
 
 Ojo con el `deno install`: si se lanza sin `--allow-scripts=npm:sharp`, Deno instala los paquetes pero **no**
 ejecuta el script de `sharp` que baja el binario: el fallo vuelve exactamente igual.
@@ -202,7 +202,7 @@ El juez **nunca descarga**: el modelo sale solo de `TEST_E5_MODEL_DIR` o de la c
 
 - Comprobar la cache: `Get-ChildItem "$env:USERPROFILE\.cache\huggingface\hub\models--Xenova--multilingual-e5-base\snapshots"`.
 - Si la cache esta en otro sitio: `TEST_E5_MODEL_DIR` apunta al subdirectorio **con** `config.json` (no a `snapshots/`).
-- Si no esta: `deno run -A agents/scripts/preparar-e5.mjs --descargar`.
+- Si no esta: `deno run -A agents/scripts/service/prepare-e5.mjs --download`.
 - Si no se puede descargar (sin red): se **reporta el rojo con este motivo**. El gate sigue siendo rojo.
 
 ### Other fallos de entorno del gate (no son de este runbook)
@@ -216,7 +216,7 @@ build (`.tmp/build.lock`). Esos se resuelven con los runbooks `gate-verde-build-
 
 1. **Nunca se marca verde una prueba sin correrla.** Si no se ha corrido, no se sabe: no se maquilla.
 2. Si el modelo no esta en la maquina, hay **dos salidas legitimas** y solo dos:
-   - **arreglar el entorno** con este script (`--descargar` + `--probar`), y volver a correr el gate;
+   - **arreglar el entorno** con este script (`--download` + `--test`), y volver a correr el gate;
    - **reportar el rojo** con su motivo exacto, para que se sepa que falta el modelo y no el codigo.
 3. **Nunca se maquilla un rojo**: no se toca la prueba, no se salta a mano, no se anade el motivo del modelo a la
    lista blanca de entorno del runner. La lista blanca es solo el navegador (`msedge`).
@@ -227,7 +227,7 @@ build (`.tmp/build.lock`). Esos se resuelven con los runbooks `gate-verde-build-
 
 Antes de dar el encargo por terminado:
 
-- [ ] `deno run -A agents/scripts/preparar-e5.mjs --probar` imprime `dims=768` (salida 0).
+- [ ] `deno run -A agents/scripts/service/prepare-e5.mjs --test` imprime `dims=768` (salida 0).
 - [ ] `deno task test` en `base/is-webcomponents` se ha corrido y su resultado es el que se reporta (verde o rojo,
       con el nombre de la prueba y su motivo si es rojo).
 - [ ] No se ha tocado ninguna prueba para tapar un fallo de entorno.

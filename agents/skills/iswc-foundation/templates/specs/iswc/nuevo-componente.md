@@ -29,13 +29,13 @@ Los exige `agents/tests/vistas/contrato-componentes.test.ts`: un tag de `kit-tag
 ## 3. El `.ts`
 
 Forma canónica del molde del kit: estáticos `tag`/`css`/`deps`, el CSS por `iswc:css` y `define(Clase)`. Tres bases,
-según lo que tenga el componente: `Componente<P>` (objeto `props` con Zod, el caso de abajo), `IswcReactive` (atributos
+según lo que tenga el componente: `Component<P>` (objeto `props` con Zod, el caso de abajo), `IswcReactive` (atributos
 sueltos con `@prop`) o `IswcElement` (estático).
 
 ```ts
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';
-import { Componente, html } from '../../../src/js/base/componente.js';
+import { Component, html } from '../../../src/js/base/component.js';
 import type { __CLASE__XProps } from '../../../src/js/consts/schemas.js';
 
 class __CLASE__X extends Componente<__CLASE__XProps> {
@@ -78,7 +78,7 @@ define(__CLASE__X);
 ## 4. Props con Zod
 
 1. Schema en `../../src/js/consts/schemas.ts`: `export const __CLASE__XPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
-2. Registro en `src/js/base/props-registro.ts`: `registrarClaves('__PREFIJO__-x', __CLASE__XPropsSchema)`.
+2. Registro en `src/js/base/props-registry.ts`: `registrarClaves('__PREFIJO__-x', __CLASE__XPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 
 ## 5. Registro (una vez)

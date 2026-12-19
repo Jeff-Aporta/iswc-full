@@ -30,7 +30,7 @@ export const KIT_TAGS = [
  * Shell crítico: tags del kit que se ven en el primer pintado (barra y toaster). El build lee su cierre de módulos en
  * `src/vendor/iswc-base/deps.json` (`tags[tag]`) y emite un `<link rel="modulepreload">` por ruta en cada HTML.
  */
-export const SHELL_CRITICO = ['iswc-theme-toggle', 'iswc-toast'] as const satisfies readonly (typeof KIT_TAGS)[number][];
+export const CRITICAL_SHELL = ['iswc-theme-toggle', 'iswc-toast'] as const satisfies readonly (typeof KIT_TAGS)[number][];
 
 export const PREFIJO = '__PREFIJO__';
 
@@ -44,13 +44,13 @@ export const VIEW_TAGS = {
  * Vista con la que arranca la app (la que pinta el shell en el primer pintado). Las demás se cargan al navegar:
  * el arranque mínimo NO baja el kit entero.
  */
-export const VISTA_INICIAL: keyof typeof VIEW_TAGS = 'hola';
+export const INITIAL_VIEW: keyof typeof VIEW_TAGS = 'hola';
 
 export type AppTag = (typeof APP_TAGS)[number] | (typeof VIEW_TAGS)[keyof typeof VIEW_TAGS][number];
-export type Vista = keyof typeof VIEW_TAGS;
+export type View = keyof typeof VIEW_TAGS;
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es de la app. */
-export function rutaComponente(tag: string): string | null {
+export function componentPath(tag: string): string | null {
   if ((APP_TAGS as readonly string[]).includes(tag)) return `js/components/${PREFIJO}/`;
   for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
     if ((tags as readonly string[]).includes(tag)) return `view/${vista}/components/`;
@@ -59,14 +59,14 @@ export function rutaComponente(tag: string): string | null {
 }
 
 /** tag → ruta del módulo relativa a `dist/cdn/` (exige el prefijo de la app). */
-export function mapaRutas(): Record<string, string> {
+export function routeMap(): Record<string, string> {
   const mapa: Record<string, string> = {};
   for (const tag of [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()]) {
     if (!tag.startsWith(`${PREFIJO}-`)) throw new Error(`kit-tags: ${tag} no lleva el prefijo ${PREFIJO}-`);
-    mapa[tag] = `${rutaComponente(tag)}${tag}.js`;
+    mapa[tag] = `${componentPath(tag)}${tag}.js`;
   }
   return mapa;
 }
 
 /** Tags que el shell pide al arrancar: transversales + la vista inicial (las demás, al navegar). */
-export const tagsArranque = (): string[] => [...APP_TAGS, ...VIEW_TAGS[VISTA_INICIAL]];
+export const startupTags = (): string[] => [...APP_TAGS, ...VIEW_TAGS[INITIAL_VIEW]];

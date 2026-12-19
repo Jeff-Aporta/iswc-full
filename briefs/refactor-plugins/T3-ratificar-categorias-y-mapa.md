@@ -5,7 +5,7 @@ tags: [iswc, iswc-full, brief, decision]
 
 GOAL: Existe `iswc-full/agents/specs/PLUGIN-CATEGORIAS.md` con las 3 categorias, que repos las sirven y que dominios van en cada una, y el autor lo ha ratificado por escrito.
 
-PLAN: planes/REFACTOR-PLUGINS.md#4
+PLAN: REFACTOR-PLUGINS.md#4
 
 ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
@@ -52,7 +52,7 @@ El autor (5-dic) pide tres cosas que hay que compatibilizar:
 3. **Actualizar** `iswc-full/agents/ARQUITECTURA.md` para que la tabla de repos incluya `iswc-ui`
    (marcado como "pendiente de crear") y el estado de cada repo.
 
-4. **Actualizar** `iswc-full/registro/plugins.json` con la **entrada prevista** de `iswc-ui`
+4. **Actualizar** `iswc-full/registry/plugins.json` con la **entrada prevista** de `iswc-ui`
    (con `sha` vacio y un campo `estado: "pendiente de publicar"`): el registro publico del kit es
    la fuente unica; este es la copia legible.
 
@@ -66,7 +66,7 @@ El autor (5-dic) pide tres cosas que hay que compatibilizar:
       sirve cada una, que dominios se mueven a donde, que se queda en el nucleo y por que.
 - [ ] El documento cita la fuente de cada decision (protocolo 17 §1; el grafo medido del informe).
 - [ ] El documento separa **lo decidido** de **lo propuesto** (con la pregunta abierta).
-- [ ] `agents/ARQUITECTURA.md` y `registro/plugins.json` son coherentes con el documento.
+- [ ] `agents/ARQUITECTURA.md` y `registry/plugins.json` son coherentes con el documento.
 - [ ] La pregunta al autor esta feita y su respuesta (o la ausencia) consta en el documento.
 - [ ] Ningun fichero versionado contiene rutas absolutas de maquina.
 

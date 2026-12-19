@@ -5,7 +5,7 @@ tags: [iswc, iswc-base, brief]
 
 GOAL: El checkout del nucleo tiene el mismo commit que `origin/main` del kit, con los cambios del otro agente conservados en una rama o stash, y el arbol limpio.
 
-PLAN: planes/REFACTOR-PLUGINS.md#2
+PLAN: REFACTOR-PLUGINS.md#2
 
 ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 

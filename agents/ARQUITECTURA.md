@@ -16,7 +16,7 @@ pendiente, esta en [[agents/specs/ESTADO-ECOSISTEMA|ESTADO-ECOSISTEMA.md]].
 El mapa del ecosistema (que skill cubre que md, que LIBs y que APPs hay) tiene **una sola fuente**:
 `agents/scripts/ecosistema.json` del kit. El indice (`INDICE.md`) y los bloques de las skills se **regeneran**
 desde ahi; nadie los escribe a mano. La copia del registro de plugins que hay en este repo
-([[registro/plugins.json|registro/plugins.json]]) es **una copia**: la fuente sigue siendo el kit.
+([[registry/plugins.json|registry/plugins.json]]) es **una copia**: la fuente sigue siendo el kit.
 
 ## 1. Las piezas del ecosistema
 
@@ -121,7 +121,7 @@ El detalle (que SHA pinea quien y que hacer en su lugar) esta en
 | El bloque «Los md que cubre esta skill» de cada `SKILL.md` | `deno task skills:ecosistema` | kit |
 | Que el mapa siga siendo cierto | `deno task verificar:ecosistema` | kit |
 | El registro de plugins (que plugin trae cada tag) | `agents/scripts/plugins.json` → `dist/cdn/plugins.json` (build) | kit |
-| La copia del registro en este repo | copia de `agents/scripts/plugins.json` del kit ([[registro/README|registro/README.md]]) | este repo |
+| La copia del registro en este repo | copia de `agents/scripts/plugins.json` del kit ([[registry/README|registry/README.md]]) | este repo |
 | El indice maestro de este repo | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta> --aplicar` | este repo |
 
 Los enlaces **del kit** son relativos; los de **otro repo**, URL absoluta (raw si el repo es publico,

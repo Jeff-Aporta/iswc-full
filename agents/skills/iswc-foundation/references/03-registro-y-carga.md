@@ -107,14 +107,14 @@ initUrlCorta({ server: 'https://api.miapp.com/api' });   // o <html data-url-ser
 - Los textos del estado se cambian con `textos: { anulado: { titulo, texto } }`.
 - Spec: [[agents/specs/urls-cortas/spec|urls-cortas]] del kit.
 
-## Componentes: el molde del kit (`IswcElement`/`IswcReactive`) y la base `Componente`
+## Componentes: el molde del kit (`IswcElement`/`IswcReactive`) y la base `Component`
 
 Forma canónica (la misma que los componentes del kit):
 
 ```ts
 import { define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs';
 import css from 'iswc:css';                                  // .css compilado hermano: el build lo incrusta
-import { Componente, html } from '../../base/componente.js';
+import { Component, html } from '../../base/component.js';
 
 class MiaX extends Componente<MiaXProps> {
   static override tag = 'mia-x';                                      // = nombre del archivo
@@ -133,7 +133,7 @@ define(MiaX);
   del kit (forma canónica en `agents/specs/componentes.md` S-K2 del kit). Nunca un par get/set que refleja el atributo a mano.
   El build (`construirApp`, esbuild `es2022`) baja los decoradores.
 - Estático: `class X extends IswcElement` (mismo import que `define`), con `static template`.
-- `Componente` (`src/js/base/componente.ts`) pone `props` (mezcla, `revisarProps`, repintado), `parcial`, el rescate
-  de props tardías, `html`/`raw`/`el` y `avisar`. Eventos: `this.emit(nombre, detail)` del molde (bubbles + composed).
+- `Component` (`src/js/base/component.ts`) pone `props` (mezcla, `reviewProps`, repintado), `parcial`, el rescate
+  de props tardías, `html`/`raw`/`element` y `warn`. Eventos: `this.emit(nombre, detail)` del molde (bubbles + composed).
 - Nada de `adoptCss`, `<link>` a la hoja hermana ni `static get observedAttributes` a mano. Los estáticos van sin
   `override` (el molde llega como JS publicado). Detalle: [[agents/skills/iswc-foundation/templates/specs/iswc/nuevo-componente|nuevo-componente.md]].

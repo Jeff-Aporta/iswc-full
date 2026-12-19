@@ -27,7 +27,7 @@ if (!pin) {
  * en el kit]`; en el kit viven en `src/vendor-distributions/…` y publicadas en `dist/cdn/vendor-distributions/…`.
  * El build NO se copia: `src/utils/build.ts` ejecuta `construirApp` desde la URL del pin (`dist/cdn/build/`, F10).
  */
-export const ARCHIVOS = [
+export const FILES = [
   ['tools/schemas.ts', 'vendor-distributions/shared/schemas.ts'],
   ['tools/test-cooldown.ts', 'vendor-distributions/shared/testing/test-cooldown.ts'],
   ['tools/pruebas.ts', 'vendor-distributions/shared/testing/pruebas.ts'],
@@ -40,7 +40,7 @@ const fuenteEnKit = (kit) => `src/${kit}`;
 /** `tools/*` queda plano junto a `schemas.ts`: el `../schemas.ts` de testing/ o tools/ del kit pasa a `./schemas.ts`. */
 const aplanar = (dest, texto) => (dest.startsWith('tools/') ? texto.replace(/(['"])\.\.\/schemas\.(ts|js)\1/g, '$1./schemas.$2$1') : texto);
 
-for (const [rel, kit] of ARCHIVOS) {
+for (const [rel, kit] of FILES) {
   let texto;
   // raw por SHA primero (inmutable y sin el limite de 50 MB de jsDelivr); jsDelivr de respaldo.
   const urls = [`https://raw.githubusercontent.com/${REPO}/${pin}/${fuenteEnKit(kit)}`, `https://cdn.jsdelivr.net/gh/${REPO}@${pin}/dist/cdn/${kit}`];
@@ -118,4 +118,4 @@ for (const rel of SKILL_KIT) {
   writeFileSync(destino, `<!-- Copia de ${baseSkills}/iswc-base/${rel} del kit ${REPO}@${pin}. No editar: se refresca con \`deno task vendor:iswc\`. -->\n${fijar(texto)}`);
 }
 
-console.log(`[vendor:iswc] ${ARCHIVOS.length} archivos + deps.json <- is-webcomponents@${pin.slice(0, 12)}`);
+console.log(`[vendor:iswc] ${FILES.length} archivos + deps.json <- is-webcomponents@${pin.slice(0, 12)}`);

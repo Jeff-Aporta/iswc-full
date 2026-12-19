@@ -38,8 +38,8 @@
     "specs/iswc/demo-componente.md",
     "specs/iswc/nueva-vista.md",
     "specs/iswc/nuevo-componente.md",
-    "src/js/base/componente.ts",
-    "src/js/base/props-registro.ts",
+    "src/js/base/component.ts",
+    "src/js/base/props-registry.ts",
     "src/js/base/zod.ts",
     "src/js/boot.ts",
     "src/js/components/__PREFIJO__/__PREFIJO__-app.json",
@@ -69,7 +69,7 @@
     "tests/vistas/contrato-componentes.test.ts",
     "tests/vistas/demo-compartida.test.ts",
     "tsconfig.json",
-    "view/demo/components/__PREFIJO__-galeria.ts",
+    "view/demo/components/__PREFIJO__-gallery.ts",
     "view/demo/components/schemas.ts",
     "view/demo/index.html",
     "view/demo/manifest.json",
@@ -85,6 +85,6 @@
     "view/hola/components/all.ts",
     "view/hola/demo/index.html",
     "view/hola/index.html",
-    "view/hola/utils/bienvenida.ts"
+    "view/hola/utils/welcome.ts"
   ]
 }

@@ -25,7 +25,7 @@ const { testCooldownFromEnv, formatMs } = await import("../../src/vendor/iswc-ba
 const IGNORAR = new Set(["node_modules", ".git", ".tmp", "dist", "coverage", ".cobertura"]);
 
 /** Huella de contenido de archivos y carpetas (rutas relativas a `raiz`). */
-export function huella(raiz, entradas) {
+export function fingerprint(raiz, entradas) {
   const h = createHash("sha1");
   const visitar = (abs) => {
     if (!existsSync(abs)) return;
@@ -50,7 +50,7 @@ export function huella(raiz, entradas) {
  * `capturar: true` ademas guarda la salida del paso en `paso.ultimaSalida` y en
  * `.tmp/gate-<id>.log` (lo usa el trigger del gate: `deno task test:all --trigger`).
  */
-export function crearGate({ raiz, log, err }) {
+export function createGate({ raiz, log, err }) {
   const cd = testCooldownFromEnv();
   const rutaHuellas = join(raiz, ".tmp", "gate-huellas.json");
   const leer = () => { try { return JSON.parse(readFileSync(rutaHuellas, "utf8")); } catch { return {}; } };
@@ -58,7 +58,7 @@ export function crearGate({ raiz, log, err }) {
 
   const paso = function ({ id, label, cmd, args, env = {}, entradas, cooldown = true, capturar = false }) {
     const clave = `gate::${id}`;
-    const h = entradas ? huella(raiz, entradas) : "";
+    const h = entradas ? fingerprint(raiz, entradas) : "";
     if (cooldown) {
       const c = cd.check(clave);
       const huellaOk = (leer()[id] ?? "") === h;

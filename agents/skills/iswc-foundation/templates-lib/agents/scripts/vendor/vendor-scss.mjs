@@ -11,7 +11,7 @@ const m = String(deno.imports?.['@jeff-aporta/iswc-base/'] ?? '').match(/gh\/([^
 if (!m) throw new Error('vendor-scss: deno.json no trae el alias @jeff-aporta/iswc-base/ con repo@sha40');
 const [, repo, sha] = m;
 // origen en el kit → destino bajo .cache/iswc-base/scss/
-const ARCHIVOS = {
+const FILES = {
   'src/styles/_kit.scss': '_kit.scss',
   'src/styles/kit/_familias.scss': 'kit/_familias.scss',
   'src/styles/kit/_funciones.scss': 'kit/_funciones.scss',
@@ -26,7 +26,7 @@ const ARCHIVOS = {
   'src/core/focus-ring.scss': 'focus-ring.scss',
 };
 const sello = new Date().toISOString();
-for (const [origen, destino] of Object.entries(ARCHIVOS)) {
+for (const [origen, destino] of Object.entries(FILES)) {
   const url = `https://cdn.jsdelivr.net/gh/${repo}@${sha}/${origen}`;
   const r = await fetch(url);
   if (!r.ok) throw new Error(`vendor-scss: ${r.status} ${url}`);
@@ -34,4 +34,4 @@ for (const [origen, destino] of Object.entries(ARCHIVOS)) {
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, `// @vendor ${sello} ${repo}@${sha} ${origen}\n${await r.text()}`);
 }
-console.log(`[vendor:scss] ${Object.keys(ARCHIVOS).length} parciales <- ${repo}@${sha.slice(0, 12)}`);
+console.log(`[vendor:scss] ${Object.keys(FILES).length} parciales <- ${repo}@${sha.slice(0, 12)}`);

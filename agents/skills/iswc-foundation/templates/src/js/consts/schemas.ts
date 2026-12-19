@@ -30,16 +30,16 @@ export const __CLASE__HolaPropsSchema = z.object({
 export type __CLASE__HolaProps = z.infer<typeof __CLASE__HolaPropsSchema>;
 
 /** Tarjeta de la portada (dominio de la vista `hola`). */
-export const CaracteristicaSchema = z.object({ icono: z.string(), titulo: z.string().min(1), texto: z.string().min(1) });
-export type Caracteristica = z.infer<typeof CaracteristicaSchema>;
+export const FeatureSchema = z.object({ icono: z.string(), titulo: z.string().min(1), texto: z.string().min(1) });
+export type Feature = z.infer<typeof FeatureSchema>;
 
 /** Comando para empezar, con su propósito. */
-export const PasoInicioSchema = z.object({ comando: z.string().min(1), para: z.string().min(1) });
-export type PasoInicio = z.infer<typeof PasoInicioSchema>;
+export const StartStepSchema = z.object({ comando: z.string().min(1), para: z.string().min(1) });
+export type StartStep = z.infer<typeof StartStepSchema>;
 
 /** Base (`componente.ts`): atributos e hijos del helper `el()`. */
-export type Atributos = Record<string, unknown>;
-export type Hijos = Array<Node | string | null | undefined> | Node | string | null | undefined;
+export type Attributes = Record<string, unknown>;
+export type Children = Array<Node | string | null | undefined> | Node | string | null | undefined;
 
 
 /**
@@ -50,59 +50,59 @@ export type Hijos = Array<Node | string | null | undefined> | Node | string | nu
  */
 
 /** `attr:x` escribe el atributo · `prop:x` la propiedad JS · `props:x` mezcla `{ x }` en `.props`. */
-export const ControlDemoSchema = z.object({
+export const DemoControlSchema = z.object({
   control: z.enum(['select', 'text', 'boolean', 'number']),
   prop: z.string().regex(/^(?:(?:attr|prop|props):)?[\w-]+$/),
   label: z.string(),
   default: z.unknown().optional(),
   options: z.array(z.unknown()).optional(),
 }).passthrough();
-export type ControlDemo = z.infer<typeof ControlDemoSchema>;
+export type DemoControl = z.infer<typeof DemoControlSchema>;
 
-export const BloqueDemoSchema = z.object({
+export const DemoBlockSchema = z.object({
   kind: z.enum(['demo', 'html', 'callout', 'code', 'table', 'lede']).optional(),
   html: z.union([z.string(), z.array(z.string())]).optional(),
   target: z.string().optional(),
   props: z.record(z.string(), z.unknown()).optional(),
-  controls: z.array(ControlDemoSchema).optional(),
+  controls: z.array(DemoControlSchema).optional(),
 }).passthrough();
-export type BloqueDemo = z.infer<typeof BloqueDemoSchema>;
+export type DemoBlock = z.infer<typeof DemoBlockSchema>;
 
 /**
  * Marcador de candidato a iswc-base: componente general de la app (sin dominio) que se evalúa
  * periódicamente para subirlo al kit. Misma forma que `ReusoCandidatoSchema` del kit. Solo el nombre canónico
  * `iswc-base` (el histórico no se acepta: el codemod de nomenclatura del kit lo corrige con `--raiz=<app>`).
  */
-export const ReusoDemoSchema = z.object({
+export const DemoReuseSchema = z.object({
   candidato: z.literal('iswc-base'),
   motivo: z.string().trim().min(10),
   propuesta: z.string().regex(/^iswc-[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
   cubre: z.string().regex(/^iswc-[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
 }).strict();
-export type ReusoDemo = z.infer<typeof ReusoDemoSchema>;
+export type DemoReuse = z.infer<typeof DemoReuseSchema>;
 
-export const DefinicionDemoSchema = z.object({
+export const DemoDefinitionSchema = z.object({
   $schema: z.literal('iswc-preview/v1'),
   tag: z.string().regex(/^[a-z][a-z0-9]*-[a-z0-9-]+$/),
   category: z.string(),
   navTitle: z.string(),
   title: z.string(),
   storageKey: z.string(),
-  sections: z.array(z.object({ id: z.string(), title: z.string().optional(), blocks: z.array(BloqueDemoSchema) }).passthrough()).min(1),
-  reuso: ReusoDemoSchema.optional(),
+  sections: z.array(z.object({ id: z.string(), title: z.string().optional(), blocks: z.array(DemoBlockSchema) }).passthrough()).min(1),
+  reuso: DemoReuseSchema.optional(),
 }).passthrough();
-export type DefinicionDemo = z.infer<typeof DefinicionDemoSchema>;
+export type DemoDefinition = z.infer<typeof DemoDefinitionSchema>;
 
 /**
  * El índice de la galería: una línea por componente (`{ tag, file }`), con `file` relativo a
  * `view/demo/`. Admite el sufijo de cache-busting (`?v=<hash>`) que usa el build.
  */
-export const ManifestDemoSchema = z.array(z.object({ tag: z.string(), file: z.string().regex(/\.json(?:\?.*)?$/) }));
-export type ManifestDemo = z.infer<typeof ManifestDemoSchema>;
+export const DemoManifestSchema = z.array(z.object({ tag: z.string(), file: z.string().regex(/\.json(?:\?.*)?$/) }));
+export type DemoManifest = z.infer<typeof DemoManifestSchema>;
 
 /** Lo que la galería usa del loader del kit. */
 export type LoaderGaleria = { load: (...t: string[]) => Promise<unknown>; selfBase: string };
-export type ConProps = HTMLElement & { props?: Record<string, unknown> };
+export type WithProps = HTMLElement & { props?: Record<string, unknown> };
 
 
 /**

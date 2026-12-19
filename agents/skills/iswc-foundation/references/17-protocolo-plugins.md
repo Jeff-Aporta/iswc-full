@@ -47,9 +47,9 @@ commitear, NO los toques: crea un worktree desde `origin/main` y trabaja ahí.
 En el piloto, el agente marcó los 8 pasos como «hecha» sin cumplirlos (no borró del núcleo, dejó 9 imports rotos, no
 publicó el repo y pineó «main»). Desde entonces **ningún paso se marca hecho por criterio propio**:
 
-1. Al terminar cada paso N corre el verificador. **El canónico vive en el kit**: `agents/skills/iswc-migrar-plugin/verificar-plugins.mjs`
+1. Al terminar cada paso N corre el verificador. **El canónico vive en el kit**: `agents/skills/iswc-migrar-plugin/verify-plugins.mjs`
    (se publica en `base/is-webcomponents/dist/cdn/skills/iswc-migrar-plugin/`); la copia de la skill del perfil debe ser ese mismo fichero:
-   `node <ruta de la skill>/verificar-plugins.mjs --paso N --base <iswc-base> --plugin <carpeta del plugin> --repo <repo> --dominios <a,b> [--excluir media/icon,media/icons]`
+   `node <ruta de la skill>/verify-plugins.mjs --paso N --base <iswc-base> --plugin <carpeta del plugin> --repo <repo> --dominios <a,b> [--excluir media/icon,media/icons]`
    - **La skill del perfil puede NO existir.** El instalador del perfil (`dsh-homogenize/install.sh`) borra la carpeta de
      skills entera y la vuelve a llenar desde su repo: una skill que no esté en `dsh-homogenize/perfiles/<perfil>/skills/`
      desaparece (pasó el 1-dic-2026 con `iswc-migrar-plugin`). Si no la encuentras en el perfil, usa la del **kit**
@@ -168,7 +168,7 @@ Una LIB (plugin) **no** usa el arbol de componentes del núcleo. Sus componentes
 los publica en `dist/cdn/js/components/<prefijo>/<dominio>/`. El `kit-tags.ts` de la LIB declara `APP_TAGS` (los tags
 `iswc-*` que publica) y `RUTAS` (la ruta publicada de cada tag, cuando no coincide con el nombre del tag).
 
-El verificador (`verificar-plugins.mjs`) mira **las dos** rutas: `src/components/<dominio>/` (núcleo) y
+El verificador (`verify-plugins.mjs`) mira **las dos** rutas: `src/components/<dominio>/` (núcleo) y
 `src/js/components/<prefijo>/<dominio>/` (LIB). Si usas otra, el verificador da FALLA aunque el trabajo esté bien.
 
 ## 3. Pasos para UN plugin (repetir por cada fila de la tabla, en orden)
@@ -180,7 +180,7 @@ Sustituye `<repo>`, `<carpeta>`, `<dominios>` y `<prefijo>` con los de la fila.
 deno run -A --reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/ https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/dist/cdn/skills/iswc-foundation/tools/create-iswc-lib.mjs <carpeta> --prefijo=<prefijo> --titulo="<repo>" --repo-lib=<dueño/repo>
 ```
 OJO: `--repo-lib` es el repo de la LIB NUEVA (`--repo` sería el repo DEL KIT: no se usa aquí).
-Verificación: `verificar-plugins.mjs --paso 1`. PROHIBIDO armar el esqueleto a mano (build.ts, tsconfig propios): si el comando falla, PARA con su error exacto.
+Verificación: `verify-plugins.mjs --paso 1`. PROHIBIDO armar el esqueleto a mano (build.ts, tsconfig propios): si el comando falla, PARA con su error exacto.
 
 ### Pasos 2 a 5 — Mover los componentes, ajustar imports, registrar tags y generar la galería
 
@@ -195,10 +195,10 @@ Qué hace (todo en un comando, y avisa por si algo no se puede hacer):
 
 | Paso | Qué hace el script | Qué comprueba el agente |
 | --- | --- | --- |
-| 2 | copia el dominio COMPLETO (los 4 archivos de cada componente + `schemas.ts` + `utils/` + `README.md`) a `<lib>/src/js/components/<prefijo>/<dominio>/` y lo BORRA del núcleo (`git rm -r`) | `verificar-plugins.mjs --paso 2` |
-| 3 | reescribe los imports: en la lib, `@jeff-aporta/iswc-base/components/<dominio movido>/…` → relativo; en el núcleo, el import dinámico de un componente movido → `customElements.whenDefined('<tag>')` y el tag a `static deps`; los `@use` de SCSS del núcleo → parciales vendorizados | `verificar-plugins.mjs --paso 3` |
-| 4 | llena `APP_TAGS` y `RUTAS` de `<lib>/src/js/kit-tags.ts` con los tags movidos | `verificar-plugins.mjs --paso 4` |
-| 5 | genera `<lib>/view/demo/manifest.json` (una entrada por componente con módulo propio) | `verificar-plugins.mjs --paso 5` |
+| 2 | copia el dominio COMPLETO (los 4 archivos de cada componente + `schemas.ts` + `utils/` + `README.md`) a `<lib>/src/js/components/<prefijo>/<dominio>/` y lo BORRA del núcleo (`git rm -r`) | `verify-plugins.mjs --paso 2` |
+| 3 | reescribe los imports: en la lib, `@jeff-aporta/iswc-base/components/<dominio movido>/…` → relativo; en el núcleo, el import dinámico de un componente movido → `customElements.whenDefined('<tag>')` y el tag a `static deps`; los `@use` de SCSS del núcleo → parciales vendorizados | `verify-plugins.mjs --paso 3` |
+| 4 | llena `APP_TAGS` y `RUTAS` de `<lib>/src/js/kit-tags.ts` con los tags movidos | `verify-plugins.mjs --paso 4` |
+| 5 | genera `<lib>/view/demo/manifest.json` (una entrada por componente con módulo propio) | `verify-plugins.mjs --paso 5` |
 
 El script imprime siempre un INFORME JSON: cópialo al informe del encargo. Lo que hay que leer:
 

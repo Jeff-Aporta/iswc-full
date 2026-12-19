@@ -1,4 +1,4 @@
-import type { AppTag, Vista } from "./schemas.ts";
+import type { AppTag, View } from "./schemas.ts";
 // @contexto INDICE.md · agents/skills/README.md
 /**
  * kit-tags.ts — REGISTRO ÚNICO de tags de la LIB (plugin del kit iswc-base).
@@ -34,7 +34,7 @@ export const KIT_TAGS = [
  * Shell crítico: tags del kit que se ven en el primer pintado. El build lee su cierre de módulos en
  * `src/vendor/iswc-base/deps.json` (`tags[tag]`) y emite un `<link rel="modulepreload">` por ruta en cada HTML.
  */
-export const SHELL_CRITICO = ['iswc-theme-toggle', 'iswc-toast'] as const satisfies readonly (typeof KIT_TAGS)[number][];
+export const CRITICAL_SHELL = ['iswc-theme-toggle', 'iswc-toast'] as const satisfies readonly (typeof KIT_TAGS)[number][];
 
 export const PREFIJO = '__PREFIJO__';
 
@@ -49,11 +49,11 @@ export const VIEW_TAGS: Record<string, readonly string[]> = {};
  * Rutas publicadas de los tags propios (relativas a `dist/cdn/`, sin extensión): `js/components/<prefijo>/…`
  * para los transversales y `view/<vista>/components/…` para los de vista. Lo escribe `migrar-a-plugin`.
  */
-export const RUTAS: Record<string, string> = {};
+export const ROUTES: Record<string, string> = {};
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es del plugin. */
-export function rutaComponente(tag: string): string | null {
-  if (RUTAS[tag]) return RUTAS[tag]!;
+export function componentPath(tag: string): string | null {
+  if (ROUTES[tag]) return ROUTES[tag]!;
   for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
     if ((tags as readonly string[]).includes(tag)) return `view/${vista}/components/`;
   }
@@ -61,9 +61,9 @@ export function rutaComponente(tag: string): string | null {
 }
 
 /** tag → ruta del módulo relativa a `dist/cdn/` (sin extensión: el build la pone). */
-export function mapaRutas(): Record<string, string> {
+export function routeMap(): Record<string, string> {
   const mapa: Record<string, string> = {};
-  for (const [tag, ruta] of Object.entries(RUTAS)) mapa[tag] = ruta;
+  for (const [tag, ruta] of Object.entries(ROUTES)) mapa[tag] = ruta;
   for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
     for (const tag of tags) mapa[tag] = `view/${vista}/components/${tag}`;
   }
@@ -71,4 +71,4 @@ export function mapaRutas(): Record<string, string> {
 }
 
 /** Tags que el plugin pide al arrancar (transversales + todas las vistas). */
-export const tagsArranque = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];
+export const startupTags = (): string[] => [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()];

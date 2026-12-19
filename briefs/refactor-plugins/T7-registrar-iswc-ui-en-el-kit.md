@@ -5,7 +5,7 @@ tags: [iswc, iswc-base, brief, plugins]
 
 GOAL: El kit declara `iswc-ui` en `scripts/plugins.json` con su SHA publicado y sus tags, `dist/cdn/plugins.json` lo publica, y el catalogo, el indice y la skill del kit apuntan a sus componentes.
 
-PLAN: planes/REFACTOR-PLUGINS.md#6
+PLAN: REFACTOR-PLUGINS.md#6
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 
@@ -48,7 +48,7 @@ coherentes.
 4. **Verifica el registro** con el script del runbook:
 
    ```bash
-   node <kit>/agents/runbooks/scripts/preparar-nucleo-para-plugins/registro.mjs --base . --plugin <lib> --repo Jeff-Aporta/iswc-ui
+   node <kit>/agents/runbooks/scripts/prepare-core-for-plugins/registry.mjs --base . --plugin <lib> --repo Jeff-Aporta/iswc-ui
    ```
 
    Salida esperada: `"ok": true` (codigo 0): todo plugin con `sha` declara tags, lo publicado en

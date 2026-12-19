@@ -5,7 +5,7 @@ tags: [iswc, iswc-ui, plugin, brief]
 
 GOAL: Existe la LIB `iswc-ui` con su esqueleto completo del estandar iswc-foundation, construida y con su gate en verde, y su `plugin.json` publica los tags que declara.
 
-PLAN: planes/REFACTOR-PLUGINS.md#4
+PLAN: REFACTOR-PLUGINS.md#4
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 

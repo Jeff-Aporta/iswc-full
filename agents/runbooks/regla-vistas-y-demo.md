@@ -60,7 +60,7 @@ Rutas: PC `D:/VPS/transversales/<repo>` · VPS `/root/work/transversales/iswc-fu
    mismo comando en el commit anterior (`git worktree add --detach /tmp/x HEAD`) y se informa.
 
 9. **Índice del maestro** (el gate del meta repo):
-   `node /root/.dsh/repos/dsh-agentes/herramientas/migrar-agents.mjs . --aplicar` y
+   `node /root/.dsh/repos/dsh-agentes/herramientas/migrar-agents.mjs . --apply` y
    `... --verificar-indice` → debe salir «0 huérfanos».
    Ojo: la app de diagramas ya no vive en el maestro (se absorbió en iswc-data-kit).
 
