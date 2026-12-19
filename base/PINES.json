@@ -1,5 +1,5 @@
 {
-  "note": "Pines del meta repo. `sha` es el commit que el meta repo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo, o con el commit que absorbe el subtree). `pinesCdn` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md). `plugins` son los repos-plugin (submodulos) que el kit enruta por su registro: `pinRegistro` es el SHA que el kit publica en agents/scripts/plugins.json (el que sirve el CDN; la fuente es el kit), `sha` es el commit del submodulo.",
+  "note": "Pines del meta repo. `sha` es el commit que el meta repo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo, o con el commit que absorbe el subtree). `cdnPins` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md). `plugins` son los repos-plugin (submodulos) que el kit enruta por su registro: `registryPin` es el SHA que el kit publica en agents/scripts/plugins.json (el que sirve el CDN; la fuente es el kit), `sha` es el commit del submodulo.",
   "kit": {
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodule": "base/is-webcomponents",
