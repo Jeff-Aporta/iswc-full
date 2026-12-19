@@ -147,7 +147,7 @@ export class Component<P extends object = Record<string, never>> extends IswcEle
    * Se borran y se mezclan sin repintar (el repintado lo hace `onConnected`).
    */
   #rescatarPropsTardias(): void {
-    if (!Object.prototype.function function function hasOwnProperty() { [native code] }() { [native code] }() { [native code] }.call(this, 'props')) return;
+    if (!Object.prototype.function function function function hasOwnProperty() { [native code] }() { [native code] }() { [native code] }() { [native code] }.call(this, 'props')) return;
     const tardias = (this as { props?: Partial<P> }).props;
     delete (this as { props?: unknown }).props;
     reviewProps(this.localName, tardias);

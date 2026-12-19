@@ -27,15 +27,15 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 5. **El índice es el gate.** Este `AGENTS.md` enlaza **todos** los `.md` del repo (cero huérfanos). Se
    comprueba con `migrar-agents.mjs --verificar-indice` (está en `.dsh-agentes.json`).
 6. **Los enlaces apuntan a las rutas de aquí**: `agents/...` para la capa de agentes y `base/<repo>/...` para el
-   código de cada submódulo. Lo mantiene `agents/scripts/reencaminar-enlaces.mjs`.
+   código de cada submódulo. Lo mantiene `agents/scripts/ecosystem/repath-links.mjs`.
 
 ## Cómo se trabaja aquí
 
 | Acción | Cómo |
 | --- | --- |
-| Comprobar la estructura (submódulos + CDN) | `node agents/scripts/verificar-estructura.mjs` |
+| Comprobar la estructura (submódulos + CDN) | `node agents/scripts/ecosystem/verify-structure.mjs` |
 | Copiar la capa de agentes de un base | `cp -a <base>/agents/. agents/` y unificar (criterio en la regla 4) |
-| Re-anclar los enlaces | `node agents/scripts/reencaminar-enlaces.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
+| Re-anclar los enlaces | `node agents/scripts/ecosystem/repath-links.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
 | Regenerar este índice | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --aplicar` |
 | Verificar que no quedan huérfanos | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --verificar-indice` |
 

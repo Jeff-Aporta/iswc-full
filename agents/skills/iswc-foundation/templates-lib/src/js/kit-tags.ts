@@ -36,7 +36,7 @@ export const KIT_TAGS = [
  */
 export const CRITICAL_SHELL = ['iswc-theme-toggle', 'iswc-toast'] as const satisfies readonly (typeof KIT_TAGS)[number][];
 
-export const PREFIJO = '__PREFIJO__';
+export const PREFIX = '__PREFIJO__';
 
 /** Componentes transversales del plugin (los que no son de una vista concreta). */
 export const APP_TAGS: readonly string[] = [];

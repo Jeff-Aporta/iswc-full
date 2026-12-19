@@ -6,13 +6,13 @@
 //   W-COMP-08  cada .md lleva front matter (name, description) y los H2 de la ficha; la Anatomía nunca se excluye
 //   W-COMP-08  cada .json es iswc-preview/v1 del mismo tag y está en la galería; si el .md declara API, trae controles
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
-import { APP_TAGS, PREFIJO, VIEW_TAGS } from '../../src/js/kit-tags.ts';
+import { APP_TAGS, PREFIX, VIEW_TAGS } from '../../src/js/kit-tags.ts';
 
 const raiz = new URL('../../', import.meta.url);
 const SECCIONES = ['Anatomía', 'Atributos observados', 'Props', 'Eventos', 'Slots', 'Ejemplos'];
 
 const componentes: { tag: string; base: URL }[] = [
-  ...APP_TAGS.map((tag) => ({ tag, base: new URL(`src/js/components/${PREFIJO}/${tag}`, raiz) })),
+  ...APP_TAGS.map((tag) => ({ tag, base: new URL(`src/js/components/${PREFIX}/${tag}`, raiz) })),
   ...Object.entries(VIEW_TAGS).flatMap(([vista, tags]) => tags.map((tag) => ({ tag, base: new URL(`view/${vista}/components/${tag}`, raiz) }))),
 ];
 
