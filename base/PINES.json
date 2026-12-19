@@ -73,7 +73,7 @@
       "mode": "repo-hermano",
       "category": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefix": "iswdt-",
-      "sha": "376b1d8ab11aaf6284379e6be8be117921e3f2a3",
+      "sha": "74f1f8e9faa06d483428d4483fa9a0d36e49082f",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registered": true,
       "registryPin": "cdada0caa90addd486967538e29685e0fb2ac17f",
@@ -89,7 +89,7 @@
       "mode": "repo-hermano",
       "category": "documentacion (IS-Swagger, prefijo docs-)",
       "prefix": "docs-",
-      "sha": "f00a2db796f3df913ae8ebdd3e5867450176f7e4",
+      "sha": "fa75b424e9906f16456a31b997aea61dbafad828",
       "registered": true,
       "absorbs": [
         "iswc-docs"
