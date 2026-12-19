@@ -49,15 +49,15 @@ pin, la misma herramienta en todos los proyectos (contrato completo: `agents/spe
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/build/construir-app.ts';
-import { mapaRutas, PREFIJO, SHELL_CRITICO, tagsArranque } from '../js/kit-tags.ts';
+import { routeMap, PREFIX, CRITICAL_SHELL, startupTags } from '../js/kit-tags.ts';
 
 const fuente = (rel: string) => (rel.startsWith('js/') ? `src/${rel}` : rel).replace(/\.js$/, '.ts');
 const opts = {
   raiz: join(import.meta.dirname!, '..', '..'),
-  prefijo: PREFIJO,
+  prefijo: PREFIX,
   planos: ['src/js/boot.ts'],
-  tags: Object.fromEntries(Object.entries(mapaRutas()).map(([t, r]) => [t, fuente(r)])),
-  html: [{ archivo: 'index.html', kit: [...SHELL_CRITICO], app: tagsArranque() }],
+  tags: Object.fromEntries(Object.entries(routeMap()).map(([t, r]) => [t, fuente(r)])),
+  html: [{ archivo: 'index.html', kit: [...CRITICAL_SHELL], app: startupTags() }],
 };
 await construirApp(opts);
 if (Deno.args.includes('--watch')) await vigilarApp(opts);
@@ -102,7 +102,7 @@ reglas R1..R7 y el ejemplo del manifiesto): [`base/is-webcomponents/src/cdn/load
   no hay cascada:
 
   ```ts
-  html: [{ archivo: 'index.html', kit: [...SHELL_CRITICO], app: [...tagsArranque(), 'src/js/kit-tags.ts'] }],
+  html: [{ archivo: 'index.html', kit: [...CRITICAL_SHELL], app: [...startupTags(), 'src/js/kit-tags.ts'] }],
   ```
 
 **Cómo se comprueba**: el guardián del kit (`base/is-webcomponents/src/cdn/build/contrato-rendimiento.ts`) mira lo publicado (`base/is-webcomponents/dist/cdn/`) y
@@ -113,13 +113,13 @@ los HTML de la app, y devuelve los incumplimientos (vacío = cumple). La app lo 
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { resumenContrato, verificarContratoRendimiento } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/build/contrato-rendimiento.ts';
-import { PREFIJO } from '../../src/js/kit-tags.ts';
+import { PREFIX } from '../../src/js/kit-tags.ts';
 
 test('la app cumple el contrato de rendimiento', async () => {
   const fallos = await verificarContratoRendimiento({
     raiz: join(import.meta.dirname!, '..', '..'),
     salida: 'dist/cdn',
-    prefijo: PREFIJO,
+    prefijo: PREFIX,
     plugin: true,
     mutable: true,   // `false` si la app se publica con un SHA (origen inmutable)
   });

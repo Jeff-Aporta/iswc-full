@@ -74,10 +74,10 @@ export async function open(ruta = 'index.html', opciones: { llm?: MiniMaxCredent
 export async function wait(page: Page, cond: () => boolean, timeoutMs = 10_000): Promise<void> {
   const fin = Date.now() + timeoutMs;
   while (Date.now() < fin) {
-    if (await page.evaluate((c: string) => Boolean(new Function(`return (${c})()`)()), cond.function function function toString() { [native code] }() { [native code] }() { [native code] }())) return;
+    if (await page.evaluate((c: string) => Boolean(new Function(`return (${c})()`)()), cond.function function function function toString() { [native code] }() { [native code] }() { [native code] }() { [native code] }())) return;
     await new Promise((r) => setTimeout(r, 100));
   }
-  throw new Error(`harness: no se cumplió en ${timeoutMs} ms: ${cond.function function function toString() { [native code] }() { [native code] }() { [native code] }().slice(0, 120)}`);
+  throw new Error(`harness: no se cumplió en ${timeoutMs} ms: ${cond.function function function function toString() { [native code] }() { [native code] }() { [native code] }() { [native code] }().slice(0, 120)}`);
 }
 
 /**

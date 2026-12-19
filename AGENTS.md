@@ -27,15 +27,15 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 5. **El índice es el gate.** Este `AGENTS.md` enlaza **todos** los `.md` del repo (cero huérfanos). Se
    comprueba con `migrar-agents.mjs --verificar-indice` (está en `.dsh-agentes.json`).
 6. **Los enlaces apuntan a las rutas de aquí**: `agents/...` para la capa de agentes y `base/<repo>/...` para el
-   código de cada submódulo. Lo mantiene `agents/scripts/reencaminar-enlaces.mjs`.
+   código de cada submódulo. Lo mantiene `agents/scripts/ecosystem/repath-links.mjs`.
 
 ## Cómo se trabaja aquí
 
 | Acción | Cómo |
 | --- | --- |
-| Comprobar la estructura (submódulos + CDN) | `node agents/scripts/verificar-estructura.mjs` |
+| Comprobar la estructura (submódulos + CDN) | `node agents/scripts/ecosystem/verify-structure.mjs` |
 | Copiar la capa de agentes de un base | `cp -a <base>/agents/. agents/` y unificar (criterio en la regla 4) |
-| Re-anclar los enlaces | `node agents/scripts/reencaminar-enlaces.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
+| Re-anclar los enlaces | `node agents/scripts/ecosystem/repath-links.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
 | Regenerar este índice | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --aplicar` |
 | Verificar que no quedan huérfanos | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --verificar-indice` |
 
@@ -220,7 +220,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Briefs
 
-- [README](briefs/refactor-plugins/README.md) — Un brief por tarea del plan [`../../../planes/REFACTOR-PLUGINS.md`].
+- [README](briefs/refactor-plugins/README.md) — Un brief por tarea del plan [`../../REFACTOR-PLUGINS.md`].
 - [T0-crear-master-iswc-full](briefs/refactor-plugins/T0-crear-master-iswc-full.md) — "T0 — Crear el master iswc-full"
 - [T1-alinear-checkout-nucleo](briefs/refactor-plugins/T1-alinear-checkout-nucleo.md) — "T1 — Alinear el checkout del nucleo con origin/main"
 - [T10-mapa-ecosistema-y-docs](briefs/refactor-plugins/T10-mapa-ecosistema-y-docs.md) — "T10 — Mapa del ecosistema y documentacion"
@@ -870,8 +870,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-ui-kit/src/js/components/iswu/ventas/README.md) — La venta: las órdenes, sus pagos y lo que se puede hacer con una orden ya cobrada.
 - [order-void](base/iswc-ui-kit/src/js/components/iswu/ventas/order-void.md) — tag: iswc-order-void
 - [README](base/iswc-ui-kit/view/estudio/README.md) — Vista autocontenida de la LIB: la página que junta los componentes de medios del plugin para
-- [REFACTOR-PLUGINS](planes/REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
-- [README](registro/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
+- [REFACTOR-PLUGINS](REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
+- [README](registry/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
 
 ## Documentación
 

@@ -32,7 +32,7 @@ export const KIT_TAGS = [
  */
 export const CRITICAL_SHELL = ['iswc-theme-toggle', 'iswc-toast'] as const satisfies readonly (typeof KIT_TAGS)[number][];
 
-export const PREFIJO = '__PREFIJO__';
+export const PREFIX = '__PREFIJO__';
 
 export const APP_TAGS = ['__PREFIJO__-app'] as const;
 
@@ -51,7 +51,7 @@ export type View = keyof typeof VIEW_TAGS;
 
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es de la app. */
 export function componentPath(tag: string): string | null {
-  if ((APP_TAGS as readonly string[]).includes(tag)) return `js/components/${PREFIJO}/`;
+  if ((APP_TAGS as readonly string[]).includes(tag)) return `js/components/${PREFIX}/`;
   for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
     if ((tags as readonly string[]).includes(tag)) return `view/${vista}/components/`;
   }
@@ -62,7 +62,7 @@ export function componentPath(tag: string): string | null {
 export function routeMap(): Record<string, string> {
   const mapa: Record<string, string> = {};
   for (const tag of [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()]) {
-    if (!tag.startsWith(`${PREFIJO}-`)) throw new Error(`kit-tags: ${tag} no lleva el prefijo ${PREFIJO}-`);
+    if (!tag.startsWith(`${PREFIX}-`)) throw new Error(`kit-tags: ${tag} no lleva el prefijo ${PREFIX}-`);
     mapa[tag] = `${componentPath(tag)}${tag}.js`;
   }
   return mapa;

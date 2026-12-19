@@ -11,23 +11,23 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/__REPO__@__SHA__/dist/cdn/build/construir-app.ts';
-import { APP_TAGS, routeMap, PREFIJO, CRITICAL_SHELL, startupTags } from '../js/kit-tags.ts';
+import { APP_TAGS, routeMap, PREFIX, CRITICAL_SHELL, startupTags } from '../js/kit-tags.ts';
 
 // La ruta publicada de un tag (en `RUTAS`) no lleva extensión: aquí se pasa a su fuente `.ts`.
 const fuente = (rel: string) => `${rel.startsWith('js/') ? `src/${rel}` : rel}.ts`;
 // El módulo que el HTML importa al arrancar (`import('./dist/cdn/js/kit-tags.min.mjs')`).
-const MODULO_ARRANQUE = 'src/js/kit-tags.ts';
+const STARTUP_MODULE = 'src/js/kit-tags.ts';
 const raiz = join(import.meta.dirname!, '..', '..');
 const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { version?: string }).version ?? '0.1.0';
 
 const opts = {
   raiz,
-  prefijo: PREFIJO,
+  prefijo: PREFIX,
   planos: ['src/js/boot.ts'],
   tags: Object.fromEntries(Object.entries(routeMap()).map(([t, r]) => [t, fuente(r)])),
   html: [
     // La demo del plugin es la raíz (index.html): el shell compartido del kit (iswc-doc-demo + montarGaleria).
-    { archivo: 'index.html', kit: [...CRITICAL_SHELL], app: [...startupTags(), MODULO_ARRANQUE] },
+    { archivo: 'index.html', kit: [...CRITICAL_SHELL], app: [...startupTags(), STARTUP_MODULE] },
   ],
   // `registra`: los tags que publica la LIB y NO llevan su prefijo (los del kit: `iswc-*`). El loader del kit
   // los enruta con esta lista (protocolo 17, seccion 2.2). Se rellena sola: `APP_TAGS` es el registro de la LIB.
