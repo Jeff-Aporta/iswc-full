@@ -220,7 +220,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 
 ## Briefs
 
-- [README](briefs/refactor-plugins/README.md) — Un brief por tarea del plan [`../../../planes/REFACTOR-PLUGINS.md`].
+- [README](briefs/refactor-plugins/README.md) — Un brief por tarea del plan [`../../REFACTOR-PLUGINS.md`].
 - [T0-crear-master-iswc-full](briefs/refactor-plugins/T0-crear-master-iswc-full.md) — "T0 — Crear el master iswc-full"
 - [T1-alinear-checkout-nucleo](briefs/refactor-plugins/T1-alinear-checkout-nucleo.md) — "T1 — Alinear el checkout del nucleo con origin/main"
 - [T10-mapa-ecosistema-y-docs](briefs/refactor-plugins/T10-mapa-ecosistema-y-docs.md) — "T10 — Mapa del ecosistema y documentacion"
@@ -240,7 +240,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](agents/filosofia/iswc-base/README.md) — ISWC
 - [AGENTS](agents/filosofia/iswc-diagrams/AGENTS.md) — AGENTS.md — ISWC Diagrams
 - [README](agents/filosofia/iswc-diagrams/README.md) — ISWC Diagrams (iswd-)
-- [README](agents/scripts/README.md) — Las herramientas de los agentes del meta repo ISWC: re-anclaje de enlaces y verificación de la estructura (submódulos y CDN), con --ayuda, salida JSON y códigos 0/1/2.
+- [README](agents/scripts/README.md) — Las herramientas de los agentes del meta repo ISWC: re-anclaje de enlaces y verificación de la estructura (submódulos y CDN), con --help, salida JSON y códigos 0/1/2.
 
 ## Subproyectos
 
@@ -870,13 +870,13 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-ui-kit/src/js/components/iswu/ventas/README.md) — La venta: las órdenes, sus pagos y lo que se puede hacer con una orden ya cobrada.
 - [order-void](base/iswc-ui-kit/src/js/components/iswu/ventas/order-void.md) — tag: iswc-order-void
 - [README](base/iswc-ui-kit/view/estudio/README.md) — Vista autocontenida de la LIB: la página que junta los componentes de medios del plugin para
-- [REFACTOR-PLUGINS](planes/REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
-- [README](registro/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
+- [README](registry/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
 
 ## Documentación
 
 - [INFORME-REFACTOR-PLUGINS](INFORME-REFACTOR-PLUGINS.md) — Que se encontro, donde estaba, que dice y que falta. La base factual del plan REFACTOR-PLUGINS.md.
 - [README](README.md) — Meta repo del ecosistema ISWC: **une el kit y las apps en un solo sitio** y contiene la **capa de agentes
+- [REFACTOR-PLUGINS](REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
 
 ## Excepciones
 
