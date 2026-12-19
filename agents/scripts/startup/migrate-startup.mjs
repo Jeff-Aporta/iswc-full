@@ -44,7 +44,7 @@ const AYUDA = [
 ].join('\n');
 if (flag('help')) { console.log(AYUDA); process.exit(0); }
 
-const CDN_NUCLEO = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@' + PINS.nucleo + '/dist/cdn/core/loader.min.mjs';
+const CDN_CORE = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@' + PINS.core + '/dist/cdn/core/loader.min.mjs';
 
 /** Quita la carga manual de tags sueltos: L.load('iswc-x') y L.ensure('iswc-x'). */
 export function removeManualLoad(texto) {
@@ -133,7 +133,7 @@ export function canonicalStart(texto) {
 export function declarativeBlock(plugins) {
   const entradas = [...plugins.entries()].map(([repo, ts]) => {
     const info = PINS.kits[repo];
-    return { usuario: info.usuario, repo, sha: info.sha, tipo: 'componentes', tags: ts };
+    return { usuario: info.owner, repo, sha: info.sha, tipo: 'componentes', tags: ts };
   });
   if (!entradas.length) return '';
   return '  <script type="application/json" data-iswc-plugin>\n    ' +
@@ -147,7 +147,7 @@ const ARRANQUE = [
   '    // Arranque mínimo del kit: el loader (trae is-base.min.css y las paletas), los plugins declarados',
   '    // arriba y el autoloader, que define cada tag del kit o de sus plugins en cuanto aparece en la',
   '    // página. Sin listas de tags y sin cargas manuales: lo que se usa, se descarga; lo demás, no.',
-  "    const { iswcLoader: L } = await import('" + CDN_NUCLEO + "');",
+  "    const { iswcLoader: L } = await import('" + CDN_CORE + "');",
   "    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);",
   '    await L.observar();',
 ].join('\n');
@@ -160,7 +160,7 @@ export function migrate(texto, ruta = '') {
   if (info.forma === 'cdn-manual' && RE_BLOQUE_LOADER.test(t)) {
     const tags = usedTags(t);
     const plugins = pluginsOf(tags);
-    t = t.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn\/core\/loader\.min\.mjs/g, CDN_NUCLEO);
+    t = t.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn\/core\/loader\.min\.mjs/g, CDN_CORE);
     t = t.replace(/^[ \t]*import\s+['"][^'"\n]*\.min\.mjs['"];?[ \t]*\n/gm, '');
     t = removeManualLoad(t);
     if (RE_BLOQUE_LOADER.test(t)) t = t.replace(RE_BLOQUE_LOADER, () => ARRANQUE + '\n');

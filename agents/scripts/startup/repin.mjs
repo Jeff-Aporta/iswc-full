@@ -43,7 +43,7 @@ const CONST_BY_REPO = {
 
 /** Los pines publicados: repo -> SHA. */
 export function publishedPins() {
-  const out = new Map([['is-webcomponents', PINS.nucleo]]);
+  const out = new Map([['is-webcomponents', PINS.core]]);
   for (const [repo, info] of Object.entries(PINS.kits ?? {})) out.set(repo, info.sha);
   return out;
 }

@@ -85,7 +85,7 @@ los SHA viejos en el código y en las páginas. Reconoce las CUATRO formas en qu
 pin: la **URL** (`repo@<sha>`), la **declarativa** (`{"repo":"…","sha":"<sha>"}`, el bloque
 `data-iswc-plugin`), la **constante** (`ISWC_UI_SHA = '<sha>'`) y el **pin de una app**
 (`const PIN_KIT = '<sha>'`). No toca los historiales
-(`versionados/`, `briefs/`), los artefactos de medición (`medir-*.json`) ni los `dist/`
+(`versionados/`, `briefs/`), los artefactos de medición (`measure-*.json`) ni los `dist/`
 publicados. Después de re-pinear hay que **reconstruir** (el bloque de precarga lo
 escribe el build) y **volver a pasar el gate** del repo antes de publicar.
 
@@ -95,7 +95,7 @@ añadirlos a mano (`git add dist/cdn/_chunks`) o el `dist` publicado se queda si
 Cuando se publica el núcleo, el orden es:
 
 1. `deno task build` + `deno task test` en el núcleo; publicar.
-2. `node agents/scripts/startup/repin.mjs --root <raiz> --apply` sobre los consumidores.
+2. `node agents/scripts/startup/repin.mjs --root <root> --apply` sobre los consumidores.
 3. Reconstruir y gatear cada consumidor; publicar.
 4. Actualizar `agents/scripts/startup/startup-pins.json` con los pines ya publicados.
 

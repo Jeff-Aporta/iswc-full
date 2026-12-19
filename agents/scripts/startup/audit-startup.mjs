@@ -71,9 +71,9 @@ const IGNORE = new Set([
 
 /** Catálogo de tags del kit: núcleo (fijo) + los de cada plugin (del manifiesto local si existe). */
 const CATALOG = new Map();
-for (const t of PINS.nucleoTags ?? []) CATALOG.set(t, 'nucleo');
+for (const t of PINS.coreTags ?? []) CATALOG.set(t, 'core');
 for (const [repo, info] of Object.entries(PINS.kits ?? {})) {
-  for (const ruta of info.manifiestos ?? []) {
+  for (const ruta of info.manifests ?? []) {
     if (!existsSync(ruta)) continue;
     try {
       const manifiesto = JSON.parse(readFileSync(ruta, 'utf8'));
@@ -98,7 +98,7 @@ function pluginsOf(tags) {
   const out = new Map();
   for (const t of tags) {
     const repo = CATALOG.get(t);
-    if (!repo || repo === 'nucleo') continue;
+    if (!repo || repo === 'core') continue;
     if (!out.has(repo)) out.set(repo, []);
     out.get(repo).push(t);
   }
@@ -168,7 +168,7 @@ function violations(info, tags, ruta = '', rutaAbs = '') {
   const dueno = ownerOf(ruta);
   const externos = (info.cargaManualTags ?? []).filter((t) => {
     const o = CATALOG.get(t);
-    return o && o !== 'nucleo' && o !== dueno;
+    return o && o !== 'core' && o !== dueno;
   });
   if (externos.length) fallos.push('carga-manual');
   if (info.importsComponentes) fallos.push('imports-componentes');
@@ -180,7 +180,7 @@ function violations(info, tags, ruta = '', rutaAbs = '') {
   if (info.forma === 'cdn-manual' && !conDeclarativos && !arranqueEnBundle) fallos.push('sin-cargar-declarativos');
   if (usaLoader && !conObservador) fallos.push('sin-observador');
   if (info.kitEntero) fallos.push('kit-entero');
-  if (info.sha && info.sha !== PINS.nucleo) fallos.push('pin-viejo');
+  if (info.sha && info.sha !== PINS.core) fallos.push('pin-viejo');
   return [...new Set(fallos)];
 }
 
@@ -248,7 +248,7 @@ export function audit(raiz = ROOT) {
 
 /* ─────────────────────────── migración ─────────────────────────── */
 
-const CDN_NUCLEO = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@' + PINS.nucleo + '/dist/cdn/core/loader.min.mjs';
+const CDN_CORE = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@' + PINS.core + '/dist/cdn/core/loader.min.mjs';
 
 /** El import estático del loader (con sus comentarios de encima): lo sustituye el arranque canónico. */
 const RE_BLOQUE_LOADER = /(?:^[ \t]*\/\/[^\n]*\n)*[ \t]*import\s*\{[^}]*\}\s*from\s*['"][^'"]*loader\.min\.mjs['"];?[ \t]*\n/m;
@@ -257,7 +257,7 @@ const RE_BLOQUE_LOADER = /(?:^[ \t]*\/\/[^\n]*\n)*[ \t]*import\s*\{[^}]*\}\s*fro
 function declarativeBlock(plugins) {
   const entradas = [...plugins.entries()].map(([repo, ts]) => {
     const info = PINS.kits[repo];
-    return { usuario: info.usuario, repo, sha: info.sha, tipo: 'componentes', tags: ts };
+    return { usuario: info.owner, repo, sha: info.sha, tipo: 'componentes', tags: ts };
   });
   if (!entradas.length) return '';
   return '  <script type="application/json" data-iswc-plugin>\n    ' +
@@ -294,7 +294,7 @@ const STARTUP = [
   "    // Arranque mínimo del kit: el loader (trae is-base.min.css y las paletas), los plugins declarados",
   "    // arriba y el autoloader, que define cada tag del kit o de sus plugins en cuanto aparece en la",
   "    // página. Sin listas de tags y sin cargas manuales: lo que se usa, se descarga; lo demás, no.",
-  "    const { iswcLoader: L } = await import('" + CDN_NUCLEO + "');",
+  "    const { iswcLoader: L } = await import('" + CDN_CORE + "');",
   "    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);",
   "    await L.observar();",
 ].join('\n');
@@ -307,7 +307,7 @@ export function migrate(ruta, texto, tags) {
   let t = removeLooseStyles(texto);
   t = removeManualLoad(t);
   // el loader, al sha publicado
-  t = t.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn\/core\/loader\.min\.mjs/g, CDN_NUCLEO);
+  t = t.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn\/core\/loader\.min\.mjs/g, CDN_CORE);
   // el arranque canónico sustituye al import estático del loader (y a su comentario)
   if (!RE_BLOQUE_LOADER.test(t)) return null;
   t = t.replace(RE_BLOQUE_LOADER, () => STARTUP + '\n');

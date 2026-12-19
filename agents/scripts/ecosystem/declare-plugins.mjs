@@ -219,7 +219,7 @@ for (const f of htmls(root, [])) {
   for (const [repo, tags] of anteriores) {
     const info = pins.kits[repo];
     if (!info) { output.push('sin pin para ' + repo + ' en ' + rel); continue; }
-    entradas.push({ usuario: info.usuario, repo, sha: info.sha, tipo: 'componentes', tags: [...tags].sort() });
+    entradas.push({ usuario: info.owner, repo, sha: info.sha, tipo: 'componentes', tags: [...tags].sort() });
   }
   entradas.sort((a, b) => (a.repo < b.repo ? -1 : a.repo > b.repo ? 1 : 0));
   if (!entradas.length) { output.push('nada que declarar: ' + rel); continue; }
