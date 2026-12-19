@@ -74,7 +74,7 @@ curl -sI https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538
 # esperado: HTTP/2 200
 ```
 
-Está automatizado en [`agents/scripts/ecosystem/verify-structure.mjs`](../agents/scripts/ecosystem/verify-structure.mjs), que
+Está automatizado en [`agents/scripts/ecosystem/verify-structure.mjs`](../scripts/ecosystem/verify-structure.mjs), que
 forma parte del gate de este repo.
 
 **El mismo criterio aplica a `iswc-diagrams`**: es un plugin que se carga desde su propio repo, así que
@@ -97,7 +97,7 @@ La capa de agentes de los dos repos base se copió aquí y se **unificó por cri
 | --- | --- |
 | **Un solo documento** | Si el mismo `.md` existía en los dos repos, aquí hay **uno** con las dos versiones (o la del kit, que es la canónica) y **enlaces** al otro, no dos copias. |
 | **El canónico es el del kit** | El kit es la fuente; las apps se apoyan en él. La copia fijada de una app vive en su repo (`base/iswc-diagrams/agents/specs/iswc/kit/`). |
-| **Los enlaces apuntan a las rutas nuevas** | `agents/...` para la capa de agentes, `base/<repo>/...` para el código de cada submódulo. Lo hace [`agents/scripts/ecosystem/repath-links.mjs`](../agents/scripts/ecosystem/repath-links.mjs). |
+| **Los enlaces apuntan a las rutas nuevas** | `agents/...` para la capa de agentes, `base/<repo>/...` para el código de cada submódulo. Lo hace [`agents/scripts/ecosystem/repath-links.mjs`](../scripts/ecosystem/repath-links.mjs). |
 | **El índice es el gate** | [`AGENTS.md`](../../AGENTS.md) enlaza **todos** los `.md` del repo (cero huérfanos). Lo comprueba `migrar-agents.mjs --verificar-indice`. |
 
 ### Cómo se mantiene al día
@@ -117,7 +117,7 @@ comentarios y documentos, en **español**:
 | --- | --- | --- |
 | Los scripts de la capa | inglés (ficheros, carpetas, identificadores, flags) | `agents/scripts/{startup,ecosystem,format,service}/` |
 | Las claves de `base/PINES.json` | inglés (`submodule`, `mode`, `cdnPins`, `registryPin`…) | [`base/PINES.json`](../../base/PINES.json) |
-| Las claves de `agents/scripts/startup/startup-pins.json` | inglés (`core`, `owner`, `label`, `manifests`) | [`startup-pins.json`](../agents/scripts/startup/startup-pins.json) |
+| Las claves de `agents/scripts/startup/startup-pins.json` | inglés (`core`, `owner`, `label`, `manifests`) | [`startup-pins.json`](../scripts/startup/startup-pins.json) |
 | Los `.md` (specs, runbooks, skills) | **español** (se quedan con su nombre) | toda la capa |
 | El **registro de plugins** (`registry/plugins.json`) | **intacto**: es la copia del registro publicado del kit y sus claves son contrato con el loader | [`registry/plugins.json`](../../registry/plugins.json) |
 
