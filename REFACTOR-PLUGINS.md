@@ -9,7 +9,7 @@ tags: [iswc, plugins, plan, iswc-full]
 > Plan maestro del repo `iswc-full`. **Manda sobre cualquier otro documento** de este repo y sobre
 > los briefs de `briefs/refactor-plugins/`. Los subagentes lo leen con la linea
 > `PLAN: REFACTOR-PLUGINS.md#seccion`.
-> La base factual (que se encontro, donde, que dice) esta en `../INFORME-REFACTOR-PLUGINS.md`.
+> La base factual (que se encontro, donde, que dice) esta en `docs/INFORME-REFACTOR-PLUGINS.md`.
 > El protocolo que YA existe y que este plan usa es el **protocolo 17** del kit:
 > `agents/skills/iswc-foundation/references/17-protocolo-plugins.md`.
 

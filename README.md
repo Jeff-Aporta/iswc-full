@@ -17,7 +17,8 @@ el código vive en los repos base, aquí como **submódulos git**.
 | El **estado** del ecosistema (repos, SHA, tags y pendientes) | [`agents/specs/ESTADO-ECOSISTEMA.md`](agents/specs/ESTADO-ECOSISTEMA.md) | este repo |
 | La **copia del registro** de plugins (la fuente es el kit) | [`registry/plugins.json`](registry/plugins.json) | este repo |
 | Los **repos apartados** (los clones viejos: no se borran, se apartan) | [`agents/specs/APARTADOS.md`](agents/specs/APARTADOS.md) | este repo |
-| El **plan y el informe del refactor a plugins** | [`REFACTOR-PLUGINS.md`](REFACTOR-PLUGINS.md) · [`INFORME-REFACTOR-PLUGINS.md`](INFORME-REFACTOR-PLUGINS.md) · [`briefs/refactor-plugins/`](briefs/refactor-plugins/) | este repo |
+| El **plan y el informe del refactor a plugins** | [`REFACTOR-PLUGINS.md`](REFACTOR-PLUGINS.md) · [`docs/INFORME-REFACTOR-PLUGINS.md`](docs/INFORME-REFACTOR-PLUGINS.md) · [`briefs/refactor-plugins/`](briefs/refactor-plugins/) | este repo |
+| La **documentación** (los informes y los datos de los trabajos ya cerrados) | [`docs/`](docs/) | este repo |
 | El **índice maestro** (todos los `.md`, cero huérfanos) | [`AGENTS.md`](AGENTS.md) | este repo |
 | La **estructura** y el aviso del CDN | [`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md) | este repo |
 
@@ -50,7 +51,8 @@ iswc-full/
 ├── registry/            copia del registro de plugins (plugins.json)
 ├── REFACTOR-PLUGINS.md   el plan del refactor a plugins
 ├── briefs/              los briefs de sus tareas
-├── INFORME-REFACTOR-PLUGINS.md  informe del refactor a plugins
+├── docs/                la documentación del repo (con su índice)
+│   └── INFORME-REFACTOR-PLUGINS.md  informe del refactor a plugins
 ├── base/
 │   ├── PINES.json       los SHA fijados (submódulos y CDN)
 │   ├── README.md        qué es cada submódulo y cómo se actualiza
