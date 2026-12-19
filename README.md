@@ -48,7 +48,8 @@ iswc-full/
 ├── .agents.json         excepciones al estándar de agentes
 ├── .dsh-agentes.json    gate del repo
 ├── registry/            copia del registro de plugins (plugins.json)
-├── planes/ briefs/      el plan del refactor a plugins y los briefs de sus tareas
+├── REFACTOR-PLUGINS.md   el plan del refactor a plugins
+├── briefs/              los briefs de sus tareas
 ├── INFORME-REFACTOR-PLUGINS.md  informe del refactor a plugins
 ├── base/
 │   ├── PINES.json       los SHA fijados (submódulos y CDN)

@@ -179,7 +179,7 @@ continuacion de la §2 del protocolo 17):
 ```
 iswc-full/
   README.md  AGENTS.md
-  planes/            REFACTOR-PLUGINS.md (este) + los planes questown
+  REFACTOR-PLUGINS.md  este plan + los planes que hay
   briefs/            refactor-plugins/T*.md
   agents/
     ARQUITECTURA.md          la tabla de repos, el arbol y el flujo de carga
