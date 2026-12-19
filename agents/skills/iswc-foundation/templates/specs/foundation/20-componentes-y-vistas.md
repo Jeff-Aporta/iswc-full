@@ -29,9 +29,9 @@ ejemplo vivo en la galería.
 
 **`<__PREFIJO__-app>` — shell** `[W-CAT-01]`: barra con la marca y el conmutador de tema; debajo, el shell de la vista activa. `props = { vista }` (`"hola"` por defecto; una vista sin shell cae en `hola`).
 
-**`<__PREFIJO__-hola-mundo>` — título** `[W-CAT-04]`: un título «Hola mundo». Sin props, atributos ni eventos. Es el molde mínimo de un componente.
+**`<__PREFIJO__-hello-world>` — título** `[W-CAT-04]`: un título «Hola mundo». Sin props, atributos ni eventos. Es el molde mínimo de un componente.
 
-**`<__PREFIJO__-hola>` — bienvenida (shell de `hola`)** `[W-CAT-02]`: portada con cejilla «__TITULO__ · ISWC», el título `<__PREFIJO__-hola-mundo>`, un lema, el botón «Ver cómo está hecha», cuatro chips (Vanilla, Deno, Zod, SCSS) y cuatro tarjetas: Componentes, Vistas, Tipos, Pruebas (icono, título y texto cada una).
+**`<__PREFIJO__-hola>` — bienvenida (shell de `hola`)** `[W-CAT-02]`: portada con cejilla «__TITULO__ · ISWC», el título `<__PREFIJO__-hello-world>`, un lema, el botón «Ver cómo está hecha», cuatro chips (Vanilla, Deno, Zod, SCSS) y cuatro tarjetas: Componentes, Vistas, Tipos, Pruebas (icono, título y texto cada una).
 
 **Modal de la bienvenida** `[W-CAT-03]`: «Ver cómo está hecha» abre un modal «Cómo está hecha» con la regla de los cuatro archivos y los comandos para empezar (`deno install`, `deno task build`, `deno task serve`, `deno task test:all`, uno por línea con su propósito alineado). «Entendido», Esc o un clic fuera lo cierran. Abrir y cerrar se avisan con `__PREFIJO__-hola-modal { abierto }`. `props = { modal = false }` lo abre o cierra desde fuera sin repintar el resto.
 

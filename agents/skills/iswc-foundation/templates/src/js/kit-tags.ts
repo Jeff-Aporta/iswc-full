@@ -37,7 +37,7 @@ export const PREFIX = '__PREFIJO__';
 export const APP_TAGS = ['__PREFIJO__-app'] as const;
 
 export const VIEW_TAGS = {
-  hola: ['__PREFIJO__-hola-mundo', '__PREFIJO__-hola'],
+  hola: ['__PREFIJO__-hello-world', '__PREFIJO__-hola'],
 } as const satisfies Record<string, readonly `__PREFIJO__-${string}`[]>;
 
 /**

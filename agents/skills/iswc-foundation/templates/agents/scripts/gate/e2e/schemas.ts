@@ -74,7 +74,7 @@ export const GeneratorParamsSchema = z.object({
 export type GeneratorParams = z.infer<typeof GeneratorParamsSchema>;
 
 /**
- * Servidor — los tipos de `servidor.ts` (Zod + `z.infer`).
+ * Servidor — los tipos de `server.ts` (Zod + `z.infer`).
  */
 
 export type Server = { base: string; apagar: () => Promise<void> };

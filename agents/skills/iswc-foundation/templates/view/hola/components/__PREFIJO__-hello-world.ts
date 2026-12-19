@@ -1,7 +1,7 @@
-// @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/view/hola/components/__PREFIJO__-hola-mundo.ts
+// @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/view/hola/components/__PREFIJO__-hello-world.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
- * <__PREFIJO__-hola-mundo> — el componente más simple posible: un título «Hola mundo».
+ * <__PREFIJO__-hello-world> — el componente más simple posible: un título «Hola mundo».
  *
  * Es la referencia mínima del estándar: un componente = 4 archivos hermanos (este .ts, su .scss, su
  * .md y su .json), registrado UNA vez en `src/js/kit-tags.ts` (VIEW_TAGS.hola) y en la galería
@@ -14,7 +14,7 @@ const PLANTILLA = document.createElement('template');
 PLANTILLA.innerHTML = '<h1 class="titulo" part="titulo">Hola mundo</h1>';
 
 class __CLASE__HolaMundo extends IswcElement {
-  static tag = '__PREFIJO__-hola-mundo';
+  static tag = '__PREFIJO__-hello-world';
   static css = css;
   static template = PLANTILLA;
 }

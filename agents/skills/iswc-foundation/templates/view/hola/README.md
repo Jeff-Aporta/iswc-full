@@ -15,7 +15,7 @@ view/hola/
 
 | Dentro | Fuera |
 | --- | --- |
-| Bienvenida (portada, tarjetas, modal) y el título `<__PREFIJO__-hola-mundo>` | Navegación (la decide `<__PREFIJO__-app>`) |
+| Bienvenida (portada, tarjetas, modal) y el título `<__PREFIJO__-hello-world>` | Navegación (la decide `<__PREFIJO__-app>`) |
 
 - **Shell**: `<__PREFIJO__-hola>`; la app solo conoce el shell (`SHELLS` en `__PREFIJO__-app.ts`).
 - **Registro**: `VIEW_TAGS.hola` en `src/js/kit-tags.ts`.

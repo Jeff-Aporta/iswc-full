@@ -1,7 +1,7 @@
-// @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/scripts/gate/e2e/servidor.ts
+// @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/scripts/gate/e2e/server.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
- * servidor.ts — autoservidor estático de la app para los e2e (convención de puertos del kit).
+ * server.ts — autoservidor estático de la app para los e2e (convención de puertos del kit).
  *
  *   - `E2E_BASE_URL` fijada → no se levanta nada (servidor externo).
  *   - Si no, puerto `E2E_PORT` (default 8851; 8850+ = front e2e, 8800-8849 = APIs). Si ese puerto ya

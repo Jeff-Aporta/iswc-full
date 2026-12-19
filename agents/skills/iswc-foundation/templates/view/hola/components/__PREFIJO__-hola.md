@@ -6,7 +6,7 @@ description: Pantalla de bienvenida de __TITULO__ (shell de la vista `hola`). Ú
 
 # `<__PREFIJO__-hola>`
 
-Portada de la app: cejilla, título `<__PREFIJO__-hola-mundo>`, lema, botón «Ver cómo está hecha»,
+Portada de la app: cejilla, título `<__PREFIJO__-hello-world>`, lema, botón «Ver cómo está hecha»,
 chips y cuatro tarjetas con las piezas del estándar. El botón abre un modal con la regla de los
 cuatro archivos y los comandos para empezar. Datos en `../utils/bienvenida.ts`.
 
@@ -17,7 +17,7 @@ cuatro archivos y los comandos para empezar. Datos en `../utils/bienvenida.ts`.
   #shadow-root
     <section part="hero">
       <p class="kicker">
-      <__PREFIJO__-hola-mundo id="titulo">
+      <__PREFIJO__-hello-world id="titulo">
       <p class="lede">
       <iswc-button id="abrir-modal">Ver cómo está hecha</iswc-button>
       <iswc-tag> ×4

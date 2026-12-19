@@ -3,7 +3,7 @@
 /**
  * <__PREFIJO__-hola> — pantalla de bienvenida (shell de la vista `hola`).
  *
- * Portada hecha solo con piezas del kit (`iswc-*`) y el título `<__PREFIJO__-hola-mundo>`. El botón
+ * Portada hecha solo con piezas del kit (`iswc-*`) y el título `<__PREFIJO__-hello-world>`. El botón
  * «Ver cómo está hecha» abre un modal (`iswc-dialog`) con lo esencial del estándar.
  *
  * Patrones que muestra:
@@ -19,7 +19,7 @@ import css from 'iswc:css';
 import { Component, html } from '../../../src/js/base/component.js';
 import type { __CLASE__HolaProps } from '../../../src/js/consts/schemas.js';
 import { features, startScript } from '../utils/bienvenida.js';
-import './__PREFIJO__-hola-mundo.js';
+import './__PREFIJO__-hello-world.js';
 
 class __CLASE__Hola extends Component<__CLASE__HolaProps> {
   static tag = '__PREFIJO__-hola';
@@ -43,7 +43,7 @@ class __CLASE__Hola extends Component<__CLASE__HolaProps> {
     root.append(html`
       <section class="hero" part="hero" aria-labelledby="titulo">
         <p class="kicker">__TITULO__ · iswc</p>
-        <__PREFIJO__-hola-mundo id="titulo"></__PREFIJO__-hola-mundo>
+        <__PREFIJO__-hello-world id="titulo"></__PREFIJO__-hello-world>
         <p class="lede">App de web components sobre el kit iswc-base: vanilla, Deno y un estándar común para todas las apps.</p>
         <div class="acciones">
           <iswc-button id="abrir-modal" color="brand" variant="filled" oniswc-click=${open}>

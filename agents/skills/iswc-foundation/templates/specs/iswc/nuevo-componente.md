@@ -70,7 +70,7 @@ define(__CLASE__X);
   escribe el atributo a mano, ni el mismo atributo en `static observed`.
 - Estático (sin props ni atributos): `class X extends IswcElement`
   (`import { IswcElement, define } from '@jeff-aporta/iswc-base/core/iswc-element.min.mjs'`) con `static template`.
-  Referencia: `<__PREFIJO__-hola-mundo>`.
+  Referencia: `<__PREFIJO__-hello-world>`.
 - Los estáticos van sin `override` (el molde llega como JS publicado y TypeScript no los ve declarados); los
   métodos (`onConnected`, `pintar`, `inicial`, `parcial`) sí lo llevan.
 - Nunca `adoptCss`, `<link>` a la hoja hermana ni `fetch` del CSS: eso era la base anterior al molde.

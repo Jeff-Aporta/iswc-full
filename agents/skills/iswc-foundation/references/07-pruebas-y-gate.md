@@ -51,7 +51,7 @@ Los jueces opcionales (semántica local, JEV, LLM): [[12-jueces|12-jueces.md]].
 
 ## E2E con Stagehand (`agents/scripts/gate/e2e/`)
 
-- `run.ts`: asegura servidor (`servidor.ts`: `E2E_BASE_URL` externa, o puerto 8851+ — reusa uno vivo
+- `run.ts`: asegura servidor (`server.ts`: `E2E_BASE_URL` externa, o puerto 8851+ — reusa uno vivo
   y lo deja vivo; si lo levanta, lo apaga), fija `E2E_BASE_URL` y corre `agents/tests/e2e/*.test.ts`, cada
   archivo en su proceso. `E2E_FILES=a,b` filtra; `E2E_HEADLESS=false` muestra el navegador.
 - `harness.ts`: `abrir(ruta)` (lanza Chromium con `localBrowser`, adjunta `Stagehand.create({ browser })`
