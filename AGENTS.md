@@ -9,6 +9,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
   están en este repo; su repo de GitHub no se borra, tiene un pin CDN vivo).
 - **La capa de agentes** (`agents/`): las `specs/`, `skills/`, `runbooks/` y `scripts/` de los dos repos base,
   **consolidadas y unificadas**, más la filosofía de cada repo (`agents/filosofia/`).
+- **La documentación** (`docs/`): los informes y los datos de los trabajos ya cerrados, con su índice en
+  [`docs/README.md`](docs/README.md).
 - Los **pines** ([`base/PINES.json`](base/PINES.json)) y la estructura ([`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md)).
 
 ## Reglas duras (no negociables)
@@ -870,11 +872,12 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-ui-kit/src/js/components/iswu/ventas/README.md) — La venta: las órdenes, sus pagos y lo que se puede hacer con una orden ya cobrada.
 - [order-void](base/iswc-ui-kit/src/js/components/iswu/ventas/order-void.md) — tag: iswc-order-void
 - [README](base/iswc-ui-kit/view/estudio/README.md) — Vista autocontenida de la LIB: la página que junta los componentes de medios del plugin para
+- [INFORME-REFACTOR-PLUGINS](docs/INFORME-REFACTOR-PLUGINS.md) — Que se encontro, donde estaba, que dice y que falta. La base factual del plan REFACTOR-PLUGINS.md.
+- [README](docs/README.md) — El índice de la documentación del meta repo: qué hay en docs/ y para qué sirve cada documento.
 - [README](registry/README.md) — Copia del registro de plugins del kit (que plugin trae cada tag, de que repo y con que SHA). La fuente unica es el kit: base/is-webcomponents/scripts/plugins.json.
 
 ## Documentación
 
-- [INFORME-REFACTOR-PLUGINS](INFORME-REFACTOR-PLUGINS.md) — Que se encontro, donde estaba, que dice y que falta. La base factual del plan REFACTOR-PLUGINS.md.
 - [README](README.md) — Meta repo del ecosistema ISWC: **une el kit y las apps en un solo sitio** y contiene la **capa de agentes
 - [REFACTOR-PLUGINS](REFACTOR-PLUGINS.md) — Arquitectura destino, las 3 categorias, el mapa de repos, el mecanismo del loader y la tabla de tareas T0..T10.
 
