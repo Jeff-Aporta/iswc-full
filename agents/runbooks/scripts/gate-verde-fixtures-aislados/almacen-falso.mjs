@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * almacen-falso.mjs — comprueba (y arregla) el `localStorage` de mentira de las pruebas.
  *

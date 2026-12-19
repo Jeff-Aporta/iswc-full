@@ -178,7 +178,7 @@ continuacion de la §2 del protocolo 17):
 
 ```
 iswc-full/
-  README.md  AGENTS.md
+  .md  AGENTS.md
   planes/            REFACTOR-PLUGINS.md (este) + los planes questown
   briefs/            refactor-plugins/T*.md
   agents/
@@ -260,7 +260,7 @@ El SHA de un plugin vive en **un solo sitio**: el registro.
 
 | # | Tarea | Que toca | Riesgo | Nodo | Quien |
 |---|---|---|---|---|---|
-| **T0** | Crear el master `iswc-full` | `iswc-full/` (nuevo repo privado), `README.md`, `AGENTS.md`, `agents/ARQUITECTURA.md`, `.gitmodules` | bajo | PC | ** aqui** |
+| **T0** | Crear el master `iswc-full` | `iswc-full/` (nuevo repo privado), `.md`, `AGENTS.md`, `agents/ARQUITECTURA.md`, `.gitmodules` | bajo | PC | ** aqui** |
 | **T1** | Alinear el checkout del nucleo | `<raiz-local>/transversales/iswc-base`: traer `origin/main` sin perder trabajo ajeno | **alto** (39 ficheros modificados de otro) | PC | aqui (OJO) |
 | **T2** | Traer los repos de dominio al estudio | clonar `iswc-datos` y `iswc-medios`; actualizar `iswc-diagrams` a `origin/main` | medio | PC | **cola 4399** |
 | **T3** | Ratificar las 3 categorias y el mapa | `iswc-full/agents/specs/PLUGIN-CATEGORIAS.md` + `registro/plugins.json` | bajo | PC | ** aqui** (decision) |

@@ -1,5 +1,5 @@
 // @vendor 2026-10-13T16:24:33.496Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/tools/create-iswc-app.ts
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * create-iswc-app — crea una app iswc nueva con el estándar iswc-foundation (el «create-react-app» del kit).
  *
@@ -156,5 +156,5 @@ Siguiente:
   deno task serve        → http://127.0.0.1:${MARCAS.__PUERTO__}/  (galería: /view/demo/)
   deno task test:all
 
-Agentes: AGENTS.md → agents/specs/README.md → specs/iswc/ (nuevo-componente, demo-componente, nueva-vista, actualizar-pin).
+Agentes: AGENTS.md → agents/specs/.md → specs/iswc/ (nuevo-componente, demo-componente, nueva-vista, actualizar-pin).
 `);

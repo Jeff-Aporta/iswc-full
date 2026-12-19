@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 // vistas-y-demo.test.ts — el guardián de la regla de vistas y demo (autor, 10-dic-2026).
 //
 //   W-VD-01  toda carpeta de `view/` tiene `index.html` (en `view/` solo hay vistas)

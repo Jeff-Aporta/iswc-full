@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * deno-dir.mjs — prepara las cachés que el gate necesita ESCRIBIBLES.
  *

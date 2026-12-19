@@ -1,6 +1,6 @@
 import type { Estado } from "./schemas.ts";
 // @vendor 2026-10-13T14:13:48.240Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/src/js/boot.ts
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * boot.ts — tema y paleta ANTES del primer pintado. Script plano (IIFE), síncrono en <head>.
  *

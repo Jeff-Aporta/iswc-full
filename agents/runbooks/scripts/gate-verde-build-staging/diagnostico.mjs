@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * diagnostico.mjs — el estado del build del kit: staging de SCSS, DENO_DIR y builds a la vez.
  *

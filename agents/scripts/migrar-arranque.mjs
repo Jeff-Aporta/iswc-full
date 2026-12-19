@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/scripts/README.md
+// @contexto INDICE.md · agents/scripts/.md
 /**
  * migrar-arranque.mjs — pasa una página al ARRANQUE MÍNIMO del kit ISWC.
  *

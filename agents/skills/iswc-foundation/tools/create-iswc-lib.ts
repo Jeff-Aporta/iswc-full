@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * create-iswc-lib — crea una LIB iswc (plugin del kit) nueva con el estándar iswc-foundation.
  *
@@ -348,6 +348,6 @@ Siguiente:
   deno task serve        → http://127.0.0.1:${MARCAS.__PUERTO__}/  (galería en la raíz)
   deno task test:all
 
-Agentes: AGENTS.md → agents/specs/README.md → specs/iswc/ (nuevo-componente, demo-componente, nueva-vista, actualizar-pin).
+Agentes: AGENTS.md → agents/specs/.md → specs/iswc/ (nuevo-componente, demo-componente, nueva-vista, actualizar-pin).
 Para mover dominios del núcleo a esta LIB: migrar-a-plugin (ver references/18-crear-lib.md).
 `);

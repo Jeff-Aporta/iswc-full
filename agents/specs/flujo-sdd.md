@@ -17,7 +17,7 @@ spec (qué) → tasks (cómo) → ejecución en src/ → gate (agents/tests/)
 Antes de tocar código. Salida: `specs/<dominio>/spec.md` con contexto, requerimientos (`S-Xn`), contratos y tabla de aceptación.
 
 - **Feature en dominio existente** → sección nueva en ese `spec.md`.
-- **Dominio nuevo** → carpeta `specs/<dominio>/spec.md` + fila en [[agents/specs/README|README.md]].
+- **Dominio nuevo** → carpeta `specs/<dominio>/spec.md` + fila en [[agents/specs/.md|.md]].
 - **Sesión fechada** → `docs/superpowers/specs/AAAA-MM-DD-<tema>.md`. Al cerrar, fusionar al spec del dominio o ADR.
 
 Plantilla: [[spec.template|plantillas/spec.template.md]].

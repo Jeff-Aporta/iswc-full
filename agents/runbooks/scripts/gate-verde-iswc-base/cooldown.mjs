@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * cooldown.mjs — FUERZA el cooldown de las pruebas que se quieren volver a correr.
  *

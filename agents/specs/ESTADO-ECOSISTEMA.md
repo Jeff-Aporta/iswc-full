@@ -108,4 +108,4 @@ no un rojo: ese repo no esta en esta maquina. Se le dice donde esta la raiz del 
 - [[agents/ARQUITECTURA|ARQUITECTURA.md]] — la arquitectura final y el flujo de carga.
 - [[agents/specs/ecosistema/spec|ecosistema/spec.md]] — las reglas del ecosistema.
 - [[agents/specs/iswc-full-estructura|iswc-full-estructura.md]] — la estructura del maestro y el aviso del CDN.
-- [[registro/README|registro/README.md]] — la copia del registro de plugins.
+- [[registro/.md|registro/.md]] — la copia del registro de plugins.

@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * schemas.ts — los tipos y los schemas de `src/js`
  *

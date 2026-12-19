@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * demo-verificar.ts — el guardián de la demo compartida (W-DEMO-01..04) sobre el playground de la app.
  *

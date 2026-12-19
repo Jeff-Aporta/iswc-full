@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/scripts/README.md
+// @contexto INDICE.md · agents/scripts/.md
 /**
  * auditar-kits.mjs — auditoria visual y de accesibilidad de los kits ISWC en Chromium headless.
  *

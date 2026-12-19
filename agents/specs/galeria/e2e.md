@@ -6,7 +6,7 @@ aliases: [e2e]
 
 # E2E de la galería (Stagehand + MiniMax) — spec consolidada
 
-La información operativa del e2e vive AQUÍ (no hay `README.md` en
+La información operativa del e2e vive AQUÍ (no hay `.md` en
 `src/utils/health/e2e`). Todo lo demás está en `base/is-webcomponents/src/utils/system` (toons,
 controles) y `src/utils/health/e2e/` (runner + tests).
 

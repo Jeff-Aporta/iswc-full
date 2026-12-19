@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/scripts/README.md
+// @contexto INDICE.md · agents/scripts/.md
 /**
  * repinnar.mjs — deja los pines del kit al día en el código vivo (sin reescribir la historia).
  *

@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/scripts/README.md
+// @contexto INDICE.md · agents/scripts/.md
 /**
  * preparar-e5.mjs — deja el ENTORNO listo para el juez semantico (embeddings e5, local y gratis).
  *

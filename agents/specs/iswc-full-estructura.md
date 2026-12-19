@@ -17,7 +17,7 @@ aliases: [estructura, iswc-full-estructura]
 | El **kit** (`iswc-*`) | [`base/is-webcomponents/`](../../base/is-webcomponents/) · GitHub: `Jeff-Aporta/is-webcomponents` | Los web components, el loader, los estilos y el build. **Es la fuente de publicación del CDN.** |
 | Los **plugins** (`iswu-`, `iswm-`, `iswdt-`, `iswd-`, `docs-`) | [`base/iswc-ui-kit/`](../../base/iswc-ui-kit/) · [`base/iswc-data-kit/`](../../base/iswc-data-kit/) · [`base/iswc-docs-kit/`](../../base/iswc-docs-kit/) | Los componentes de interfaz, medios, datos, diagramas y documentacion: los enruta el gateway del kit. |
 | La **capa de agentes** | [`agents/`](../) | `specs/`, `skills/`, `runbooks/`, `scripts/`, `herramientas/` y la filosofía de cada repo, **consolidada de los dos**. |
-| La puerta de entrada | [`AGENTS.md`](../../AGENTS.md) · [`README.md`](../../README.md) | Índice maestro (cero huérfanos) y mapa del repo. |
+| La puerta de entrada | [`AGENTS.md`](../../AGENTS.md) · [`.md`](../../.md) | Índice maestro (cero huérfanos) y mapa del repo. |
 
 Las dos bases viven en `base/*` de **dos maneras** (cambió el 4-dic-2026, cuando se consolidaron):
 

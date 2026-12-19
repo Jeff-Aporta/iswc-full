@@ -121,7 +121,7 @@ El detalle (que SHA pinea quien y que hacer en su lugar) esta en
 | El bloque «Los md que cubre esta skill» de cada `SKILL.md` | `deno task skills:ecosistema` | kit |
 | Que el mapa siga siendo cierto | `deno task verificar:ecosistema` | kit |
 | El registro de plugins (que plugin trae cada tag) | `agents/scripts/plugins.json` → `dist/cdn/plugins.json` (build) | kit |
-| La copia del registro en este repo | copia de `agents/scripts/plugins.json` del kit ([[registro/README|registro/README.md]]) | este repo |
+| La copia del registro en este repo | copia de `agents/scripts/plugins.json` del kit ([[registro/.md|registro/.md]]) | este repo |
 | El indice maestro de este repo | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta> --aplicar` | este repo |
 
 Los enlaces **del kit** son relativos; los de **otro repo**, URL absoluta (raw si el repo es publico,

@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 // vendor-controllers.test.ts — guardián del FRONT de la app: no puede vendorizar controllers de DER
 // ni importarlos directamente.
 //

@@ -1,6 +1,6 @@
 import type { PruebaRojaDsh, CommitDsh, UltimoVerdeDsh, CtxTestsDsh } from "./schemas.ts";
 // @vendor 2026-12-02T22:55:00.000Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/scripts/gate/plantilla-tests-dsh.ts
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * plantilla-tests-dsh.ts — el CONTEXTO que recibe el agente dsh cuando el gate sale rojo
  * (plan maestro «PLAN-TRIGGERS-AGENTES» §3.3).

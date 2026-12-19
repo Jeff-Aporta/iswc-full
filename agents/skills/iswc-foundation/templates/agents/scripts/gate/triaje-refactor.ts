@@ -1,6 +1,6 @@
 import type { MedidaTriaje } from "./schemas.ts";
 // @vendor 2026-12-02T22:55:00.000Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/scripts/gate/triaje-refactor.ts
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * triaje-refactor.ts — el UMBRAL del triaje de refactor (plan maestro «PLAN-TRIGGERS-AGENTES»
  * §3.3, punto 3): funciones puras, sin ficheros ni git, para que el agente (y las pruebas) decidan

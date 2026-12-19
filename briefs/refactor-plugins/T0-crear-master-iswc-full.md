@@ -36,27 +36,27 @@ encargos. Modelo: `<raiz-local>/transversales/muestralo-full` (que ya tiene `age
 
    ```
    iswc-full/
-     README.md
+     .md
      AGENTS.md
      .gitattributes
      .gitignore
      .gitmodules
      agents/ARQUITECTURA.md
-     agents/specs/README.md
+     agents/specs/.md
      agents/specs/PLUGIN-CATEGORIAS.md
      agents/specs/ESTADO-ECOSISTEMA.md
-     agents/runbooks/README.md
-     agents/scripts/README.md
+     agents/runbooks/.md
+     agents/scripts/.md
      base/            (vacio: los sub-repos entran como submodulos en T2)
-     registro/README.md
+     registro/.md
      registro/plugins.json
      plantillas/README.md
      planes/          (ya existe: el plan)
      briefs/          (ya existe: estos briefs)
-     briefs/refactor-plugins/README.md
+     briefs/refactor-plugins/.md
    ```
 
-4. **Escribir `README.md`** (la portada): que es el master del kit ISWC, que el nucleo es
+4. **Escribir `.md`** (la portada): que es el master del kit ISWC, que el nucleo es
    `Jeff-Aporta/is-webcomponents`, que los plugins son `iswc-diagrams` / `iswc-datos` /
    `iswc-medios` / `iswc-ui`, y que el plan manda: `planes/REFACTOR-PLUGINS.md`.
 5. **Escribir `AGENTS.md`** (el indice maestro que leen los agentes): las reglas del equipo
@@ -80,10 +80,10 @@ encargos. Modelo: `<raiz-local>/transversales/muestralo-full` (que ya tiene `age
 - [ ] `git status` sale limpio y `git log --oneline -1` muestra **un** commit con el mensaje
       `chore(master): el master del kit ISWC (iswc-full)`.
 - [ ] El commit **no** lleva `Co-Authored-By:` ni ningun trailer de co-autor.
-- [ ] `README.md`, `AGENTS.md` y `agents/ARQUITECTURA.md` nombran los 5 repos (kit + 4 plugins) y
+- [ ] `.md`, `AGENTS.md` y `agents/ARQUITECTURA.md` nombran los 5 repos (kit + 4 plugins) y
       el plan.
 - [ ] No aparece **ninguna ruta absoluta de maquina** en los ficheros versionados (se usa `<raiz-local>`).
-- [ ] `grep -riE "D:[/\\\\]VPS|C:[/\\\\]Users" README.md AGENTS.md agents/` no devuelve nada.
+- [ ] `grep -riE "D:[/\\\\]VPS|C:[/\\\\]Users" .md AGENTS.md agents/` no devuelve nada.
 
 ## QUE NO HACER
 

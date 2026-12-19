@@ -27,7 +27,7 @@ aliases: [estandar-homogenizacion, estructura, docs agents]
    `agents/`, `agents/specs/`, `agents/runbooks/`) tiene que estar enlazado. La tabla sale de los ficheros reales: no se
    inventa nada.
 4. **Apps ISWC**: ademas, cada vista de `base/iswc-diagrams/view/` (la galeria `base/iswc-diagrams/view/demo/` no es una vista) lleva `index.html`
-   y `README.md`; cada componente, sus cuatro archivos (`.ts`, `.scss`, `.md`, `.json`).
+   y `.md`; cada componente, sus cuatro archivos (`.ts`, `.scss`, `.md`, `.json`).
 5. **No se borra ni se mueve nada**: lo que ya existe se enlaza. No se degradan pruebas ni se saltan gates.
 
 ## Comandos (los mismos en PC y en VPS)
@@ -53,4 +53,4 @@ node dsh-homogenize/tools/inventario-homogenizacion.mjs --repo <repo> --verifica
   las filas que falten al `AGENTS.md` (no lo regeneres si esta escrito a mano) y vuelve a comprobar.
 - **El generador no crea `base/iswc-diagrams/docs/`**: mira que la ruta del repo sea correcta y que el repo tenga permisos de
   escritura.
-- **Una vista aparece como incompleta**: le faltan `index.html` o `README.md` en `view/<vista>/`.
+- **Una vista aparece como incompleta**: le faltan `index.html` o `.md` en `view/<vista>/`.

@@ -15,7 +15,7 @@ disparadores:
 
 > Ubicacion: este runbook vive en el **meta repo** (`agents/runbooks/`). Los runbooks se mantienen en el repo al
 > que pertenecen (el kit, en `base/is-webcomponents/agents/runbooks/`) y su copia vive aqui, en la capa
-> consolidada; cuando cambie el original, se vuelve a copiar aqui (ver `agents/runbooks/README.md`).
+> consolidada; cuando cambie el original, se vuelve a copiar aqui (ver `agents/runbooks/.md`).
 
 ## Para que sirve
 
@@ -237,7 +237,7 @@ Lo de **cuando se publica el nucleo** (orden de build, gate, re-pin y publicacio
 [`arranque-minimo.md`](arranque-minimo.md) y no se toca aqui.
 
 Este runbook vive en el meta repo (`agents/runbooks/`). Su copia en el kit
-(`base/is-webcomponents/agents/runbooks/`) y su fila en `agents/runbooks/README.md` se anaden cuando el
+(`base/is-webcomponents/agents/runbooks/`) y su fila en `agents/runbooks/.md` se anaden cuando el
 encargo lo permita: este encargo creaba solo este fichero.
 
 [[ENCARGO TERMINADO]]

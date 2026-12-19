@@ -18,7 +18,7 @@ tags: [iswc, vistas, demo]
 - Cada carpeta inmediatamente dentro de `view/` es una **vista** y tiene `index.html` en su raíz.
 - En `view/` **no se define ningún componente**: ni `.ts`/`.scss` de componente, ni carpeta
   `components/`. Tampoco la lógica sin DOM (`utils/`): vive en `src/js/`.
-- En `view/<v>/` solo queda: `index.html`, `README.md` (opcional) y los recursos de la página
+- En `view/<v>/` solo queda: `index.html`, `.md` (opcional) y los recursos de la página
   (imágenes, `.json` de la página). Los `.md`/`.json` de la ficha de un componente también salen
   de `view/`: la ficha vive con el componente, en `src/js/components/`.
 

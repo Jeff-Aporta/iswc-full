@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * hermeticidad.mjs — comprueba que nada versionado nombre una carpeta local de la máquina.
  *

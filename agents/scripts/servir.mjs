@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/scripts/README.md
+// @contexto INDICE.md · agents/scripts/.md
 /**
  * servir.mjs — el servidor estatico que necesita la medicion del arranque.
  *

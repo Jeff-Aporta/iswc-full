@@ -201,7 +201,7 @@ NO bloqueantes del perfil ISWC.
    - Plan completo del refactor ISWC 2026-09-08.
    - Decisión documentada para H5-H10 (MANTENER — improcedente).
 
-7. **`agents/specs/README.md`**
+7. **`agents/specs/.md`**
    - Enlace añadido a `iswc-refactor-plan.md`.
 
 ### Motor auditor (rama `main`)

@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * comparar-estructura — compara la ESTRUCTURA de dos proyectos ISWC (una LIB y otra) y dice qué falta o sobra.
  *
@@ -56,7 +56,7 @@ const DOMINIO_POR_DEFECTO = [
   'src/palettes', // las paletas (contenido)
   'view', // las vistas (salvo view/demo): se filtra por regla de segundo nivel
   'tests', // las pruebas del dominio (salvo iconos/ y vistas/): se filtra por regla de segundo nivel
-  'labs', // los labs (salvo README.md)
+  'labs', // los labs (salvo .md)
   'assets/iconify', // los iconos bajados (generados)
   'src/vendor', // las tools del kit vendorizadas (generadas)
   'specs/iswc/kit', // la skill del kit vendorizada (generada)
@@ -103,7 +103,7 @@ function esDominio(rel: string): boolean {
     if (carpeta === 'vistas' && !ESTRUCTURA_TESTS_FICHEROS.has(rel)) return true;
   }
   // `labs/`: el README es estructura; el resto, experimentos del dominio.
-  if (rel.startsWith('labs/') && rel !== 'labs/README.md') return true;
+  if (rel.startsWith('labs/') && rel !== 'labs/.md' && rel !== 'labs/README.md') return true;
   for (const d of DOMINIO_POR_DEFECTO) {
     if (d === 'view' || d === 'tests' || d === 'labs') continue;
     if (rel === d || rel.startsWith(`${d}/`)) return true;

@@ -380,7 +380,7 @@ listo para que, al publicar, el alias resuelva igual desde `node_modules` que de
   `./is-base.css`/`./palettes.css` (y sus `.min.css`), `./deps.json`, `./importmap.json` y `./package.json`.
 - `sideEffects`: cada `<cat>/<tag>.min.mjs` del catálogo, `core/loader.min.mjs` (y su alias de raíz) y `**/*.css`;
   lo demás (chunks, `core/*`, `lib/*`) es puro para los bundlers.
-- `files: ["dist/cdn", "README.md"]`: el tarball no lleva `base/is-webcomponents/labs/`, `base/is-webcomponents/demos/`, `base/is-webcomponents/agents/tests/`, `.tmp*` ni `base/is-webcomponents/dist/assets`. Sin
+- `files: ["dist/cdn", ".md"]`: el tarball no lleva `base/is-webcomponents/labs/`, `base/is-webcomponents/demos/`, `base/is-webcomponents/agents/tests/`, `.tmp*` ni `base/is-webcomponents/dist/assets`. Sin
   `scripts` ni `dependencies`; `zod` va como `peerDependencies` opcional (el kit trae el suyo en `lib/zod.min.mjs`).
   `license: "UNLICENSED"` mientras el repo no tenga `LICENSE` (README: uso interno); con `LICENSE` el build pone
   `SEE LICENSE IN LICENSE`.

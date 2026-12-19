@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * w54.mjs — busca los type/interface top-level que W54 prohíbe en los `.ts` de `src/`.
  *

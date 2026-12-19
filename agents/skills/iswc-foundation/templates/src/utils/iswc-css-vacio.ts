@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * iswc-css-vacio.ts — `import css from 'iswc:css'` en Deno sin build (typecheck, pruebas): el import map de
  * `deno.json` resuelve `iswc:css` aquí y el componente queda sin CSS propio. En el navegador el texto lo incrusta

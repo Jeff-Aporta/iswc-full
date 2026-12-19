@@ -1,4 +1,4 @@
-// @contexto INDICE.md · agents/scripts/README.md
+// @contexto INDICE.md · agents/scripts/.md
 /**
  * auditar-arranque.mjs — auditor (y migrador) del ARRANQUE MÍNIMO del kit ISWC.
  *

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * demo-compartida.mjs — comprueba que la demo de una app ISWC está armada con el armazón COMPARTIDO del kit.
  *

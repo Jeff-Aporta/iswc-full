@@ -1,5 +1,5 @@
 import type { AppTag, Vista } from "./schemas.ts";
-// @contexto INDICE.md · agents/skills/README.md
+// @contexto INDICE.md · agents/skills/.md
 /**
  * kit-tags.ts — REGISTRO ÚNICO de tags de la LIB (plugin del kit iswc-base).
  *

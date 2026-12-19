@@ -46,7 +46,7 @@ Las fuentes viven en `base/is-webcomponents/src/`. En la raíz del repo **no** s
 │   ├── utils/                    # utilidades compartidas (testing, auditor)
 │   ├── ai/                       # motores y contratos de IA
 │   └── vendor-distributions/     # lo que se vendoriza a los consumidores (client/server/shared)
-├── skills/                       # 6 skills vigentes + 2 alias (ver agents/skills/README.md)
+├── skills/                       # 6 skills vigentes + 2 alias (ver agents/skills/.md)
 ├── specs/                        # contrato vigente (esta carpeta)
 ├── agents/tests/                        # guardianes (gobernanza/) y motor de pruebas (.audit/)
 ├── agents/scripts/                      # build, serve, sondas, codemods

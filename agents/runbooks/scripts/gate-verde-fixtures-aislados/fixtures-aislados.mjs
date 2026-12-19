@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * fixtures-aislados.mjs — busca las pruebas que comparten un TEMPORAL FIJO en `.tmp/`.
  *

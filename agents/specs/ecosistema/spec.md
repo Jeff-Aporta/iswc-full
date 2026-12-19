@@ -99,7 +99,7 @@ Una fila que apunte a un fichero que ya no existe se **borra** (no se deja muert
 | Comando | Que hace |
 |---|---|
 | `deno task indice` | regenera `INDICE.md` (componentes con md + skill + demo, libs, apps, skills) |
-| `deno task skills:ecosistema` | escribe el bloque «Los md que cubre esta skill» en cada `SKILL.md` y el indice de `agents/skills/README.md` |
+| `deno task skills:ecosistema` | escribe el bloque «Los md que cubre esta skill» en cada `SKILL.md` y el indice de `agents/skills/.md` |
 | `deno task verificar:ecosistema` | comprueba que el mapa sigue siendo cierto (que las rutas existen en el repo y en los repos hermanos) |
 
 ### S-E9 Anadir un componente, una lib o una app al mapa
@@ -121,7 +121,7 @@ versionado esta indexado; I2: ningun enlace del indice esta roto; I5: el indice 
 ## Guardianes
 
 - `base/is-webcomponents/tests/gobernanza/indice-md.test.ts` — el indice esta al dia, sin enlaces rotos y es idempotente.
-- `base/is-webcomponents/tests/gobernanza/specs-sdd.test.ts` — este spec esta en el mapa de `agents/specs/README.md` y cita su guardián.
+- `base/is-webcomponents/tests/gobernanza/specs-sdd.test.ts` — este spec esta en el mapa de `agents/specs/.md` y cita su guardián.
 - `base/is-webcomponents/tests/gobernanza/skills-fusion.test.ts` — las skills vigentes y sus alias.
 - `base/is-webcomponents/tests/gobernanza/loader-plugin-tags.test.ts` — el registro de plugins del kit.
 - `base/is-webcomponents/tests/gobernanza/registro-consumidores.test.ts` — el registro vigila los pines de todo el ecosistema (C1..C5).

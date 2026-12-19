@@ -64,7 +64,7 @@ Lo que hace la herramienta (arreglado el 2-dic-2026, fila 3):
 - el `git rm` del núcleo borra **solo lo que se va** (antes borraba el dominio entero y se perdía el ícono);
 - un componente que se mueve e **importa a uno que se queda** lo pide por el **alias del kit**
   (`@jeff-aporta/iswc-base/components/media/icon.js`): el núcleo no importa a un plugin, el plugin sí al núcleo;
-- el `README.md` del dominio se **regenera en el núcleo** (lo escribe el build): el núcleo lo necesita si queda
+- el `.md` del dominio se **regenera en el núcleo** (lo escribe el build): el núcleo lo necesita si queda
   algún componente del dominio, y los de un plugin no se listan ahí.
 
 Y lo que hay que tener a mano (el verificador lo dice si falta):

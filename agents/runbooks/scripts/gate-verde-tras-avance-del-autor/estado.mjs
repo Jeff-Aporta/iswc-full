@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @contexto INDICE.md · agents/runbooks/README.md
+// @contexto INDICE.md · agents/runbooks/.md
 /**
  * estado.mjs — DIAGNÓSTICO del gate cuando el repo puede haber avanzado (el autor commiteó
  * mientras la sesión estaba abierta) o cuando hay md nuevo que indexar.
