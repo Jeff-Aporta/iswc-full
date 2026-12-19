@@ -10,10 +10,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DevTokenSchema } from './schemas.ts';
-import type { CredencialesMiniMax, Bloque } from './schemas.ts';
+import type { MiniMaxCredentials, Block } from './schemas.ts';
 
 /** Credenciales de `dev-token.json`, o `null` si no hay (la prueba se salta con motivo). */
-export function credencialesMiniMax(raiz = Deno.cwd()): CredencialesMiniMax | null {
+export function miniMaxCredentials(raiz = Deno.cwd()): MiniMaxCredentials | null {
   const ruta = join(raiz, 'dev-token.json');
   if (!existsSync(ruta)) return null;
   const r = DevTokenSchema.safeParse(JSON.parse(readFileSync(ruta, 'utf8')));
@@ -50,7 +50,7 @@ function normalizarJson(texto: string): unknown {
 
 
 function aPartes(bloques: unknown): Array<Record<string, unknown>> {
-  return (Array.isArray(bloques) ? bloques : [bloques]).flatMap((b: Bloque | string): Array<Record<string, unknown>> => {
+  return (Array.isArray(bloques) ? bloques : [bloques]).flatMap((b: Block | string): Array<Record<string, unknown>> => {
     if (typeof b === 'string') return [{ type: 'text', text: b }];
     if (!b || typeof b !== 'object') return [];
     if (b.type === 'text') return [{ type: 'text', text: b.text }];
@@ -60,7 +60,7 @@ function aPartes(bloques: unknown): Array<Record<string, unknown>> {
 }
 
 /** Generador para `Stagehand.create({ browser, model: { generate } })`. */
-export function crearGeneradorMiniMax(c: CredencialesMiniMax) {
+export function createMiniMaxGenerator(c: MiniMaxCredentials) {
   const endpoint = `${c.baseUrl.replace(/\/+$/, '')}/chat/completions`;
   // deno-lint-ignore no-explicit-any
   return async function generar(params: any) {

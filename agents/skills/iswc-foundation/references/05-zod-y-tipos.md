@@ -16,8 +16,8 @@ aliases: [zod-y-tipos]
   **parsean** con su schema (`parse`/`safeParse`), nunca `as`. Lo inválido se avisa (consola/UI) y se
   descarta o bloquea según la regla de su spec.
 - **Props de componentes**: schema por componente en `src/js/consts/schemas.ts` +
-  `registrarClaves('<tag>', Schema)` en `props-registro.ts`. Todo setter de `props` pasa por
-  `revisarProps`: una clave desconocida avisa `[<tag>] prop no identificada: "<k>"` (no lanza).
+  `registrarClaves('<tag>', Schema)` en `props-registry.ts`. Todo setter de `props` pasa por
+  `reviewProps`: una clave desconocida avisa `[<tag>] prop no identificada: "<k>"` (no lanza).
   `instalarVigilanciaAtributos('<p>')` avisa atributos fuera de `observedAttributes`, `data-*`, `aria-*`.
 - **Contratos del kit**: `@iswc/component-schemas` (forma completa de `iswc-preview/v1`) y
   `@iswc/loader-schemas` (API del loader), importados por SHA en `deno.json`; los guardianes validan

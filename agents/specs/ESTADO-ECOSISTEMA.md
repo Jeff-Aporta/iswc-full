@@ -28,7 +28,7 @@ Ultima revision: **11-dic-2026** (los clones viejos se APARTARON: renombrados a 
 | `Jeff-Aporta/muestralo-cli` | APP Muestralo CLI | `m2-` | 25 | `d00efe6118e343a3d133c983d6500f721bb8a9ff` | si | no |
 
 Los SHA son los que el CDN sirve; el pin de un consumidor **nunca** es `main`. La copia del registro con
-estos pines esta en [[registro/plugins.json|registro/plugins.json]].
+estos pines esta en [[registry/plugins.json|registry/plugins.json]].
 
 ### Lo nuevo del kit (7-dic-2026): los controllers los carga el API
 
@@ -72,7 +72,7 @@ Las fichas de los **130 componentes movidos** a la LIB `iswc-ui` estan enlazadas
 | 4 | **Alinear las apps que importan del kit componentes movidos**: `projs/cocontable` (`iswc-preview-controls`, `iswc-callout`) y `transversales/dsh-full` (`iswc-preview-controls`, `iswc-callout`) | esos repos | Mismo motivo que el anterior: hoy funcionan porque el pin viejo aun los tiene. |
 | 5 | **Publicar en el kit las rutas que la LIB referencia y el kit no publica**: `styles/palette-build.js`, `styles/palette-registry.js`, `previews/_kit/anatomia.js`, `previews/_kit/render.js`, `cdn/collect-iswc-tags.js` | `Jeff-Aporta/is-webcomponents` | Rompen la **galeria** de la LIB (no los componentes). |
 | 6 | **Meter `iswc-medios` e `iswc-datos` en el mapa** (`agents/scripts/ecosistema.json` del kit) | kit | estan en el registro de plugins, pero no en el mapa: sus md y sus demos no salen en `INDICE.md` ni en ninguna skill. |
-| 7 | **Refrescar la copia del registro** ([[registro/plugins.json|registro/plugins.json]]) cuando cambie el registro del kit | este repo | Es una copia: se queda vieja si no se copia. |
+| 7 | **Refrescar la copia del registro** ([[registry/plugins.json|registry/plugins.json]]) cuando cambie el registro del kit | este repo | Es una copia: se queda vieja si no se copia. |
 
 ## 3-bis. Repos apartados (11-dic-2026)
 
@@ -95,7 +95,7 @@ Detalle: [[agents/specs/APARTADOS|APARTADOS.md]].
 cd <kit> && deno task verificar:ecosistema        # -> verificar-ecosistema: OK
 
 # el maestro: los pines del CDN y el indice maestro
-node agents/scripts/verificar-estructura.mjs
+node agents/scripts/ecosystem/verify-structure.mjs
 node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-del-maestro> --verificar-indice
 ```
 
@@ -108,4 +108,4 @@ no un rojo: ese repo no esta en esta maquina. Se le dice donde esta la raiz del 
 - [[agents/ARQUITECTURA|ARQUITECTURA.md]] — la arquitectura final y el flujo de carga.
 - [[agents/specs/ecosistema/spec|ecosistema/spec.md]] — las reglas del ecosistema.
 - [[agents/specs/iswc-full-estructura|iswc-full-estructura.md]] — la estructura del maestro y el aviso del CDN.
-- [[registro/README|registro/README.md]] — la copia del registro de plugins.
+- [[registry/README|registry/README.md]] — la copia del registro de plugins.

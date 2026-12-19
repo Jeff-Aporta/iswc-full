@@ -1,4 +1,4 @@
-import type { MedidaTriaje } from "./schemas.ts";
+import type { TriageMeasure } from "./schemas.ts";
 // @vendor 2026-12-02T22:55:00.000Z Jeff-Aporta/is-webcomponents@main agents/skills/iswc-foundation/templates/scripts/gate/triaje-refactor.ts
 // @contexto INDICE.md · agents/skills/README.md
 /**
@@ -15,21 +15,21 @@ import type { MedidaTriaje } from "./schemas.ts";
  */
 
 /** Proporción de tests rojos a partir de la cual se sospecha un refactor masivo (más del 40 %). */
-export const UMBRAL_PROPORCION_ROJOS = 0.4;
+export const RED_PROPORTION_THRESHOLD = 0.4;
 
 /** Archivos de `src/` tocados a partir de los cuales se sospecha un refactor masivo (más de 30). */
-export const UMBRAL_ARCHIVOS_SRC = 30;
+export const SRC_FILES_THRESHOLD = 30;
 
 
 /** Proporción de rojos (0 si no corrieron pruebas). */
-export function proporcionRojos(m: MedidaTriaje): number {
+export function redProportion(m: TriageMeasure): number {
   if (!m || m.totalPruebas <= 0) return 0;
   return m.pruebasRojas / m.totalPruebas;
 }
 
 /** Si hubo un cambio estructural (renombre/movida de módulo público o muchos archivos de `src/`). */
-export function cambioEstructural(m: MedidaTriaje): boolean {
-  return Boolean(m?.renombresOMovidosModulosPublicos) || (m?.archivosSrcTocados ?? 0) > UMBRAL_ARCHIVOS_SRC;
+export function structuralChange(m: TriageMeasure): boolean {
+  return Boolean(m?.renombresOMovidosModulosPublicos) || (m?.archivosSrcTocados ?? 0) > SRC_FILES_THRESHOLD;
 }
 
 /**
@@ -40,24 +40,24 @@ export function cambioEstructural(m: MedidaTriaje): boolean {
  *
  * Un fallo aislado NO es refactor masivo: no cumple ninguna de las dos condiciones.
  */
-export function esRefactorMasivo(m: MedidaTriaje): boolean {
+export function isMassiveRefactor(m: TriageMeasure): boolean {
   if (!m) return false;
   if (m.totalPruebas <= 0) return false;
-  return proporcionRojos(m) > UMBRAL_PROPORCION_ROJOS && cambioEstructural(m);
+  return redProportion(m) > RED_PROPORTION_THRESHOLD && structuralChange(m);
 }
 
 /** Por qué se decidió (para el informe del agente): una frase. */
-export function motivoTriaje(m: MedidaTriaje): string {
-  const p = proporcionRojos(m);
+export function triageReason(m: TriageMeasure): string {
+  const p = redProportion(m);
   const pct = `${(p * 100).toFixed(1)} %`;
   const estructural = m?.renombresOMovidosModulosPublicos
     ? 'hay renombres o movidos de módulos públicos'
     : `${m?.archivosSrcTocados ?? 0} archivos de src/ tocados`;
-  if (esRefactorMasivo(m)) {
-    return `refactor masivo: ${pct} de rojos (> ${UMBRAL_PROPORCION_ROJOS * 100} %) y ${estructural}`;
+  if (isMassiveRefactor(m)) {
+    return `refactor masivo: ${pct} de rojos (> ${RED_PROPORTION_THRESHOLD * 100} %) y ${estructural}`;
   }
-  const falta = p <= UMBRAL_PROPORCION_ROJOS
-    ? `los rojos son ${pct} (no pasan del ${UMBRAL_PROPORCION_ROJOS * 100} %)`
+  const falta = p <= RED_PROPORTION_THRESHOLD
+    ? `los rojos son ${pct} (no pasan del ${RED_PROPORTION_THRESHOLD * 100} %)`
     : `no hay cambio estructural (${estructural})`;
   return `no es refactor masivo: ${falta}`;
 }

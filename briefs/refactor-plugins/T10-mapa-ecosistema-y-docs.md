@@ -5,7 +5,7 @@ tags: [iswc, iswc-full, brief, docs]
 
 GOAL: El mapa del ecosistema (`scripts/ecosistema.json` del kit) incluye `iswc-ui` con sus componentes, `INDICE.md` y los bloques de las skills estan regenerados, y `iswc-full` documenta la arquitectura final.
 
-PLAN: planes/REFACTOR-PLUGINS.md#5
+PLAN: REFACTOR-PLUGINS.md#5
 
 ESTÁNDARES: D:/VPS/transversales/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar)
 
@@ -57,7 +57,7 @@ la documentacion del master quedan coherentes con la nueva distribucion.
 6. **Documenta en el master**:
    - `<raiz-local>/transversales/iswc-full/agents/ARQUITECTURA.md`: la tabla de repos con su
      estado real (publicados, con su SHA), el arbol final y el flujo de carga.
-   - `<raiz-local>/transversales/iswc-full/registro/plugins.json`: **copia generada** del registro
+   - `<raiz-local>/transversales/iswc-full/registry/plugins.json`: **copia generada** del registro
      del kit (la fuente unica es el kit). Si hay un script que la genera, usalo; si no, copiala
      y anota en su cabecera que es una copia.
    - `<raiz-local>/transversales/iswc-full/agents/specs/ESTADO-ECOSISTEMA.md`: el estado de cada

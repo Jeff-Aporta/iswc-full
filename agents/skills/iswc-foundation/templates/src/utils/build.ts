@@ -11,13 +11,13 @@
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/__REPO__@__SHA__/dist/cdn/build/construir-app.ts';
-import { KIT_TAGS, mapaRutas, PREFIJO, SHELL_CRITICO, tagsArranque, VIEW_TAGS } from '../js/kit-tags.ts';
+import { KIT_TAGS, routeMap, PREFIJO, CRITICAL_SHELL, startupTags, VIEW_TAGS } from '../js/kit-tags.ts';
 
 const fuente = (rel: string) => (rel.startsWith('js/') ? `src/${rel}` : rel).replace(/\.js$/, '.ts');
 // El módulo que el HTML importa al arrancar (`import('./dist/cdn/js/kit-tags.min.mjs')`). Si la página lo precarga
 // (aquí, con `app`), ese import() deja de ser un nivel de red: el módulo ya está en vuelo.
 const MODULO_ARRANQUE = 'src/js/kit-tags.ts';
-const hola = { kit: [...SHELL_CRITICO], app: [...VIEW_TAGS.hola, MODULO_ARRANQUE] };
+const hola = { kit: [...CRITICAL_SHELL], app: [...VIEW_TAGS.hola, MODULO_ARRANQUE] };
 const raiz = join(import.meta.dirname!, '..', '..');
 const version = (JSON.parse(Deno.readTextFileSync(join(raiz, 'deno.json'))) as { version?: string }).version ?? '0.1.0';
 const opts = {
@@ -25,13 +25,13 @@ const opts = {
   prefijo: PREFIJO,
   plugin: { app: '__APP__', repo: '__APP_REPO__', titulo: '__TITULO__', version, paletas: 'src/palettes' },
   planos: ['src/js/boot.ts'],
-  tags: Object.fromEntries(Object.entries(mapaRutas()).map(([t, r]) => [t, fuente(r)])),
+  tags: Object.fromEntries(Object.entries(routeMap()).map(([t, r]) => [t, fuente(r)])),
   html: [
-    { archivo: 'index.html', kit: [...SHELL_CRITICO], app: [...tagsArranque(), MODULO_ARRANQUE] },
+    { archivo: 'index.html', kit: [...CRITICAL_SHELL], app: [...startupTags(), MODULO_ARRANQUE] },
     { archivo: 'view/hola/index.html', ...hola },
     { archivo: 'view/hola/demo/index.html', ...hola },
     // La demo: el shell compartido del kit (`iswc-doc-demo`) + el catálogo de la app.
-    { archivo: 'view/demo/index.html', kit: ['iswc-doc-demo', ...KIT_TAGS], app: ['view/demo/components/__PREFIJO__-galeria.ts', MODULO_ARRANQUE] },
+    { archivo: 'view/demo/index.html', kit: ['iswc-doc-demo', ...KIT_TAGS], app: ['view/demo/components/__PREFIJO__-gallery.ts', MODULO_ARRANQUE] },
   ],
 };
 await construirApp(opts);

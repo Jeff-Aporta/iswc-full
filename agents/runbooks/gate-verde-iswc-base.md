@@ -94,7 +94,7 @@ Los tres fallos que se repiten en el kit (y en cualquier app ISWC que use sus he
 
 ```bash
 cd <repo-del-kit> && git status --short | head -20 && git log --oneline -3
-cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-iswc-base/deno-dir.mjs --repo=.
+cd <repo-del-kit> && node agents/runbooks/scripts/gate-green-iswc-base/deno-dir.mjs --repo=.
 ```
 
 **Verificación**: el script dice `ok: true` y deja `deno_dir_usar` y `npm_cache_usar` (si los actuales no
@@ -106,7 +106,7 @@ escribible: PARA y reporta `[[ENCARGO DETENIDO: sin DENO_DIR escribible]]`.
 ### Paso 2 — Reproducir los rojos concretos (sin cooldown)
 
 ```bash
-cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> node agents/runbooks/scripts/gate-verde-iswc-base/cooldown.mjs --repo=. --todos
+cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> node agents/runbooks/scripts/gate-green-iswc-base/cooldown.mjs --repo=. --all
 cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> deno task test -- --solo=<id-del-rojo>
 ```
 
@@ -115,16 +115,16 @@ corre esa prueba; el resto del gate no se toca.
 **Si falla**: si el test sale verde con `--solo` pero rojo en el gate completo → es **cooldown**: repite el
 paso 2 con el id exacto hasta que el gate entero lo vea.
 
-> **Por qué `--todos` y no solo los rojos**: una prueba **verde** cuyo cooldown sigue vivo se **salta** sin
+> **Por qué `--all` y no solo los rojos**: una prueba **verde** cuyo cooldown sigue vivo se **salta** sin
 > ejecutarse, y con ella se tapa un fallo real. Forzando todas las entradas (`until: -1`) el gate ejecuta
-> cada prueba de verdad — sin `--sin-cooldown`, que el estándar prohíbe. Con `--todos-rojos` (solo los
+> cada prueba de verdad — sin `--sin-cooldown`, que el estándar prohíbe. Con `--all-red` (solo los
 > rojos) el gate puede salir verde **sin haber comprobado** media suite: fue exactamente lo que pasó con
 > `W-HERM-01`, que llevaba en verde desde antes de tocar el runbook.
 
 ### Paso 3 — Hermeticidad: nada versionado que nombre una carpeta local
 
 ```bash
-cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> node agents/runbooks/scripts/gate-verde-iswc-base/hermeticidad.mjs --repo=.
+cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> node agents/runbooks/scripts/gate-green-iswc-base/hermeticidad.mjs --repo=.
 ```
 
 **Verificación**: `violaciones: 0` (código 0).
@@ -152,7 +152,7 @@ texto** a la realidad: el guardián sigue mirándolo todo, no se lo salta.
 ### Paso 4 — W54: los contratos a su `*.schemas.ts`
 
 ```bash
-cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-iswc-base/w54.mjs --repo=.
+cd <repo-del-kit> && node agents/runbooks/scripts/gate-green-iswc-base/w54.mjs --repo=.
 ```
 
 **Verificación**: `ofensores: 0` (código 0). El script dice, por cada ofensor, su `destino_sugerido`.
@@ -166,7 +166,7 @@ cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-iswc-base/w54.mjs -
 ### Paso 5 — La demo compartida: W-DEMO-01 / W-DEMO-02
 
 ```bash
-cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-iswc-base/demo-compartida.mjs --plantilla
+cd <repo-del-kit> && node agents/runbooks/scripts/gate-green-iswc-base/demo-compartida.mjs --template
 ```
 
 **Verificación**: `fallas: []` (código 0).

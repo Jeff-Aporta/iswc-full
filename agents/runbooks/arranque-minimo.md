@@ -62,8 +62,8 @@ a las hojas base y no hay `L.load('iswc-x')` sueltos. El loader decide lo que ha
 ## Cómo se audita
 
 ```
-node agents/scripts/auditar-arranque.mjs --raiz D:/VPS/transversales
-node agents/scripts/migrar-arranque.mjs --raiz <dir> --aplicar
+node agents/scripts/startup/audit-startup.mjs --root D:/VPS/transversales
+node agents/scripts/startup/migrate-startup.mjs --root <dir> --apply
 ```
 
 El auditor clasifica cada página (declarativa | cdn-manual | local-vendor | sin-loader) y
@@ -76,11 +76,11 @@ El núcleo y los plugins se pinan por SHA publicado, así que cada vez que se pu
 un commit del kit los consumidores se quedan atrás. El re-pin es mecánico:
 
 ```
-node agents/scripts/repinnar.mjs --raiz D:/VPS/transversales          # informa
-node agents/scripts/repinnar.mjs --raiz D:/VPS/transversales --aplicar # escribe
+node agents/scripts/startup/repin.mjs --root D:/VPS/transversales          # informa
+node agents/scripts/startup/repin.mjs --root D:/VPS/transversales --apply # escribe
 ```
 
-Lee los pines de `agents/scripts/arranque-pins.json` (núcleo y plugins) y sustituye
+Lee los pines de `agents/scripts/startup/startup-pins.json` (núcleo y plugins) y sustituye
 los SHA viejos en el código y en las páginas. Reconoce las CUATRO formas en que vive un
 pin: la **URL** (`repo@<sha>`), la **declarativa** (`{"repo":"…","sha":"<sha>"}`, el bloque
 `data-iswc-plugin`), la **constante** (`ISWC_UI_SHA = '<sha>'`) y el **pin de una app**
@@ -95,15 +95,15 @@ añadirlos a mano (`git add dist/cdn/_chunks`) o el `dist` publicado se queda si
 Cuando se publica el núcleo, el orden es:
 
 1. `deno task build` + `deno task test` en el núcleo; publicar.
-2. `node agents/scripts/repinnar.mjs --raiz <raiz> --aplicar` sobre los consumidores.
+2. `node agents/scripts/startup/repin.mjs --root <raiz> --apply` sobre los consumidores.
 3. Reconstruir y gatear cada consumidor; publicar.
-4. Actualizar `agents/scripts/arranque-pins.json` con los pines ya publicados.
+4. Actualizar `agents/scripts/startup/startup-pins.json` con los pines ya publicados.
 
 ## Los pines y el círculo que forman
 
 El núcleo registra a los plugins (`agents/scripts/plugins.json`) y cada plugin pinea al
 núcleo. Los consumidores pinean a los dos. Publicar un plugin, entonces, deja viejo a
-todo el que lo pinaba: es una ronda de re-pin (la hace `repinnar.mjs`), no un problema
+todo el que lo pinaba: es una ronda de re-pin (la hace `repin.mjs`), no un problema
 nuevo cada vez.
 
 Dos reglas acortan el círculo:
@@ -121,13 +121,13 @@ Dos reglas acortan el círculo:
 
 ## Declarar los plugins que usa la pagina
 
-`declarar-plugins.mjs` deduce, pagina a pagina, que plugins de OTRO kit usa (los tags que
+`declare-plugins.mjs` deduce, pagina a pagina, que plugins de OTRO kit usa (los tags que
 aparecen como elemento, los que pide a `L.load(...)` y los de la lista que la pagina importa)
 y escribe el bloque `data-iswc-plugin` con la lista COMPLETA de tags y el pin ACTUAL de cada kit:
 
 ```
-node agents/scripts/declarar-plugins.mjs --raiz D:/VPS/transversales/base/iswc-docs-kit          # informa
-node agents/scripts/declarar-plugins.mjs --raiz D:/VPS/transversales/base/iswc-docs-kit --aplicar # escribe
+node agents/scripts/ecosystem/declare-plugins.mjs --root D:/VPS/transversales/base/iswc-docs-kit          # informa
+node agents/scripts/ecosystem/declare-plugins.mjs --root D:/VPS/transversales/base/iswc-docs-kit --apply # escribe
 ```
 
 El bloque va justo antes del primer `<script type="module">`. Sin el, la pagina resuelve sus
@@ -137,15 +137,15 @@ kit (y los iconos nuevos dan 404). Con el, la DECLARACION de la pagina manda sob
 ## Medir el arranque
 
 ```
-deno run -A agents/scripts/servir.mjs --raiz D:/VPS/transversales --puerto 5510   # servidor estatico
-deno run -A --node-modules-dir=auto agents/scripts/medir-arranque.mjs --base http://127.0.0.1:5510/transversales --salida auditoria.json
+deno run -A agents/scripts/service/serve.mjs --root D:/VPS/transversales --port 5510   # servidor estatico
+deno run -A --node-modules-dir=auto agents/scripts/startup/measure-startup.mjs --base http://127.0.0.1:5510/transversales --output auditoria.json
 ```
 
-`medir-arranque.mjs` mide por pagina: peticiones, bytes, reparto por origen, DCL/load, FCP,
+`measure-startup.mjs` mide por pagina: peticiones, bytes, reparto por origen, DCL/load, FCP,
 long tasks, el instante en que se define cada custom element (los componentes lentos), los
 errores de consola y las respuestas >= 400. Las paginas se miden en FRIO (contexto nuevo por
 pagina): la cache del navegador no falsea el reparto. La linea base se guarda en
-`medir-linea-base.json`.
+`measure-baseline.json`.
 
 El servidor propio (`servir.mjs`) hace falta porque medir en frio necesita servir el repo por
 HTTP: sin el, la medicion depende de un servidor que nadie sabe quien levanto ni con que raiz.
@@ -169,16 +169,16 @@ arranque mínimo. Encargo: `m01286`.
 ### Cómo se mide
 
 ```
-deno run -A agents/scripts/servir.mjs --raiz D:/VPS/transversales --puerto 5510
-deno run -A --node-modules-dir=auto agents/scripts/medir-arranque.mjs --base http://127.0.0.1:5510/transversales --salida auditoria.json
-deno run -A --node-modules-dir=auto agents/scripts/medir-arranque.mjs --base http://127.0.0.1:5510/transversales --salida una.json --solo der/visor
+deno run -A agents/scripts/service/serve.mjs --root D:/VPS/transversales --port 5510
+deno run -A --node-modules-dir=auto agents/scripts/startup/measure-startup.mjs --base http://127.0.0.1:5510/transversales --output auditoria.json
+deno run -A --node-modules-dir=auto agents/scripts/startup/measure-startup.mjs --base http://127.0.0.1:5510/transversales --output una.json --only der/visor
 ```
 
 La tercera forma (una página sola) es la buena cuando una página sale rara: **la primera página de
 un lote siempre mide 0 peticiones** (artefacto del entorno, no de la página).
 
-Ficheros: línea base `medir-linea-base.json`, ronda 3 `medir-arranque-2026-12-17.json`, ronda final
-`medir-arranque-2026-12-17-r4.json`.
+Ficheros: línea base `measure-baseline.json`, ronda 3 `measure-startup-2026-12-17.json`, ronda final
+`measure-startup-2026-12-17-r4.json`.
 
 ### Tabla: línea base → arranque mínimo
 
@@ -198,7 +198,7 @@ Ficheros: línea base `medir-linea-base.json`, ronda 3 `medir-arranque-2026-12-1
 | docs-kit/preview | 204 pet / 746 KB | 177 pet / 660 KB | −27 pet / −86 KB |
 | core/galeria | 158 pet / 1180 KB | 143 pet / 1160 KB | −15 pet / −20 KB |
 
-Además, `node agents/scripts/auditar-arranque.mjs --raiz D:/VPS/transversales` deja **188 páginas con
+Además, `node agents/scripts/startup/audit-startup.mjs --root D:/VPS/transversales` deja **188 páginas con
 el kit y 0 incumplimientos propios** (las 5 excepciones son justificadas y están en el informe del
 auditor: la WebView de Android, una app con arranque en el bundle, una plantilla con import map propio
 y una vista que carga sus grupos a mano).
@@ -256,7 +256,7 @@ y una vista que carga sus grupos a mano).
 
 ### La auditoría final (después de la ronda)
 
-`node agents/scripts/auditar-arranque.mjs --raiz D:/VPS/transversales` recorre **630 páginas** con el
+`node agents/scripts/startup/audit-startup.mjs --root D:/VPS/transversales` recorre **630 páginas** con el
 kit: **455 dentro del estándar** y 175 fuera. Las 175 están **todas en los worktrees de otros nodos**
 (`iswc-ui-kit-wt-docs`, `iswc-data-kit-wt-arranque`, `iswc-data-kit-wt-pulido`, `iswc-data-kit-wt-paletas`,
 `is-webcomponents-wt-*`, `iswc-core-wt-color`, `dsh-agentes-wt-paletas`, `dsh-agentes-wt-reuso`), que

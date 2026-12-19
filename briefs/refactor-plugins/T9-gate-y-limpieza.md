@@ -5,7 +5,7 @@ tags: [iswc, iswc-base, iswc-ui, brief, gate]
 
 GOAL: El kit y la LIB `iswc-ui` tienen el gate en verde (build, bundle, typecheck, test:all), el verificador del protocolo 17 pasa con "--paso todo", y no queda ninguna carpeta ni repo de prueba.
 
-PLAN: planes/REFACTOR-PLUGINS.md#7
+PLAN: REFACTOR-PLUGINS.md#7
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 
@@ -42,7 +42,7 @@ prueba, ni repos duplicados, ni worktrees sin usar.
 3. **El verificador del protocolo 17**, con el paso final:
 
    ```bash
-   node <kit>/agents/skills/iswc-migrar-plugin/verificar-plugins.mjs --paso todo \
+   node <kit>/agents/skills/iswc-migrar-plugin/verify-plugins.mjs --paso todo \
      --base <raiz-local>/transversales/iswc-base \
      --plugin <raiz-local>/transversales/iswc-ui \
      --repo Jeff-Aporta/iswc-ui \
@@ -79,7 +79,7 @@ prueba, ni repos duplicados, ni worktrees sin usar.
 - [ ] `deno task build && deno task bundle && deno task test:all` del kit: verde (en el checkout
       principal).
 - [ ] `deno task test:all` de `iswc-ui`: `peor exit = 0`.
-- [ ] `verificar-plugins.mjs --paso todo`: `"ok": true` (codigo 0).
+- [ ] `verify-plugins.mjs --paso todo`: `"ok": true` (codigo 0).
 - [ ] No quedan worktrees tuyos, ni carpetas de prueba, ni repos duplicados.
 - [ ] Ningun commit tiene trailer de co-autor; `dist/` va en su propio commit.
 - [ ] El informe tiene el formato del protocolo 17 §4 completo.

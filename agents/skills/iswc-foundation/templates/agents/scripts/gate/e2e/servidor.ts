@@ -9,7 +9,7 @@
  *     y se apaga al terminar. Si está ocupado por otra cosa, sube hasta +50.
  */
 import { serveDir } from '@std/http/file-server';
-import type { Servidor } from "./schemas.ts";
+import type { Server } from "./schemas.ts";
 
 const vivo = async (url: string) => {
   try {
@@ -22,7 +22,7 @@ const vivo = async (url: string) => {
 };
 
 
-export async function asegurarServidor(raiz: string): Promise<Servidor> {
+export async function ensureServer(raiz: string): Promise<Server> {
   const externa = Deno.env.get('E2E_BASE_URL');
   if (externa) return { base: externa.replace(/\/?$/, '/'), apagar: async () => {} };
   const base0 = Number(Deno.env.get('E2E_PORT') ?? 8851);

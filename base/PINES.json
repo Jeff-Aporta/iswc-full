@@ -1,12 +1,12 @@
 {
-  "nota": "Pines del meta repo. `sha` es el commit que el meta repo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo, o con el commit que absorbe el subtree). `pinesCdn` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md). `plugins` son los repos-plugin (submodulos) que el kit enruta por su registro: `pinRegistro` es el SHA que el kit publica en agents/scripts/plugins.json (el que sirve el CDN; la fuente es el kit), `sha` es el commit del submodulo.",
+  "note": "Pines del meta repo. `sha` es el commit que el meta repo fija (se actualiza con `git submodule update --remote --merge` + commit del meta repo, o con el commit que absorbe el subtree). `pinesCdn` son los SHA por los que el CDN de jsDelivr sirve el kit: NO se borran nunca (ver agents/specs/iswc-full-estructura.md). `plugins` son los repos-plugin (submodulos) que el kit enruta por su registro: `pinRegistro` es el SHA que el kit publica en agents/scripts/plugins.json (el que sirve el CDN; la fuente es el kit), `sha` es el commit del submodulo.",
   "kit": {
     "repo": "Jeff-Aporta/is-webcomponents",
-    "submodulo": "base/is-webcomponents",
-    "modo": "submodule",
+    "submodule": "base/is-webcomponents",
+    "mode": "submodule",
     "sha": "960d1f6b3e94c6781d2840169d21a5f26705fee6",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
-    "pinesCdn": [
+    "cdnPins": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
       "3852636ef32d8a7198f3224b9df90b372eefafa5",
       "c44ca4805f6ca94203635c87f99c8bb9b1efb8e7",
@@ -43,163 +43,163 @@
       "9c60537221ee77c69cea876345bb2d0516ddf8e5",
       "960d1f6b3e94c6781d2840169d21a5f26705fee6"
     ],
-    "nota": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
-    "shaConsolidacion": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
+    "note": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
+    "consolidationSha": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
   },
   "plugins": {
     "ui-kit": {
       "repo": "Jeff-Aporta/iswc-ui-kit",
-      "submodulo": "base/iswc-ui-kit",
-      "modo": "repo-hermano",
-      "categoria": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
-      "prefijo": "iswu-",
+      "submodule": "base/iswc-ui-kit",
+      "mode": "repo-hermano",
+      "category": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
+      "prefix": "iswu-",
       "sha": "ef7ec0b6576bb6451a80a83636a25cc0acd48816",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
-      "registrado": true,
-      "pinRegistro": "cdada0caa90addd486967538e29685e0fb2ac17f",
-      "vistas": {
+      "registered": true,
+      "registryPin": "cdada0caa90addd486967538e29685e0fb2ac17f",
+      "views": {
         "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@2257d8787621ae52d32013181e65a3b1368a90a4/views/admin-agentes.template.html"
       },
-      "absorbe": [
+      "absorbs": [
         "iswc-ui",
         "iswc-medios",
         "iswc-views"
       ],
-      "nota": "Consolidacion dic-2026 (iswc-ui + iswc-medios + iswc-views). Alias de loader: iswmLoader.min.mjs, iswvLoader.min.mjs (importan iswuLoader). Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground de todos los componentes, incluidas las vistas."
+      "note": "Consolidacion dic-2026 (iswc-ui + iswc-medios + iswc-views). Alias de loader: iswmLoader.min.mjs, iswvLoader.min.mjs (importan iswuLoader). Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground de todos los componentes, incluidas las vistas."
     },
     "data-kit": {
       "repo": "Jeff-Aporta/iswc-data-kit",
-      "submodulo": "base/iswc-data-kit",
-      "modo": "repo-hermano",
-      "categoria": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
-      "prefijo": "iswdt-",
+      "submodule": "base/iswc-data-kit",
+      "mode": "repo-hermano",
+      "category": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
+      "prefix": "iswdt-",
       "sha": "376b1d8ab11aaf6284379e6be8be117921e3f2a3",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
-      "registrado": true,
-      "pinRegistro": "cdada0caa90addd486967538e29685e0fb2ac17f",
-      "absorbe": [
+      "registered": true,
+      "registryPin": "cdada0caa90addd486967538e29685e0fb2ac17f",
+      "absorbs": [
         "iswc-datos",
         "iswc-diagrams"
       ],
-      "nota": "Consolidacion dic-2026 (iswc-datos + iswc-diagrams). Alias de loader: iswdLoader.min.mjs (importa iswdtLoader). Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground de todos los componentes, incluidas las vistas."
+      "note": "Consolidacion dic-2026 (iswc-datos + iswc-diagrams). Alias de loader: iswdLoader.min.mjs (importa iswdtLoader). Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground de todos los componentes, incluidas las vistas."
     },
     "docs-kit": {
       "repo": "Jeff-Aporta/iswc-docs-kit",
-      "submodulo": "base/iswc-docs-kit",
-      "modo": "repo-hermano",
-      "categoria": "documentacion (IS-Swagger, prefijo docs-)",
-      "prefijo": "docs-",
+      "submodule": "base/iswc-docs-kit",
+      "mode": "repo-hermano",
+      "category": "documentacion (IS-Swagger, prefijo docs-)",
+      "prefix": "docs-",
       "sha": "f00a2db796f3df913ae8ebdd3e5867450176f7e4",
-      "registrado": true,
-      "absorbe": [
+      "registered": true,
+      "absorbs": [
         "iswc-docs"
       ],
-      "nota": "Renombre de iswc-docs (dic-2026). Ya esta en el registro de plugins del kit y publica iswc-plugin/v1. Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground; la raiz del repo sigue siendo la portada del visor.",
-      "pinRegistro": "cdada0caa90addd486967538e29685e0fb2ac17f"
+      "note": "Renombre de iswc-docs (dic-2026). Ya esta en el registro de plugins del kit y publica iswc-plugin/v1. Regla de vistas y demo aplicada (10-dic-2026): view/ solo vistas (index.html) y demo/ en la raiz como playground; la raiz del repo sigue siendo la portada del visor.",
+      "registryPin": "cdada0caa90addd486967538e29685e0fb2ac17f"
     }
   },
-  "consolidacion": {
+  "consolidation": {
     "fecha": "2026-12-10",
-    "antes": {
+    "before": {
       "ui": {
         "repo": "Jeff-Aporta/iswc-ui",
-        "submodulo": "base/iswc-ui",
-        "modo": "submodule",
-        "categoria": "interfaz (actions, code, feedback, forms, isp, layout, navigation, overlays)",
-        "prefijo": "iswu-",
+        "submodule": "base/iswc-ui",
+        "mode": "submodule",
+        "category": "interfaz (actions, code, feedback, forms, isp, layout, navigation, overlays)",
+        "prefix": "iswu-",
         "sha": "92595427bc2c9556f66d1a52d966de00b62650db",
         "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui@{sha}/dist/cdn/iswuLoader.min.mjs",
-        "registrado": true,
-        "pinRegistro": "92595427bc2c9556f66d1a52d966de00b62650db"
+        "registered": true,
+        "registryPin": "92595427bc2c9556f66d1a52d966de00b62650db"
       },
       "datos": {
         "repo": "Jeff-Aporta/iswc-datos",
-        "submodulo": "base/iswc-datos",
-        "modo": "submodule",
-        "categoria": "datos",
-        "prefijo": "iswdt-",
+        "submodule": "base/iswc-datos",
+        "mode": "submodule",
+        "category": "datos",
+        "prefix": "iswdt-",
         "sha": "03c4d343b2cbba77d9fefa3296c59b5c8134711a",
         "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-datos@{sha}/dist/cdn/iswdtLoader.min.mjs",
-        "registrado": true,
-        "pinRegistro": "03c4d343b2cbba77d9fefa3296c59b5c8134711a"
+        "registered": true,
+        "registryPin": "03c4d343b2cbba77d9fefa3296c59b5c8134711a"
       },
       "medios": {
         "repo": "Jeff-Aporta/iswc-medios",
-        "submodulo": "base/iswc-medios",
-        "modo": "submodule",
-        "categoria": "medios (media, files, pdf-viewer)",
-        "prefijo": "iswm-",
+        "submodule": "base/iswc-medios",
+        "mode": "submodule",
+        "category": "medios (media, files, pdf-viewer)",
+        "prefix": "iswm-",
         "sha": "ef7ab8595d485a1804d8a0c3d395a79e11ea0d33",
         "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-medios@{sha}/dist/cdn/iswmLoader.min.mjs",
-        "registrado": true,
-        "pinRegistro": "8c1223cd194bbe6375ba0ba73200888e4470852f"
+        "registered": true,
+        "registryPin": "8c1223cd194bbe6375ba0ba73200888e4470852f"
       },
       "docs": {
         "repo": "Jeff-Aporta/iswc-docs",
-        "submodulo": "base/iswc-docs",
-        "modo": "submodule",
-        "categoria": "documentacion (IS-Swagger, prefijo sw-)",
-        "prefijo": "sw-",
+        "submodule": "base/iswc-docs",
+        "mode": "submodule",
+        "category": "documentacion (IS-Swagger, prefijo sw-)",
+        "prefix": "sw-",
         "sha": "f2402aecf3c0207ca873056cf6a6a0a35bfdc4c0",
-        "registrado": false,
-        "nota": "Existe en GitHub (oct-2026) y se trae como submodulo, pero NO esta en el registro de plugins del kit ni publica el contrato iswc-plugin/v1: no se enruta hasta que se migre a una LIB (create-iswc-lib)."
+        "registered": false,
+        "note": "Existe en GitHub (oct-2026) y se trae como submodulo, pero NO esta en el registro de plugins del kit ni publica el contrato iswc-plugin/v1: no se enruta hasta que se migre a una LIB (create-iswc-lib)."
       },
       "views": {
         "repo": "Jeff-Aporta/iswc-views",
-        "submodulo": "base/iswc-views",
-        "modo": "submodule",
-        "categoria": "vistas (templates HTML con {{variables}}, solo iswc-*; sin tags propios)",
-        "prefijo": "iswv-",
+        "submodule": "base/iswc-views",
+        "mode": "submodule",
+        "category": "vistas (templates HTML con {{variables}}, solo iswc-*; sin tags propios)",
+        "prefix": "iswv-",
         "sha": "11582b89cd0e72a2559f03dadc015fe1fd5cb419",
         "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/views/{vista}.template.html",
-        "registrado": false,
-        "vistas": {
+        "registered": false,
+        "views": {
           "admin-agentes": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@2257d8787621ae52d32013181e65a3b1368a90a4/views/admin-agentes.template.html"
         },
-        "nota": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md. El repo iswc-views se apartó el 11-dic-2026: su contenido vive en el iswc-ui-kit."
+        "note": "LIB de vistas, no de componentes: no esta en el registro de plugins del kit (no publica tags). Se consume por URL de template con SHA. Contrato: der/agents/specs/VISTAS-TEMPLATE-ROLES-JWT.md. El repo iswc-views se apartó el 11-dic-2026: su contenido vive en el iswc-ui-kit."
       }
     },
-    "nota": "Los 6 repos viejos se APARTARON el 11-dic-2026 (no se borraron): renombrados a zz-vacio-*, privados y archivados. Sus pines CDN siguen sirviendo (GitHub redirige el nombre viejo). Ver agents/specs/APARTADOS.md.",
+    "note": "Los 6 repos viejos se APARTARON el 11-dic-2026 (no se borraron): renombrados a zz-vacio-*, privados y archivados. Sus pines CDN siguen sirviendo (GitHub redirige el nombre viejo). Ver agents/specs/APARTADOS.md.",
     "antes_diagramas_subtree": {
       "repo": "Jeff-Aporta/iswc-diagrams",
-      "submodulo": "base/iswc-diagrams",
-      "modo": "subtree",
+      "submodule": "base/iswc-diagrams",
+      "mode": "subtree",
       "sha": "2729f81390dac0c736e00b8bc6b6a12c4c27f3fb",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-diagrams@{sha}/dist/cdn/",
-      "pinesCdn": [
+      "cdnPins": [
         "1d56c75e0b649046728e04ec0acde4d71659607b"
       ],
-      "nota": "La app de diagramas vive DENTRO del meta repo (subtree, desde el 4-dic-2026): su código y su historial están aquí. Su repo de GitHub NO se borra (tiene un pin CDN vivo, ver agents/specs/iswc-full-estructura.md §2): se retira solo su clon."
+      "note": "La app de diagramas vive DENTRO del meta repo (subtree, desde el 4-dic-2026): su código y su historial están aquí. Su repo de GitHub NO se borra (tiene un pin CDN vivo, ver agents/specs/iswc-full-estructura.md §2): se retira solo su clon."
     }
   },
-  "apartados": {
+  "setAside": {
     "fecha": "2026-12-11",
-    "nota": "Repos apartados (no se borran): renombrados a zz-vacio-*, privados y archivados. Su contenido vive en el repo destino. Ver agents/specs/APARTADOS.md.",
+    "note": "Repos apartados (no se borran): renombrados a zz-vacio-*, privados y archivados. Su contenido vive en el repo destino. Ver agents/specs/APARTADOS.md.",
     "repos": [
       {
         "repo": "Jeff-Aporta/iswc-ui",
-        "ahora": "Jeff-Aporta/zz-vacio-iswc-ui",
-        "contenido": "Jeff-Aporta/iswc-ui-kit"
+        "now": "Jeff-Aporta/zz-vacio-iswc-ui",
+        "content": "Jeff-Aporta/iswc-ui-kit"
       },
       {
         "repo": "Jeff-Aporta/iswc-medios",
-        "ahora": "Jeff-Aporta/zz-vacio-iswc-medios",
-        "contenido": "Jeff-Aporta/iswc-ui-kit"
+        "now": "Jeff-Aporta/zz-vacio-iswc-medios",
+        "content": "Jeff-Aporta/iswc-ui-kit"
       },
       {
         "repo": "Jeff-Aporta/iswc-views",
-        "ahora": "Jeff-Aporta/zz-vacio-iswc-views",
-        "contenido": "Jeff-Aporta/iswc-ui-kit"
+        "now": "Jeff-Aporta/zz-vacio-iswc-views",
+        "content": "Jeff-Aporta/iswc-ui-kit"
       },
       {
         "repo": "Jeff-Aporta/iswc-datos",
-        "ahora": "Jeff-Aporta/zz-vacio-iswc-datos",
-        "contenido": "Jeff-Aporta/iswc-data-kit"
+        "now": "Jeff-Aporta/zz-vacio-iswc-datos",
+        "content": "Jeff-Aporta/iswc-data-kit"
       },
       {
         "repo": "Jeff-Aporta/iswc-diagrams",
-        "ahora": "Jeff-Aporta/zz-vacio-iswc-diagrams",
-        "contenido": "Jeff-Aporta/iswc-data-kit"
+        "now": "Jeff-Aporta/zz-vacio-iswc-diagrams",
+        "content": "Jeff-Aporta/iswc-data-kit"
       }
     ]
   }

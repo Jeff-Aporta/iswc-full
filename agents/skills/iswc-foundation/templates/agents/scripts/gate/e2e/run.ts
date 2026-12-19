@@ -10,13 +10,13 @@
  */
 import { join } from 'node:path';
 import { archivosDePrueba, codigoSalida, correrPruebas, opcionesDeArgv, resumirReporte } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
-import { asegurarServidor } from './servidor.ts';
+import { ensureServer } from './servidor.ts';
 
 const raiz = Deno.cwd();
 const filtro = (Deno.env.get('E2E_FILES') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 const archivos = archivosDePrueba(join(raiz, 'tests', 'e2e')).filter((f) => !filtro.length || filtro.some((s) => f.includes(s)));
 
-const servidor = await asegurarServidor(raiz);
+const servidor = await ensureServer(raiz);
 Deno.env.set('E2E_BASE_URL', servidor.base);
 let codigo = 1;
 try {

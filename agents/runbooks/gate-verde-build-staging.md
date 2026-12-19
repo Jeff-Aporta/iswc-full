@@ -57,7 +57,7 @@ Los dos fallos que se repiten en este repo (y en cualquier app ISWC que use sus 
 | `DENO_DIR` | `%LOCALAPPDATA%\deno` (escribible) | `/root/.cache/deno` (**solo lectura**) |
 | `DENO_DIR` de reserva | — | `<repo>/.tmp/deno-dir` (lo prepara el runner) |
 | Caché de npm | `%LOCALAPPDATA%\npm-cache` | `/tmp/npm-cache-iswc` (`npm_config_cache`) |
-| Script del runbook | `agents/runbooks/scripts/gate-verde-build-staging/diagnostico.mjs` | el mismo |
+| Script del runbook | `agents/runbooks/scripts/gate-green-build-staging.mjs` | el mismo |
 
 ## Reglas que no se rompen
 
@@ -74,7 +74,7 @@ Los dos fallos que se repiten en este repo (y en cualquier app ISWC que use sus 
 
 ```bash
 cd <repo-del-kit> && git status --short | head -20 && git log --oneline -3
-cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-build-staging/diagnostico.mjs --repo=.
+cd <repo-del-kit> && node agents/runbooks/scripts/gate-green-build-staging.mjs --repo=.
 ```
 
 **Verificacion**: el script dice `ok: true` (codigo 0): el staging tiene las hojas del core, hay un
@@ -88,7 +88,7 @@ cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-build-staging/diagn
 
 ```bash
 cd <repo-del-kit> && deno task build:scss
-cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-build-staging/diagnostico.mjs --repo=.
+cd <repo-del-kit> && node agents/runbooks/scripts/gate-green-build-staging.mjs --repo=.
 ```
 
 **Verificacion**: `build:scss` sale con codigo 0 y el staging vuelve a tener `core/scrollbars.css` y
@@ -105,7 +105,7 @@ cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-build-staging/diagn
 ### Paso 3 — El DENO_DIR no es escribible
 
 ```bash
-cd <repo-del-kit> && node agents/runbooks/scripts/gate-verde-iswc-base/deno-dir.mjs --repo=.
+cd <repo-del-kit> && node agents/runbooks/scripts/gate-green-iswc-base/deno-dir.mjs --repo=.
 ```
 
 **Verificacion**: el script dice `ok: true` y deja `deno_dir_usar` y `npm_cache_usar`.

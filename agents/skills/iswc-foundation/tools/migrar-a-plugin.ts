@@ -27,7 +27,7 @@
  * tags que empiezan por el prefijo del plugin. Con `--renombrar-tags` se renombran al prefijo del plugin
  * (tag, `static tag`, ficha `.json` y `name:` del `.md`).
  */
-import type { InformeMigracion } from "./schemas.ts";
+import type { MigrationReport } from "./schemas.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
@@ -80,7 +80,7 @@ const PREFIJO = prefijoDelPlugin();
 /** Nombre estable del plugin (`plugin.app`): el de la carpeta, en minúsculas y guiones. */
 const APP = basename(PLUGIN).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 
-const informe: InformeMigracion = {
+const informe: MigrationReport = {
   ok: true,
   simulado: SIMULAR,
   base: BASE,

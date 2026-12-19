@@ -54,4 +54,4 @@ En GitHub cada repo queda:
 - El **pin del registro** del kit (`iswc-base/agents/scripts/plugins.json`) ya no lista estos repos como
   consumidores: se pinnan los plugins nuevos.
 - Los **consumidores** que pedian los repos viejos por CDN se migraron a los plugins nuevos.
-- La `base/PINES.json` del meta repo guarda el historial de la consolidación (sección `consolidacion.antes`).
+- La `base/PINES.json` del meta repo guarda el historial de la consolidación (sección `consolidation.before`).

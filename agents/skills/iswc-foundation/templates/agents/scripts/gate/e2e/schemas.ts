@@ -11,7 +11,7 @@ import { z } from 'zod';
  * Harness — los tipos de `harness.ts` (Zod + `z.infer`).
  */
 
-export type Pagina = { goto(url: string, o?: { waitUntil?: string }): Promise<unknown>; evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>; on(evento: string, fn: (m: { type(): string; text(): string }) => void): void; };
+export type Page = { goto(url: string, o?: { waitUntil?: string }): Promise<unknown>; evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>; on(evento: string, fn: (m: { type(): string; text(): string }) => void): void; };
 
 /**
  * ¿El evento de consola es un error?
@@ -20,7 +20,7 @@ export type Pagina = { goto(url: string, o?: { waitUntil?: string }): Promise<un
  * versión del driver el evento puede llegar en crudo (`method`, `params`).
  * Se mira por duck typing: si trae `type()` y dice `error`, es un error.
  */
-export function esErrorDeConsola(ev: unknown): boolean {
+export function isConsoleError(ev: unknown): boolean {
   if (typeof ev !== 'object' || ev === null) return false;
   const tipo = Reflect.get(ev, 'type');
   if (typeof tipo !== 'function') return false;
@@ -29,7 +29,7 @@ export function esErrorDeConsola(ev: unknown): boolean {
 }
 
 /** El texto del evento de consola (vacío si el driver no lo trae). */
-export function textoDeConsola(ev: unknown): string {
+export function consoleText(ev: unknown): string {
   if (typeof ev !== 'object' || ev === null) return '';
   const texto = Reflect.get(ev, 'text');
   if (typeof texto !== 'function') return '';
@@ -52,29 +52,29 @@ export const DevTokenSchema = z.object({
 export type DevToken = z.infer<typeof DevTokenSchema>;
 
 /** Las credenciales de MiniMax (la parte de `dev-token.json` que usa el gate). */
-export type CredencialesMiniMax = DevToken['minimax'];
+export type MiniMaxCredentials = DevToken['minimax'];
 
 /** Un bloque de contenido de la API de MiniMax (texto, imagen o audio). */
-export type Bloque = { type?: string; text?: string; mimeType?: string; data?: string; content?: unknown[]; input?: unknown };
+export type Block = { type?: string; text?: string; mimeType?: string; data?: string; content?: unknown[]; input?: unknown };
 
 /** Un mensaje de la conversación que se manda a la API. */
-export const MensajeApiSchema = z.object({
+export const ApiMessageSchema = z.object({
   role: z.string().optional(),
   content: z.unknown().optional(),
 }).passthrough();
-export type MensajeApi = z.infer<typeof MensajeApiSchema>;
+export type ApiMessage = z.infer<typeof ApiMessageSchema>;
 
 /** Lo que Stagehand pasa al generador (`generate({ messages, responseFormat, … })`). */
-export const ParamsGeneradorSchema = z.object({
+export const GeneratorParamsSchema = z.object({
   systemPrompt: z.string().optional(),
-  messages: z.array(MensajeApiSchema).optional(),
+  messages: z.array(ApiMessageSchema).optional(),
   responseFormat: z.object({ schema: z.unknown().optional() }).passthrough().optional(),
   temperature: z.number().optional(),
 }).passthrough();
-export type ParamsGenerador = z.infer<typeof ParamsGeneradorSchema>;
+export type GeneratorParams = z.infer<typeof GeneratorParamsSchema>;
 
 /**
  * Servidor — los tipos de `servidor.ts` (Zod + `z.infer`).
  */
 
-export type Servidor = { base: string; apagar: () => Promise<void> };
+export type Server = { base: string; apagar: () => Promise<void> };

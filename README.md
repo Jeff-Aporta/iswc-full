@@ -15,9 +15,9 @@ el código vive en los repos base, aquí como **submódulos git**.
 | Los **pines** (submódulos y CDN) | [`base/PINES.json`](base/PINES.json) | este repo |
 | La **arquitectura** (las piezas, el árbol y el flujo de carga) | [`agents/ARQUITECTURA.md`](agents/ARQUITECTURA.md) | este repo |
 | El **estado** del ecosistema (repos, SHA, tags y pendientes) | [`agents/specs/ESTADO-ECOSISTEMA.md`](agents/specs/ESTADO-ECOSISTEMA.md) | este repo |
-| La **copia del registro** de plugins (la fuente es el kit) | [`registro/plugins.json`](registro/plugins.json) | este repo |
+| La **copia del registro** de plugins (la fuente es el kit) | [`registry/plugins.json`](registry/plugins.json) | este repo |
 | Los **repos apartados** (los clones viejos: no se borran, se apartan) | [`agents/specs/APARTADOS.md`](agents/specs/APARTADOS.md) | este repo |
-| El **plan y el informe del refactor a plugins** | [`planes/REFACTOR-PLUGINS.md`](planes/REFACTOR-PLUGINS.md) · [`INFORME-REFACTOR-PLUGINS.md`](INFORME-REFACTOR-PLUGINS.md) · [`briefs/refactor-plugins/`](briefs/refactor-plugins/) | este repo |
+| El **plan y el informe del refactor a plugins** | [`REFACTOR-PLUGINS.md`](REFACTOR-PLUGINS.md) · [`INFORME-REFACTOR-PLUGINS.md`](INFORME-REFACTOR-PLUGINS.md) · [`briefs/refactor-plugins/`](briefs/refactor-plugins/) | este repo |
 | El **índice maestro** (todos los `.md`, cero huérfanos) | [`AGENTS.md`](AGENTS.md) | este repo |
 | La **estructura** y el aviso del CDN | [`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md) | este repo |
 
@@ -27,7 +27,7 @@ el código vive en los repos base, aquí como **submódulos git**.
 git clone --recurse-submodules https://github.com/Jeff-Aporta/iswc-full.git
 cd iswc-full
 git submodule update --init --recursive   # si el clon fue sin submódulos
-node agents/scripts/verificar-estructura.mjs   # submódulos en su pin + CDN del kit sirviendo
+node agents/scripts/ecosystem/verify-structure.mjs   # submódulos en su pin + CDN del kit sirviendo
 ```
 
 | Acción | Cómo |
@@ -35,7 +35,7 @@ node agents/scripts/verificar-estructura.mjs   # submódulos en su pin + CDN del
 | Ver qué SHA fija cada base | `git submodule status` (o [`base/PINES.json`](base/PINES.json)) |
 | Avanzar un base a lo último de `main` | `git submodule update --remote --merge` y commit del meta repo |
 | Copiar la capa de agentes de un base | `cp -a <base>/agents/. agents/` y unificar (ver [`agents/specs/iswc-full-estructura.md`](agents/specs/iswc-full-estructura.md) §3) |
-| Re-anclar los enlaces a las rutas nuevas | `node agents/scripts/reencaminar-enlaces.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
+| Re-anclar los enlaces a las rutas nuevas | `node agents/scripts/ecosystem/repath-links.mjs --kit <ruta> --diagrams <ruta> --aplicar` |
 | Regenerar el índice maestro | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta> --aplicar` |
 | Comprobar que no quedan huérfanos | `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta> --verificar-indice` |
 
@@ -47,7 +47,7 @@ iswc-full/
 ├── README.md            este documento
 ├── .agents.json         excepciones al estándar de agentes
 ├── .dsh-agentes.json    gate del repo
-├── registro/            copia del registro de plugins (plugins.json)
+├── registry/            copia del registro de plugins (plugins.json)
 ├── planes/ briefs/      el plan del refactor a plugins y los briefs de sus tareas
 ├── INFORME-REFACTOR-PLUGINS.md  informe del refactor a plugins
 ├── base/

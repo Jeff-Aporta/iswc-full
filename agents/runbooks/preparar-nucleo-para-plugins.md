@@ -67,7 +67,7 @@ paralelo) y anótalo en el informe.
 ### Paso 2 — Localizar los cruces del núcleo
 
 ```bash
-node agents/runbooks/scripts/preparar-nucleo-para-plugins/cruces.mjs --base . [--dominios charts,data-viz,data,files,media]
+node agents/runbooks/scripts/prepare-core-for-plugins/crossings.mjs --base . [--dominios charts,data-viz,data,files,media]
 ```
 
 **Verificación**: JSON con `"ok": true` y `"cruces": []` (código 0). Las **excepciones** que se listan son correctas y
@@ -97,7 +97,7 @@ En `agents/scripts/plugins.json`, la entrada del plugin lleva `sha` (40 hex) y `
 ```
 
 ```bash
-node agents/runbooks/scripts/preparar-nucleo-para-plugins/registro.mjs --base . [--plugin <carpeta>] [--repo <repo>]
+node agents/runbooks/scripts/prepare-core-for-plugins/registry.mjs --base . [--plugin <carpeta>] [--repo <repo>]
 ```
 
 **Verificación**: `"ok": true` (código 0): todo plugin con `sha` declara tags, lo publicado en `base/is-webcomponents/dist/cdn/plugins.json`

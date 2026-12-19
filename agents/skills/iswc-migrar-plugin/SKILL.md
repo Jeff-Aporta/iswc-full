@@ -10,7 +10,7 @@ aliases: [iswc-migrar-plugin]
 
 **El protocolo completo y canónico** es `17-protocolo-plugins.md` (ruta según tu equipo en la tabla de abajo). **Léelo entero antes de tocar nada.** Esta skill repite las reglas a propósito, para que no se pierdan.
 
-> **Dónde vive esta skill (1-dic-2026):** el canónico está en el **kit**: `iswc-base/skills/iswc-migrar-plugin/` (SKILL.md + `verificar-plugins.mjs`), que el build publica en `base/is-webcomponents/dist/cdn/skills/iswc-migrar-plugin/`. La copia del perfil (`~/.dsh/profiles/dsh-iswc/skills/iswc-migrar-plugin/`) se **borra** cada vez que se reinstala el perfil (el instalador rehace la carpeta de skills entera): si no está en el repo, se pierde. **Usa la del kit** (o copia la del kit sobre la del perfil).
+> **Dónde vive esta skill (1-dic-2026):** el canónico está en el **kit**: `iswc-base/skills/iswc-migrar-plugin/` (SKILL.md + `verify-plugins.mjs`), que el build publica en `base/is-webcomponents/dist/cdn/skills/iswc-migrar-plugin/`. La copia del perfil (`~/.dsh/profiles/dsh-iswc/skills/iswc-migrar-plugin/`) se **borra** cada vez que se reinstala el perfil (el instalador rehace la carpeta de skills entera): si no está en el repo, se pierde. **Usa la del kit** (o copia la del kit sobre la del perfil).
 
 ## Rutas por equipo (haz el switch ANTES de cualquier paso)
 
@@ -41,7 +41,7 @@ en `.gitignore`). Los checkouts del VPS los tocan otros agentes: no los edites.
 
 ## Regla de oro: el verificador manda
 
-Después de CADA paso: `node <ruta de esta skill>/verificar-plugins.mjs --paso N --base <iswc-base> --plugin <carpeta del plugin> --repo <repo> --dominios <a,b> [--excluir media/icon,media/icons] [--compartir <dominio/ruta,...>]`
+Después de CADA paso: `node <ruta de esta skill>/verify-plugins.mjs --paso N --base <iswc-base> --plugin <carpeta del plugin> --repo <repo> --dominios <a,b> [--excluir media/icon,media/icons] [--compartir <dominio/ruta,...>]`
 (está en esta misma carpeta de la skill). Solo con código 0 marcas el paso como hecho, y copias su última línea (JSON) en el to-do. Con código 1 haces lo que dice cada `FALLA → …`; a los 3 intentos, o si dice PARA: `[[ENCARGO DETENIDO: paso N: <línea FALLA>]]`. Antes de terminar: `--paso todo` en verde.
 **Solo en el VPS** (en el PC el sandbox no deja correr deno ni git push).
 

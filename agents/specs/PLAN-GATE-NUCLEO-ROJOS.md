@@ -68,7 +68,7 @@ de la prueba y de `core/app-init`.
 
 1. Grupo D (barato, 7 rojos) -> 2. Grupo C -> 3. Grupo A -> 4. Grupo B.
 2. Tras cada grupo: `deno task test -- --sin-cooldown` (la suite entera tarda ~1 h; para un grupo usar `--solo=<id>`).
-3. Gate final: `deno task gate:run` -> sin rojos. Despues, `node agents/scripts/verificar-estructura.mjs` en este repo y subir el
+3. Gate final: `deno task gate:run` -> sin rojos. Despues, `node agents/scripts/ecosystem/verify-structure.mjs` en este repo y subir el
    pin del kit en `base/PINES.json`.
 
 Quien lo ejecuta: el nodo con el entorno de build completo (VPS), por la cola de agentes; **un grupo por encargo**.

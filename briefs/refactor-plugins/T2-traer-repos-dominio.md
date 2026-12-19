@@ -5,7 +5,7 @@ tags: [iswc, iswc-base, iswc-diagrams, iswc-datos, iswc-medios, brief]
 
 GOAL: En el estudio hay un checkout al dia de `iswc-base`, `iswc-diagrams`, `iswc-datos` y `iswc-medios`, y los tres plugins declarados en `scripts/plugins.json` del kit existen con el commit pineado.
 
-PLAN: planes/REFACTOR-PLUGINS.md#5
+PLAN: REFACTOR-PLUGINS.md#5
 
 ESTÁNDARES: /root/work/dsh-agentes/ESTANDARES.md (obligatorios: léelos antes de empezar; si en tu nodo esta en otra ruta, usa la de tu nodo)
 
@@ -57,7 +57,7 @@ esta atrasado (locally en `43cfabb` frente a `origin/main` = `2729f81`). Ademas,
    done
    ```
 
-5. **Anotar el estado de cada repo** en `<raiz-local>/transversales/iswc-full/registro/plugins.json`
+5. **Anotar el estado de cada repo** en `<raiz-local>/transversales/iswc-full/registry/plugins.json`
    (campo `estado.local`: el commit que hay en disco). **No** cambies los `sha`: son los pines
    publicados.
 
