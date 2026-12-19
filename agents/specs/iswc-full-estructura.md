@@ -113,6 +113,11 @@ La capa de agentes de los dos repos base se copió aquí y se **unificó por cri
 La capa de agentes vive en **inglés** (ficheros, carpetas, identificadores, claves y flags) y sus
 comentarios y documentos, en **español**:
 
+> **Aviso (11-dic-2026)**: la capa de aquí se **copia** de la del kit (`base/is-webcomponents/agents/`,
+> el canónico). Al copiar, el kit **trae los nombres en español** y se deshace el renombrado. Por eso
+> la ola de idioma tiene que tocar **los dos a la vez**: el kit renombra su capa y el meta repo la
+> vuelve a copiar con los nombres nuevos. Si el kit llega después, esta capa vuelve al español.
+
 | Qué | Idioma | Dónde |
 | --- | --- | --- |
 | Los scripts de la capa | inglés (ficheros, carpetas, identificadores, flags) | `agents/scripts/{startup,ecosystem,format,service}/` |
