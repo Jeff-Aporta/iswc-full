@@ -38,6 +38,12 @@ export const CRITICAL_SHELL = ['iswc-theme-toggle', 'iswc-toast'] as const satis
 
 export const PREFIX = '__PREFIJO__';
 
+/**
+ * @deprecated Renombrado a `PREFIX` (migración de idioma, 11-dic-2026).
+ * Se retira tras la Ola 5. No usar en código nuevo.
+ */
+export const PREFIJO = PREFIX;
+
 /** Componentes transversales del plugin (los que no son de una vista concreta). */
 export const APP_TAGS: readonly string[] = [];
 
