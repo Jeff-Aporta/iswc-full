@@ -83,7 +83,10 @@ const hasPin = (dir, pin, checkout) => git(dir, 'merge-base', '--is-ancestor', p
 
 // 1 y 2. Las bases están presentes y en el SHA declarado.
 for (const [nombre, p] of Object.entries({ kit: pins.kit, diagramas: pins.diagramas })) {
-  if (!p?.submodulo) continue;
+  // La clave del JSON de pines es la INGLESA ("submodule"): si el guard se queda con la
+  // antigua ("submodulo"), la comprobacion se salta en silencio y el gate no comprueba
+  // nada. La prueba verify-structure.test.mjs falla sola si vuelve a pasar.
+  if (!p?.submodule) continue;
   const dir = join(ROOT, p.submodule);
   if (!existsSync(dir)) {
     results.push({ comprobacion: `base:${nombre}`, ok: false, detalle: `no está en el meta repo (${p.submodule})` });
