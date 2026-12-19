@@ -24,7 +24,7 @@ El autor (5-dic) pide tres cosas que hay que compatibilizar:
 ## QUE HACER
 
 1. **Leer la evidencia** antes de decidir:
-   - `plans/REFACTOR-PLUGINS.md§4` (las 3 categorias y el grafo medido).
+   - `REFACTOR-PLUGINS.md§4` (las 3 categorias y el grafo medido).
    - `../INFORME-REFACTOR-PLUGINS.md§B.4` (el grafo de dependencias, medido con comandos).
    - El protocolo 17 del kit: `agents/skills/iswc-foundation/references/17-protocolo-plugins.md§1`.
 

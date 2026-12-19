@@ -3,7 +3,7 @@ title: "T0 — Crear el master iswc-full"
 tags: [iswc, iswc-full, brief]
 ---
 
-GOAL: El repo `iswc-full` existe en GitHub, con su arbol (agents/, base/, registry/, planes/, briefs/), su README, su AGENTS.md y su .gitmodules, y el working tree esta limpio.
+GOAL: El repo `iswc-full` existe en GitHub, con su arbol (agents/, base/, registry/, briefs/), su README, su AGENTS.md y su .gitmodules, y el working tree esta limpio.
 
 PLAN: REFACTOR-PLUGINS.md#5
 
@@ -51,7 +51,7 @@ encargos. Modelo: `<raiz-local>/transversales/muestralo-full` (que ya tiene `age
      registry/README.md
      registry/plugins.json
      plantillas/README.md
-     planes/          (ya existe: el plan)
+     REFACTOR-PLUGINS.md  (el plan, en la raiz)
      briefs/          (ya existe: estos briefs)
      briefs/refactor-plugins/README.md
    ```
