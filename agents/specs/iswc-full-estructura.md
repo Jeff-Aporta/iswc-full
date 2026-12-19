@@ -108,6 +108,26 @@ La capa de agentes de los dos repos base se copió aquí y se **unificó por cri
 4. Se regenera el índice: `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --aplicar`.
 5. Se verifica: `node <dsh-agentes>/herramientas/migrar-agents.mjs <ruta-de-iswc-full> --verificar-indice` → **0 huérfanos**.
 
+### El idioma de la capa (11-dic-2026)
+
+La capa de agentes vive en **inglés** (ficheros, carpetas, identificadores, claves y flags) y sus
+comentarios y documentos, en **español**:
+
+| Qué | Idioma | Dónde |
+| --- | --- | --- |
+| Los scripts de la capa | inglés (ficheros, carpetas, identificadores, flags) | `agents/scripts/{startup,ecosystem,format,service}/` |
+| Las claves de `base/PINES.json` | inglés (`submodule`, `mode`, `cdnPins`, `registryPin`…) | [`base/PINES.json`](../../base/PINES.json) |
+| Las claves de `agents/scripts/startup/startup-pins.json` | inglés (`core`, `owner`, `label`, `manifests`) | [`startup-pins.json`](../agents/scripts/startup/startup-pins.json) |
+| Los `.md` (specs, runbooks, skills) | **español** (se quedan con su nombre) | toda la capa |
+| El **registro de plugins** (`registry/plugins.json`) | **intacto**: es la copia del registro publicado del kit y sus claves son contrato con el loader | [`registry/plugins.json`](../../registry/plugins.json) |
+
+Lo que **no** se renombra, porque es **contrato**: el bloque `data-iswc-plugin` (`usuario`, `repo`, `sha`,
+`tipo`, `tags`) que escriben los scripts de arranque, y los flags de las herramientas **publicadas** del kit
+(`migrar-a-plugin`, `create-iswc-lib`, el runner de pruebas con `--solo`).
+
+Verificación: `node <dsh-perfiles>/perfiles/dsh-sync/runbooks/scripts/idioma-y-folderizacion-en-el-meta-repo-iswc-full/verificar-meta.mjs
+<este-repo>` → **META OK** (nombres, exports, carpetas de un solo archivo e índice).
+
 ## 4. Qué NO va en este repo
 
 - **Código de producto** (`src/`, `assets/`, `dist/`, `view/`): vive en los repos base.
