@@ -44,6 +44,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 > Al mover el puntero de un submódulo, **se regenera este índice**: la sección «Subproyectos» lista los `.md` de
 > los repos base y cambia con ellos.
 
+> **Diseño:** todo cambio visual cumple los lineamientos canónicos del kit: [agents/specs/diseno.md](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/agents/specs/diseno.md) (color solo derivado de la paleta, texto por superficie con `bg2font`, Panda, `prefers-reduced-motion`, `ratio` en imágenes, paletas como plugin, 375 px y OG).
+
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
 ## Runbooks
 
@@ -252,7 +254,9 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [INDICE](base/is-webcomponents/INDICE.md) — El indice de todo lo que hay que leer. La jerarquia para un agente es:
 - [README](base/is-webcomponents/README.md) — ISWC
 - [README](base/is-webcomponents/agents/runbooks/README.md) — runbooks — tareas aprendidas de este repo
+- [coherencia-paleta-y-modo](base/is-webcomponents/agents/runbooks/coherencia-paleta-y-modo.md) — Comprobar, en Edge headless, que una app ISWC mantiene la coherencia de paleta y modo (25 paletas × dark/light = 50 combinaciones): que ninguna superficie se queda con un color fijo ajeno al tema, que el texto llega a 4.5:1, que la marca sigue a la paleta y que la app acepta data-palette y data-theme.
 - [crear-lib-iswc](base/is-webcomponents/agents/runbooks/crear-lib-iswc.md) — Runbook para crear una LIB (plugin) ISWC con create-iswc-lib, moverle dominios del núcleo con migrar-a-plugin y calibrar con comparar-estructura. A prueba de Nemotron: pasos numerados, un comando por acción, verificación y qué hacer si falla.
+- [estandar-color](base/is-webcomponents/agents/runbooks/estandar-color.md) — Dejar el SCSS de un repo ISWC (el kit, un plugin como iswc-ui-kit o una app) sin colores quemados (hex, rgb(), white/black): cada color pasa a ser una variación oklch(from …) de la paleta con el mismo valor, con la herramienta colores-derivados.mjs y sus guardianes. Incluye cómo comprobar que el texto sobre cada superficie sigue la fórmula bg2font (blanco o negro, nunca gris).
 - [gate-verde-build-staging](base/is-webcomponents/agents/runbooks/gate-verde-build-staging.md) — Dejar el gate de iswc-base en verde cuando el build se cae con «Could not resolve .tmp-scss/src/<hoja>.css» (el staging de SCSS a medias), cuando «build-scss: FAIL» aparece sin motivo, o cuando las pruebas salen en rojo con «attempt to write a readonly database» (el DENO_DIR no es escribible).
 - [gate-verde-fixtures-aislados](base/is-webcomponents/agents/runbooks/gate-verde-fixtures-aislados.md) — Dejar el gate de iswc-base (o de una app ISWC) en verde cuando las pruebas de fixture se pisan entre sí (ENOTEMPTY, ENOENT, Unexpected end of JSON input), cuando el localStorage falso no sustituye el real en Deno (fallos intermitentes de lectura) o cuando npm pack falla con EACCES en la caché.
 - [gate-verde-iswc-base](base/is-webcomponents/agents/runbooks/gate-verde-iswc-base.md) — Dejar el gate de iswc-base en verde cuando W54 marca type/interface top-level en src/, cuando la plantilla del kit no arma la demo compartida (W-DEMO-01/02), cuando W-HERM-01 encuentra una ruta local en lo versionado y cuando el cooldown esconde un rojo.
@@ -324,6 +328,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/README.md) — Librería (plugin) de Web Components sobre el kit **iswc-base**, creada con `create-iswc-lib`
 - [30-galeria-y-estilos](base/is-webcomponents/agents/skills/iswc-foundation/templates-lib/specs/foundation/30-galeria-y-estilos.md) — Alcance: la galería (la SPA de la demo) y los estilos propios de la LIB. Fuera: el comportamiento de cada
 - [AGENTS](base/is-webcomponents/agents/skills/iswc-foundation/templates/AGENTS.md) — Punto de entrada para cualquier agente. App de web components sobre el kit **iswc-base**, creada con
+- [DISENO](base/is-webcomponents/agents/skills/iswc-foundation/templates/DISENO.md) — Lineamientos de diseño de esta app. La versión **canónica** vive en el kit y manda sobre esta:
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [README](base/is-webcomponents/agents/skills/iswc-foundation/templates/agents/salud/README.md) — Esta carpeta es el **semillero** de los chequeos de salud de una API. Cada API que ya está en
 - [FOUNDATION](base/is-webcomponents/agents/skills/iswc-foundation/templates/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
@@ -358,6 +363,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [constitution](base/is-webcomponents/agents/specs/constitution.md) — Constitution — ISWC
 - [constraints](base/is-webcomponents/agents/specs/constraints.md) — Constraints — ISWC
 - [spec](base/is-webcomponents/agents/specs/diagramas/spec.md) — Spec — diagramas
+- [diseno](base/is-webcomponents/agents/specs/diseno.md) — Lineamientos de diseño ISWC (canónico)
 - [documentacion](base/is-webcomponents/agents/specs/documentacion.md) — Spec — Documentación para agentes
 - [spec](base/is-webcomponents/agents/specs/ecosistema/spec.md) — Spec — el ecosistema ISWC
 - [flujo-sdd](base/is-webcomponents/agents/specs/flujo-sdd.md) — Flujo SDD — ISWC
@@ -401,6 +407,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [APLICAR](base/is-webcomponents/entregables/apps/APLICAR.md) — La sesión no pudo escribir fuera de `iswc-base` (el sandbox solo concede escritura en la carpeta de trabajo), así
 - [README](base/is-webcomponents/entregables/apps/cuestralo-v2/README.md) — App de web components (vanilla, sin framework) sobre el kit
 - [README](base/is-webcomponents/entregables/apps/front-crm/README.md) — App de web components (vanilla, sin framework) sobre el kit
+- [plan-carga-modular](base/is-webcomponents/specs/plan-carga-modular.md) — Estado:** BORRADOR para revisión. No se ha tocado código ni se ha borrado nada.
 - [README](base/is-webcomponents/src/README.md) — src — el codigo del kit
 - [README](base/is-webcomponents/src/ai/README.md) — src/ai — las herramientas de IA del kit
 - [ai](base/is-webcomponents/src/ai/ai.md) — Utilidades del kit para correr modelos con `runonweb@0.1.0` sin servidor. No dependen de ninguna UI: cualquier componente las usa directo, y `<iswc-ai-tool>` es
@@ -410,6 +417,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/is-webcomponents/src/cdn/build/README.md) — Lo que usa el build para convertir el repo en lo que se publica: el conversor de apps, el
 - [loader](base/is-webcomponents/src/cdn/loader.md) — Entry CDN liviano del kit. Carga solo lo pedido, con pin, mirrors y anti-redundancia.
 - [README](base/is-webcomponents/src/components/README.md) — src/components — los componentes del kit
+- [README](base/is-webcomponents/src/components/data/README.md) — Datos: tablas, rejillas, tableros y hojas de calculo.
 - [README](base/is-webcomponents/src/components/helpers/README.md) — Ayudantes: formato, observadores y utilidades sin interfaz propia.
 - [floating](base/is-webcomponents/src/components/helpers/floating.md) — tag: iswc-floating
 - [format-bytes](base/is-webcomponents/src/components/helpers/format-bytes.md) — tag: iswc-format-bytes
@@ -432,6 +440,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [md-lite](base/is-webcomponents/src/components/helpers/utils/md-lite.md) — tag: â€”
 - [response-cache](base/is-webcomponents/src/components/helpers/utils/response-cache.md) — tag: iswc-response-cache
 - [wake-lock](base/is-webcomponents/src/components/helpers/wake-lock.md) — tag: iswc-wake-lock
+- [README](base/is-webcomponents/src/components/isp/README.md) — ISP: los componentes de la aplicacion interna que los proyectos consumen.
 - [README](base/is-webcomponents/src/components/media/README.md) — Multimedia: iconos, imagenes, video, audio y codigos.
 - [icon-explorer](base/is-webcomponents/src/components/media/icon-explorer.md) — tag: iswc-icon-explorer
 - [icon](base/is-webcomponents/src/components/media/icon.md) — tag: iswc-icon
@@ -473,7 +482,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [demo-componente](base/iswc-data-kit/agents/specs/iswc/demo-componente.md) — Escribir el playground .json (iswc-preview/v1) y registrar un componente en la galería de la app. Úsala al crear un componente o al cambiar su API pública.
 - [PROMPT](base/iswc-data-kit/agents/specs/iswc/kit/PROMPT.md) — ISWC (Instrucciones para LLM)
 - [SKILL](base/iswc-data-kit/agents/specs/iswc/kit/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
-- [catalog](base/iswc-data-kit/agents/specs/iswc/kit/catalog.md) — Fuente viva: regenerar con `node agents/scripts/sondas/sync-skill-catalog.mjs`.
+- [catalog](base/iswc-data-kit/agents/specs/iswc/kit/catalog.md) — Catálogo iswc- (inventario completo)
 - [reference](base/iswc-data-kit/agents/specs/iswc/kit/reference.md) — Intención → componente is-
 - [build](base/iswc-data-kit/agents/specs/iswc/kit/tools/build.md) — /iswc-base:build
 - [local](base/iswc-data-kit/agents/specs/iswc/kit/tools/local.md) — /iswc-base:local
@@ -492,9 +501,8 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [010-Que-es](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/docs/010-General/010-Que-es.md) — Qué es iswc-diagrams
 - [README](base/iswc-data-kit/docs/absorbidos/iswc-diagrams/docs/README.md) — iswc-diagrams · Documentación
 - [auditoria-ui](base/iswc-data-kit/docs/auditoria-ui.md) — Fecha:** 2025-11-29
+- [README](base/iswc-data-kit/docs/capturas/README.md) — Las capturas antes/despues de la auditoria del 29-nov-2026 se archivaron en la rama `capturas` del repo: el arbol se habia pasado del limite de 50 MB de jsDelivr y el repo ya no se podia publicar por CDN.
 - [informe](base/iswc-data-kit/docs/capturas/ajuste-2026-12-13/informe.md) — - permission-matrix-390-dark.webp: pagina 390/390 · matriz 823/356
-- [informe](base/iswc-data-kit/docs/capturas/auditoria-2026-11-29/antes/informe.md) — - **tactilesPequenos**: a Jeff-Aporta/iswc-diagrams 108x30 · iswc-check-icon-button#btn[Cambiar a tema claro] 19x19 · button 19x21 · a Abrir visor 78x20 · a A
-- [informe](base/iswc-data-kit/docs/capturas/auditoria-2026-11-29/despues/informe.md) — - **tactilesPequenos**: iswc-check-icon-button#btn[Cambiar a tema claro] 29x29 · button 29x29 · a Abrir visor 78x20 · a Abrir editor 85x20
 - [README](base/iswc-data-kit/src/js/components/iswd/charts/README.md) — Graficos de canvas: series, ejes y tooltips dibujados a mano.
 - [bar-chart](base/iswc-data-kit/src/js/components/iswd/charts/bar-chart.md) — tag: iswc-bar-chart
 - [bubble-chart](base/iswc-data-kit/src/js/components/iswd/charts/bubble-chart.md) — tag: iswc-bubble-chart
@@ -568,6 +576,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-data-kit/src/js/diagrams/README.md) — Diagramas: flujo, clases, estados, ER, Gantt y demas, en SVG.
 - [diagram-flow](base/iswc-data-kit/src/js/diagrams/utils/diagram-flow.md) — Estándar de **todos** los diagramas del kit: cada riel muestra hacia dónde va lo que transporta.
 - [diagram-studio](base/iswc-data-kit/src/js/diagrams/utils/diagram-studio.md) — tag: iswc-diagram-studio
+- [diagram-url](base/iswc-data-kit/src/js/diagrams/utils/diagram-url.md) — tag: iswd-diagram-url
 - [vector-flow](base/iswc-data-kit/src/js/diagrams/utils/vector-flow.md) — Un **vector de diagramas**: cada columna es un sub-diagrama restringido a los tipos de entidad que
 - [README](base/iswc-data-kit/view/README.md) — Cada carpeta de `view/` es una página aislada de la LIB `iswc-data-kit`: mismo kit, mismo pin y mismo bootstrap
 - [README](base/iswc-data-kit/view/audit-trail/README.md) — Vista aislada (QA) de la **trazabilidad de los movimientos** (fase 3 del plan de crafting, ola 12, componente `iswc-audit-trail`).
@@ -600,6 +609,13 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [src](base/iswc-docs-kit/agents/skills/llm-docs/references/src.md) — Índice de las fuentes del visor: qué hay en src/ y qué reglas rigen cada capa.
 - [plan](base/iswc-docs-kit/agents/specs/plan.md) — Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
 - [video](base/iswc-docs-kit/docs/video.md) — Dónde vive el vídeo de presentación del visor y cómo se embebe en el hero y en la portada.
+- [README](base/iswc-docs-kit/iswc-docs-kit/README.md) — Repo `Jeff-Aporta/iswc-docs-kit` (antes `Jeff-Aporta/iswc-docs`, consolidación de dic-2026). Prefijo de tags `docs-*`; los tags no cambiaron de nombre.
+- [plan](base/iswc-docs-kit/iswc-docs-kit/specs/refactor/plan.md) — Fecha: 2026-10-08. Estado: **plan, sin código tocado**. Referencias: `ISW-TestPatyIA` (estructura objetivo),
+- [LLM](base/iswc-docs-kit/iswc-docs-kit/src/LLM.md) — Índice de las fuentes del visor. **Punto de entrada para cualquier agente que
+- [LLM](base/iswc-docs-kit/iswc-docs-kit/src/cdn/LLM.md) — Visor de APIs InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
+- [LLM](base/iswc-docs-kit/iswc-docs-kit/src/js/LLM.md) — Dominio del visor. **Sin DOM.** Es lo que se prueba sin navegador y lo que
+- [LLM](base/iswc-docs-kit/iswc-docs-kit/src/js/components/LLM.md) — La capa de pintado. Traduce los datos que produce
+- [LLM](base/iswc-docs-kit/iswc-docs-kit/src/js/components/docs/LLM.md) — Los componentes del visor. Cada uno traduce **un concepto del documento** a
 - [docs-book](base/iswc-docs-kit/src/js/components/docs/document/docs-book.md) — tag: docs-book
 - [docs-doc-actions](base/iswc-docs-kit/src/js/components/docs/document/docs-doc-actions.md) — tag: docs-doc-actions
 - [docs-doc-reload](base/iswc-docs-kit/src/js/components/docs/document/docs-doc-reload.md) — tag: docs-doc-reload
@@ -656,7 +672,7 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [runtime](base/iswc-ui-kit/agents/specs/iswc/kit/tools/runtime.md) — /iswc-base:runtime — APIs sin custom element
 - [nueva-vista](base/iswc-ui-kit/agents/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app ISWC (página aislada en view/, componentes en src/js/components/, playground en view/demo/). Úsala cuando nace un dominio nuevo de la app.
 - [nuevo-componente](base/iswc-ui-kit/agents/specs/iswc/nuevo-componente.md) — Crear un componente iswu-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
-- [auditoria-optimizacion](base/iswc-ui-kit/agents/specs/optimization/auditoria-optimizacion.md) — Inventario de los mecanismos de carga y de render que define el kit iswc-base, auditoría plugin por plugin (iswc-ui-kit, iswc-data-kit, iswc-docs-kit), lo aplicado en el ui-kit, las propuestas al kit y las mediciones.
+- [auditoria-optimizacion](base/iswc-ui-kit/agents/specs/optimizacion/auditoria-optimizacion.md) — Inventario de los mecanismos de carga y de render que define el kit iswc-base, auditoría plugin por plugin (iswc-ui-kit, iswc-data-kit, iswc-docs-kit), lo aplicado en el ui-kit, las propuestas al kit y las mediciones.
 - [010-Que-es](base/iswc-ui-kit/docs/010-Que-es.md) — Qué es iswc-ui-kit
 - [README](base/iswc-ui-kit/docs/README.md) — iswc-ui-kit · Documentación
 - [AGENTS](base/iswc-ui-kit/docs/absorbidos/iswc-medios/AGENTS.md) — Punto de entrada para cualquier agente. LIB (plugin) de web components sobre el kit **iswc-base**, creada con
@@ -667,47 +683,47 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [README](base/iswc-ui-kit/docs/absorbidos/iswc-views/README.md) — Repo de **vistas** (paneles front) construidas SOLO con componentes ISWC y servidas por CDN con SHA pineado.
 - [iswm-estudio-medios](base/iswc-ui-kit/src/js/components/iswm/estudio/iswm-estudio-medios.md) — El shell de la vista «estudio»: los componentes de medios del plugin, juntos en una página.
 - [README](base/iswc-ui-kit/src/js/components/iswm/files/README.md) — Archivos: ver y editar ficheros de texto, CSV, DOCX, PPTX y PDF.
-- [csv-edit](base/iswc-ui-kit/src/js/components/iswm/files/editors/csv-edit.md) — tag: iswc-csv-edit
-- [file-edit](base/iswc-ui-kit/src/js/components/iswm/files/editors/file-edit.md) — tag: iswc-file-edit
-- [txt-edit](base/iswc-ui-kit/src/js/components/iswm/files/editors/txt-edit.md) — tag: iswc-txt-edit
-- [csv-view](base/iswc-ui-kit/src/js/components/iswm/files/views/csv-view.md) — tag: iswc-csv-view
-- [docx-view](base/iswc-ui-kit/src/js/components/iswm/files/views/docx-view.md) — tag: iswc-docx-view
-- [file-view](base/iswc-ui-kit/src/js/components/iswm/files/views/file-view.md) — tag: iswc-file-view
-- [pptx-view](base/iswc-ui-kit/src/js/components/iswm/files/views/pptx-view.md) — tag: iswc-pptx-view
-- [txt-view](base/iswc-ui-kit/src/js/components/iswm/files/views/txt-view.md) — tag: iswc-txt-view
+- [csv-edit](base/iswc-ui-kit/src/js/components/iswm/files/csv-edit.md) — tag: iswc-csv-edit
+- [csv-view](base/iswc-ui-kit/src/js/components/iswm/files/csv-view.md) — tag: iswc-csv-view
+- [docx-view](base/iswc-ui-kit/src/js/components/iswm/files/docx-view.md) — tag: iswc-docx-view
+- [file-edit](base/iswc-ui-kit/src/js/components/iswm/files/file-edit.md) — tag: iswc-file-edit
+- [file-view](base/iswc-ui-kit/src/js/components/iswm/files/file-view.md) — tag: iswc-file-view
+- [pptx-view](base/iswc-ui-kit/src/js/components/iswm/files/pptx-view.md) — tag: iswc-pptx-view
+- [txt-edit](base/iswc-ui-kit/src/js/components/iswm/files/txt-edit.md) — tag: iswc-txt-edit
+- [txt-view](base/iswc-ui-kit/src/js/components/iswm/files/txt-view.md) — tag: iswc-txt-view
 - [README](base/iswc-ui-kit/src/js/components/iswm/media/README.md) — Multimedia: iconos, imagenes, video, audio y codigos.
-- [ai-chat-panel](base/iswc-ui-kit/src/js/components/iswm/media/ai/ai-chat-panel.md) — tag: iswc-ai-chat-panel
-- [ai-tool](base/iswc-ui-kit/src/js/components/iswm/media/ai/ai-tool.md) — tag: iswc-ai-tool
-- [media-recorder](base/iswc-ui-kit/src/js/components/iswm/media/av/media-recorder.md) — tag: iswc-media-recorder
-- [speech](base/iswc-ui-kit/src/js/components/iswm/media/av/speech.md) — tag: iswc-speech
-- [video-playlist](base/iswc-ui-kit/src/js/components/iswm/media/av/video-playlist.md) — tag: iswc-video-playlist
-- [video](base/iswc-ui-kit/src/js/components/iswm/media/av/video.md) — tag: iswc-video
-- [avatar](base/iswc-ui-kit/src/js/components/iswm/media/identity/avatar.md) — tag: iswc-avatar
-- [barcode-scanner](base/iswc-ui-kit/src/js/components/iswm/media/identity/barcode-scanner.md) — tag: iswc-barcode-scanner
-- [barcode](base/iswc-ui-kit/src/js/components/iswm/media/identity/barcode.md) — tag: iswc-barcode
-- [person](base/iswc-ui-kit/src/js/components/iswm/media/identity/person.md) — tag: iswc-person
-- [qrcode](base/iswc-ui-kit/src/js/components/iswm/media/identity/qrcode.md) — tag: iswc-qrcode
-- [figure](base/iswc-ui-kit/src/js/components/iswm/media/images/figure.md) — tag: iswc-figure
-- [image-editor](base/iswc-ui-kit/src/js/components/iswm/media/images/image-editor.md) — tag: iswc-image-editor
-- [media-assign](base/iswc-ui-kit/src/js/components/iswm/media/images/media-assign.md) — tag: iswc-media-assign
-- [parallax-collage](base/iswc-ui-kit/src/js/components/iswm/media/images/parallax-collage.md) — tag: iswc-parallax-collage
-- [theme-img](base/iswc-ui-kit/src/js/components/iswm/media/images/theme-img.md) — tag: iswc-theme-img
+- [ai-chat-panel](base/iswc-ui-kit/src/js/components/iswm/media/ai-chat-panel.md) — tag: iswc-ai-chat-panel
+- [ai-tool](base/iswc-ui-kit/src/js/components/iswm/media/ai-tool.md) — tag: iswc-ai-tool
+- [avatar](base/iswc-ui-kit/src/js/components/iswm/media/avatar.md) — tag: iswc-avatar
+- [barcode-scanner](base/iswc-ui-kit/src/js/components/iswm/media/barcode-scanner.md) — tag: iswc-barcode-scanner
+- [barcode](base/iswc-ui-kit/src/js/components/iswm/media/barcode.md) — tag: iswc-barcode
+- [figure](base/iswc-ui-kit/src/js/components/iswm/media/figure.md) — tag: iswc-figure
+- [image-editor](base/iswc-ui-kit/src/js/components/iswm/media/image-editor.md) — tag: iswc-image-editor
+- [media-assign](base/iswc-ui-kit/src/js/components/iswm/media/media-assign.md) — tag: iswc-media-assign
+- [media-recorder](base/iswc-ui-kit/src/js/components/iswm/media/media-recorder.md) — tag: iswc-media-recorder
+- [parallax-collage](base/iswc-ui-kit/src/js/components/iswm/media/parallax-collage.md) — tag: iswc-parallax-collage
+- [person](base/iswc-ui-kit/src/js/components/iswm/media/person.md) — tag: iswc-person
+- [qrcode](base/iswc-ui-kit/src/js/components/iswm/media/qrcode.md) — tag: iswc-qrcode
+- [speech](base/iswc-ui-kit/src/js/components/iswm/media/speech.md) — tag: iswc-speech
+- [theme-img](base/iswc-ui-kit/src/js/components/iswm/media/theme-img.md) — tag: iswc-theme-img
+- [video-playlist](base/iswc-ui-kit/src/js/components/iswm/media/video-playlist.md) — tag: iswc-video-playlist
+- [video](base/iswc-ui-kit/src/js/components/iswm/media/video.md) — tag: iswc-video
 - [README](base/iswc-ui-kit/src/js/components/iswm/overlays/README.md) — Superposiciones: ventanas, paleta de comandos, visor JSON y busqueda.
 - [pdf-viewer](base/iswc-ui-kit/src/js/components/iswm/overlays/pdf-viewer.md) — tag: iswc-pdf-viewer
 - [README](base/iswc-ui-kit/src/js/components/iswu/actions/README.md) — Botones y acciones: lo que el usuario pulsa para que pase algo.
-- [button-group](base/iswc-ui-kit/src/js/components/iswu/actions/buttons/button-group.md) — tag: iswc-button-group
-- [button](base/iswc-ui-kit/src/js/components/iswu/actions/buttons/button.md) — tag: iswc-button
-- [check-icon-button](base/iswc-ui-kit/src/js/components/iswu/actions/buttons/check-icon-button.md) — tag: iswc-check-icon-button
-- [copy-button](base/iswc-ui-kit/src/js/components/iswu/actions/buttons/copy-button.md) — tag: iswc-copy-button
-- [share-button](base/iswc-ui-kit/src/js/components/iswu/actions/buttons/share-button.md) — tag: iswc-share-button
-- [fab](base/iswc-ui-kit/src/js/components/iswu/actions/fabs/fab.md) — tag: iswc-fab
-- [speed-dial](base/iswc-ui-kit/src/js/components/iswu/actions/fabs/speed-dial.md) — tag: iswc-speed-dial
-- [context-menu](base/iswc-ui-kit/src/js/components/iswu/actions/menus/context-menu.md) — tag: iswc-context-menu
-- [dropdown-item](base/iswc-ui-kit/src/js/components/iswu/actions/menus/dropdown-item.md) — tag: iswc-dropdown-item
-- [dropdown](base/iswc-ui-kit/src/js/components/iswu/actions/menus/dropdown.md) — tag: iswc-dropdown
-- [opciones](base/iswc-ui-kit/src/js/components/iswu/actions/menus/opciones.md) — tag: iswc-opciones
+- [button-group](base/iswc-ui-kit/src/js/components/iswu/actions/button-group.md) — tag: iswc-button-group
+- [button](base/iswc-ui-kit/src/js/components/iswu/actions/button.md) — tag: iswc-button
+- [check-icon-button](base/iswc-ui-kit/src/js/components/iswu/actions/check-icon-button.md) — tag: iswc-check-icon-button
+- [context-menu](base/iswc-ui-kit/src/js/components/iswu/actions/context-menu.md) — tag: iswc-context-menu
+- [copy-button](base/iswc-ui-kit/src/js/components/iswu/actions/copy-button.md) — tag: iswc-copy-button
+- [dropdown-item](base/iswc-ui-kit/src/js/components/iswu/actions/dropdown-item.md) — tag: iswc-dropdown-item
+- [dropdown](base/iswc-ui-kit/src/js/components/iswu/actions/dropdown.md) — tag: iswc-dropdown
+- [fab](base/iswc-ui-kit/src/js/components/iswu/actions/fab.md) — tag: iswc-fab
 - [opcion](base/iswc-ui-kit/src/js/components/iswu/actions/opcion.md) — tag: iswc-opcion
+- [opciones](base/iswc-ui-kit/src/js/components/iswu/actions/opciones.md) — tag: iswc-opciones
+- [share-button](base/iswc-ui-kit/src/js/components/iswu/actions/share-button.md) — tag: iswc-share-button
 - [speed-dial-action](base/iswc-ui-kit/src/js/components/iswu/actions/speed-dial-action.md) — tag: iswc-speed-dial-action
+- [speed-dial](base/iswc-ui-kit/src/js/components/iswu/actions/speed-dial.md) — tag: iswc-speed-dial
 - [README](base/iswc-ui-kit/src/js/components/iswu/cart/README.md) — Carrito: las lineas del pedido, sus cantidades, la nota por item y los totales (subtotal, descuento y total).
 - [cart](base/iswc-ui-kit/src/js/components/iswu/cart/cart.md) — tag: iswc-cart
 - [README](base/iswc-ui-kit/src/js/components/iswu/cash/README.md) — Caja y turnos: el turno y la caja (apertura, arqueo, cierre X y cierre Z), el conteo de efectivo por denominación (la diferencia con lo esperado y el cierre con
@@ -732,74 +748,74 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [delivery-zone-map](base/iswc-ui-kit/src/js/components/iswu/delivery/delivery-zone-map.md) — tag: iswc-delivery-zone-map
 - [proof-of-delivery](base/iswc-ui-kit/src/js/components/iswu/delivery/proof-of-delivery.md) — tag: iswc-proof-of-delivery
 - [README](base/iswc-ui-kit/src/js/components/iswu/feedback/README.md) — Respuesta: avisos, estados vacios, progreso y confirmaciones.
+- [badge](base/iswc-ui-kit/src/js/components/iswu/feedback/badge.md) — tag: iswc-badge
+- [cdn-snippet](base/iswc-ui-kit/src/js/components/iswu/feedback/cdn-snippet.md) — tag: iswc-cdn-snippet
+- [confirm-modal](base/iswc-ui-kit/src/js/components/iswu/feedback/confirm-modal.md) — tag: iswc-confirm-modal
+- [empty-state](base/iswc-ui-kit/src/js/components/iswu/feedback/empty-state.md) — tag: iswc-empty-state
 - [loading](base/iswc-ui-kit/src/js/components/iswu/feedback/loading.md) — tag: iswc-loading
-- [cdn-snippet](base/iswc-ui-kit/src/js/components/iswu/feedback/misc/cdn-snippet.md) — tag: iswc-cdn-snippet
-- [stream-bubble](base/iswc-ui-kit/src/js/components/iswu/feedback/misc/stream-bubble.md) — tag: iswc-stream-bubble
-- [confirm-modal](base/iswc-ui-kit/src/js/components/iswu/feedback/overlays/confirm-modal.md) — tag: iswc-confirm-modal
-- [popconfirm](base/iswc-ui-kit/src/js/components/iswu/feedback/overlays/popconfirm.md) — tag: iswc-popconfirm
-- [toast-item](base/iswc-ui-kit/src/js/components/iswu/feedback/overlays/toast-item.md) — tag: iswc-toast-item
-- [toast](base/iswc-ui-kit/src/js/components/iswu/feedback/overlays/toast.md) — tag: iswc-toast
-- [tooltip](base/iswc-ui-kit/src/js/components/iswu/feedback/overlays/tooltip.md) — tag: iswc-tooltip
-- [palette-selector](base/iswc-ui-kit/src/js/components/iswu/feedback/prefs/palette-selector.md) — tag: iswc-palette-selector
-- [prefs-clear](base/iswc-ui-kit/src/js/components/iswu/feedback/prefs/prefs-clear.md) — tag: iswc-prefs-clear
-- [theme-toggle](base/iswc-ui-kit/src/js/components/iswu/feedback/prefs/theme-toggle.md) — tag: iswc-theme-toggle
+- [palette-selector](base/iswc-ui-kit/src/js/components/iswu/feedback/palette-selector.md) — tag: iswc-palette-selector
+- [popconfirm](base/iswc-ui-kit/src/js/components/iswu/feedback/popconfirm.md) — tag: iswc-popconfirm
+- [prefs-clear](base/iswc-ui-kit/src/js/components/iswu/feedback/prefs-clear.md) — tag: iswc-prefs-clear
 - [progress-bar](base/iswc-ui-kit/src/js/components/iswu/feedback/progress-bar.md) — tag: iswc-progress-bar
-- [badge](base/iswc-ui-kit/src/js/components/iswu/feedback/status/badge.md) — tag: iswc-badge
-- [empty-state](base/iswc-ui-kit/src/js/components/iswu/feedback/status/empty-state.md) — tag: iswc-empty-state
-- [progress-ring](base/iswc-ui-kit/src/js/components/iswu/feedback/status/progress-ring.md) — tag: iswc-progress-ring
-- [skeleton](base/iswc-ui-kit/src/js/components/iswu/feedback/status/skeleton.md) — tag: iswc-skeleton
-- [spinner](base/iswc-ui-kit/src/js/components/iswu/feedback/status/spinner.md) — tag: iswc-spinner
-- [status-pill](base/iswc-ui-kit/src/js/components/iswu/feedback/status/status-pill.md) — tag: iswc-status-pill
-- [tag](base/iswc-ui-kit/src/js/components/iswu/feedback/status/tag.md) — tag: iswc-tag
+- [progress-ring](base/iswc-ui-kit/src/js/components/iswu/feedback/progress-ring.md) — tag: iswc-progress-ring
+- [skeleton](base/iswc-ui-kit/src/js/components/iswu/feedback/skeleton.md) — tag: iswc-skeleton
+- [spinner](base/iswc-ui-kit/src/js/components/iswu/feedback/spinner.md) — tag: iswc-spinner
+- [status-pill](base/iswc-ui-kit/src/js/components/iswu/feedback/status-pill.md) — tag: iswc-status-pill
+- [stream-bubble](base/iswc-ui-kit/src/js/components/iswu/feedback/stream-bubble.md) — tag: iswc-stream-bubble
+- [tag](base/iswc-ui-kit/src/js/components/iswu/feedback/tag.md) — tag: iswc-tag
+- [theme-toggle](base/iswc-ui-kit/src/js/components/iswu/feedback/theme-toggle.md) — tag: iswc-theme-toggle
+- [toast-item](base/iswc-ui-kit/src/js/components/iswu/feedback/toast-item.md) — tag: iswc-toast-item
+- [toast](base/iswc-ui-kit/src/js/components/iswu/feedback/toast.md) — tag: iswc-toast
+- [tooltip](base/iswc-ui-kit/src/js/components/iswu/feedback/tooltip.md) — tag: iswc-tooltip
 - [README](base/iswc-ui-kit/src/js/components/iswu/fiscal/README.md) — Facturacion electronica: el documento fiscal (el QR, el folio, el CUFE y los datos del emisor) y su historial.
 - [fiscal-document-list](base/iswc-ui-kit/src/js/components/iswu/fiscal/fiscal-document-list.md) — tag: iswc-fiscal-document-list
 - [fiscal-document-view](base/iswc-ui-kit/src/js/components/iswu/fiscal/fiscal-document-view.md) — tag: iswc-fiscal-document-view
 - [README](base/iswc-ui-kit/src/js/components/iswu/forms/README.md) — Formularios: campos, selectores, fechas, mascaras y subida de archivos.
-- [discount-control](base/iswc-ui-kit/src/js/components/iswu/forms/controls/discount-control.md) — tag: iswc-discount-control
-- [rating](base/iswc-ui-kit/src/js/components/iswu/forms/controls/rating.md) — tag: iswc-rating
-- [slider](base/iswc-ui-kit/src/js/components/iswu/forms/controls/slider.md) — tag: iswc-slider
-- [tenant-selector](base/iswc-ui-kit/src/js/components/iswu/forms/controls/tenant-selector.md) — tag: iswc-tenant-selector
-- [tips-input](base/iswc-ui-kit/src/js/components/iswu/forms/controls/tips-input.md) — tag: iswc-tips-input
+- [api-credentials](base/iswc-ui-kit/src/js/components/iswu/forms/api-credentials.md) — tag: iswc-api-credentials
+- [btn-ref](base/iswc-ui-kit/src/js/components/iswu/forms/btn-ref.md) — tag: iswc-btn-ref
+- [checkbox](base/iswc-ui-kit/src/js/components/iswu/forms/checkbox.md) — tag: iswc-checkbox
+- [color-picker](base/iswc-ui-kit/src/js/components/iswu/forms/color-picker.md) — tag: iswc-color-picker
+- [combobox](base/iswc-ui-kit/src/js/components/iswu/forms/combobox.md) — tag: iswc-combobox
+- [date-field](base/iswc-ui-kit/src/js/components/iswu/forms/date-field.md) — tag: iswc-date-field
+- [date-input](base/iswc-ui-kit/src/js/components/iswu/forms/date-input.md) — tag: iswc-date-input
+- [date-picker](base/iswc-ui-kit/src/js/components/iswu/forms/date-picker.md) — tag: iswc-date-picker
+- [date-range-input](base/iswc-ui-kit/src/js/components/iswu/forms/date-range-input.md) — tag: iswc-date-range-input
+- [date-range-picker](base/iswc-ui-kit/src/js/components/iswu/forms/date-range-picker.md) — tag: iswc-date-range-picker
 - [date-time-field](base/iswc-ui-kit/src/js/components/iswu/forms/date-time-field.md) — tag: iswc-date-time-field
 - [date-time-input](base/iswc-ui-kit/src/js/components/iswu/forms/date-time-input.md) — tag: iswc-date-time-input
 - [digital-clock](base/iswc-ui-kit/src/js/components/iswu/forms/digital-clock.md) — tag: iswc-digital-clock
-- [doc-editor](base/iswc-ui-kit/src/js/components/iswu/forms/editors/doc-editor.md) — tag: iswc-doc-editor
-- [inline-edit](base/iswc-ui-kit/src/js/components/iswu/forms/editors/inline-edit.md) — tag: iswc-inline-edit
-- [mention](base/iswc-ui-kit/src/js/components/iswu/forms/editors/mention.md) — tag: iswc-mention
-- [rte](base/iswc-ui-kit/src/js/components/iswu/forms/editors/rte.md) — tag: iswc-rte
-- [signature](base/iswc-ui-kit/src/js/components/iswu/forms/editors/signature.md) — tag: iswc-signature
-- [checkbox](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/checkbox.md) — tag: iswc-checkbox
-- [combobox](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/combobox.md) — tag: iswc-combobox
-- [date-field](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/date-field.md) — tag: iswc-date-field
-- [date-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/date-input.md) — tag: iswc-date-input
-- [date-range-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/date-range-input.md) — tag: iswc-date-range-input
-- [file-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/file-input.md) — tag: iswc-file-input
-- [input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/input.md) — tag: iswc-input
-- [masked-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/masked-input.md) — tag: iswc-masked-input
-- [money-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/money-input.md) — tag: iswc-money-input
-- [option](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/option.md) — tag: iswc-option
-- [pin-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/pin-input.md) — tag: iswc-pin-input
-- [radio-group](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/radio-group.md) — tag: iswc-radio-group
-- [radio](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/radio.md) — tag: iswc-radio
-- [select](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/select.md) — tag: iswc-select
-- [switch](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/switch.md) — tag: iswc-switch
-- [textarea](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/textarea.md) — tag: iswc-textarea
-- [time-field](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/time-field.md) — tag: iswc-time-field
-- [time-input](base/iswc-ui-kit/src/js/components/iswu/forms/inputs/time-input.md) — tag: iswc-time-input
+- [discount-control](base/iswc-ui-kit/src/js/components/iswu/forms/discount-control.md) — tag: iswc-discount-control
+- [doc-editor](base/iswc-ui-kit/src/js/components/iswu/forms/doc-editor.md) — tag: iswc-doc-editor
+- [dropzone](base/iswc-ui-kit/src/js/components/iswu/forms/dropzone.md) — tag: iswc-dropzone
+- [duration-picker](base/iswc-ui-kit/src/js/components/iswu/forms/duration-picker.md) — tag: iswc-duration-picker
+- [file-input](base/iswc-ui-kit/src/js/components/iswu/forms/file-input.md) — tag: iswc-file-input
+- [full-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/full-calendar.md) — tag: iswc-full-calendar
+- [inline-edit](base/iswc-ui-kit/src/js/components/iswu/forms/inline-edit.md) — tag: iswc-inline-edit
+- [input](base/iswc-ui-kit/src/js/components/iswu/forms/input.md) — tag: iswc-input
+- [masked-input](base/iswc-ui-kit/src/js/components/iswu/forms/masked-input.md) — tag: iswc-masked-input
 - [md-editor](base/iswc-ui-kit/src/js/components/iswu/forms/md-editor.md) — tag: iswc-md-editor
-- [api-credentials](base/iswc-ui-kit/src/js/components/iswu/forms/misc/api-credentials.md) — tag: iswc-api-credentials
-- [btn-ref](base/iswc-ui-kit/src/js/components/iswu/forms/misc/btn-ref.md) — tag: iswc-btn-ref
-- [dropzone](base/iswc-ui-kit/src/js/components/iswu/forms/misc/dropzone.md) — tag: iswc-dropzone
-- [color-picker](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/color-picker.md) — tag: iswc-color-picker
-- [date-picker](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/date-picker.md) — tag: iswc-date-picker
-- [date-range-picker](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/date-range-picker.md) — tag: iswc-date-range-picker
-- [duration-picker](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/duration-picker.md) — tag: iswc-duration-picker
-- [full-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/full-calendar.md) — tag: iswc-full-calendar
-- [modifier-picker](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/modifier-picker.md) — tag: iswc-modifier-picker
-- [month-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/month-calendar.md) — tag: iswc-month-calendar
-- [time-clock](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/time-clock.md) — tag: iswc-time-clock
-- [time-range-dial](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/time-range-dial.md) — Selector de una FRANJA (inicio → fin) sobre un disco de 0 a 24 h: 0 arriba, sentido horario, coordenadas polares.
-- [year-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/pickers/year-calendar.md) — tag: iswc-year-calendar
+- [mention](base/iswc-ui-kit/src/js/components/iswu/forms/mention.md) — tag: iswc-mention
+- [modifier-picker](base/iswc-ui-kit/src/js/components/iswu/forms/modifier-picker.md) — tag: iswc-modifier-picker
+- [money-input](base/iswc-ui-kit/src/js/components/iswu/forms/money-input.md) — tag: iswc-money-input
+- [month-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/month-calendar.md) — tag: iswc-month-calendar
+- [option](base/iswc-ui-kit/src/js/components/iswu/forms/option.md) — tag: iswc-option
+- [pin-input](base/iswc-ui-kit/src/js/components/iswu/forms/pin-input.md) — tag: iswc-pin-input
+- [radio-group](base/iswc-ui-kit/src/js/components/iswu/forms/radio-group.md) — tag: iswc-radio-group
+- [radio](base/iswc-ui-kit/src/js/components/iswu/forms/radio.md) — tag: iswc-radio
+- [rating](base/iswc-ui-kit/src/js/components/iswu/forms/rating.md) — tag: iswc-rating
+- [rte](base/iswc-ui-kit/src/js/components/iswu/forms/rte.md) — tag: iswc-rte
+- [select](base/iswc-ui-kit/src/js/components/iswu/forms/select.md) — tag: iswc-select
+- [signature](base/iswc-ui-kit/src/js/components/iswu/forms/signature.md) — tag: iswc-signature
+- [slider](base/iswc-ui-kit/src/js/components/iswu/forms/slider.md) — tag: iswc-slider
+- [switch](base/iswc-ui-kit/src/js/components/iswu/forms/switch.md) — tag: iswc-switch
+- [tenant-selector](base/iswc-ui-kit/src/js/components/iswu/forms/tenant-selector.md) — tag: iswc-tenant-selector
+- [textarea](base/iswc-ui-kit/src/js/components/iswu/forms/textarea.md) — tag: iswc-textarea
+- [time-clock](base/iswc-ui-kit/src/js/components/iswu/forms/time-clock.md) — tag: iswc-time-clock
+- [time-field](base/iswc-ui-kit/src/js/components/iswu/forms/time-field.md) — tag: iswc-time-field
+- [time-input](base/iswc-ui-kit/src/js/components/iswu/forms/time-input.md) — tag: iswc-time-input
+- [time-range-dial](base/iswc-ui-kit/src/js/components/iswu/forms/time-range-dial.md) — Selector de una FRANJA (inicio → fin) sobre un disco de 0 a 24 h: 0 arriba, sentido horario, coordenadas polares.
+- [tips-input](base/iswc-ui-kit/src/js/components/iswu/forms/tips-input.md) — tag: iswc-tips-input
+- [year-calendar](base/iswc-ui-kit/src/js/components/iswu/forms/year-calendar.md) — tag: iswc-year-calendar
 - [README](base/iswc-ui-kit/src/js/components/iswu/integraciones/README.md) — Integraciones: el catálogo de las plataformas con las que el negocio conversa (el filtro por país, por categoría y por estado, y la ficha de cada una).
 - [integration-catalog](base/iswc-ui-kit/src/js/components/iswu/integraciones/integration-catalog.md) — tag: iswc-integration-catalog
 - [README](base/iswc-ui-kit/src/js/components/iswu/kds/README.md) — Cocina: el tablero de las comandas por estación (el cronómetro, la alerta de retraso, el timbre y el «listo»).
@@ -807,54 +823,54 @@ Este repo **no tiene código de producto**: es el meta repo del ecosistema ISWC.
 - [prep-checklist](base/iswc-ui-kit/src/js/components/iswu/kds/prep-checklist.md) — tag: iswc-prep-checklist
 - [ticket-item-row](base/iswc-ui-kit/src/js/components/iswu/kds/ticket-item-row.md) — tag: iswc-ticket-item-row
 - [README](base/iswc-ui-kit/src/js/components/iswu/layout/README.md) — Diseno: dialogos, drawers, tarjetas, app-shell y.Documentacion.
+- [app-shell](base/iswc-ui-kit/src/js/components/iswu/layout/app-shell.md) — tag: iswc-app-shell
 - [block-layout](base/iswc-ui-kit/src/js/components/iswu/layout/block-layout.md) — tag: iswc-block-layout
-- [heading](base/iswc-ui-kit/src/js/components/iswu/layout/chrome/heading.md) — tag: iswc-heading
-- [login-gate](base/iswc-ui-kit/src/js/components/iswu/layout/chrome/login-gate.md) — tag: iswc-login-gate
-- [login](base/iswc-ui-kit/src/js/components/iswu/layout/chrome/login.md) — tag: iswc-login
-- [scrollspy](base/iswc-ui-kit/src/js/components/iswu/layout/chrome/scrollspy.md) — tag: iswc-scrollspy
-- [session-menu](base/iswc-ui-kit/src/js/components/iswu/layout/chrome/session-menu.md) — tag: iswc-session-menu
-- [table-chip](base/iswc-ui-kit/src/js/components/iswu/layout/chrome/table-chip.md) — tag: iswc-table-chip
+- [callout](base/iswc-ui-kit/src/js/components/iswu/layout/callout.md) — tag: iswc-callout
+- [card](base/iswc-ui-kit/src/js/components/iswu/layout/card.md) — tag: iswc-card
 - [demo](base/iswc-ui-kit/src/js/components/iswu/layout/demo.md) — tag: iswc-demo
+- [details](base/iswc-ui-kit/src/js/components/iswu/layout/details.md) — tag: iswc-details
+- [dialog](base/iswc-ui-kit/src/js/components/iswu/layout/dialog.md) — tag: iswc-dialog
+- [divider](base/iswc-ui-kit/src/js/components/iswu/layout/divider.md) — tag: iswc-divider
+- [doc-demo](base/iswc-ui-kit/src/js/components/iswu/layout/doc-demo.md) — tag: iswc-doc-demo
 - [dock-item](base/iswc-ui-kit/src/js/components/iswu/layout/dock-item.md) — tag: iswc-dock-item
-- [app-shell](base/iswc-ui-kit/src/js/components/iswu/layout/frames/app-shell.md) — tag: iswc-app-shell
-- [dock](base/iswc-ui-kit/src/js/components/iswu/layout/frames/dock.md) — tag: iswc-dock
-- [drawer](base/iswc-ui-kit/src/js/components/iswu/layout/frames/drawer.md) — tag: iswc-drawer
-- [main](base/iswc-ui-kit/src/js/components/iswu/layout/frames/main.md) — tag: iswc-main
-- [page-header](base/iswc-ui-kit/src/js/components/iswu/layout/frames/page-header.md) — tag: iswc-page-header
-- [split-panel](base/iswc-ui-kit/src/js/components/iswu/layout/frames/split-panel.md) — tag: iswc-split-panel
+- [dock](base/iswc-ui-kit/src/js/components/iswu/layout/dock.md) — tag: iswc-dock
+- [drawer](base/iswc-ui-kit/src/js/components/iswu/layout/drawer.md) — tag: iswc-drawer
+- [flex-layout](base/iswc-ui-kit/src/js/components/iswu/layout/flex-layout.md) — tag: iswc-flex-layout
+- [floor-plan](base/iswc-ui-kit/src/js/components/iswu/layout/floor-plan.md) — tag: iswc-floor-plan
+- [grid-layout](base/iswc-ui-kit/src/js/components/iswu/layout/grid-layout.md) — tag: iswc-grid-layout
+- [heading](base/iswc-ui-kit/src/js/components/iswu/layout/heading.md) — tag: iswc-heading
 - [login-dropdown](base/iswc-ui-kit/src/js/components/iswu/layout/login-dropdown.md) — tag: iswc-login-dropdown
-- [dialog](base/iswc-ui-kit/src/js/components/iswu/layout/plans/dialog.md) — tag: iswc-dialog
-- [flex-layout](base/iswc-ui-kit/src/js/components/iswu/layout/plans/flex-layout.md) — tag: iswc-flex-layout
-- [floor-plan](base/iswc-ui-kit/src/js/components/iswu/layout/plans/floor-plan.md) — tag: iswc-floor-plan
-- [grid-layout](base/iswc-ui-kit/src/js/components/iswu/layout/plans/grid-layout.md) — tag: iswc-grid-layout
-- [seat-panel](base/iswc-ui-kit/src/js/components/iswu/layout/plans/seat-panel.md) — tag: iswc-seat-panel
-- [callout](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/callout.md) — tag: iswc-callout
-- [card](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/card.md) — tag: iswc-card
-- [details](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/details.md) — tag: iswc-details
-- [divider](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/divider.md) — tag: iswc-divider
-- [doc-demo](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/doc-demo.md) — tag: iswc-doc-demo
-- [preview-component](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/preview-component.md) — tag: iswc-preview-component
-- [preview-controls](base/iswc-ui-kit/src/js/components/iswu/layout/surfaces/preview-controls.md) — tag: iswc-preview-controls
+- [login-gate](base/iswc-ui-kit/src/js/components/iswu/layout/login-gate.md) — tag: iswc-login-gate
+- [login](base/iswc-ui-kit/src/js/components/iswu/layout/login.md) — tag: iswc-login
+- [main](base/iswc-ui-kit/src/js/components/iswu/layout/main.md) — tag: iswc-main
+- [page-header](base/iswc-ui-kit/src/js/components/iswu/layout/page-header.md) — tag: iswc-page-header
+- [preview-component](base/iswc-ui-kit/src/js/components/iswu/layout/preview-component.md) — tag: iswc-preview-component
+- [preview-controls](base/iswc-ui-kit/src/js/components/iswu/layout/preview-controls.md) — tag: iswc-preview-controls
+- [scrollspy](base/iswc-ui-kit/src/js/components/iswu/layout/scrollspy.md) — tag: iswc-scrollspy
+- [seat-panel](base/iswc-ui-kit/src/js/components/iswu/layout/seat-panel.md) — tag: iswc-seat-panel
+- [session-menu](base/iswc-ui-kit/src/js/components/iswu/layout/session-menu.md) — tag: iswc-session-menu
+- [split-panel](base/iswc-ui-kit/src/js/components/iswu/layout/split-panel.md) — tag: iswc-split-panel
+- [table-chip](base/iswc-ui-kit/src/js/components/iswu/layout/table-chip.md) — tag: iswc-table-chip
 - [README](base/iswc-ui-kit/src/js/components/iswu/locales/README.md) — Multi-local: la cadena, sus zonas y sus locales (el selector de local con su jerarquía y el aviso del alcance de los datos).
 - [branch-selector](base/iswc-ui-kit/src/js/components/iswu/locales/branch-selector.md) — tag: iswc-branch-selector
 - [README](base/iswc-ui-kit/src/js/components/iswu/navigation/README.md) — Navegacion: menus, migas, pestañas, paginacion y arboles.
+- [app-nav](base/iswc-ui-kit/src/js/components/iswu/navigation/app-nav.md) — tag: iswc-app-nav
+- [breadcrumb-item](base/iswc-ui-kit/src/js/components/iswu/navigation/breadcrumb-item.md) — tag: iswc-breadcrumb-item
+- [breadcrumb](base/iswc-ui-kit/src/js/components/iswu/navigation/breadcrumb.md) — tag: iswc-breadcrumb
 - [carousel-item](base/iswc-ui-kit/src/js/components/iswu/navigation/carousel-item.md) — tag: iswc-carousel-item
-- [carousel](base/iswc-ui-kit/src/js/components/iswu/navigation/lists/carousel.md) — tag: iswc-carousel
-- [pagination](base/iswc-ui-kit/src/js/components/iswu/navigation/lists/pagination.md) — tag: iswc-pagination
-- [scroller](base/iswc-ui-kit/src/js/components/iswu/navigation/lists/scroller.md) — tag: iswc-scroller
-- [app-nav](base/iswc-ui-kit/src/js/components/iswu/navigation/menus/app-nav.md) — tag: iswc-app-nav
-- [breadcrumb-item](base/iswc-ui-kit/src/js/components/iswu/navigation/menus/breadcrumb-item.md) — tag: iswc-breadcrumb-item
-- [breadcrumb](base/iswc-ui-kit/src/js/components/iswu/navigation/menus/breadcrumb.md) — tag: iswc-breadcrumb
-- [mega-menu](base/iswc-ui-kit/src/js/components/iswu/navigation/menus/mega-menu.md) — tag: iswc-mega-menu
+- [carousel](base/iswc-ui-kit/src/js/components/iswu/navigation/carousel.md) — tag: iswc-carousel
+- [mega-menu](base/iswc-ui-kit/src/js/components/iswu/navigation/mega-menu.md) — tag: iswc-mega-menu
 - [pager](base/iswc-ui-kit/src/js/components/iswu/navigation/pager.md) — tag: iswc-pager
+- [pagination](base/iswc-ui-kit/src/js/components/iswu/navigation/pagination.md) — tag: iswc-pagination
+- [scroller](base/iswc-ui-kit/src/js/components/iswu/navigation/scroller.md) — tag: iswc-scroller
 - [stepper-step](base/iswc-ui-kit/src/js/components/iswu/navigation/stepper-step.md) — tag: iswc-stepper-step
-- [stepper](base/iswc-ui-kit/src/js/components/iswu/navigation/steps/stepper.md) — tag: iswc-stepper
-- [tab-group](base/iswc-ui-kit/src/js/components/iswu/navigation/steps/tab-group.md) — tag: iswc-tab-group
+- [stepper](base/iswc-ui-kit/src/js/components/iswu/navigation/stepper.md) — tag: iswc-stepper
+- [tab-group](base/iswc-ui-kit/src/js/components/iswu/navigation/tab-group.md) — tag: iswc-tab-group
 - [tab-panel](base/iswc-ui-kit/src/js/components/iswu/navigation/tab-panel.md) — tag: iswc-tab-panel
 - [tab](base/iswc-ui-kit/src/js/components/iswu/navigation/tab.md) — tag: iswc-tab
 - [tree-item](base/iswc-ui-kit/src/js/components/iswu/navigation/tree-item.md) — tag: iswc-tree-item
-- [tree-view](base/iswc-ui-kit/src/js/components/iswu/navigation/trees/tree-view.md) — tag: iswc-tree-view
-- [tree](base/iswc-ui-kit/src/js/components/iswu/navigation/trees/tree.md) — tag: iswc-tree
+- [tree-view](base/iswc-ui-kit/src/js/components/iswu/navigation/tree-view.md) — tag: iswc-tree-view
+- [tree](base/iswc-ui-kit/src/js/components/iswu/navigation/tree.md) — tag: iswc-tree
 - [README](base/iswc-ui-kit/src/js/components/iswu/offline/README.md) — Conexión: el estado de la red de la app y el aviso del riesgo de perder información.
 - [offline-indicator](base/iswc-ui-kit/src/js/components/iswu/offline/offline-indicator.md) — tag: iswc-offline-indicator
 - [README](base/iswc-ui-kit/src/js/components/iswu/overlays/README.md) — Superposiciones: ventanas, paleta de comandos, visor JSON y busqueda.
