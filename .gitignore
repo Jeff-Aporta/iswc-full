@@ -10,3 +10,6 @@ node_modules/
 
 # Los worktrees de los submódulos (base/<repo>-wt-<rama>/) son de trabajo, no de producto.
 base/*-wt-*/
+
+# el LUGAR OFICIAL de temporales de los agentes (regla 16 de REGLAS-AGENTES.md)
+.dsh-tmp/
