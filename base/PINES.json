@@ -4,7 +4,7 @@
     "repo": "Jeff-Aporta/is-webcomponents",
     "submodule": "base/is-webcomponents",
     "mode": "submodule",
-    "sha": "960d1f6b3e94c6781d2840169d21a5f26705fee6",
+    "sha": "1e77c949e0a6c05ceec450e4882a7078baf02009",
     "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{sha}/dist/cdn",
     "cdnPins": [
       "7ebfd622f11afbd0a8708517493d13c0aa8bb117",
@@ -41,7 +41,9 @@
       "5616b96850ab2664499ad158374187745a572c6a",
       "586fbe2a4e7bf58f7942e6e4cebbc91ba29f6057",
       "9c60537221ee77c69cea876345bb2d0516ddf8e5",
-      "960d1f6b3e94c6781d2840169d21a5f26705fee6"
+      "960d1f6b3e94c6781d2840169d21a5f26705fee6",
+      "bb82895435a48247daf557a27c32bb9011ca08be",
+      "1e77c949e0a6c05ceec450e4882a7078baf02009"
     ],
     "note": "El kit NO se borra nunca: es la fuente de publicacion del CDN. Se actualiza subiendo el pin. Rama publicada de la regla de vistas y demo: main (la regla de vistas y demo del 10-dic-2026).",
     "consolidationSha": "1fe4d8c7cb2b1d491f392e7173be57a4165de1ed"
@@ -53,7 +55,7 @@
       "mode": "repo-hermano",
       "category": "interfaz + medios + vistas (iswu-, iswm-, iswv-; tags iswc-* sin renombrar)",
       "prefix": "iswu-",
-      "sha": "ef7ec0b6576bb6451a80a83636a25cc0acd48816",
+      "sha": "356afe7e0382cce5b50fc20351a1865625b95551",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-ui-kit@{sha}/dist/cdn/iswuLoader.min.mjs",
       "registered": true,
       "registryPin": "cdada0caa90addd486967538e29685e0fb2ac17f",
@@ -73,7 +75,7 @@
       "mode": "repo-hermano",
       "category": "datos + diagramas (iswdt-, iswd-; tags iswc-* sin renombrar)",
       "prefix": "iswdt-",
-      "sha": "74f1f8e9faa06d483428d4483fa9a0d36e49082f",
+      "sha": "61c2c0e3d51ec34d4535374ab6b67c61349094c3",
       "cdn": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-data-kit@{sha}/dist/cdn/iswdtLoader.min.mjs",
       "registered": true,
       "registryPin": "cdada0caa90addd486967538e29685e0fb2ac17f",
@@ -89,7 +91,7 @@
       "mode": "repo-hermano",
       "category": "documentacion (IS-Swagger, prefijo docs-)",
       "prefix": "docs-",
-      "sha": "fa75b424e9906f16456a31b997aea61dbafad828",
+      "sha": "82297ddb6ed9b0a56ef718bf20d5b9d59e93db04",
       "registered": true,
       "absorbs": [
         "iswc-docs"
