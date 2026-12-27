@@ -91,7 +91,7 @@
       "mode": "repo-hermano",
       "category": "documentacion (IS-Swagger, prefijo docs-)",
       "prefix": "docs-",
-      "sha": "82297ddb6ed9b0a56ef718bf20d5b9d59e93db04",
+      "sha": "136948c84a0eba59cc07a4602f0aa880edaded58",
       "registered": true,
       "absorbs": [
         "iswc-docs"
