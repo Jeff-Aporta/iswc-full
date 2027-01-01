@@ -42,7 +42,7 @@ viven en `iswc-ui` (`iswc-doc-demo`, `iswc-button`, `iswc-theme-toggle`...). Pas
 3. `carga` (`iswc-icon` +4 B): re-medir con `deno task medir` y subir el techo de 8517 B a 8521 B en
    `agents/tests/navegador/carga.test.ts` (o recortar 4 B en `media/icon.ts`).
 4. `cdn-folders`, `theme-contract`, `home-coverage`, `toc-render`: correr cada una con
-   `deno task test -- --solo=<id> --sin-cooldown`, leer la salida exacta y aplicar el paso 1 si nombra un modulo movido.
+   `deno task test -- --solo=<id>`, leer la salida exacta y aplicar el paso 1 si nombra un modulo movido.
 
 Nota ya resuelta en este refactor: `construirApp` (el conversor de las LIBs) ahora acepta en `pagina.kit` los tags que trae un
 plugin del registro del pin (antes fallaba con `iswc-theme-toggle no esta en el deps.json del pin`).
@@ -67,7 +67,7 @@ de la prueba y de `core/app-init`.
 ## 5. Orden y verificacion
 
 1. Grupo D (barato, 7 rojos) -> 2. Grupo C -> 3. Grupo A -> 4. Grupo B.
-2. Tras cada grupo: `deno task test -- --sin-cooldown` (la suite entera tarda ~1 h; para un grupo usar `--solo=<id>`).
+2. Tras cada grupo: `deno task test` (la suite entera tarda ~1 h; para un grupo usar `--solo=<id>`).
 3. Gate final: `deno task gate:run` -> sin rojos. Despues, `node agents/scripts/ecosystem/verify-structure.mjs` en este repo y subir el
    pin del kit en `base/PINES.json`.
 

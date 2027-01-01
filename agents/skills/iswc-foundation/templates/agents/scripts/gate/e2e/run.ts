@@ -12,6 +12,12 @@ import { join } from 'node:path';
 import { archivosDePrueba, codigoSalida, correrPruebas, opcionesDeArgv, resumirReporte } from '../../../src/vendor/iswc-base/tools/pruebas.ts';
 import { ensureServer } from './server.ts';
 
+// REGLA DURA: el cooldown no se salta jamás.
+if (Deno.args.includes('--sin-cooldown') || Deno.env.get('TEST_COOLDOWN') === '0') {
+  console.error('El cooldown no se salta jamás: lo que pasó en verde hace poco se pausa. Una prueba roja sí corre siempre.');
+  Deno.exit(2);
+}
+
 const raiz = Deno.cwd();
 const filtro = (Deno.env.get('E2E_FILES') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 const archivos = archivosDePrueba(join(raiz, 'tests', 'e2e')).filter((f) => !filtro.length || filtro.some((s) => f.includes(s)));

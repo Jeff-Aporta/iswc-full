@@ -51,7 +51,7 @@ prueba, cuando los fallos son de **fixtures que se pisan entre sí** o de **alma
 1. **Un temporal por corrida**: `mkdtempSync(join(RAIZ, '.tmp', '<algo>-'))`, nunca una ruta fija.
 2. **Cada temporal se borra**: `after(() => rmSync(BASE, { recursive: true, force: true }))`.
 3. **El almacen falso se sustituye de verdad**: `Object.defineProperty`, no `globalThis.localStorage = fake`.
-4. **Nunca `--sin-cooldown`**: para repetir pruebas, se fuerza el `until` (`cooldown.mjs`).
+4. **El cooldown no se salta jamás** ni se toca su memoria: una prueba roja vuelve a correr sola.
 5. **Nunca se salta, desactiva ni pone en cuarentena una prueba** para dejar el gate verde.
 
 ## To-do (los pasos)
@@ -133,15 +133,11 @@ node agents/runbooks/scripts/gate-green-iswc-base/deno-dir.mjs --repo=.
 **Si falla**: `Permission denied (os error 13)` al crear el enlace → usa `/tmp/deno-cache` y
 `/tmp/npm-cache` a mano y exporta `DENO_DIR` y `npm_config_cache` antes del gate.
 
-### 5. Forzar el cooldown (nunca `--sin-cooldown`)
+### 5. Respetar el cooldown
 
-```bash
-node agents/runbooks/scripts/gate-green-iswc-base/cooldown.mjs --repo=. --all
-```
+No se fuerza nada: los rojos corren siempre y los verdes recientes se pausan.
 
-**Verificación**: `"forzadas": <N>` con N = total de pruebas.
-**Por qué `--all`**: si solo se fuerzan los rojos, una prueba verde con el cooldown vivo **se salta**
-sin ejecutarse y tapa un fallo real.
+**Verificación**: el reporte dice cuántas corrieron y cuántas están en cooldown.
 
 ### 6. Correr el gate completo
 
@@ -184,7 +180,7 @@ GATE FIXTURES AISLADOS: <repo>
 - colisiones de temporal: <n> (ficheros: <lista>)
 - almacen falso sin sustituir: <n> (ficheros: <lista>)
 - gate: typecheck <ok|rojo> · test <ok|rojo> (<n> rojos de <n>) · audit <ok|rojo>
-- cooldown: <n> entradas forzadas (nunca --sin-cooldown)
+- cooldown: <n> en cooldown (verdes recientes)
 - ficheros tocados: <lista>
 - pendientes: <lista>
 [[ENCARGO TERMINADO]]

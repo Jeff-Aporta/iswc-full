@@ -7,10 +7,10 @@
  *
  * 1. `templates/manifest.json` al día con `templates/` (exit 1 si no).
  * 2. Crea la app en un directorio temporal (tools del checkout local), `deno install`, `deno task test:all`
- *    con TEST_COOLDOWN=0. Verde = las plantillas cumplen el estándar que documentan.
+ *    sin memoria de cooldown: es nueva. Verde = las plantillas cumplen el estándar que documentan.
  * Por defecto pinea al `PIN` del kit; `--repo`/`--sha` permiten probar contra otro repo/SHA publicado.
  * Corre dentro del cooldown estándar (id `agents/skills/iswc-foundation/tools/probar-foundation.ts::*`): un verde se salta
- * duración × 1440; `--sin-cooldown` o `TEST_COOLDOWN=0` lo fuerzan.
+ * duración × 1440; no se salta jamás.
  */
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,7 +21,7 @@ const COOLDOWN = testCooldownFromEnv();
 const ID = testId('agents/skills/iswc-foundation/tools/probar-foundation.ts', '*');
 const enCooldown = COOLDOWN.check(ID);
 if (enCooldown.skip) {
-  console.log(`[cooldown] ~ probar-foundation (faltan ${formatMs(enCooldown.remainingMs)}); --sin-cooldown para forzar`);
+  console.log(`[cooldown] ~ probar-foundation (faltan ${formatMs(enCooldown.remainingMs)})`);
   Deno.exit(0);
 }
 const INICIO = Date.now();
@@ -73,7 +73,7 @@ const app = join(tmp, 'app-prueba');
 let code = await correr([Deno.execPath(), 'run', '-A', join(AQUI, 'create-iswc-app.ts'), app, '--prefijo=prueba', '--titulo=App de prueba', ...pasar], AQUI);
 if (!code) code = await herramientaDeIconosLocal(app);
 if (!code) code = await correr([Deno.execPath(), 'install'], app);
-if (!code) code = await correr([Deno.execPath(), 'task', 'test:all'], app, { TEST_COOLDOWN: '0' });
+if (!code) code = await correr([Deno.execPath(), 'task', 'test:all'], app);
 console.log(`\n[probar-foundation] ${code ? `ROJO (rc=${code})` : 'VERDE'} · app en ${app}`);
 COOLDOWN.record(ID, Date.now() - INICIO, !code);
 if (!Deno.args.includes('--conservar') && !code) await Deno.remove(tmp, { recursive: true });

@@ -65,9 +65,8 @@ Los tres fallos que se repiten en el kit (y en cualquier app ISWC que use sus he
 
 ## Reglas que no se rompen
 
-- **Nunca `--sin-cooldown`**: desactiva el control de calidad de TODO el gate. Para repetir una prueba se
-  **fuerza su entrada** (`until: -1`) en `.tmp/test-cooldown.json`, que es el método que documenta el propio
-  `test-cooldown.ts` («si un test cambió y hay que probarlo ya, se pone su `until` en -1 a mano»).
+- **El cooldown no se salta jamás**: ni `--sin-cooldown`, ni `TEST_COOLDOWN=0`, ni tocar su memoria. Una prueba roja
+  vuelve a correr sola; una verde espera a que venza el suyo.
 - **No se salta ni se desactiva ninguna prueba.** Un rojo se arregla, no se tapa.
 - Los contratos van en un `*.schemas.ts` **hermano** del módulo (con Zod, `z.infer`), y el módulo los
   importa con `import type`. Nunca `type`/`interface` top-level fuera de un `*.schemas.ts`.
@@ -103,23 +102,16 @@ sirven, da los alternos). Con lo que devuelve, **todas** las órdenes siguientes
 **Si falla**: `codigo: 2` → el repo no es el kit; `codigo: 1` → no hay forma de tener `localStorage`
 escribible: PARA y reporta `[[ENCARGO DETENIDO: sin DENO_DIR escribible]]`.
 
-### Paso 2 — Reproducir los rojos concretos (sin cooldown)
+### Paso 2 — Reproducir los rojos concretos
 
 ```bash
-cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> node agents/runbooks/scripts/gate-green-iswc-base/cooldown.mjs --repo=. --all
 cd <repo-del-kit> && DENO_DIR=<deno_dir_usar> npm_config_cache=<npm_cache_usar> deno task test -- --solo=<id-del-rojo>
 ```
 
 **Verificación**: la salida del test nombra el fallo exacto (id de prueba + mensaje). Con `--solo=<id>` solo
 corre esa prueba; el resto del gate no se toca.
-**Si falla**: si el test sale verde con `--solo` pero rojo en el gate completo → es **cooldown**: repite el
-paso 2 con el id exacto hasta que el gate entero lo vea.
-
-> **Por qué `--all` y no solo los rojos**: una prueba **verde** cuyo cooldown sigue vivo se **salta** sin
-> ejecutarse, y con ella se tapa un fallo real. Forzando todas las entradas (`until: -1`) el gate ejecuta
-> cada prueba de verdad — sin `--sin-cooldown`, que el estándar prohíbe. Con `--all-red` (solo los
-> rojos) el gate puede salir verde **sin haber comprobado** media suite: fue exactamente lo que pasó con
-> `W-HERM-01`, que llevaba en verde desde antes de tocar el runbook.
+**Si falla**: si el test sale verde con `--solo` pero rojo en el gate completo → dos pruebas se
+pisan: busca el temporal o el puerto que comparten.
 
 ### Paso 3 — Hermeticidad: nada versionado que nombre una carpeta local
 
@@ -219,7 +211,7 @@ GATE ISWC-BASE: <repo>
 - hermeticidad: <n> violaciones
 - demo compartida: <verde|rojo> (<n> fallas)
 - gate: typecheck <ok|rojo> · test <ok|rojo> (<n> rojos de <n>) · audit <ok|rojo>
-- cooldown: <n> entradas forzadas (nunca --sin-cooldown)
+- cooldown: <n> en cooldown (verdes recientes)
 - ficheros tocados: <lista>
 - pendientes: <lista>
 [[ENCARGO TERMINADO]]

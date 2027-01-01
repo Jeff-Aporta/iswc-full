@@ -137,15 +137,11 @@ git apply --check <kit>/<nombre>.patch           # tiene que aplicar limpio
 hay que rehacerlo contra su HEAD.
 **Si falla**: el hermano ya avanzó (commit del autor) → vuelve a clonar y regenera el parche.
 
-### 7. Forzar el cooldown (nunca `--sin-cooldown`)
+### 7. Respetar el cooldown
 
-```bash
-node agents/runbooks/scripts/gate-green-iswc-base/cooldown.mjs --repo=. --all
-```
+No se fuerza nada: los rojos corren siempre y los verdes recientes se pausan.
 
-**Verificación**: `"forzadas": <N>` con N = total de pruebas.
-**Por qué `--all`**: si solo se fuerzan los rojos, una prueba verde con el cooldown vivo **se salta**
-sin ejecutarse y tapa un fallo real.
+**Verificación**: el reporte dice cuántas corrieron y cuántas están en cooldown.
 
 ### 8. Correr el gate completo
 
@@ -187,7 +183,7 @@ GATE TRAS AVANCE DEL AUTOR: <repo>
 - md sin indexar: <n> · md con ruta local: <n>
 - deno dir: <deno_dir_usar> · npm cache: <npm_cache_usar>
 - gate: typecheck <ok|rojo> · test <ok|rojo> (<n> rojos de <n>) · audit <ok|rojo>
-- cooldown: <n> entradas forzadas (nunca --sin-cooldown)
+- cooldown: <n> en cooldown (verdes recientes)
 - ficheros tocados: <lista>
 - pendientes: <lista>
 [[ENCARGO TERMINADO]]

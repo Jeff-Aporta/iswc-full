@@ -61,8 +61,7 @@ Los dos fallos que se repiten en este repo (y en cualquier app ISWC que use sus 
 
 ## Reglas que no se rompen
 
-- **Nunca `--sin-cooldown`**: para repetir una prueba se **fuerza** su entrada (`until: -1`) en
-  `.tmp/test-cooldown.json`, que es el metodo que documenta el propio `test-cooldown.ts`.
+- **El cooldown no se salta jamás** ni se toca su memoria: una prueba roja vuelve a correr sola.
 - **No se salta, desactiva ni pone en cuarentena ninguna prueba.** Un rojo se arregla, no se tapa.
 - **No se edita `base/is-webcomponents/dist/`**: se genera con `deno task build` + `deno task bundle`.
 - **Un solo build a la vez por repo**: el staging se comparte. Si hay otro build corriendo, se espera.
